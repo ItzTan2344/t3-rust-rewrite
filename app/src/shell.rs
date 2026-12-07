@@ -772,11 +772,12 @@ fn inherited_item_count(
 
 /// Shells of the threads `where_sql` selects, with `params` bound from ?1, and the snapshot
 /// sequence, read in one transaction as loadShellSnapshotParts does.
-fn snapshot(
+fn snapshot<T>(
     db: &Connection,
     where_sql: &str,
     params: &[&dyn rusqlite::ToSql],
-) -> Option<(i64, Vec<Value>)> {
+    also_read: impl FnOnce(&Connection) -> Option<T>,
+) -> Option<(i64, Vec<Value>, T)> {
     let tx = db.unchecked_transaction().ok()?;
     let mut rows = tx
         .prepare(&shell_thread_rows_sql(where_sql))
@@ -882,6 +883,7 @@ fn snapshot(
         }
     }
     let sequence: Option<i64> = tx.query_row(SEQUENCE_SQL, [], |r| r.get(0)).ok()?;
+    let also = also_read(&tx)?;
     tx.commit().ok()?;
     let states = rows
         .iter()
@@ -935,12 +937,12 @@ fn snapshot(
             Some(shell)
         })
         .collect::<Option<Vec<_>>>()?;
-    Some((sequence.unwrap_or(0), shells))
+    Some((sequence.unwrap_or(0), shells, also))
 }
 
 /// ws.ts getThreadFamily: readOmittableShellRows({ location: "active", familyOf }).
 pub fn thread_family(db: &Connection, thread_id: &str) -> Option<Value> {
-    let (sequence, shells) = snapshot(
+    let (sequence, shells, ()) = snapshot(
         db,
         "t.deleted_at IS NULL AND t.archived_at IS NULL AND CASE WHEN json_valid(t.payload_json)
             THEN json_extract(t.payload_json, '$.lineage.rootThreadId') END = (
@@ -948,6 +950,7 @@ pub fn thread_family(db: &Connection, thread_id: &str) -> Option<Value> {
             FROM orchestration_v2_projection_threads member
             WHERE member.thread_id = ?1)",
         &[&thread_id],
+        |_| Some(()),
     )?;
     let (active, archived): (Vec<Value>, Vec<Value>) = shells
         .into_iter()
@@ -955,6 +958,24 @@ pub fn thread_family(db: &Connection, thread_id: &str) -> Option<Value> {
     Some(json!({
         "snapshotSequence": sequence,
         "threads": active.into_iter().chain(archived).collect::<Vec<_>>(),
+    }))
+}
+
+/// ws.ts getOrchestrationV2ArchivedShellSnapshot before enrichment: archived thread shells and
+/// every live project, read in one transaction.
+pub fn archived_snapshot(db: &Connection) -> Option<Value> {
+    let (sequence, shells, projects) = snapshot(
+        db,
+        "t.deleted_at IS NULL AND t.archived_at IS NOT NULL",
+        &[],
+        crate::project_shell::list_shells,
+    )?;
+    Some(json!({
+        // ProjectionStore.ts ORCHESTRATION_V2_PROJECTION_SCHEMA_VERSION.
+        "schemaVersion": 2,
+        "snapshotSequence": sequence,
+        "projects": projects,
+        "threads": shells,
     }))
 }
 

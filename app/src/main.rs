@@ -1,7 +1,9 @@
 mod auth;
 mod orchestration_schema;
 mod original;
+mod project_shell;
 mod projection;
+mod repository_identity;
 mod rpc;
 mod shell;
 mod units;

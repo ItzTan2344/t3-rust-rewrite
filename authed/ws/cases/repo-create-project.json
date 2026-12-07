@@ -1,0 +1,51 @@
+{
+  "input": {
+    "name": "repo-create-project",
+    "any_sequence": true,
+    "requests": [
+      {
+        "tag": "projects.mutate",
+        "payload": {
+          "type": "project.create",
+          "commandId": "cmd-ws-project-repo",
+          "projectId": "project-ws-repo",
+          "title": "WS repo",
+          "workspaceRoot": "{{REPO}}"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "id": "project-ws-repo",
+              "title": "WS repo",
+              "workspaceRoot": "<repo>",
+              "repositoryIdentity": null,
+              "faviconPath": null,
+              "projectIcon": null,
+              "defaultModelSelection": null,
+              "defaultThreadEnvMode": null,
+              "autoPull": false,
+              "scripts": [],
+              "trackedFolders": [],
+              "pinnedAt": null,
+              "archivedAt": null,
+              "createdAt": "<time>",
+              "updatedAt": "<time>",
+              "deletedAt": null
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

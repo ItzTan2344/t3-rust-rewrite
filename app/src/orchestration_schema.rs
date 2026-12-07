@@ -180,6 +180,11 @@ fn model_selection<'de, D: Deserializer<'de>>(d: D) -> Result<ModelSelection, D:
     ModelSelection::deserialize(Value::Object(fields)).map_err(serde::de::Error::custom)
 }
 
+/// A stored ModelSelection in its encoded wire form, or `None` where decoding fails.
+pub fn model_selection_json(value: &Value) -> Option<Value> {
+    serde_json::to_value(model_selection(value).ok()?).ok()
+}
+
 fn stored_tags<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<String>, D::Error> {
     Ok(Vec::deserialize(Value::deserialize(d)?).unwrap_or_default())
 }

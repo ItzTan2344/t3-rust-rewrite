@@ -6,8 +6,8 @@
 // `chunks` chunks a stream is interrupted. Frames are grouped per request, since the server may
 // interleave them. `record` runs the server twice and keeps a case only when both runs agree.
 // Logs in with the minted fixture cookie (ADR-014), so the server must run on port 47831.
-import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { hostname, tmpdir, userInfo } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -26,9 +26,22 @@ const WORKSPACE = join(tmpdir(), "t3-ws-cases-workspace");
 // `{{REPLAY_AGENT}}`: T3's free dev ACP agent (apps/server/scripts/dev-replay-agent.ts) with its
 // showcase transcript, copied fresh for each run beside the workspace, so cases can start real runs
 // without a paid model. `{{NODE}}` runs it. Answers name them `<replay>` and `<node>`.
-const REPLAY = join(tmpdir(), "t3-ws-cases-replay");
-const SCRIPTS = resolve(import.meta.dirname, "../../apps/server/scripts");
 const jsonInner = (text) => JSON.stringify(text).slice(1, -1);
+const REPLAY = join(tmpdir(), "t3-ws-cases-replay");
+// `{{REPO}}`: a fresh git checkout whose origin is on GitHub, so cases read a repository identity
+// (ADR-023). Git answers with the long, slash-separated path: every spelling becomes `<repo>`.
+const REPO = join(tmpdir(), "t3-ws-cases-repo");
+const makeRepo = () => {
+  rmSync(REPO, { recursive: true, force: true });
+  mkdirSync(REPO, { recursive: true });
+  execFileSync("git", ["-C", REPO, "init", "-q"]);
+  execFileSync("git", ["-C", REPO, "remote", "add", "origin", "https://github.com/pingdotgg/t3code.git"]);
+};
+makeRepo();
+const repoSpellings = [...new Set([REPO, realpathSync.native(REPO)].flatMap((p) => [p, p.replaceAll("\\", "/")]))]
+  .sort((a, b) => b.length - a.length)
+  .map(jsonInner);
+const SCRIPTS = resolve(import.meta.dirname, "../../apps/server/scripts");
 const rawInputs = readFileSync(join(dir, "inputs.jsonl"), "utf8")
   .split("\n")
   .filter((line) => line.trim());
@@ -36,6 +49,7 @@ const inputs = rawInputs.map((line) =>
   JSON.parse(
     line
       .replaceAll("{{WORKSPACE}}", jsonInner(WORKSPACE))
+      .replaceAll("{{REPO}}", jsonInner(REPO))
       .replaceAll("{{REPLAY_AGENT}}", jsonInner(join(REPLAY, "dev-replay-agent.ts")))
       .replaceAll("{{NODE}}", jsonInner(process.execPath)),
   ),
@@ -50,7 +64,9 @@ const NORMALIZE = [
   [/[A-Za-z]:\\\\[^"]*?t3-(front|port-record-desktop)-[^"\\]*/g, "<home>"],
 ];
 const normalize = (value, anySequence = false) => {
-  let text = JSON.stringify(value)
+  let text = JSON.stringify(value);
+  for (const spelling of repoSpellings) text = text.replaceAll(spelling, "<repo>");
+  text = text
     .replaceAll(jsonInner(WORKSPACE), "<workspace>")
     .replaceAll(jsonInner(REPLAY), "<replay>")
     .replaceAll(jsonInner(process.execPath), "<node>");
@@ -106,6 +122,7 @@ function takeAt(value, path) {
 async function withServer(run) {
   rmSync(WORKSPACE, { recursive: true, force: true });
   mkdirSync(WORKSPACE, { recursive: true });
+  makeRepo();
   rmSync(REPLAY, { recursive: true, force: true });
   mkdirSync(join(REPLAY, "dev-replay"), { recursive: true });
   cpSync(join(SCRIPTS, "dev-replay-agent.ts"), join(REPLAY, "dev-replay-agent.ts"));

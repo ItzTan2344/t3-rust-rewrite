@@ -118,6 +118,51 @@ pub fn thread_family(home: &Path, payload: &Value) -> Option<Value> {
     read(home, |db| crate::shell::thread_family(db, thread_id))
 }
 
+/// ws.ts getOrchestrationV2ArchivedShellSnapshot: archived thread shells and every live project
+/// with its repository identity (ADR-023). Identities the original's `refine` step may change
+/// (no or an unknown provider, forgejo, cursor-origin) leave the call to the original.
+pub fn archived_shell_snapshot(home: &Path) -> Option<Value> {
+    let mut snapshot = read(home, crate::shell::archived_snapshot)?;
+    let projects = snapshot.get_mut("projects")?.as_array_mut()?;
+    let identities = tokio::task::block_in_place(|| {
+        std::thread::scope(|scope| {
+            let handles: Vec<_> = projects
+                .iter()
+                .map(|project| {
+                    let root = project["workspaceRoot"]
+                        .as_str()
+                        .unwrap_or_default()
+                        .to_owned();
+                    scope.spawn(move || crate::repository_identity::resolve_identity(&root))
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| h.join().ok()?.ok())
+                .collect::<Option<Vec<_>>>()
+        })
+    })?;
+    for (project, identity) in projects.iter_mut().zip(identities) {
+        if let Some(identity) = &identity
+            && !answerable(identity)
+        {
+            return None;
+        }
+        project["repositoryIdentity"] = identity.unwrap_or(Value::Null);
+    }
+    Some(snapshot)
+}
+
+fn answerable(identity: &Value) -> bool {
+    match identity.get("provider").and_then(Value::as_str) {
+        Some("unknown" | "forgejo" | "cursor-origin") => false,
+        Some(_) => true,
+        None => identity["locator"]["remoteUrl"]
+            .as_str()
+            .is_none_or(|url| remote_url::host::remote_host(url).is_none()),
+    }
+}
+
 /// packages/shared/src/path.ts normalizeProjectPathForComparison.
 fn path_key(value: &str) -> String {
     let normalized = trim_trailing_separators(js_trim(value));

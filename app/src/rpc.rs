@@ -1,0 +1,268 @@
+//! `/ws`: Rust holds the client's WebSocket and reads its Effect RPC frames (`RpcSerialization.json`:
+//! one JSON object or an array of them per message). Methods ported to Rust are answered here;
+//! every other frame goes to the original over a WebSocket of its own, opened with the client's own
+//! handshake, so the original still decides who may connect (ADR-022).
+
+use axum::body::Body;
+use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
+use axum::extract::{FromRequestParts, Request, State};
+use axum::http::{HeaderValue, StatusCode, header};
+use axum::response::{IntoResponse, Response};
+use futures_util::{SinkExt, StreamExt};
+use serde_json::{Value, json};
+use tokio::sync::mpsc;
+use tokio_tungstenite::tungstenite::{self, client::IntoClientRequest};
+
+use crate::original::{self, Original};
+
+pub async fn socket(State(original): State<Original>, req: Request) -> Response {
+    if !crate::upgrade::is_upgrade(&req) {
+        return original::proxy(State(original), req).await;
+    }
+    let (mut parts, _) = req.into_parts();
+    let target = parts.uri.path_and_query().map_or("/ws", |p| p.as_str()).to_string();
+    let Some(host) = original.base.strip_prefix("http://") else {
+        return bad_gateway("original is not plain http");
+    };
+    let Ok(mut upstream_req) = format!("ws://{host}{target}").into_client_request() else {
+        return bad_gateway("unusable request target");
+    };
+    let mut headers = parts.headers.clone();
+    let names = original.cookie.clone();
+    original::rename_cookie(&mut headers, header::COOKIE, &names.0, &names.1);
+    for (name, value) in &headers {
+        let lower = name.as_str();
+        // tungstenite writes its own handshake headers; extensions it cannot speak are not offered.
+        let own = lower == "host"
+            || lower == "connection"
+            || lower == "upgrade"
+            || lower.starts_with("sec-websocket-");
+        if !own {
+            upstream_req.headers_mut().append(name, value.clone());
+        }
+    }
+    if let Some(protocols) = parts.headers.get(header::SEC_WEBSOCKET_PROTOCOL) {
+        upstream_req
+            .headers_mut()
+            .insert(header::SEC_WEBSOCKET_PROTOCOL, protocols.clone());
+    }
+    let (upstream, answer) = match tokio_tungstenite::connect_async(upstream_req).await {
+        Ok(connected) => connected,
+        // The original refused (no ticket, bad ticket, wrong audience): its answer goes back as is.
+        Err(tungstenite::Error::Http(refused)) => {
+            let (refused, body) = refused.into_parts();
+            let mut response = Response::from_parts(refused, Body::from(body.unwrap_or_default()));
+            response.headers_mut().remove(header::TRANSFER_ENCODING);
+            return response;
+        }
+        Err(_) => return bad_gateway("original refused the WebSocket"),
+    };
+    let Ok(mut upgrade) = WebSocketUpgrade::from_request_parts(&mut parts, &()).await else {
+        return (StatusCode::BAD_REQUEST, "front door: not a WebSocket upgrade").into_response();
+    };
+    if let Some(chosen) = answer
+        .headers()
+        .get(header::SEC_WEBSOCKET_PROTOCOL)
+        .and_then(|v| v.to_str().ok())
+    {
+        upgrade = upgrade.protocols([chosen.to_string()]);
+    }
+    if let Some(mut file) = original::log() {
+        use std::io::Write;
+        let _ = writeln!(file, "WS {target}");
+    }
+    upgrade
+        .max_message_size(64 << 20)
+        .on_upgrade(move |client| relay(client, upstream, names))
+}
+
+type Upstream = tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
+
+async fn relay(client: WebSocket, upstream: Upstream, names: std::sync::Arc<(String, String)>) {
+    let (mut client_tx, mut client_rx) = client.split();
+    let (mut up_tx, mut up_rx) = upstream.split();
+    // One writer per side, so answers from Rust and from the original never interleave mid-frame.
+    let (to_client, mut client_queue) = mpsc::unbounded_channel::<Message>();
+    let (to_up, mut up_queue) = mpsc::unbounded_channel::<tungstenite::Message>();
+
+    let client_writer = tokio::spawn(async move {
+        while let Some(message) = client_queue.recv().await {
+            let closing = matches!(message, Message::Close(_));
+            if client_tx.send(message).await.is_err() || closing {
+                break;
+            }
+        }
+        let _ = client_tx.close().await;
+    });
+    let up_writer = tokio::spawn(async move {
+        while let Some(message) = up_queue.recv().await {
+            let closing = matches!(message, tungstenite::Message::Close(_));
+            if up_tx.send(message).await.is_err() || closing {
+                break;
+            }
+        }
+        let _ = up_tx.close().await;
+    });
+
+    let from_original = {
+        let to_client = to_client.clone();
+        async move {
+            while let Some(Ok(message)) = up_rx.next().await {
+                let message = match message {
+                    tungstenite::Message::Text(text) => {
+                        Message::Text(rename_in_text(text.as_str(), &names).into())
+                    }
+                    tungstenite::Message::Binary(bytes) => Message::Binary(bytes),
+                    tungstenite::Message::Close(frame) => {
+                        let _ = to_client.send(Message::Close(frame.map(|f| {
+                            axum::extract::ws::CloseFrame {
+                                code: f.code.into(),
+                                reason: f.reason.as_str().into(),
+                            }
+                        })));
+                        return;
+                    }
+                    // tungstenite answers pings itself.
+                    _ => continue,
+                };
+                if to_client.send(message).is_err() {
+                    return;
+                }
+            }
+            let _ = to_client.send(Message::Close(None));
+        }
+    };
+    let from_client = async move {
+        while let Some(Ok(message)) = client_rx.next().await {
+            let forward = match message {
+                Message::Text(text) => match answer_natively(text.as_str(), &to_client) {
+                    Some(rest) => tungstenite::Message::Text(rest.into()),
+                    None => continue,
+                },
+                Message::Binary(bytes) => tungstenite::Message::Binary(bytes),
+                Message::Close(frame) => {
+                    let _ = to_up.send(tungstenite::Message::Close(frame.map(|f| {
+                        tungstenite::protocol::CloseFrame {
+                            code: f.code.into(),
+                            reason: f.reason.as_str().into(),
+                        }
+                    })));
+                    return;
+                }
+                _ => continue,
+            };
+            if to_up.send(forward).is_err() {
+                return;
+            }
+        }
+        let _ = to_up.send(tungstenite::Message::Close(None));
+    };
+    tokio::join!(from_original, from_client);
+    let _ = tokio::join!(client_writer, up_writer);
+}
+
+/// Answers the frames Rust owns and returns what is left for the original (`None`: nothing).
+/// Text that is not a frame Rust reads goes on unchanged, so the original's errors stay its own.
+fn answer_natively(text: &str, to_client: &mpsc::UnboundedSender<Message>) -> Option<String> {
+    let Ok(parsed) = serde_json::from_str::<Value>(text) else {
+        return Some(text.to_string());
+    };
+    let batch = parsed.is_array();
+    let frames = match parsed {
+        Value::Array(frames) => frames,
+        frame => vec![frame],
+    };
+    let mut rest = Vec::with_capacity(frames.len());
+    let mut answered = false;
+    for frame in frames {
+        match native_exit(&frame) {
+            Some(exit) => {
+                answered = true;
+                let _ = to_client.send(Message::Text(exit.to_string().into()));
+            }
+            None => rest.push(frame),
+        }
+    }
+    if !answered {
+        return Some(text.to_string());
+    }
+    match rest.len() {
+        0 => None,
+        1 if !batch => rest.pop().map(|f| f.to_string()),
+        _ => Some(Value::Array(rest).to_string()),
+    }
+}
+
+/// The `Exit` frame for a request Rust answers itself.
+fn native_exit(frame: &Value) -> Option<Value> {
+    if frame.get("_tag")? != "Request" {
+        return None;
+    }
+    let id = frame.get("id")?.as_str()?;
+    let value = match frame.get("tag")?.as_str()? {
+        // ws.ts server.probe: the payload is not read.
+        "server.probe" => json!({ "serverTime": now_iso() }),
+        // Previews are dropped (ADR-015): the report is taken and ignored, as the original answers.
+        "preview.reportProfiles" => Value::Null,
+        _ => return None,
+    };
+    Some(json!({
+        "_tag": "Exit",
+        "requestId": id,
+        "exit": { "_tag": "Success", "value": value },
+    }))
+}
+
+fn now_iso() -> String {
+    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
+}
+
+/// The original names its session cookie after its own port; clients know the front door's.
+fn rename_in_text(text: &str, names: &(String, String)) -> String {
+    let (to, from) = names;
+    if from == to || !text.contains(from.as_str()) {
+        return text.to_string();
+    }
+    text.replace(&format!("\"{from}\""), &format!("\"{to}\""))
+        .replace(&format!("\"{from}_"), &format!("\"{to}_"))
+}
+
+fn bad_gateway(why: &'static str) -> Response {
+    let mut response = (StatusCode::BAD_GATEWAY, format!("front door: {why}")).into_response();
+    response
+        .headers_mut()
+        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    response
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn native_frames_are_answered_and_the_rest_forwarded() {
+        let (tx, mut rx) = mpsc::unbounded_channel();
+        let probe = r#"{"_tag":"Request","id":"1","tag":"server.probe","payload":{},"headers":[]}"#;
+        assert_eq!(answer_natively(probe, &tx), None);
+        let Some(Message::Text(exit)) = rx.try_recv().ok() else { panic!("no answer") };
+        let exit: Value = serde_json::from_str(exit.as_str()).unwrap();
+        assert_eq!(exit["requestId"], "1");
+        assert_eq!(exit["exit"]["_tag"], "Success");
+
+        let other = r#"{"_tag":"Request","id":"2","tag":"server.getConfig","payload":{},"headers":[]}"#;
+        assert_eq!(answer_natively(other, &tx).as_deref(), Some(other));
+        let batch = format!("[{probe},{other}]");
+        let rest: Value = serde_json::from_str(&answer_natively(&batch, &tx).unwrap()).unwrap();
+        assert_eq!(rest.as_array().map(Vec::len), Some(1));
+        assert_eq!(answer_natively("not json", &tx).as_deref(), Some("not json"));
+    }
+
+    #[test]
+    fn cookie_names_are_renamed_whole() {
+        let names = ("t3_session_47831".to_string(), "t3_session_5000".to_string());
+        assert_eq!(
+            rename_in_text(r#"{"a":"t3_session_5000","b":"t3_session_50001"}"#, &names),
+            r#"{"a":"t3_session_47831","b":"t3_session_50001"}"#
+        );
+    }
+}

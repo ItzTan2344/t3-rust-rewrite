@@ -7,7 +7,8 @@
 // interleave them. `record` runs the server twice and keeps a case only when both runs agree.
 // Logs in with the minted fixture cookie (ADR-014), so the server must run on port 47831.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { hostname, tmpdir, userInfo } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
@@ -19,10 +20,13 @@ if (!["record", "replay"].includes(mode) || !dir || sep !== "--" || command.leng
   process.exit(2);
 }
 const cookie = readFileSync(resolve(import.meta.dirname, "../authed/session-cookie.txt"), "utf8").trim();
-const inputs = readFileSync(join(dir, "inputs.jsonl"), "utf8")
+// `{{WORKSPACE}}` in an input is an empty folder made fresh for each server run, so project cases
+// carry no machine path; answers name it `<workspace>`.
+const WORKSPACE = join(tmpdir(), "t3-ws-cases-workspace");
+const rawInputs = readFileSync(join(dir, "inputs.jsonl"), "utf8")
   .split("\n")
-  .filter((line) => line.trim())
-  .map((line) => JSON.parse(line));
+  .filter((line) => line.trim());
+const inputs = rawInputs.map((line) => JSON.parse(line.replaceAll("{{WORKSPACE}}", JSON.stringify(WORKSPACE).slice(1, -1))));
 
 // Values that differ per run: the recorded shape keeps their kind, not their value.
 const NORMALIZE = [
@@ -33,7 +37,7 @@ const NORMALIZE = [
   [/[A-Za-z]:\\\\[^"]*?t3-(front|port-record-desktop)-[^"\\]*/g, "<home>"],
 ];
 const normalize = (value) => {
-  let text = JSON.stringify(value);
+  let text = JSON.stringify(value).replaceAll(JSON.stringify(WORKSPACE).slice(1, -1), "<workspace>");
   for (const [pattern, replacement] of NORMALIZE) text = text.replace(pattern, replacement);
   text = text.replace(/"fiberId":\d+/g, '"fiberId":"<fiber>"');
   // Epoch milliseconds of this decade.
@@ -41,7 +45,11 @@ const normalize = (value) => {
   // ADR-013: a provider's versionAdvisory and latestVersionStatus come from an online lookup that
   // lands whenever it lands; they belong to the startup outbound cases (MAP Next 3), not here.
   const outbound = new Set(["versionAdvisory", "latestVersionStatus"]);
-  return JSON.parse(text, (key, value) => (outbound.has(key) ? undefined : value));
+  // The machine's user and host names (remoteOpenTargets) stay out of the public cases.
+  const machine = { [userInfo().username]: "<user>", [hostname()]: "<host>", [`${hostname()}.local`]: "<host>.local" };
+  return JSON.parse(text, (key, value) =>
+    outbound.has(key) ? undefined : typeof value === "string" && Object.hasOwn(machine, value) ? machine[value] : value,
+  );
 };
 
 // The JSON path and both values where two transcripts first differ.
@@ -68,6 +76,8 @@ function takeAt(value, path) {
 }
 
 async function withServer(run) {
+  rmSync(WORKSPACE, { recursive: true, force: true });
+  mkdirSync(WORKSPACE, { recursive: true });
   const child = spawn(command[0], command.slice(1), {
     env: { ...process.env, PORT: String(PORT) },
     stdio: ["ignore", "ignore", "inherit"],
@@ -173,7 +183,7 @@ if (mode === "record") {
       writeFileSync(join(casesDir, `${input.name}.unstable.json`), JSON.stringify([first[input.name], second[input.name]], null, 2));
       continue;
     }
-    writeFileSync(join(casesDir, `${input.name}.json`), JSON.stringify({ input, transcript: first[input.name] }, null, 2) + "\n");
+    writeFileSync(join(casesDir, `${input.name}.json`), JSON.stringify({ input: JSON.parse(rawInputs[inputs.indexOf(input)]), transcript: first[input.name] }, null, 2) + "\n");
     kept++;
   }
   console.log(`${kept}/${inputs.length} cases recorded`);

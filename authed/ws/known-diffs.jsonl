@@ -1,3 +1,0 @@
-{"case": "get-config", "path": "$.requests.1.0.exit.value.auth.sessionCookieName", "reason": "Front door only: the cookie name carries the original's own port and the raw /ws tunnel does not rename it. No client reads it. Goes away at the lift. Accepted by the user 2026-12-07."}
-{"case": "connect-server-config", "path": "$.requests.1.0.values.0.config.auth.sessionCookieName", "reason": "Same as get-config: front-door port in the cookie name, not renamed in the raw /ws tunnel. Accepted by the user 2026-12-07."}
-{"case": "connect-burst", "path": "$.requests.1.0.values.0.config.auth.sessionCookieName", "reason": "Same as get-config: front-door port in the cookie name, not renamed in the raw /ws tunnel. Accepted by the user 2026-12-07."}

@@ -1,0 +1,100 @@
+{
+  "input": {
+    "name": "orch-thread-family",
+    "requests": [
+      {
+        "tag": "orchestration.getThreadFamily",
+        "payload": {
+          "threadId": "thread-ws-1"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "snapshotSequence": 2,
+              "threads": [
+                {
+                  "createdBy": "user",
+                  "creationSource": "web",
+                  "id": "thread-ws-1",
+                  "projectId": "project-ws-1",
+                  "title": "First thread",
+                  "providerInstanceId": "codex",
+                  "modelSelection": {
+                    "instanceId": "codex",
+                    "model": "gpt-5.5"
+                  },
+                  "runtimeMode": "approval-required",
+                  "interactionMode": "default",
+                  "branch": null,
+                  "worktreePath": null,
+                  "pullRequests": [],
+                  "lineage": {
+                    "parentThreadId": null,
+                    "relationshipToParent": null,
+                    "rootThreadId": "thread-ws-1"
+                  },
+                  "forkedFrom": null,
+                  "activeProviderThreadId": null,
+                  "latestRunId": null,
+                  "latestRunRequestedAt": null,
+                  "latestRunStartedAt": null,
+                  "latestRunCompletedAt": null,
+                  "latestRunStopRequested": false,
+                  "latestRunBackgroundWake": false,
+                  "activeRunId": null,
+                  "activityRunStartedAt": null,
+                  "activityRunStatus": null,
+                  "blockedOnThreadWait": false,
+                  "status": "idle",
+                  "lastError": null,
+                  "lastErrorClass": null,
+                  "lastErrorCode": null,
+                  "usageLimitResetAt": null,
+                  "pendingRuntimeRequest": null,
+                  "pendingGuestMessageCount": 0,
+                  "latestVisibleMessage": null,
+                  "latestUserMessageAt": null,
+                  "latestUserAuthoredMessageAt": null,
+                  "hasActionableProposedPlan": false,
+                  "pendingBackgroundTasks": [],
+                  "providerInstanceHistory": [],
+                  "goal": null,
+                  "itemCount": 0,
+                  "visibleItemCount": 0,
+                  "createdAt": "<time>",
+                  "updatedAt": "<time>",
+                  "archivedAt": null,
+                  "settledOverride": null,
+                  "settledAt": null,
+                  "unsettledAt": null,
+                  "snoozedUntil": null,
+                  "snoozedAt": null,
+                  "limitRecovery": null,
+                  "pinnedAt": null,
+                  "autoSettleDisabledAt": null,
+                  "pinOrderKey": null,
+                  "lastVisitedAt": null,
+                  "opens": null,
+                  "titleRegeneration": null,
+                  "lastTitleRegeneration": null,
+                  "deletedAt": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

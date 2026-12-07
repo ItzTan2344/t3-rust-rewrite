@@ -1,0 +1,34 @@
+{
+  "input": {
+    "name": "orch-thread-titles",
+    "requests": [
+      {
+        "tag": "orchestration.getThreadTitles",
+        "payload": {
+          "threadIds": [
+            "thread-ws-1",
+            "thread-missing"
+          ]
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "thread-ws-1": "First thread"
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

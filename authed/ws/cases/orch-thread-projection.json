@@ -1,0 +1,80 @@
+{
+  "input": {
+    "name": "orch-thread-projection",
+    "requests": [
+      {
+        "tag": "orchestration.getThreadProjection",
+        "payload": {
+          "threadId": "thread-ws-1"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "thread": {
+                "createdBy": "user",
+                "creationSource": "web",
+                "id": "thread-ws-1",
+                "projectId": "project-ws-1",
+                "title": "First thread",
+                "providerInstanceId": "codex",
+                "modelSelection": {
+                  "instanceId": "codex",
+                  "model": "gpt-5.5"
+                },
+                "runtimeMode": "approval-required",
+                "interactionMode": "default",
+                "branch": null,
+                "worktreePath": null,
+                "pullRequests": [],
+                "activeProviderThreadId": null,
+                "lineage": {
+                  "parentThreadId": null,
+                  "relationshipToParent": null,
+                  "rootThreadId": "thread-ws-1"
+                },
+                "forkedFrom": null,
+                "createdAt": "<time>",
+                "updatedAt": "<time>",
+                "archivedAt": null,
+                "settledOverride": null,
+                "settledAt": null,
+                "snoozedUntil": null,
+                "snoozedAt": null,
+                "lastVisitedAt": null,
+                "deletedAt": null
+              },
+              "runs": [],
+              "attempts": [],
+              "nodes": [],
+              "subagents": [],
+              "providerSessions": [],
+              "providerThreads": [],
+              "providerTurns": [],
+              "runtimeRequests": [],
+              "messages": [],
+              "plans": [],
+              "turnItems": [],
+              "checkpointScopes": [],
+              "checkpoints": [],
+              "contextHandoffs": [],
+              "contextTransfers": [],
+              "visibleTurnItems": [],
+              "updatedAt": "<time>"
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

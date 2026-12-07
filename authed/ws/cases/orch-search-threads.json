@@ -1,0 +1,32 @@
+{
+  "input": {
+    "name": "orch-search-threads",
+    "requests": [
+      {
+        "tag": "orchestration.searchThreads",
+        "payload": {
+          "query": "First",
+          "titlesOnly": true
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "matches": []
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

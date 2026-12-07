@@ -1,0 +1,41 @@
+{
+  "input": {
+    "name": "run-fork-archived-thread",
+    "any_sequence": true,
+    "requests": [
+      {
+        "tag": "orchestration.dispatchCommand",
+        "payload": {
+          "type": "thread.fork",
+          "commandId": "cmd-ws-fork-1",
+          "createdBy": "user",
+          "creationSource": "web",
+          "sourceThreadId": "thread-ws-3",
+          "targetThreadId": "thread-ws-fork",
+          "sourcePoint": {
+            "type": "latest_stable"
+          },
+          "title": "Fork of replay"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "sequence": "<seq>"
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

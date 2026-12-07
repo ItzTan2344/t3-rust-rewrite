@@ -1,0 +1,46 @@
+{
+  "input": {
+    "name": "run-create-approval-thread",
+    "any_sequence": true,
+    "requests": [
+      {
+        "tag": "orchestration.dispatchCommand",
+        "payload": {
+          "type": "thread.create",
+          "commandId": "cmd-ws-thread-approval",
+          "createdBy": "user",
+          "creationSource": "web",
+          "threadId": "thread-ws-approval",
+          "projectId": "project-ws-1",
+          "title": "Approval request",
+          "modelSelection": {
+            "instanceId": "replay-ws",
+            "model": "showcase"
+          },
+          "runtimeMode": "approval-required",
+          "interactionMode": "default",
+          "branch": null,
+          "worktreePath": null
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "sequence": "<seq>"
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

@@ -2,7 +2,7 @@
 
 use codec_rs::schema::{self, date_time_utc, git_ref_name, optional, required_nullable};
 use serde::{Deserialize, Deserializer, Serialize};
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
 #[derive(Deserialize, Serialize)]
 struct Text(#[serde(with = "schema::trimmed_non_blank")] String);
@@ -111,6 +111,31 @@ struct Lineage {
 }
 
 #[derive(Deserialize, Serialize)]
+#[serde(
+    tag = "type",
+    rename_all = "snake_case",
+    rename_all_fields = "camelCase"
+)]
+enum ForkSource {
+    Run {
+        thread_id: Text,
+        run_id: Text,
+    },
+    Node {
+        node_id: Text,
+    },
+    ProviderThread {
+        provider_thread_id: Text,
+        #[serde(
+            default,
+            deserialize_with = "optional",
+            skip_serializing_if = "Option::is_none"
+        )]
+        provider_turn_id: Option<Text>,
+    },
+}
+
+#[derive(Deserialize, Serialize)]
 #[serde(untagged)]
 enum ModelOptionValue {
     Text(Text),
@@ -168,8 +193,8 @@ struct ShellThread {
     #[serde(deserialize_with = "required_nullable")]
     active_provider_thread_id: Option<Text>,
     lineage: Lineage,
-    // A unit requires JSON null. Every fork still goes to the original.
-    forked_from: (),
+    #[serde(deserialize_with = "required_nullable")]
+    forked_from: Option<ForkSource>,
     created_at: UtcDate,
     updated_at: UtcDate,
     #[serde(deserialize_with = "required_nullable")]
@@ -258,6 +283,136 @@ pub fn shell_thread(payload: &str) -> Option<Map<String, Value>> {
     let thread = ShellThread::deserialize(data).ok()?;
     shell.extend(serde_json::to_value(thread).ok()?.as_object()?.clone());
     Some(shell)
+}
+
+pub fn fork_run_ids(payload: &str) -> Option<std::collections::HashSet<String>> {
+    let ids: Vec<Text> = serde_json::from_str(payload).ok()?;
+    Some(ids.into_iter().map(|Text(id)| id).collect())
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum RuntimeRequestKind {
+    Command,
+    #[serde(rename = "file-read")]
+    FileRead,
+    #[serde(rename = "file-change")]
+    FileChange,
+    #[serde(rename = "mcp-elicitation")]
+    McpElicitation,
+    Permission,
+    DynamicToolCall,
+    UserInput,
+    AuthRefresh,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum PendingRequestStatus {
+    Pending,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum NativeRefStrength {
+    Strong,
+    Weak,
+    None,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[allow(dead_code)] // The full reference is validated before returning a summary.
+struct ProviderRef {
+    driver: ProviderId,
+    #[serde(deserialize_with = "required_nullable")]
+    native_id: Option<Text>,
+    strength: NativeRefStrength,
+    #[serde(default, deserialize_with = "optional")]
+    fingerprint: Option<Text>,
+    #[serde(default, deserialize_with = "optional")]
+    ordinal: Option<NonNegativeInt>,
+}
+
+#[derive(Deserialize)]
+#[serde(try_from = "SchemaInt")]
+struct NonNegativeInt;
+
+#[derive(Deserialize)]
+struct SchemaInt(#[serde(with = "schema::int")] i64);
+
+impl TryFrom<SchemaInt> for NonNegativeInt {
+    type Error = &'static str;
+
+    fn try_from(SchemaInt(value): SchemaInt) -> Result<Self, Self::Error> {
+        if value < 0 {
+            return Err("Expected a nonnegative integer");
+        }
+        Ok(Self)
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(
+    tag = "type",
+    rename_all = "snake_case",
+    rename_all_fields = "camelCase"
+)]
+#[allow(dead_code)]
+enum ResponseCapability {
+    Live {
+        provider_session_id: Text,
+        #[serde(default, deserialize_with = "optional")]
+        supports_feedback: Option<bool>,
+    },
+    Message,
+    NotResumable {
+        reason: String,
+    },
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+enum ApprovalDecision {
+    Accept,
+    AcceptForSession,
+    AcceptAlways,
+    Decline,
+    Cancel,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[allow(dead_code)] // Stored fields are validated even if the summary does not use them.
+struct PendingRuntimeRequest {
+    id: Text,
+    node_id: Text,
+    #[serde(deserialize_with = "required_nullable")]
+    provider_turn_id: Option<Text>,
+    #[serde(deserialize_with = "required_nullable")]
+    native_request_ref: Option<ProviderRef>,
+    kind: RuntimeRequestKind,
+    status: PendingRequestStatus,
+    response_capability: ResponseCapability,
+    created_at: UtcDate,
+    #[serde(deserialize_with = "required_nullable")]
+    resolved_at: Option<UtcDate>,
+    #[serde(default, deserialize_with = "optional")]
+    decision: Option<ApprovalDecision>,
+    #[serde(default, deserialize_with = "optional")]
+    feedback: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    answers: Option<Map<String, Value>>,
+}
+
+pub fn pending_runtime_request(payload: &str) -> Option<Value> {
+    let request: PendingRuntimeRequest = serde_json::from_str(payload).ok()?;
+    Some(json!({
+        "id": request.id,
+        "kind": request.kind,
+        "createdAt": serde_json::to_value(request.created_at).ok()?,
+        "blocking": !matches!(request.response_capability, ResponseCapability::Message),
+    }))
 }
 
 /// ProjectionStore's stored run status includes a fallback for unrecognized values.

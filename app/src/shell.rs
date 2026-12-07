@@ -1,16 +1,19 @@
 //! Thread shells, as ProjectionStore.readShellSnapshotRows + decodeShellSnapshot build them. The
 //! row SQL is the original's, so the database chooses the same runs and messages.
 //!
-//! shortcut: Rust builds a shell only for a thread without forks, pending requests or cards,
+//! shortcut: Rust builds a shell only for a thread without pending secret or link cards,
 //! background work, or pull requests; any of those returns `None` and the original
 //! answers the whole call. Port those parts as cases come to cover them.
+
+use std::collections::{HashMap, HashSet};
 
 use codec_rs::schema::date_time_utc;
 use rusqlite::{Connection, Row};
 use serde_json::{Value, json};
 
 use crate::orchestration_schema::{
-    FailureClass, shell_run_status, shell_thread, turn_item_failure,
+    FailureClass, fork_run_ids, pending_runtime_request, shell_run_status, shell_thread,
+    turn_item_failure,
 };
 
 // Mirror idleCompactionOf, including JavaScript trim whitespace.
@@ -109,6 +112,7 @@ fn shell_thread_rows_sql(where_sql: &str) -> String {
         r"SELECT
   t.thread_id,
   t.payload_json,
+  t.fork_run_ids_json,
   CASE
     WHEN json_extract(t.payload_json, '$.forkedFrom.type') = 'run'
       AND json_extract(t.payload_json, '$.lineage.sideChat') IS NOT 1
@@ -287,7 +291,7 @@ LEFT JOIN orchestration_v2_projection_runs blocked ON blocked.run_id = (
     candidate.ordinal DESC, candidate.run_id DESC
   LIMIT 1
 ) AND blocked.status = 'failed'
-WHERE t.deleted_at IS NULL{where_sql}
+WHERE {where_sql}
 ORDER BY t.updated_at ASC, t.thread_id ASC",
         wake_presented = is_background_wake_shell_run("presented"),
         wake_blocked = is_background_wake_shell_run("blocked"),
@@ -311,6 +315,7 @@ struct ShellRow {
     thread_id: String,
     payload_json: String,
     forked_from_run_source: Option<String>,
+    fork_run_ids_json: Option<String>,
     latest_run_status: Option<String>,
     latest_run: RunColumns,
     blocking_run: RunColumns,
@@ -319,8 +324,8 @@ struct ShellRow {
     activity_run_status: Option<String>,
     activity_run_started_at: Option<String>,
     last_error: Option<String>,
-    /// A pending request or card: the original builds that shell.
-    needs_original: bool,
+    pending_request_payload: Option<String>,
+    has_waiting_card: bool,
     latest_user_message_at: Option<String>,
     latest_user_authored_message_at: Option<String>,
     has_actionable_proposed_plan: bool,
@@ -332,18 +337,13 @@ fn text(row: &Row<'_>, name: &str) -> rusqlite::Result<Option<String>> {
 }
 
 fn shell_row(row: &Row<'_>) -> rusqlite::Result<ShellRow> {
-    let mut needs_original = false;
-    for name in [
-        "pending_request_payload_json",
-        "pending_secret_request_payload_json",
-        "pending_link_request_payload_json",
-    ] {
-        needs_original |= text(row, name)?.is_some();
-    }
+    let has_waiting_card = text(row, "pending_secret_request_payload_json")?.is_some()
+        | text(row, "pending_link_request_payload_json")?.is_some();
     Ok(ShellRow {
         thread_id: row.get("thread_id")?,
         payload_json: row.get("payload_json")?,
         forked_from_run_source: text(row, "forked_from_run_source_thread_id")?,
+        fork_run_ids_json: text(row, "fork_run_ids_json")?,
         latest_run_status: text(row, "latest_run_status")?,
         latest_run: RunColumns {
             id: text(row, "latest_run_id")?,
@@ -368,7 +368,8 @@ fn shell_row(row: &Row<'_>) -> rusqlite::Result<ShellRow> {
         activity_run_status: text(row, "activity_run_status")?,
         activity_run_started_at: text(row, "activity_run_started_at")?,
         last_error: text(row, "last_error")?,
-        needs_original,
+        pending_request_payload: text(row, "pending_request_payload_json")?,
+        has_waiting_card,
         latest_user_message_at: text(row, "latest_user_message_at")?,
         latest_user_authored_message_at: text(row, "latest_user_authored_message_at")?,
         has_actionable_proposed_plan: row.get::<_, i64>("has_actionable_proposed_plan")? == 1,
@@ -399,9 +400,43 @@ const ITEM_COUNTS_SQL: &str = r"SELECT totals.thread_id,
       ON counts.thread_id = r.thread_id AND counts.run_key = r.run_id
     WHERE r.thread_id = totals.thread_id
       AND r.status IN ('rolled_back', 'queued', 'cancelled')
-  ), 0) AS item_count
+  ), 0) AS item_count,
+  COALESCE((
+    SELECT runless.item_count
+    FROM orchestration_v2_projection_turn_item_counts runless
+    WHERE runless.thread_id = totals.thread_id AND runless.run_key = ''
+  ), 0) AS runless_item_count
 FROM orchestration_v2_projection_thread_item_counts totals
 WHERE totals.thread_id IN (SELECT value FROM json_each(?1))";
+
+/// ProjectionStore selectShellRunRows and selectShellRunItemCounts for fork sources.
+const FORK_RUNS_SQL: &str = r"SELECT run.thread_id, run.run_id, run.ordinal,
+  CASE WHEN run.status = 'rolled_back' THEN run.completed_at END,
+  COALESCE(per_run.item_count - CASE
+    WHEN run.status IN ('queued', 'cancelled')
+      OR (run.status = 'rolled_back' AND EXISTS (
+        SELECT 1 FROM orchestration_v2_projection_run_attempts AS attempt
+        WHERE attempt.run_id = run.run_id AND attempt.status = 'cancelled'
+      ))
+    THEN (
+      SELECT COUNT(*)
+      FROM orchestration_v2_projection_turn_items AS held
+        INDEXED BY orchestration_v2_projection_turn_items_queued_input_idx
+      WHERE held.run_id = run.run_id
+        AND held.type = 'user_message'
+        AND json_valid(held.payload_json)
+        AND json_extract(held.payload_json, '$.inputIntent') = 'queued_turn'
+        AND NOT EXISTS (
+          SELECT 1 FROM orchestration_v2_projection_runs AS started
+          WHERE started.run_id = held.run_id
+            AND started.status <> 'queued'
+            AND json_extract(started.payload_json, '$.startedAt') IS NOT NULL
+        )
+    ) ELSE 0 END, 0)
+FROM orchestration_v2_projection_runs run
+LEFT JOIN orchestration_v2_projection_turn_item_counts per_run
+  ON per_run.thread_id = run.thread_id AND per_run.run_key = run.run_id
+WHERE run.thread_id IN (SELECT value FROM json_each(?1))";
 
 const PROVIDER_THREADS_SQL: &str = r"SELECT thread_id, payload_json
 FROM orchestration_v2_projection_provider_threads
@@ -527,7 +562,7 @@ fn shell(
     provider_threads: &[ProviderThread],
     has_pending_items: bool,
 ) -> Option<Value> {
-    if row.needs_original || row.forked_from_run_source.is_some() || has_pending_items {
+    if row.has_waiting_card || has_pending_items {
         return None;
     }
     let mut shell = shell_thread(&row.payload_json)?;
@@ -614,7 +649,13 @@ fn shell(
                 .and_then(|f| f.reset_at.as_deref())
         ),
     );
-    put("pendingRuntimeRequest", Value::Null);
+    put(
+        "pendingRuntimeRequest",
+        match row.pending_request_payload.as_deref() {
+            Some(payload) => pending_runtime_request(payload)?,
+            None => Value::Null,
+        },
+    );
     put("pendingGuestMessageCount", json!(0));
     put("latestVisibleMessage", Value::Null);
     put(
@@ -634,9 +675,63 @@ fn shell(
     put("providerInstanceHistory", provider_history);
     put("goal", goal);
     put("itemCount", json!(item_count));
-    // visibleItemCountForShell: a thread that is not a fork shows its own items.
     put("visibleItemCount", json!(item_count));
     Some(Value::Object(shell))
+}
+
+struct ForkRun {
+    id: String,
+    ordinal: i64,
+    rolled_back_at: Option<i64>,
+    item_count: i64,
+}
+
+struct ShellState {
+    shell: Value,
+    source_id: Option<String>,
+    inherited_run_ids: Option<HashSet<String>>,
+    runless_item_count: i64,
+}
+
+/// Walk the fork chain once, adding the parent's eligible runs and the fork marker at each edge.
+fn inherited_item_count(
+    thread_id: &str,
+    states: &HashMap<&str, ShellState>,
+    runs: &HashMap<String, Vec<ForkRun>>,
+) -> Option<i64> {
+    let mut state = states.get(thread_id)?;
+    let mut seen = HashSet::new();
+    let mut count = 0;
+    while let Some(source_id) = state.source_id.as_deref() {
+        if !seen.insert(state.shell["id"].as_str()?) {
+            break;
+        }
+        let Some(source) = states.get(source_id) else {
+            break;
+        };
+        let run_id = state.shell["forkedFrom"]["runId"].as_str()?;
+        if let Some(source_runs) = runs.get(source_id)
+            && let Some(anchor) = source_runs.iter().find(|run| run.id == run_id)
+        {
+            let created_at = date_time_utc::deserialize(&state.shell["createdAt"]).ok()?;
+            if source.shell["historyOrigin"] == "v1_import" {
+                count += source.runless_item_count;
+            }
+            for run in source_runs {
+                if run.ordinal <= anchor.ordinal
+                    && state.inherited_run_ids.as_ref().map_or_else(
+                        || run.rolled_back_at.is_none_or(|at| at >= created_at),
+                        |ids| ids.contains(&run.id),
+                    )
+                {
+                    count += run.item_count;
+                }
+            }
+        }
+        count += 1;
+        state = source;
+    }
+    Some(count)
 }
 
 /// Shells of the threads `where_sql` selects, with `params` bound from ?1, and the snapshot
@@ -647,13 +742,38 @@ fn snapshot(
     params: &[&dyn rusqlite::ToSql],
 ) -> Option<(i64, Vec<Value>)> {
     let tx = db.unchecked_transaction().ok()?;
-    let rows = tx
+    let mut rows = tx
         .prepare(&shell_thread_rows_sql(where_sql))
         .ok()?
         .query_map(params, shell_row)
         .ok()?
         .collect::<Result<Vec<_>, _>>()
         .ok()?;
+    let target_count = rows.len();
+    let mut requested: HashSet<_> = rows.iter().map(|r| r.thread_id.clone()).collect();
+    let mut start = 0;
+    loop {
+        let sources: Vec<_> = rows[start..]
+            .iter()
+            .filter_map(|r| r.forked_from_run_source.as_ref())
+            .filter(|id| requested.insert((*id).clone()))
+            .collect();
+        if sources.is_empty() {
+            break;
+        }
+        let sources = json!(sources).to_string();
+        start = rows.len();
+        rows.extend(
+            tx.prepare(&shell_thread_rows_sql(
+                "t.thread_id IN (SELECT value FROM json_each(?1))",
+            ))
+            .ok()?
+            .query_map([sources], shell_row)
+            .ok()?
+            .collect::<Result<Vec<_>, _>>()
+            .ok()?,
+        );
+    }
     let ids = json!(
         rows.iter()
             .map(|r| r.thread_id.as_str())
@@ -667,15 +787,14 @@ fn snapshot(
             .collect::<Vec<_>>()
     )
     .to_string();
-    let counts: std::collections::HashMap<String, i64> = tx
+    let counts: HashMap<String, (i64, i64)> = tx
         .prepare(ITEM_COUNTS_SQL)
         .ok()?
-        .query_map([&ids], |r| Ok((r.get(0)?, r.get(1)?)))
+        .query_map([&ids], |r| Ok((r.get(0)?, (r.get(1)?, r.get(2)?))))
         .ok()?
         .collect::<Result<_, _>>()
         .ok()?;
-    let mut provider_threads: std::collections::HashMap<String, Vec<ProviderThread>> =
-        std::collections::HashMap::new();
+    let mut provider_threads: HashMap<String, Vec<ProviderThread>> = HashMap::new();
     for (thread_id, payload) in tx
         .prepare(PROVIDER_THREADS_SQL)
         .ok()?
@@ -691,26 +810,86 @@ fn snapshot(
             .or_default()
             .push(provider_thread(&payload)?);
     }
-    let pending: std::collections::HashSet<String> = tx
+    let pending: HashSet<String> = tx
         .prepare(PENDING_TURN_ITEMS_SQL)
         .ok()?
         .query_map([&ids, &running], |r| r.get(0))
         .ok()?
         .collect::<Result<_, _>>()
         .ok()?;
+    let source_ids: HashSet<_> = rows
+        .iter()
+        .filter_map(|r| r.forked_from_run_source.as_deref())
+        .collect();
+    let mut runs: HashMap<String, Vec<ForkRun>> = HashMap::new();
+    if !source_ids.is_empty() {
+        let mut stmt = tx.prepare(FORK_RUNS_SQL).ok()?;
+        let mut run_rows = stmt.query([json!(source_ids).to_string()]).ok()?;
+        while let Some(run) = run_rows.next().ok()? {
+            let rolled_back_at = match run.get::<_, Option<String>>(3).ok()? {
+                Some(at) => Some(date_time_utc::deserialize(Value::String(at)).ok()?),
+                None => None,
+            };
+            runs.entry(run.get(0).ok()?).or_default().push(ForkRun {
+                id: run.get(1).ok()?,
+                ordinal: run.get(2).ok()?,
+                rolled_back_at,
+                item_count: run.get(4).ok()?,
+            });
+        }
+    }
     let sequence: Option<i64> = tx.query_row(SEQUENCE_SQL, [], |r| r.get(0)).ok()?;
     tx.commit().ok()?;
-    let shells = rows
+    let states = rows
         .iter()
         .map(|row| {
-            shell(
+            let (item_count, runless_item_count) =
+                counts.get(&row.thread_id).copied().unwrap_or_default();
+            let shell = shell(
                 row,
-                counts.get(&row.thread_id).copied().unwrap_or(0),
+                item_count,
                 provider_threads
                     .get(&row.thread_id)
                     .map_or(&[][..], Vec::as_slice),
                 pending.contains(&row.thread_id),
-            )
+            )?;
+            let inherited_run_ids = match &row.fork_run_ids_json {
+                Some(ids) => Some(fork_run_ids(ids)?),
+                None => None,
+            };
+            let source_id =
+                if shell["forkedFrom"]["type"] == "run" && shell["lineage"]["sideChat"] != true {
+                    Some(shell["forkedFrom"]["threadId"].as_str()?)
+                } else {
+                    None
+                };
+            if source_id != row.forked_from_run_source.as_deref() {
+                return None;
+            }
+            Some((
+                row.thread_id.as_str(),
+                ShellState {
+                    shell,
+                    source_id: row.forked_from_run_source.clone(),
+                    inherited_run_ids,
+                    runless_item_count,
+                },
+            ))
+        })
+        .collect::<Option<HashMap<_, _>>>()?;
+    let targets = &rows[..target_count];
+    let inherited_counts = targets
+        .iter()
+        .map(|row| inherited_item_count(&row.thread_id, &states, &runs))
+        .collect::<Option<Vec<_>>>()?;
+    let mut states = states;
+    let shells = targets
+        .iter()
+        .zip(inherited_counts)
+        .map(|(row, inherited)| {
+            let mut shell = states.remove(row.thread_id.as_str())?.shell;
+            shell["visibleItemCount"] = json!(shell["itemCount"].as_i64()? + inherited);
+            Some(shell)
         })
         .collect::<Option<Vec<_>>>()?;
     Some((sequence.unwrap_or(0), shells))
@@ -720,7 +899,7 @@ fn snapshot(
 pub fn thread_family(db: &Connection, thread_id: &str) -> Option<Value> {
     let (sequence, shells) = snapshot(
         db,
-        " AND t.archived_at IS NULL AND CASE WHEN json_valid(t.payload_json)
+        "t.deleted_at IS NULL AND t.archived_at IS NULL AND CASE WHEN json_valid(t.payload_json)
             THEN json_extract(t.payload_json, '$.lineage.rootThreadId') END = (
             SELECT json_extract(member.payload_json, '$.lineage.rootThreadId')
             FROM orchestration_v2_projection_threads member
@@ -745,6 +924,7 @@ mod tests {
             thread_id: "t".into(),
             payload_json: payload.to_string(),
             forked_from_run_source: None,
+            fork_run_ids_json: None,
             latest_run_status: None,
             latest_run: RunColumns::default(),
             blocking_run: RunColumns::default(),
@@ -753,7 +933,8 @@ mod tests {
             activity_run_status: Some("queued".into()),
             activity_run_started_at: None,
             last_error: Some("boom".into()),
-            needs_original: false,
+            pending_request_payload: None,
+            has_waiting_card: false,
             latest_user_message_at: Some("2026-12-07T01:02:03Z".into()),
             latest_user_authored_message_at: None,
             has_actionable_proposed_plan: false,
@@ -802,11 +983,11 @@ mod tests {
         assert!(super::shell(&row(missing_date), 0, &[], false).is_none());
 
         let mut needs = row(thread());
-        needs.needs_original = true;
+        needs.has_waiting_card = true;
         assert!(super::shell(&needs, 0, &[], false).is_none());
         assert!(super::shell(&row(thread()), 0, &[], true).is_none());
         for (key, value) in [
-            ("forkedFrom", json!({ "type": "node", "nodeId": "n" })),
+            ("forkedFrom", json!({ "type": "node" })),
             ("pullRequests", json!([{}])),
             ("linkedPullRequest", json!({})),
             ("createdAt", json!("not a date")),
@@ -819,6 +1000,139 @@ mod tests {
             );
         }
         assert_eq!(shell_run_status(Some("weird")), "failed");
+    }
+
+    #[test]
+    fn fork_shells_decode_each_source_kind() {
+        for source in [
+            json!({"type": "node", "nodeId": "node"}),
+            json!({"type": "provider_thread", "providerThreadId": "provider", "providerTurnId": "turn"}),
+            json!({"type": "run", "threadId": "parent", "runId": "anchor"}),
+        ] {
+            let mut payload = thread();
+            payload["forkedFrom"] = source.clone();
+            let shell = shell(&row(payload), 4, &[], false).unwrap();
+            assert_eq!(shell["forkedFrom"], source);
+        }
+    }
+
+    #[test]
+    fn shell_summarizes_pending_requests_and_defers_invalid_payloads() {
+        let mut row = row(thread());
+        let mut request = json!({
+            "id": " request ",
+            "nodeId": "node",
+            "providerTurnId": null,
+            "nativeRequestRef": {
+                "driver": "acpRegistry", "nativeId": "1", "strength": "strong", "ordinal": 0,
+            },
+            "kind": "permission",
+            "status": "pending",
+            "responseCapability": {
+                "type": "live", "providerSessionId": "session", "supportsFeedback": false,
+            },
+            "createdAt": "2026-12-07T01:02:03+01:00",
+            "resolvedAt": null,
+        });
+        let expected = json!({
+            "id": "request", "kind": "permission", "createdAt": "2026-12-07T00:02:03.000Z",
+            "blocking": true,
+        });
+        row.pending_request_payload = Some(request.to_string());
+        assert_eq!(
+            shell(&row, 0, &[], false).unwrap()["pendingRuntimeRequest"],
+            expected
+        );
+
+        request["kind"] = json!("user_input");
+        request["responseCapability"] = json!({"type": "message"});
+        row.pending_request_payload = Some(request.to_string());
+        let summary = &shell(&row, 0, &[], false).unwrap()["pendingRuntimeRequest"];
+        assert_eq!(summary["kind"], "user_input");
+        assert_eq!(summary["blocking"], false);
+
+        request["nativeRequestRef"]["ordinal"] = json!(-1);
+        row.pending_request_payload = Some(request.to_string());
+        assert!(shell(&row, 0, &[], false).is_none());
+    }
+
+    #[test]
+    fn nested_forks_use_their_own_membership_and_legacy_rollback_cutoff() {
+        let mut states = HashMap::from([
+            (
+                "root",
+                ShellState {
+                    shell: json!({"id": "root", "historyOrigin": "v1_import"}),
+                    source_id: None,
+                    inherited_run_ids: None,
+                    runless_item_count: 2,
+                },
+            ),
+            (
+                "fork",
+                ShellState {
+                    shell: json!({
+                        "id": "fork", "createdAt": "1970-01-01T00:00:00.010Z",
+                        "forkedFrom": {"runId": "anchor"}
+                    }),
+                    source_id: Some("root".into()),
+                    inherited_run_ids: None,
+                    runless_item_count: 0,
+                },
+            ),
+            (
+                "child",
+                ShellState {
+                    shell: json!({
+                        "id": "child", "createdAt": "1970-01-01T00:00:00.020Z",
+                        "forkedFrom": {"runId": "fork-run"}
+                    }),
+                    source_id: Some("fork".into()),
+                    inherited_run_ids: fork_run_ids(r#"["fork-run"]"#),
+                    runless_item_count: 0,
+                },
+            ),
+        ]);
+        let runs = HashMap::from([
+            (
+                "root".into(),
+                vec![
+                    ForkRun {
+                        id: "rewound".into(),
+                        ordinal: 1,
+                        rolled_back_at: Some(9),
+                        item_count: 1,
+                    },
+                    ForkRun {
+                        id: "anchor".into(),
+                        ordinal: 2,
+                        rolled_back_at: Some(10),
+                        item_count: 4,
+                    },
+                    ForkRun {
+                        id: "later".into(),
+                        ordinal: 3,
+                        rolled_back_at: None,
+                        item_count: 20,
+                    },
+                ],
+            ),
+            (
+                "fork".into(),
+                vec![ForkRun {
+                    id: "fork-run".into(),
+                    ordinal: 1,
+                    rolled_back_at: Some(15),
+                    item_count: 8,
+                }],
+            ),
+        ]);
+        assert_eq!(inherited_item_count("fork", &states, &runs), Some(7));
+        assert_eq!(inherited_item_count("child", &states, &runs), Some(16));
+        states.get_mut("child").unwrap().inherited_run_ids = fork_run_ids("[]");
+        assert_eq!(inherited_item_count("child", &states, &runs), Some(8));
+        states.remove("root");
+        assert_eq!(inherited_item_count("child", &states, &runs), Some(1));
     }
 
     #[test]

@@ -1,0 +1,109 @@
+{
+  "input": {
+    "name": "run-pending-request-family",
+    "any_sequence": true,
+    "wait_ms": 8000,
+    "requests": [
+      {
+        "tag": "orchestration.getThreadFamily",
+        "payload": {
+          "threadId": "thread-ws-approval"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "snapshotSequence": "<seq>",
+              "threads": [
+                {
+                  "createdBy": "user",
+                  "creationSource": "web",
+                  "id": "thread-ws-approval",
+                  "projectId": "project-ws-1",
+                  "title": "Approval request",
+                  "providerInstanceId": "replay-ws",
+                  "modelSelection": {
+                    "instanceId": "replay-ws",
+                    "model": "showcase"
+                  },
+                  "runtimeMode": "approval-required",
+                  "interactionMode": "default",
+                  "branch": null,
+                  "worktreePath": null,
+                  "pullRequests": [],
+                  "lineage": {
+                    "parentThreadId": null,
+                    "relationshipToParent": null,
+                    "rootThreadId": "thread-ws-approval"
+                  },
+                  "forkedFrom": null,
+                  "activeProviderThreadId": "provider-thread:provider:acpRegistry:native-thread:pending%3Arun%3Athread%3Athread-ws-approval%3Aordinal%3A1",
+                  "latestRunId": "run:thread:thread-ws-approval:ordinal:1",
+                  "latestRunRequestedAt": "<time>",
+                  "latestRunStartedAt": "<time>",
+                  "latestRunCompletedAt": null,
+                  "latestRunStopRequested": false,
+                  "latestRunBackgroundWake": false,
+                  "activeRunId": "run:thread:thread-ws-approval:ordinal:1",
+                  "activityRunStartedAt": "<time>",
+                  "activityRunStatus": "running",
+                  "blockedOnThreadWait": false,
+                  "status": "running",
+                  "lastError": null,
+                  "lastErrorClass": null,
+                  "lastErrorCode": null,
+                  "usageLimitResetAt": null,
+                  "pendingRuntimeRequest": {
+                    "id": "runtime-request:provider:acpRegistry:provider-turn:provider-turn%3Aprovider%3AacpRegistry%3Anative-turn%3Aprovider-instance%253Areplay-ws%253A<uuid>%253Aturn%253A1:native-request:<uuid>-showcase-edit:<uuid>",
+                    "kind": "file-change",
+                    "createdAt": "<time>",
+                    "blocking": true
+                  },
+                  "pendingGuestMessageCount": 0,
+                  "latestVisibleMessage": null,
+                  "latestUserMessageAt": "<time>",
+                  "latestUserAuthoredMessageAt": "<time>",
+                  "hasActionableProposedPlan": false,
+                  "pendingBackgroundTasks": [],
+                  "providerInstanceHistory": [
+                    "replay-ws"
+                  ],
+                  "goal": null,
+                  "itemCount": 7,
+                  "visibleItemCount": 7,
+                  "createdAt": "<time>",
+                  "updatedAt": "<time>",
+                  "archivedAt": null,
+                  "settledOverride": null,
+                  "settledAt": null,
+                  "unsettledAt": null,
+                  "snoozedUntil": null,
+                  "snoozedAt": null,
+                  "limitRecovery": null,
+                  "pinnedAt": null,
+                  "autoSettleDisabledAt": null,
+                  "pinOrderKey": null,
+                  "lastVisitedAt": "<time>",
+                  "opens": null,
+                  "titleRegeneration": null,
+                  "lastTitleRegeneration": null,
+                  "deletedAt": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

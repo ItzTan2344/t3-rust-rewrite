@@ -1,0 +1,33 @@
+{
+  "input": {
+    "name": "orch-worktree-thread-ids-match",
+    "requests": [
+      {
+        "tag": "orchestration.getWorktreeThreadIds",
+        "payload": {
+          "worktreePath": "{{WORKSPACE}}\\"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "threadIds": [
+                "thread-ws-2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

@@ -25,3 +25,5 @@
 {"name": "orch-worktree-thread-ids", "requests": [{"tag": "orchestration.getWorktreeThreadIds", "payload": {"worktreePath": "{{WORKSPACE}}"}}]}
 {"name": "orch-search-threads", "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "First", "titlesOnly": true}}]}
 {"name": "orch-subscribe-thread", "requests": [{"tag": "orchestration.subscribeThread", "payload": {"threadId": "thread-ws-1", "requestCompletionMarker": true}}]}
+{"name": "orch-create-worktree-thread", "requests": [{"tag": "orchestration.dispatchCommand", "payload": {"type": "thread.create", "commandId": "cmd-ws-thread-2", "createdBy": "user", "creationSource": "web", "threadId": "thread-ws-2", "projectId": "project-ws-1", "title": "Worktree thread", "modelSelection": {"instanceId": "codex", "model": "gpt-5.5"}, "runtimeMode": "approval-required", "interactionMode": "default", "branch": null, "worktreePath": "{{WORKSPACE}}"}}]}
+{"name": "orch-worktree-thread-ids-match", "requests": [{"tag": "orchestration.getWorktreeThreadIds", "payload": {"worktreePath": "{{WORKSPACE}}\\"}}]}

@@ -303,7 +303,12 @@ fn native_answer(
         "server.probe" => json!({ "serverTime": now_iso() }),
         // Previews are dropped (ADR-015): the report is taken and ignored, as the original answers.
         "preview.reportProfiles" => Value::Null,
-        "orchestration.getThreadTitles" => thread_titles(session, frame.get("payload")?)?,
+        "orchestration.getThreadTitles" if session.may("orchestration:read") => {
+            crate::projection::thread_titles(&session.home, frame.get("payload")?)?
+        }
+        "orchestration.getWorktreeThreadIds" if session.may("orchestration:read") => {
+            crate::projection::worktree_thread_ids(&session.home, frame.get("payload")?)?
+        }
         _ => return None,
     };
     Some(vec![json!({
@@ -311,55 +316,6 @@ fn native_answer(
         "requestId": id,
         "exit": { "_tag": "Success", "value": value },
     })])
-}
-
-/// ProjectionStore.getThreadTitles, for an `orchestration:read` session and ids already in their
-/// decoded form (ThreadId trims, so padded or blank ids go to the original, as do read errors).
-fn thread_titles(session: &Session, payload: &Value) -> Option<Value> {
-    if !session.may("orchestration:read") {
-        return None;
-    }
-    let ids = payload
-        .get("threadIds")?
-        .as_array()?
-        .iter()
-        .map(|id| {
-            // JS and Rust disagree on a few edge whitespace characters; either kind is the original's.
-            let id = id.as_str()?;
-            let edge = |c: char| c.is_whitespace() || c == '\u{feff}';
-            (!id.is_empty() && !id.starts_with(edge) && !id.ends_with(edge)).then_some(id)
-        })
-        .collect::<Option<Vec<_>>>()?;
-    // shortcut: one bound parameter per id, so long lists go to the original; batch if clients send more.
-    if ids.len() > 999 {
-        return None;
-    }
-    if ids.is_empty() {
-        return Some(json!({}));
-    }
-    let sql = format!(
-        "SELECT thread_id, title FROM orchestration_v2_projection_threads \
-         WHERE deleted_at IS NULL AND thread_id IN ({})",
-        vec!["?"; ids.len()].join(",")
-    );
-    // shortcut: a read-only connection per call, as auth.rs does; keep one open once reads are many.
-    tokio::task::block_in_place(|| {
-        let db = rusqlite::Connection::open_with_flags(
-            crate::auth::state_dir(&session.home).join("statev2.sqlite"),
-            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
-        )
-        .ok()?;
-        db.busy_timeout(std::time::Duration::from_secs(5)).ok()?;
-        let mut statement = db.prepare(&sql).ok()?;
-        let rows = statement
-            .query_map(rusqlite::params_from_iter(&ids), |row| {
-                Ok((row.get::<_, String>(0)?, Value::String(row.get(1)?)))
-            })
-            .ok()?
-            .collect::<Result<serde_json::Map<_, _>, _>>()
-            .ok()?;
-        Some(Value::Object(rows))
-    })
 }
 
 fn request_id(frame: &Value) -> Option<&str> {
@@ -473,37 +429,17 @@ mod tests {
     }
 
     #[test]
-    fn thread_titles_read_live_threads_for_readers_only() {
-        let home = std::env::temp_dir().join(format!("t3-rpc-test-{}", std::process::id()));
-        std::fs::create_dir_all(crate::auth::state_dir(&home)).unwrap();
-        let db = rusqlite::Connection::open(crate::auth::state_dir(&home).join("statev2.sqlite"))
-            .unwrap();
-        db.execute_batch(
-            "CREATE TABLE orchestration_v2_projection_threads (thread_id TEXT PRIMARY KEY, title TEXT, deleted_at TEXT);
-             INSERT INTO orchestration_v2_projection_threads VALUES ('a', 'A', NULL), ('b', 'B', NULL), ('d', 'D', 'x');",
-        )
-        .unwrap();
-        drop(db);
-        let reader = Session {
-            home: Arc::new(home.clone()),
-            scopes: Some(vec!["orchestration:read".into()]),
-        };
-        let titles = |session: &Session, payload: Value| thread_titles(session, &payload);
-        assert_eq!(
-            titles(&reader, json!({ "threadIds": ["a", "d", "zz", "a"] })),
-            Some(json!({ "a": "A" })) // deleted and unknown ids are absent
-        );
-        assert_eq!(titles(&reader, json!({ "threadIds": [] })), Some(json!({})));
-        // Decoding would trim, reject or fail: the original answers.
-        assert_eq!(titles(&reader, json!({ "threadIds": [" a"] })), None);
-        assert_eq!(titles(&reader, json!({ "threadIds": [""] })), None);
-        assert_eq!(titles(&reader, json!({ "threadIds": [1] })), None);
-        assert_eq!(titles(&reader, json!({})), None);
+    fn scoped_reads_stay_with_the_original_without_the_scope() {
+        let (tx, _rx) = mpsc::unbounded_channel();
+        let mut streams = HashSet::new();
         let writer = Session {
-            home: Arc::new(home.clone()),
+            home: Arc::new(PathBuf::new()),
             scopes: Some(vec!["settings:write".into()]),
         };
-        assert_eq!(titles(&writer, json!({ "threadIds": ["a"] })), None);
-        let _ = std::fs::remove_dir_all(&home);
+        let titles = r#"{"_tag":"Request","id":"1","tag":"orchestration.getThreadTitles","payload":{"threadIds":[]},"headers":[]}"#;
+        assert_eq!(
+            answer_natively(titles, &writer, &tx, &mut streams).as_deref(),
+            Some(titles)
+        );
     }
 }

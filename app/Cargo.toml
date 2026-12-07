@@ -12,6 +12,7 @@ path = "src/main.rs"
 [dependencies]
 axum = { version = "0.8", features = ["ws"] }
 base64 = { version = "0.23.1", default-features = false, features = ["std"] }
+codec-rs = { path = "../codec-rs" }
 chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
 futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
 hmac = { version = "0.13.0", default-features = false }

@@ -1,0 +1,918 @@
+{"fn":"parseOAuthScope","args":["straße"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["line1\nline2ünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ns:key.pathtab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ab"],"ok":["ab"],"post":true}
+{"fn":"parseOAuthScope","args":["ünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hello world"],"ok":["hello","world"],"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキスト"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hello"],"ok":["hello"],"post":true}
+{"fn":"parseOAuthScope","args":["﻿bom日本語のテキスト"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["😀"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["key_name-1"],"ok":["key_name-1"],"post":true}
+{"fn":"parseOAuthScope","args":["﻿bom"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a"],"ok":["a"],"post":true}
+{"fn":"parseOAuthScope","args":["src/a/b.ts"],"ok":["src/a/b.ts"],"post":true}
+{"fn":"parseOAuthScope","args":["tab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["abünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["{name} has {count} itemsa😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":[".leadingns:key.path"],"ok":[".leadingns:key.path"],"post":true}
+{"fn":"parseOAuthScope","args":[":"],"ok":[":"],"post":true}
+{"fn":"parseOAuthScope","args":["hello world{name} has {count} items"],"ok":["hello","world{name}","has","{count}","items"],"post":true}
+{"fn":"parseOAuthScope","args":["é"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["trailing."],"ok":["trailing."],"post":true}
+{"fn":"parseOAuthScope","args":["a.b.c"],"ok":["a.b.c"],"post":true}
+{"fn":"parseOAuthScope","args":[""],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.json"],"ok":["./x/**/*.json"],"post":true}
+{"fn":"parseOAuthScope","args":["a:b:cab"],"ok":["a:b:cab"],"post":true}
+{"fn":"parseOAuthScope","args":["ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ns:key.path{name} has {count} items"],"ok":["ns:key.path{name}","has","{count}","items"],"post":true}
+{"fn":"parseOAuthScope","args":["emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":[".leading"],"ok":[".leading"],"post":true}
+{"fn":"parseOAuthScope","args":["a:b:c"],"ok":["a:b:c"],"post":true}
+{"fn":"parseOAuthScope","args":["HELLO"],"ok":["HELLO"],"post":true}
+{"fn":"parseOAuthScope","args":["abcabc"],"ok":["abcabc"],"post":true}
+{"fn":"parseOAuthScope","args":["ns:key.path"],"ok":["ns:key.path"],"post":true}
+{"fn":"parseOAuthScope","args":["{name} has {count} items"],"ok":["{name}","has","{count}","items"],"post":true}
+{"fn":"parseOAuthScope","args":["  padded  "],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["helloa😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["line1\nline2"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["line1\nline2  padded  "],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ans:key.path"],"ok":["ans:key.path"],"post":true}
+{"fn":"parseOAuthScope","args":["Hello World"],"ok":["Hello","World"],"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.json{name} has {count} items"],"ok":["./x/**/*.json{name}","has","{count}","items"],"post":true}
+{"fn":"parseOAuthScope","args":["abca.b.c"],"ok":["abca.b.c"],"post":true}
+{"fn":"parseOAuthScope","args":["a:b:ckey_name-1"],"ok":["a:b:ckey_name-1"],"post":true}
+{"fn":"parseOAuthScope","args":["emoji 👍🏽 mixabc"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["abc"],"ok":["abc"],"post":true}
+{"fn":"parseOAuthScope","args":[".leadinghello"],"ok":[".leadinghello"],"post":true}
+{"fn":"parseOAuthScope","args":["a..b"],"ok":["a..b"],"post":true}
+{"fn":"parseOAuthScope","args":["akey_name-1"],"ok":["akey_name-1"],"post":true}
+{"fn":"parseOAuthScope","args":["straßeHello World"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ΣΊΣΥΦΟΣa.b.c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["emoji 👍🏽 mix:"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["İstanbul"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["HELLO./x/**/*.json"],"ok":["HELLO./x/**/*.json"],"post":true}
+{"fn":"parseOAuthScope","args":["😀line1\nline2"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキストé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":[".leading.leading"],"ok":[".leading.leading"],"post":true}
+{"fn":"parseOAuthScope","args":["HELLOhello"],"ok":["HELLOhello"],"post":true}
+{"fn":"parseOAuthScope","args":["line1\nline2ns:key.path"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["abhello world"],"ok":["abhello","world"],"post":true}
+{"fn":"parseOAuthScope","args":["{name} has {count} itemsabc"],"ok":["{name}","has","{count}","itemsabc"],"post":true}
+{"fn":"parseOAuthScope","args":["a..bemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキスト{name} has {count} items"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["line1\nline2﻿bom"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["abctab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["﻿bomemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a:b:c:"],"ok":["a:b:c:"],"post":true}
+{"fn":"parseOAuthScope","args":["Hello Worldkey_name-1"],"ok":["Hello","Worldkey_name-1"],"post":true}
+{"fn":"parseOAuthScope","args":["tab\tseparatedİstanbul"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["éHELLO"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["aa:b:c"],"ok":["aa:b:c"],"post":true}
+{"fn":"parseOAuthScope","args":["Hello World😀"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsonns:key.path"],"ok":["./x/**/*.jsonns:key.path"],"post":true}
+{"fn":"parseOAuthScope","args":["İstanbulline1\nline2"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a😀"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ΣΊΣΥΦΟΣtab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsonünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["src/a/b.tsa😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hello:"],"ok":["hello:"],"post":true}
+{"fn":"parseOAuthScope","args":[".leadingtrailing."],"ok":[".leadingtrailing."],"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsoné"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["éΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["﻿boma😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["trailing.ünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a😀b😀c﻿bom"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["😀.leading"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hellotrailing."],"ok":["hellotrailing."],"post":true}
+{"fn":"parseOAuthScope","args":["straßeünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a:b:cünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ΣΊΣΥΦΟΣHello World"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["emoji 👍🏽 mixa..b"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ns:key.path  padded  "],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["Hello Worlda.b.c"],"ok":["Hello","Worlda.b.c"],"post":true}
+{"fn":"parseOAuthScope","args":["straßens:key.path"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a.b.chello world"],"ok":["a.b.chello","world"],"post":true}
+{"fn":"parseOAuthScope","args":["ΣΊΣΥΦΟΣ.leading"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["😀a.b.c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ns:key.pathstraße"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["Hello WorldHELLO"],"ok":["Hello","WorldHELLO"],"post":true}
+{"fn":"parseOAuthScope","args":["ΣΊΣΥΦΟΣa:b:c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["İstanbulkey_name-1"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["éabc"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["line1\nline2./x/**/*.json"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hellosrc/a/b.ts"],"ok":["hellosrc/a/b.ts"],"post":true}
+{"fn":"parseOAuthScope","args":["éa😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["😀HELLO"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a😀b😀chello"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsona.b.c"],"ok":["./x/**/*.jsona.b.c"],"post":true}
+{"fn":"parseOAuthScope","args":["HELLOa..b"],"ok":["HELLOa..b"],"post":true}
+{"fn":"parseOAuthScope","args":["tab\tseparatedHELLO"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["key_name-1İstanbul"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["{name} has {count} itemsΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a.b.c:"],"ok":["a.b.c:"],"post":true}
+{"fn":"parseOAuthScope","args":["emoji 👍🏽 mixHELLO"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["trailing.  padded  "],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["trailing.hello world"],"ok":["trailing.hello","world"],"post":true}
+{"fn":"parseOAuthScope","args":["😀emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["key_name-1tab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキストemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ns:key.path.leading"],"ok":["ns:key.path.leading"],"post":true}
+{"fn":"parseOAuthScope","args":["aé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["Hello Worlda😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["abcHello World"],"ok":["abcHello","World"],"post":true}
+{"fn":"parseOAuthScope","args":["abc:"],"ok":["abc:"],"post":true}
+{"fn":"parseOAuthScope","args":["straßeHELLO"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["tab\tseparatedtrailing."],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a:b:ctab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a:b:cHELLO"],"ok":["a:b:cHELLO"],"post":true}
+{"fn":"parseOAuthScope","args":["straßeab"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["key_name-1hello world"],"ok":["key_name-1hello","world"],"post":true}
+{"fn":"parseOAuthScope","args":[":emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hello worldünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a.b.c./x/**/*.json"],"ok":["a.b.c./x/**/*.json"],"post":true}
+{"fn":"parseOAuthScope","args":["atab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["éa.b.c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hello worlda..b"],"ok":["hello","worlda..b"],"post":true}
+{"fn":"parseOAuthScope","args":["  padded  abc"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsonHELLO"],"ok":["./x/**/*.jsonHELLO"],"post":true}
+{"fn":"parseOAuthScope","args":["HELLOns:key.path"],"ok":["HELLOns:key.path"],"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsonab"],"ok":["./x/**/*.jsonab"],"post":true}
+{"fn":"parseOAuthScope","args":["hello worldab"],"ok":["hello","worldab"],"post":true}
+{"fn":"parseOAuthScope","args":["Hello Worldemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキストhello"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["helloHello World"],"ok":["helloHello","World"],"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsontab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキスト﻿bom"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["﻿bomİstanbul"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["key_name-1Hello World"],"ok":["key_name-1Hello","World"],"post":true}
+{"fn":"parseOAuthScope","args":["aba"],"ok":["aba"],"post":true}
+{"fn":"parseOAuthScope","args":["a.b.cΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキスト:"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["helloline1\nline2"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":[":abc"],"ok":[":abc"],"post":true}
+{"fn":"parseOAuthScope","args":["aba..b"],"ok":["aba..b"],"post":true}
+{"fn":"parseOAuthScope","args":["trailing.ns:key.path"],"ok":["trailing.ns:key.path"],"post":true}
+{"fn":"parseOAuthScope","args":["a.b.ctab\tseparated"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ab{name} has {count} items"],"ok":["ab{name}","has","{count}","items"],"post":true}
+{"fn":"parseOAuthScope","args":["a.leading"],"ok":["a.leading"],"post":true}
+{"fn":"parseOAuthScope","args":["é  padded  "],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["abcemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a.b.ca:b:c"],"ok":["a.b.ca:b:c"],"post":true}
+{"fn":"parseOAuthScope","args":["a.b.c﻿bom"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["tab\tseparatedstraße"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["é:"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["src/a/b.ts日本語のテキスト"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":[".leadingsrc/a/b.ts"],"ok":[".leadingsrc/a/b.ts"],"post":true}
+{"fn":"parseOAuthScope","args":["trailing.emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a:b:cİstanbul"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a:b:cHello World"],"ok":["a:b:cHello","World"],"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキスト./x/**/*.json"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["hello world./x/**/*.json"],"ok":["hello","world./x/**/*.json"],"post":true}
+{"fn":"parseOAuthScope","args":["﻿bomé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["aa.b.c"],"ok":["aa.b.c"],"post":true}
+{"fn":"parseOAuthScope","args":["a😀b😀cİstanbul"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["helloa.b.c"],"ok":["helloa.b.c"],"post":true}
+{"fn":"parseOAuthScope","args":["key_name-1﻿bom"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["  padded  ünïcödé"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["{name} has {count} itemsns:key.path"],"ok":["{name}","has","{count}","itemsns:key.path"],"post":true}
+{"fn":"parseOAuthScope","args":[".leadingHello World"],"ok":[".leadingHello","World"],"post":true}
+{"fn":"parseOAuthScope","args":["straße日本語のテキスト"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["é.leading"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsona"],"ok":["./x/**/*.jsona"],"post":true}
+{"fn":"parseOAuthScope","args":["hello worldemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["İstanbul  padded  "],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a😀b😀c./x/**/*.json"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["./x/**/*.jsona😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["line1\nline2a😀b😀c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["{name} has {count} itemsa"],"ok":["{name}","has","{count}","itemsa"],"post":true}
+{"fn":"parseOAuthScope","args":["trailing.İstanbul"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ΣΊΣΥΦΟΣHELLO"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["key_name-1日本語のテキスト"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["trailing.HELLO"],"ok":["trailing.HELLO"],"post":true}
+{"fn":"parseOAuthScope","args":["日本語のテキストa.b.c"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["﻿bom  padded  "],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["﻿boma"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a..bkey_name-1"],"ok":["a..bkey_name-1"],"post":true}
+{"fn":"parseOAuthScope","args":["ünïcödé😀"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["trailing.trailing."],"ok":["trailing.trailing."],"post":true}
+{"fn":"parseOAuthScope","args":["héllo wörld"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["👍🏽 thumbs"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["日本語"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ılık ırmak"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["👨‍👩‍👧 family"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a b"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a😀b"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a²b x½ y①"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["aⅠb Ⅻ"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a𐐀b 𝐀bc"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["कि ٣٤"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["Iı İi"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["K K k"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ſ s S"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["x‍y 👨‍👩‍👧"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["a b c　d"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["١٢٣ ٤٥"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["𝟘𝟙 ²³"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["snake_case foo-bar o'neil"],"ok":["snake_case","foo-bar","o'neil"],"post":true}
+{"fn":"parseOAuthScope","args":["ǅungla Ǆ"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["one\r\ntwo threefour"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["café café"],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["ΣΑΣ σας ς"],"ok":null,"post":true}
+{"fn":"encodeOAuthScope","args":[["éab","é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing."]],"ok":"trailing.","post":true}
+{"fn":"encodeOAuthScope","args":[["straße"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.","./x/**/*.json"]],"ok":"trailing. ./x/**/*.json","post":true}
+{"fn":"encodeOAuthScope","args":[["İstanbul","a..b"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","src/a/b.ts","a:b:c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","emoji 👍🏽 mix","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["src/a/b.ts","HELLOns:key.path"]],"ok":"src/a/b.ts HELLOns:key.path","post":true}
+{"fn":"encodeOAuthScope","args":[[".leading","./x/**/*.json","  padded  :"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["HELLO","ns:key.path"]],"ok":"HELLO ns:key.path","post":true}
+{"fn":"encodeOAuthScope","args":[[":ΣΊΣΥΦΟΣ"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","tab\tseparated","ab"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ","abcab"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a..b  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","ns:key.pathkey_name-1"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a:b:c","﻿bom"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["😀"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello","a","😀"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a..b","emoji 👍🏽 mix"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["abc","ab","hello😀"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a.b.c"]],"ok":"a.b.c","post":true}
+{"fn":"encodeOAuthScope","args":[["straßesrc/a/b.ts"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix","src/a/b.ts"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["Hello World","Hello WorldHello World","key_name-1"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["key_name-1","aa..b"]],"ok":"key_name-1 aa..b","post":true}
+{"fn":"encodeOAuthScope","args":[["日本語のテキスト"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["./x/**/*.json","Hello Worldkey_name-1","日本語のテキスト"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["./x/**/*.json","ünïcödéHELLO","key_name-1"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","trailing."]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","emoji 👍🏽 mix"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[".leading","key_name-1a.b.c","İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["﻿bom﻿bom","a😀b😀c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["",":","line1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a","a:b:c","a.b.cé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.","ab"]],"ok":"trailing. ab","post":true}
+{"fn":"encodeOAuthScope","args":[["İstanbul","line1\nline2","İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["日本語のテキスト","a"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a..b","ab"]],"ok":"a..b ab","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["src/a/b.ts","./x/**/*.json","İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["😀","emoji 👍🏽 mix"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["Hello World","HELLO"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["{name} has {count} items"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["abc"]],"ok":"abc","post":true}
+{"fn":"encodeOAuthScope","args":[["line1\nline2","ünïcödé","a..b"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["straße.leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["./x/**/*.json"]],"ok":"./x/**/*.json","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path"]],"ok":"ns:key.path","post":true}
+{"fn":"encodeOAuthScope","args":[["é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a:b:c","tab\tseparated","a"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["İstanbul","😀"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","a:b:c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["src/a/b.ts"]],"ok":"src/a/b.ts","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.","a..b"]],"ok":"trailing. a..b","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path","./x/**/*.json","日本語のテキスト"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[".leading"]],"ok":".leading","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","{name} has {count} items"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a..b","hello","tab\tseparated"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["日本語のテキスト","src/a/b.ts"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["abc","😀straße","HELLO"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a:b:c","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["😀ünïcödé","﻿bom",".leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["﻿bom","  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["./x/**/*.json","tab\tseparated"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","ünïcödé:"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a😀b😀cünïcödé","trailing.line1\nline2","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a"]],"ok":"a","post":true}
+{"fn":"encodeOAuthScope","args":[["a","é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  hello","ünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a:b:c"]],"ok":"a:b:c","post":true}
+{"fn":"encodeOAuthScope","args":[["key_name-1","😀","tab\tseparated"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ./x/**/*.json","  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","tab\tseparated","ünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix","ns:key.path"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","","  padded  hello"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ab","key_name-1"]],"ok":"ab key_name-1","post":true}
+{"fn":"encodeOAuthScope","args":[["a..b","","hello worldhello"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ab"]],"ok":"ab","post":true}
+{"fn":"encodeOAuthScope","args":[[":","a:b:c","./x/**/*.jsonline1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello","key_name-1"]],"ok":"hello key_name-1","post":true}
+{"fn":"encodeOAuthScope","args":[["hello world","line1\nline2ünïcödé","  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[":","Hello World","a:b:c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","./x/**/*.json","key_name-1"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path","ünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["HELLO",":"]],"ok":"HELLO :","post":true}
+{"fn":"encodeOAuthScope","args":[["a:b:c","İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello world","ab"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["abHello World",".leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a😀b😀c","é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello world"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["straße","tab\tseparated"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a","src/a/b.ts"]],"ok":"a src/a/b.ts","post":true}
+{"fn":"encodeOAuthScope","args":[["a😀b😀c","a.b.c.leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.a😀b😀c","Hello World","line1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[".leading","straße","HELLO"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","src/a/b.ts"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ab:","ab"]],"ok":"ab: ab","post":true}
+{"fn":"encodeOAuthScope","args":[["a.b.c","a:b:c","İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["src/a/b.ts","ab","ns:key.path"]],"ok":"src/a/b.ts ab ns:key.path","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","a:b:c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello","  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix",".leading","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","a:b:c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödéa..b"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["straße","﻿bom./x/**/*.json"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a","line1\nline2line1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ab","src/a/b.ts"]],"ok":"ab src/a/b.ts","post":true}
+{"fn":"encodeOAuthScope","args":[["./x/**/*.json","Hello World","./x/**/*.json"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["","ΣΊΣΥΦΟΣhello"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","abc","😀ΣΊΣΥΦΟΣ"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["😀ns:key.path"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path","hello"]],"ok":"ns:key.path hello","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","./x/**/*.json"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["﻿bom","  padded  ","😀a😀b😀c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["line1\nline2","日本語のテキスト","tab\tseparatedstraße"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.straße"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix","ab./x/**/*.json"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[":"]],"ok":":","post":true}
+{"fn":"encodeOAuthScope","args":[["😀","ab"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a😀b😀c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["straße","a..b"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path","a:b:c"]],"ok":"ns:key.path a:b:c","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.","  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["HELLO日本語のテキスト"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["straße","./x/**/*.json"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello world","{name} has {count} items",":é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["key_name-1key_name-1"]],"ok":"key_name-1key_name-1","post":true}
+{"fn":"encodeOAuthScope","args":[["a😀b😀ckey_name-1","日本語のテキスト","key_name-1"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["tab\tseparated","src/a/b.ts","HELLO"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path","HELLO"]],"ok":"ns:key.path HELLO","post":true}
+{"fn":"encodeOAuthScope","args":[[":","ΣΊΣΥΦΟΣab","HELLO"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","a..bünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["HELLO"]],"ok":"HELLO","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix","😀"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a😀b😀c.leading","aé","{name} has {count} items"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix","line1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["src/a/b.tsΣΊΣΥΦΟΣ","a.b.c:","a😀b😀c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["İstanbulns:key.path"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["😀","a..b"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["tab\tseparated"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["abc","{name} has {count} items"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a😀b😀c","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["{name} has {count} items","trailing."]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["","ab","İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a..b"]],"ok":"a..b","post":true}
+{"fn":"encodeOAuthScope","args":[["é","ünïcödé","ünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["Hello World","İstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["src/a/b.ts","line1\nline2","a:b:c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["{name} has {count} items","﻿bom","a.b.c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["İstanbul","./x/**/*.json","  padded  "]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["İstanbul","line1\nline2","trailing."]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["{name} has {count} items","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["abcünïcödé","./x/**/*.json"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix日本語のテキスト"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","line1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["HELLOns:key.path"]],"ok":"HELLOns:key.path","post":true}
+{"fn":"encodeOAuthScope","args":[["é","hello"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[""]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","a..b﻿bom","key_name-1"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ",":line1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.","a.b.c","abcemoji 👍🏽 mix"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["","trailing."]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a:b:c","a.b.c"]],"ok":"a:b:c a.b.c","post":true}
+{"fn":"encodeOAuthScope","args":[["a","line1\nline2"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["  padded  ","abc"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[":a.b.c","  padded  ",".leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["key_name-1:","😀",":"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["emoji 👍🏽 mix","ab","  padded  日本語のテキスト"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path","emoji 👍🏽 mix","helloΣΊΣΥΦΟΣ"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.","a"]],"ok":"trailing. a","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.pathHELLO","日本語のテキスト","ünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello world","trailing.","HELLO日本語のテキスト"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["key_name-1emoji 👍🏽 mix","a","hello world"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["{name} has {count} items","ab",".leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a:b:c","hello","ΣΊΣΥΦΟΣ"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["line1\nline2","Hello World"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["{name} has {count} items","emoji 👍🏽 mix","./x/**/*.json"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.key_name-1","ΣΊΣΥΦΟΣ"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.patha.b.c","abhello"]],"ok":"ns:key.patha.b.c abhello","post":true}
+{"fn":"encodeOAuthScope","args":[["straße","abcünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["key_name-1","hello"]],"ok":"key_name-1 hello","post":true}
+{"fn":"encodeOAuthScope","args":[["😀","é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["{name} has {count} items","a😀b😀c"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello worldtab\tseparated","{name} has {count} items😀","﻿bom"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["hello","ΣΊΣΥΦΟΣ"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["日本語のテキストİstanbul"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ","ünïcödé"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["é","  padded  ","a..b"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ns:key.path","a"]],"ok":"ns:key.path a","post":true}
+{"fn":"encodeOAuthScope","args":[["ΣΊΣΥΦΟΣ.leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["straße","ns:key.path","﻿bom"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ünïcödé","ünïcödé",".leading"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["trailing.","😀"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["b","a","B","é","10","9","a"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.json",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["{name} has {count} items",["tab\tseparated","Hello World","ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["trailing.emoji 👍🏽 mix",[".leading","","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["HELLO",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["{name} has {count} items",["日本語のテキストabc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["😀",["ab","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello world",["./x/**/*.json","a.b.c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["hello worldİstanbul"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",["line1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":",["ΣΊΣΥΦΟΣ","Hello World","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1",["emoji 👍🏽 mix"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["  padded  a..b",["HELLO","İstanbul"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["﻿bom.leading",["a..btab\tseparated","a.b.c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello world",["é"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["﻿bom",["hello world","😀ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a:b:c",["  padded  HELLO","hello world","emoji 👍🏽 mix"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":😀",["line1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ab",["ns:key.path","hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello",["HELLO",".leading","abcİstanbul"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ünïcödé",["key_name-1","ns:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1",["key_name-1./x/**/*.json"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["trailing.straße"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["﻿bom",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",["hello world",".leading","HELLO"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["ns:key.path","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["İstanbul",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",["{name} has {count} items",":","aline1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":a..b",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ünïcödétrailing.",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.path",["a😀b😀c{name} has {count} items","a:b:ca😀b😀c","Hello World"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.pathtab\tseparated",["hello","a😀b😀c","a"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1",["key_name-1"]],"ok":true,"post":true}
+{"fn":"oauthScopeSetEquals","args":["aabc",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a..bé",[".leading"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.path",["  padded  "]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.path",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["İstanbul",["ns:key.path","İstanbul","key_name-1"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ünïcödé",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["./x/**/*.json","İstanbul",":"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["{name} has {count} items",["./x/**/*.json","İstanbul","a😀b😀c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["trailing.",["ΣΊΣΥΦΟΣabc","{name} has {count} items","ünïcödé"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.jsona",[":","key_name-1.leading"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["HELLO",["emoji 👍🏽 mix","İstanbul","ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a:",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["tab\tseparated","hello worldsrc/a/b.ts","hello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",["key_name-1","😀"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",["  padded  ",".leadingstraße"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["","日本語のテキスト","Hello World"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a..b",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["trailing.","é","  padded  "]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキスト",["ab","a:b:chello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1ünïcödé",["ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["line1\nline2ünïcödé"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.jsona..b",["trailing.",":"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",["tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["﻿bom","src/a/b.ts","  padded  "]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキスト",["straße"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",[".leadinga"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",["abc","  padded  ","HELLO"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1{name} has {count} items",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["a:b:c.leading"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.json",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1ab",["key_name-1",".leading","a:b:c./x/**/*.json"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["İstanbul",["emoji 👍🏽 mix","Hello World"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ab",["a:b:c","src/a/b.ts","ns:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a..bab",["{name} has {count} items"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World",["tab\tseparated","İstanbul"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",["ünïcödé","﻿bom","line1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["{name} has {count} items",["ab","a..b"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["trailing.",["a.b.ca.b.c",".leading","abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",["abc","./x/**/*.json","é  padded  "]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["HELLO","hello","key_name-1"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.json",["./x/**/*.json","é{name} has {count} items"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["straße"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキスト",["  padded  "]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["ΣΊΣΥΦΟΣ",".leading:"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ΣΊΣΥΦΟΣ",["﻿bom","abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",["hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["a:b:c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["tab\tseparated",["﻿bom","ünïcödé"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello world",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b😀c{name} has {count} items",["ns:key.patha😀b😀c","Hello WorldHELLO"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["emoji 👍🏽 mix",":","ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello world",["a.b.ca😀b😀c","Hello World","hello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b😀c",["straße","ns:key.path","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["﻿bom",["Hello WorldΣΊΣΥΦΟΣ","日本語のテキスト","key_name-1hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["line1\nline2",".leading","{name} has {count} items"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2",["İstanbul","😀hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",["tab\tseparated","line1\nline2a😀b😀c","hello{name} has {count} items"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["src/a/b.ts",["{name} has {count} items","tab\tseparated","trailing."]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["tab\tseparated",["ns:key.path","src/a/b.ts{name} has {count} items"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":",["emoji 👍🏽 mix","src/a/b.ts","hello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["HELLO",["😀ΣΊΣΥΦΟΣ","key_name-1é","a..b"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.json",["a..b","hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["HELLOünïcödé",["trailing.","src/a/b.ts","ünïcödé"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b😀c",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["İstanbul",["abc","hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World",["ab","{name} has {count} items"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.jsontab\tseparated",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World",[":","tab\tseparateda","ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello",["ΣΊΣΥΦΟΣ","a😀b😀c","straße"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["hello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2",["İstanbul"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a..b",["é","","emoji 👍🏽 mix"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",["a.b.c","é"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["src/a/b.tsa.b.c",["{name} has {count} items","a","line1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["src/a/b.ts",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":",[":abc","src/a/b.ts","ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ahello",["a😀b😀c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ΣΊΣΥΦΟΣ",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["absrc/a/b.ts"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello WorldΣΊΣΥΦΟΣ",[":","tab\tseparated","ünïcödékey_name-1"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World",["src/a/b.ts","ünïcödé",""]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキスト",["src/a/b.ts","abctab\tseparated","Hello World"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["straße","ab","a"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1ns:key.path",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["😀:",":"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["trailing.",["./x/**/*.json","key_name-1"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello",["İstanbula:b:c","İstanbulab","a"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":",["  padded  ","hello worldab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["﻿bom",["emoji 👍🏽 mix","{name} has {count} itemstab\tseparated","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello",["ns:key.patha😀b😀c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["  padded    padded  "]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ünïcödé",["a","abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキスト",["emoji 👍🏽 mixa..b",":"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello world",["abc","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["emoji 👍🏽 mix",["a"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ünïcödé",["😀HELLO",".leading"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ΣΊΣΥΦΟΣ",["abc","😀"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["{name} has {count} itemsns:key.path",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2",["é","src/a/b.ts","a..b"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a:b:cHello World",["abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a:b:c",["😀"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキスト",["﻿bom"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["src/a/b.tsab",[":","﻿bom","a😀b😀c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello worldhello world",["abc","ΣΊΣΥΦΟΣ"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b😀c",["hello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",["emoji 👍🏽 mixstraße","hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["trailing.",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",["trailing."]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",["hello","emoji 👍🏽 mix","hello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2",["emoji 👍🏽 mix","a:b:c","a"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World日本語のテキスト",["abc",".leading"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["HELLO",["{name} has {count} items"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2emoji 👍🏽 mix",["tab\tseparatedünïcödé","abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1a.b.c",[""]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["  padded  ",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["a","ns:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.pathHello World",["{name} has {count} items","İstanbulstraße","日本語のテキストns:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキスト",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.path",["﻿bom"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",["ünïcödé.leading","line1\nline2","ünïcödé"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",["a😀b😀c","./x/**/*.json"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["src/a/b.ts",["tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a.b.c",["İstanbul","ns:key.pathkey_name-1"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a",["ns:key.path","Hello World"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["{name} has {count} items",["😀","﻿bom","straßeab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["hello",["ΣΊΣΥΦΟΣ","a..b"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":",["ns:key.path","a..b","a😀b😀c"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.json",["Hello Worldhello","a..b","line1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["HELLO",["HELLO"]],"ok":true,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["trailing."]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World",["😀","key_name-1","abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Hello World",["日本語のテキスト","","a"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["Hello World"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b😀cİstanbul",["ünïcödéemoji 👍🏽 mix","{name} has {count} itemsa:b:c","line1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.path",["straße"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",["  padded  ",".leadingtrailing.","é"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b😀c",["{name} has {count} items","tab\tseparated","😀trailing."]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2",["tab\tseparated","Hello World"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["tab\tseparated",["trailing.日本語のテキスト"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["trailing.HELLO",["﻿bom","a","./x/**/*.jsonabc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語のテキストhello",["{name} has {count} items","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["﻿bomtab\tseparated",["src/a/b.ts","  padded  "]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[".leading",["trailing.ünïcödé","hello world"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b😀c",["日本語のテキスト","line1\nline2"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["key_name-1",["日本語のテキストa:b:c","日本語のテキストns:key.path","ns:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["trailing.",["straße","ΣΊΣΥΦΟΣ","./x/**/*.jsonhello"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["  padded  ./x/**/*.json","日本語のテキスト"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["{name} has {count} items",[".leading","abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ab",[]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["tab\tseparatedİstanbul","hello worldtrailing.","﻿bom"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["abc",["src/a/b.ts","İstanbul"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ns:key.path",["ünïcödé"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a..bline1\nline2",["ΣΊΣΥΦΟΣns:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ünïcödéa😀b😀c",["ans:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ab",["a.b.c",":","abc"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["line1\nline2",["Hello World","abab","﻿bomns:key.path"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[":",["é","ab"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["héllo wörld",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["👍🏽 thumbs",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["日本語",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["İstanbul",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["straße",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ılık ırmak",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["👨‍👩‍👧 family",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a b",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ΣΊΣΥΦΟΣ",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a😀b",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["﻿bom",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a²b x½ y①",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["aⅠb Ⅻ",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a𐐀b 𝐀bc",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["कि ٣٤",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["Iı İi",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["K K k",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ſ s S",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["x‍y 👨‍👩‍👧",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a b c　d",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["١٢٣ ٤٥",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["𝟘𝟙 ²³",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["snake_case foo-bar o'neil",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ǅungla Ǆ",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["one\r\ntwo threefour",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["café café",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["ΣΑΣ σας ς",["a😀b😀c","tab\tseparated"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["./x/**/*.json",["b","a","B","é","10","9","a"]],"ok":false,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":".leading","allowedScopes":{"$set":["a😀b😀c",".leading","src/a/b.ts"]}}],"ok":[".leading"],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ünïcödé","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ünïcödéab","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["line1\nline2key_name-1"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"src/a/b.ts","allowedScopes":{"$set":["trailing.","tab\tseparated","﻿bom"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"src/a/b.ts","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{}],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"😀","allowedScopes":{"$set":["HELLOabc"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.ΣΊΣΥΦΟΣ","allowedScopes":{"$set":["hello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"﻿bom","allowedScopes":{"$set":["日本語のテキスト","﻿bom"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"{name} has {count} items","allowedScopes":{"$set":["ab"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"Hello Worlda:b:c","allowedScopes":{"$set":["key_name-1","src/a/b.ts"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["key_name-1","﻿bomünïcödé","line1\nline2"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ab","allowedScopes":{"$set":["hello world","tab\tseparated"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello world","allowedScopes":{"$set":["  padded  ","a:b:c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"日本語のテキスト.leading","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"abcİstanbul","allowedScopes":{"$set":["ünïcödé","日本語のテキスト"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..b","allowedScopes":{"$set":["﻿bom","ns:key.path"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":".leading","allowedScopes":{"$set":["ünïcödé{name} has {count} items","HELLO","  padded  ﻿bom"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[[]],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"abc","allowedScopes":{"$set":["a..b"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"tab\tseparated","allowedScopes":{"$set":["a😀b😀c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[["a",1]],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":["key_name-1","ns:key.path"]}}],"ok":["ns:key.path"],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a:b:c","allowedScopes":{"$set":["straßeab","tab\tseparated"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.pathemoji 👍🏽 mix","allowedScopes":{"$set":["ab","trailing.","HELLO"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["Hello World"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"  padded  ","allowedScopes":{"$set":["hello"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"﻿bom","allowedScopes":{"$set":["ns:key.path","é"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["",":"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"a":"b"}],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ΣΊΣΥΦΟΣ","allowedScopes":{"$set":["hello","trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[0],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello worldünïcödé","allowedScopes":{"$set":["a😀b😀cline1\nline2",".leading","abca:b:c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"./x/**/*.json","allowedScopes":{"$set":["emoji 👍🏽 mix{name} has {count} items"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"İstanbul","allowedScopes":{"$set":["ünïcödé"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"./x/**/*.json./x/**/*.json","allowedScopes":{"$set":["﻿bom"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"Hello World","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.","allowedScopes":{"$set":["trailing.","  padded  "]}}],"ok":["trailing."],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ünïcödé","allowedScopes":{"$set":["Hello World","  padded  ","emoji 👍🏽 mix"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"aİstanbul","allowedScopes":{"$set":["hello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello world","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ΣΊΣΥΦΟΣ","allowedScopes":{"$set":["a..b","ns:key.path"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"日本語のテキスト","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"HELLO","allowedScopes":{"$set":["日本語のテキスト.leading","a","a..b"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a:b:c","allowedScopes":{"$set":["line1\nline2","hello","é"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"{name} has {count} items","allowedScopes":{"$set":["ünïcödé","hello","a..bhello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["abc","hello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ünïcödétab\tseparated","allowedScopes":{"$set":["trailing.","abc"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":["x"],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello worldemoji 👍🏽 mix","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"abca😀b😀c","allowedScopes":{"$set":[":","﻿bom","line1\nline2"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"abca.b.c","allowedScopes":{"$set":[".leadingHello World","emoji 👍🏽 mix"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"😀","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ΣΊΣΥΦΟΣ","allowedScopes":{"$set":["a..b","a:b:c","ünïcödé"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.","allowedScopes":{"$set":["😀","src/a/b.ts﻿bom","ΣΊΣΥΦΟΣ"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[null],"error":"Cannot read properties of null (reading 'value')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[true],"error":"Cannot read properties of undefined (reading 'length')","error_type":"TypeError","post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"tab\tseparated","allowedScopes":{"$set":["  padded  ./x/**/*.json","helloa😀b😀c","abc"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"İstanbul","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello","allowedScopes":{"$set":["a:b:c","ΣΊΣΥΦΟΣ"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"İstanbultrailing.","allowedScopes":{"$set":["trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":","allowedScopes":{"$set":["a😀b😀c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":hello","allowedScopes":{"$set":["ünïcödé","a..b"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello world","allowedScopes":{"$set":[".leading","straße"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ab","allowedScopes":{"$set":["a:b:c","Hello World","ΣΊΣΥΦΟΣ"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"abc","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"﻿bom","allowedScopes":{"$set":["HELLOünïcödé","a","a..b"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"line1\nline2","allowedScopes":{"$set":["line1\nline2é","key_name-1"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a:b:c","allowedScopes":{"$set":[".leading"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"key_name-1","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["emoji 👍🏽 mix","tab\tseparated","a..b"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"./x/**/*.jsonkey_name-1","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"","allowedScopes":{"$set":["tab\tseparated","ünïcödé","HELLO"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"emoji 👍🏽 mix","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"line1\nline2","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["ünïcödé","ns:key.path","{name} has {count} items"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a😀b😀ctrailing.","allowedScopes":{"$set":["Hello World","日本語のテキスト"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":Hello World","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ΣΊΣΥΦΟΣ","allowedScopes":{"$set":["hello world","{name} has {count} items"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"é","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["  padded  "]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.ca.b.c","allowedScopes":{"$set":["trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"src/a/b.ts","allowedScopes":{"$set":["ΣΊΣΥΦΟΣ","  padded  abc"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":","allowedScopes":{"$set":["./x/**/*.json","😀","tab\tseparated"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a","allowedScopes":{"$set":["hello world","line1\nline2"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"é","allowedScopes":{"$set":["trailing.","ns:key.path"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"HELLOΣΊΣΥΦΟΣ","allowedScopes":{"$set":["日本語のテキスト"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"tab\tseparated","allowedScopes":{"$set":["ΣΊΣΥΦΟΣ","Hello Worlda😀b😀c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello","allowedScopes":{"$set":["a.b.c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a:b:c{name} has {count} items","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"line1\nline2","allowedScopes":{"$set":["a.b.c./x/**/*.json","  padded  line1\nline2"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..b","allowedScopes":{"$set":["emoji 👍🏽 mix"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a","allowedScopes":{"$set":["a😀b😀c","hello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":["Hello World","a..b","İstanbul"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["Hello Worldİstanbul","","é"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..b{name} has {count} items","allowedScopes":{"$set":["İstanbul","ΣΊΣΥΦΟΣ"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.","allowedScopes":{"$set":["é","😀",".leading"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a😀b😀c﻿bom","allowedScopes":{"$set":["","a"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ΣΊΣΥΦΟΣ","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello:","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"  padded  emoji 👍🏽 mix","allowedScopes":{"$set":["İstanbul","Hello Worlda😀b😀c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a😀b😀c","allowedScopes":{"$set":["😀"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello world","allowedScopes":{"$set":["é","😀trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"  padded  src/a/b.ts","allowedScopes":{"$set":["a:b:c","ünïcödé","a"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"emoji 👍🏽 mix","allowedScopes":{"$set":["a.b.c{name} has {count} items"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"HELLO","allowedScopes":{"$set":["a:b:c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a😀b😀c{name} has {count} items","allowedScopes":{"$set":["İstanbul","ΣΊΣΥΦΟΣ","a..btrailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"emoji 👍🏽 mixé","allowedScopes":{"$set":["a"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"HELLO","allowedScopes":{"$set":["emoji 👍🏽 mix","abc","HELLO"]}}],"ok":["HELLO"],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":["HELLO","{name} has {count} items","trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello world","allowedScopes":{"$set":["{name} has {count} itemskey_name-1","HELLO"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"abc","allowedScopes":{"$set":["tab\tseparated","a..b"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..b","allowedScopes":{"$set":["ünïcödé","trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a:b:c{name} has {count} items","allowedScopes":{"$set":["hello worldhello"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ab","allowedScopes":{"$set":["HELLO"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ünïcödé","allowedScopes":{"$set":["ΣΊΣΥΦΟΣ","line1\nline2a..b","é"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["trailing.","İstanbul"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"İstanbula..b","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"./x/**/*.json","allowedScopes":{"$set":["hello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"tab\tseparated","allowedScopes":{"$set":[".leading","key_name-1"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"{name} has {count} items","allowedScopes":{"$set":["İstanbul","straße","emoji 👍🏽 mix"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":日本語のテキスト","allowedScopes":{"$set":["ab","src/a/b.ts","a"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"line1\nline2line1\nline2","allowedScopes":{"$set":[":"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"éemoji 👍🏽 mix","allowedScopes":{"$set":["emoji 👍🏽 mix","HELLO","src/a/b.ts"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..bsrc/a/b.ts","allowedScopes":{"$set":["src/a/b.ts","aé","emoji 👍🏽 mix{name} has {count} items"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.","allowedScopes":{"$set":["é","straße","a.b.cİstanbul"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"😀","allowedScopes":{"$set":["é"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"﻿bomns:key.path","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"line1\nline2","allowedScopes":{"$set":["hello",".leadingsrc/a/b.ts","HELLO"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a","allowedScopes":{"$set":["hello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"HELLOhello world","allowedScopes":{"$set":["abc","hello world"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":abc","allowedScopes":{"$set":["ns:key.path"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"./x/**/*.json","allowedScopes":{"$set":[".leading","HELLO","./x/**/*.json"]}}],"ok":["./x/**/*.json"],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"日本語のテキスト","allowedScopes":{"$set":["a.b.cline1\nline2"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["ns:key.path"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":["Hello World","😀  padded  ","HELLO"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello","allowedScopes":{"$set":["hello{name} has {count} items","hello"]}}],"ok":["hello"],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a","allowedScopes":{"$set":["a😀b😀c","./x/**/*.json😀"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ünïcödéé","allowedScopes":{"$set":[".leading"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"src/a/b.ts","allowedScopes":{"$set":["a:b:c","src/a/b.ts"]}}],"ok":["src/a/b.ts"],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ünïcödé","allowedScopes":{"$set":[":"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ΣΊΣΥΦΟΣ","allowedScopes":{"$set":["ΣΊΣΥΦΟΣ","hello worldab","日本語のテキスト"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":["tab\tseparated","ünïcödé"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":".leading","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"{name} has {count} itemsünïcödé","allowedScopes":{"$set":["{name} has {count} items","😀","Hello World"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"helloa😀b😀c","allowedScopes":{"$set":["a:b:c","ünïcödéhello"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..b","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.","allowedScopes":{"$set":["😀"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":".leadingns:key.path","allowedScopes":{"$set":["src/a/b.ts","İstanbul"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"line1\nline2","allowedScopes":{"$set":["emoji 👍🏽 mix","日本語のテキスト","ns:key.path"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"HELLOa.b.c","allowedScopes":{"$set":["a.b.c","{name} has {count} items"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":","allowedScopes":{"$set":["hello.leading","key_name-1"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..b","allowedScopes":{"$set":["hello","a😀b😀c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["a.b.c"]}}],"ok":["a.b.c"],"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.ctab\tseparated","allowedScopes":{"$set":["","éHello World","İstanbul"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"key_name-1","allowedScopes":{"$set":["","hello worlda:b:c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":".leading","allowedScopes":{"$set":["a"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"line1\nline2","allowedScopes":{"$set":["key_name-1","hello","emoji 👍🏽 mix"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a","allowedScopes":{"$set":["HELLOa.b.c","İstanbul"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a😀b😀c","allowedScopes":{"$set":["ns:key.path","key_name-1"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":["😀","{name} has {count} items"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a..b","allowedScopes":{"$set":["é","ns:key.path"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.tab\tseparated","allowedScopes":{"$set":["src/a/b.ts","./x/**/*.json"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"trailing.hello","allowedScopes":{"$set":["﻿bom","straßeünïcödé"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"./x/**/*.json","allowedScopes":{"$set":["a..b","Hello World","abc  padded  "]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello world日本語のテキスト","allowedScopes":{"$set":["İstanbul","é"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"","allowedScopes":{"$set":["ΣΊΣΥΦΟΣİstanbul","hello world","a"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"  padded  ","allowedScopes":{"$set":["ΣΊΣΥΦΟΣ"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["İstanbul","line1\nline2"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"日本語のテキストns:key.path","allowedScopes":{"$set":["ab./x/**/*.json","{name} has {count} items","é"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"key_name-1","allowedScopes":{"$set":[".leadingsrc/a/b.ts","ünïcödé"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":".leading","allowedScopes":{"$set":["😀"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["﻿bom","ns:key.path","a:b:c"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"src/a/b.ts","allowedScopes":{"$set":["  padded  ","hello world",""]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"hello","allowedScopes":{"$set":["HELLO","{name} has {count} items","./x/**/*.json"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"tab\tseparated","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"aHello World","allowedScopes":{"$set":["a:b:c","日本語のテキスト"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"key_name-1","allowedScopes":{"$set":["./x/**/*.json"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"emoji 👍🏽 mix","allowedScopes":{"$set":["  padded  "]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":":","allowedScopes":{"$set":["日本語のテキスト"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["abc"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ab","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"emoji 👍🏽 mix","allowedScopes":{"$set":["İstanbul","hello","ΣΊΣΥΦΟΣsrc/a/b.ts"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"😀emoji 👍🏽 mix","allowedScopes":{"$set":["trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"key_name-1","allowedScopes":{"$set":["src/a/b.ts"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"ns:key.path","allowedScopes":{"$set":["a..bHello World"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"HELLO","allowedScopes":{"$set":["  padded  ",":"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a","allowedScopes":{"$set":["HELLO","","trailing."]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"straße","allowedScopes":{"$set":["hello world","😀"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"a.b.c","allowedScopes":{"$set":["hello"]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"./x/**/*.json","allowedScopes":{"$set":[]}}],"ok":null,"post":true}
+{"fn":"parseAllowedOAuthScope","args":[{"value":"abc","allowedScopes":{"$set":["😀","😀hello world","{name} has {count} itemsline1\nline2"]}}],"ok":null,"post":true}
+{"fn":"parseOAuthScope","args":["read write"],"ok":["read","write"],"post":true}
+{"fn":"oauthScopeSetEquals","args":["read write",["read","write"]],"ok":true,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read write",["read","write","read"]],"ok":true,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read write",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["read  write"],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read  write",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read  write",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read  write",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["read read write"],"ok":["read","write"],"post":true}
+{"fn":"oauthScopeSetEquals","args":["read read write",["read","write"]],"ok":true,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read read write",["read","write","read"]],"ok":true,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read read write",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":[" read"],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":[" read",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[" read",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":[" read",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["read "],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read ",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read ",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read ",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["read\twrite"],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read\twrite",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read\twrite",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["read\twrite",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["a\"b"],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a\"b",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a\"b",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a\"b",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["a\b"],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a\b",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a\b",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a\b",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["!#[]~"],"ok":["!#[]~"],"post":true}
+{"fn":"oauthScopeSetEquals","args":["!#[]~",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["!#[]~",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["!#[]~",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["é"],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["é",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["a b c b a"],"ok":["a","b","c"],"post":true}
+{"fn":"oauthScopeSetEquals","args":["a b c b a",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a b c b a",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["a b c b a",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["orchestration:read environment:maintain"],"ok":["orchestration:read","environment:maintain"],"post":true}
+{"fn":"oauthScopeSetEquals","args":["orchestration:read environment:maintain",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["orchestration:read environment:maintain",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["orchestration:read environment:maintain",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":[""],"ok":null,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["",[]],"ok":false,"post":true}
+{"fn":"parseOAuthScope","args":["x y z"],"ok":["x","y","z"],"post":true}
+{"fn":"oauthScopeSetEquals","args":["x y z",["read","write"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["x y z",["read","write","read"]],"ok":false,"post":true}
+{"fn":"oauthScopeSetEquals","args":["x y z",[]],"ok":false,"post":true}
+{"fn":"encodeOAuthScope","args":[["read","write"]],"ok":"read write","post":true}
+{"fn":"encodeOAuthScope","args":[[]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["read","read"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["a b"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["ok","bad\"x","ok"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["é"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[[""]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}
+{"fn":"encodeOAuthScope","args":[["x","y","x","y","z","z"]],"error":"OAuth scopes must be non-empty, syntactically valid, and unique.","error_type":"OAuthScopeEncodingError","post":true}

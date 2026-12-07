@@ -1,0 +1,15 @@
+[request]
+method = "GET"
+path = "/ws"
+
+[request.headers]
+accept = "application/json"
+
+[response]
+status = 426
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "application/json"
+vary = "Accept-Encoding"

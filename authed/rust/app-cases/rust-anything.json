@@ -1,0 +1,63 @@
+{
+  "schema": "rust-anything/app-cases@1",
+  "name": "t3",
+  "run": [
+    "C:\\Users\\<user>\\AppData\\Local\\vite-plus\\data\\js_runtime\\node\\26.13.1\\node.exe",
+    "../scripts/serve-original-desktop.mjs",
+    "fixture-home"
+  ],
+  "normalize": [
+    "uuids",
+    "timestamps"
+  ],
+  "normalizers": {
+    "cookie-expires": "Expires=[A-Za-z]{3}, \\d\\d [A-Za-z]{3} \\d{4} \\d\\d:\\d\\d:\\d\\d GMT",
+    "signed-token": "eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+"
+  },
+  "timeout_secs": 300,
+  "http": {
+    "port": 47831,
+    "ready_secs": 180,
+    "ready_request": "GET /.well-known/t3/environment"
+  },
+  "recorded": [
+    "authed-assets-no-path",
+    "authed-attachments-upload-empty",
+    "authed-bad-cookie",
+    "authed-browser-session-bootstrap",
+    "authed-browser-session-wrong",
+    "authed-client-revoke-empty",
+    "authed-client-revoke-self",
+    "authed-client-revoke-unknown",
+    "authed-clients-revoke-others",
+    "authed-connect-device-approve-unknown",
+    "authed-connect-relay-config",
+    "authed-devices",
+    "authed-environment",
+    "authed-fs-read-missing",
+    "authed-pairing-link-revoke-unknown",
+    "authed-pairing-token",
+    "authed-pairing-token-junk",
+    "authed-pairing-token-label",
+    "authed-pairing-token-scopes-dup",
+    "authed-pairing-token-scopes-empty",
+    "authed-projects",
+    "authed-projects-mutate-empty",
+    "authed-session",
+    "authed-session-bad-bearer",
+    "authed-session-no-cookie",
+    "authed-shell-snapshot",
+    "authed-thread-unknown",
+    "authed-thread-unknown-bounded",
+    "authed-thread-unknown-history",
+    "authed-thread-unknown-transcript",
+    "authed-traces-empty",
+    "authed-well-known-environment",
+    "authed-ws-plain-get",
+    "authed-ws-ticket",
+    "authed-ws-ticket-media",
+    "authed-ws-ticket-no-cookie",
+    "authed-ws-ticket-rpc",
+    "authed-ws-ticket-unknown-use"
+  ]
+}

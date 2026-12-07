@@ -1,0 +1,3790 @@
+{
+  "input": {
+    "name": "get-config",
+    "requests": [
+      {
+        "tag": "server.getConfig"
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "environment": {
+                "environmentId": "<uuid>",
+                "label": "<host>",
+                "platform": {
+                  "os": "windows",
+                  "arch": "x64"
+                },
+                "serverVersion": "0.1.13",
+                "orchestrationProtocolVersion": 2,
+                "databaseMigration": 130,
+                "capabilities": {
+                  "repositoryIdentity": true,
+                  "connectionProbe": true,
+                  "accessTokenRenewal": true,
+                  "attachmentUploads": true,
+                  "questionAttachments": true,
+                  "fileAttachments": {
+                    "maxUploadBytes": 52428800
+                  },
+                  "pullRequests": true,
+                  "pullRequestChecks": true,
+                  "issues": true,
+                  "sideChats": true,
+                  "vcsBranchStatus": true,
+                  "inlineMessageContext": true,
+                  "requiredWorktreeBootstrap": true,
+                  "threadSettlement": true,
+                  "threadAutoSettlement": true,
+                  "storageCleanup": true,
+                  "storageCleanupRun": true,
+                  "databaseStorage": true,
+                  "otlpEndpointCheck": true,
+                  "secretSourceCheck": true,
+                  "projectWorktreeCleanup": true,
+                  "settledWorktreeCleanup": true,
+                  "worktreesDirectory": true,
+                  "threadAutoSettlementScope": true,
+                  "threadRestartContinuation": true,
+                  "projectSettingsOverrides": true,
+                  "projectProviderInstanceOverrides": true,
+                  "threadSnooze": true,
+                  "threadForceStop": true,
+                  "hostPressure": true,
+                  "environmentThemes": true,
+                  "usageLimitSources": true,
+                  "providerWorkspaceSnapshotsOnDemand": true,
+                  "modelCatalogRefresh": true,
+                  "usagePriceOverrides": true,
+                  "usageModelAliases": true,
+                  "threadPinning": true,
+                  "threadPinReorder": true,
+                  "threadActiveReorder": true,
+                  "threadAutoSettleOptOut": true,
+                  "threadProjectFromScratch": true,
+                  "threadTitleRegeneration": true,
+                  "threadVisitedTracking": true,
+                  "threadPullRequestLinking": true,
+                  "serverResolvedCommandContext": true,
+                  "threadStop": true,
+                  "previewTunnelSetting": true,
+                  "threadPullRequests": true,
+                  "threadPullRequestWatch": true,
+                  "pullRequestStackActions": true,
+                  "serverSelfUpdate": "desktop-managed",
+                  "npmReleaseLookup": true,
+                  "agentActivityPublishing": false,
+                  "projectCloneTracking": true,
+                  "projectOrganization": true,
+                  "threadWorkspaceMoves": true,
+                  "ignoredFileListing": true,
+                  "ignoredFileSearch": true,
+                  "environmentIcon": true,
+                  "commandOutputStreaming": true,
+                  "serverBrowser": true,
+                  "peerLinks": true,
+                  "mcpModeLimitHeader": true,
+                  "linkFence": true,
+                  "linkThreadStream": true,
+                  "linkClientPairing": true,
+                  "linkPairingForLink": true,
+                  "threadImport": true,
+                  "mcpApprovalCodes": true,
+                  "peerLinkPairingCodes": true,
+                  "mcpHostedApproval": true,
+                  "triage": true,
+                  "oneTimeSchedules": true,
+                  "freshContext": true,
+                  "scheduledTaskThreadModes": true,
+                  "voiceTranscription": true,
+                  "cloudVoiceTranscription": true,
+                  "shellThreadFamilies": true,
+                  "shellOlderSettled": true,
+                  "htmlPreviewTheme": true,
+                  "linkedThreadRefreshes": true,
+                  "agentFeedback": true,
+                  "issueLinkedThreads": true,
+                  "issueTrackerAccounts": true
+                }
+              },
+              "auth": {
+                "policy": "desktop-managed-local",
+                "bootstrapMethods": [
+                  "desktop-bootstrap"
+                ],
+                "sessionMethods": [
+                  "browser-session-cookie",
+                  "bearer-access-token",
+                  "dpop-access-token"
+                ],
+                "sessionCookieName": "t3_session_47831",
+                "serverUpdateScope": "environment:maintain"
+              },
+              "cwd": "D:\\t3_rust\\t3code",
+              "hostname": "<host>",
+              "keybindingsConfigPath": "<home>\\userdata\\keybindings.json",
+              "keybindings": [
+                {
+                  "command": "sidebar.toggle",
+                  "shortcut": {
+                    "key": "b",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "workspace.focusNext",
+                  "shortcut": {
+                    "key": "f6",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": false
+                  }
+                },
+                {
+                  "command": "workspace.focusPrevious",
+                  "shortcut": {
+                    "key": "f6",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": false
+                  }
+                },
+                {
+                  "command": "workspace.focusNext",
+                  "shortcut": {
+                    "key": "f6",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "workspace.focusPrevious",
+                  "shortcut": {
+                    "key": "f6",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "navigation.back",
+                  "shortcut": {
+                    "key": "[",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "navigation.forward",
+                  "shortcut": {
+                    "key": "]",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "terminal.toggle",
+                  "shortcut": {
+                    "key": "j",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "rightPanel.toggle",
+                  "shortcut": {
+                    "key": "b",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "rightPanel.toggleMaximized",
+                  "shortcut": {
+                    "key": "e",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "threadPanel.toggle",
+                  "shortcut": {
+                    "key": "b",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "rightPanel.new",
+                  "shortcut": {
+                    "key": "t",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "rightPanelOpen"
+                    },
+                    "right": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "terminalFocus"
+                      }
+                    }
+                  }
+                },
+                {
+                  "command": "terminal.split",
+                  "shortcut": {
+                    "key": "d",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "terminalFocus"
+                  }
+                },
+                {
+                  "command": "terminal.splitVertical",
+                  "shortcut": {
+                    "key": "d",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "terminalFocus"
+                  }
+                },
+                {
+                  "command": "composer.dictation",
+                  "shortcut": {
+                    "key": "d",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "terminal.new",
+                  "shortcut": {
+                    "key": "n",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "terminalFocus"
+                  }
+                },
+                {
+                  "command": "terminal.close",
+                  "shortcut": {
+                    "key": "w",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "terminalFocus"
+                  }
+                },
+                {
+                  "command": "terminal.previous",
+                  "shortcut": {
+                    "key": "[",
+                    "metaKey": false,
+                    "ctrlKey": true,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    },
+                    "right": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "isMac"
+                      }
+                    }
+                  }
+                },
+                {
+                  "command": "terminal.next",
+                  "shortcut": {
+                    "key": "]",
+                    "metaKey": false,
+                    "ctrlKey": true,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    },
+                    "right": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "isMac"
+                      }
+                    }
+                  }
+                },
+                {
+                  "command": "rightPanel.close",
+                  "shortcut": {
+                    "key": "w",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "view.reopenClosed",
+                  "shortcut": {
+                    "key": "t",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "diff.toggle",
+                  "shortcut": {
+                    "key": "d",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "preview.toggle",
+                  "shortcut": {
+                    "key": "j",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "preview.refresh",
+                  "shortcut": {
+                    "key": "r",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "previewFocus"
+                  }
+                },
+                {
+                  "command": "preview.focusUrl",
+                  "shortcut": {
+                    "key": "l",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "previewFocus"
+                  }
+                },
+                {
+                  "command": "preview.zoomIn",
+                  "shortcut": {
+                    "key": "=",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "previewFocus"
+                  }
+                },
+                {
+                  "command": "preview.zoomIn",
+                  "shortcut": {
+                    "key": "+",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "previewFocus"
+                  }
+                },
+                {
+                  "command": "preview.zoomOut",
+                  "shortcut": {
+                    "key": "-",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "previewFocus"
+                  }
+                },
+                {
+                  "command": "preview.resetZoom",
+                  "shortcut": {
+                    "key": "0",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "previewFocus"
+                  }
+                },
+                {
+                  "command": "preview.find",
+                  "shortcut": {
+                    "key": "f",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "previewFocus"
+                  }
+                },
+                {
+                  "command": "commandPalette.toggle",
+                  "shortcut": {
+                    "key": "k",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "filePicker.toggle",
+                  "shortcut": {
+                    "key": "p",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "projectSearch.toggle",
+                  "shortcut": {
+                    "key": "f",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "usage.open",
+                  "shortcut": {
+                    "key": "u",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "theme.select",
+                  "shortcut": {
+                    "key": "a",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "appearance.cycle",
+                  "shortcut": {
+                    "key": "a",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": true,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "themeEditor.toggle",
+                  "shortcut": {
+                    "key": "t",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": true,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "composer.stash",
+                  "shortcut": {
+                    "key": "s",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.steerQueuedMessage",
+                  "shortcut": {
+                    "key": "enter",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.editQueuedMessage",
+                  "shortcut": {
+                    "key": "arrowup",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "composerFocus"
+                  }
+                },
+                {
+                  "command": "composer.sendAlternate",
+                  "shortcut": {
+                    "key": "enter",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "composerFocus"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "turnRunning"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.sendBackground",
+                  "shortcut": {
+                    "key": "enter",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "composerFocus"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "draftThreadRoute"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.sendBackground",
+                  "shortcut": {
+                    "key": "enter",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "composerFocus"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "draftThreadRoute"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.sendAndNewThread",
+                  "shortcut": {
+                    "key": "enter",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "composerFocus"
+                    },
+                    "right": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "draftThreadRoute"
+                      }
+                    }
+                  }
+                },
+                {
+                  "command": "chat.new",
+                  "shortcut": {
+                    "key": "n",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "chat.new",
+                  "shortcut": {
+                    "key": "o",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "chat.newLocal",
+                  "shortcut": {
+                    "key": "n",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "chat.newWithoutProject",
+                  "shortcut": {
+                    "key": "n",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": true,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "chat.find",
+                  "shortcut": {
+                    "key": "f",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "terminalFocus"
+                      }
+                    },
+                    "right": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "previewFocus"
+                      }
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.toggle",
+                  "shortcut": {
+                    "key": "m",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.host",
+                  "shortcut": {
+                    "key": "h",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.effort",
+                  "shortcut": {
+                    "key": "e",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.mode",
+                  "shortcut": {
+                    "key": "a",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.workspace",
+                  "shortcut": {
+                    "key": "x",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.branch",
+                  "shortcut": {
+                    "key": "g",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "composer.previousWorktree",
+                  "shortcut": {
+                    "key": "l",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "pullRequest.copyNumber",
+                  "shortcut": {
+                    "key": "k",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.previousProvider",
+                  "shortcut": {
+                    "key": "arrowup",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "modelPickerOpen"
+                  }
+                },
+                {
+                  "command": "modelPicker.nextProvider",
+                  "shortcut": {
+                    "key": "arrowdown",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "modelPickerOpen"
+                  }
+                },
+                {
+                  "command": "editor.openFavorite",
+                  "shortcut": {
+                    "key": "o",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "thread.previous",
+                  "shortcut": {
+                    "key": "[",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "thread.next",
+                  "shortcut": {
+                    "key": "]",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  }
+                },
+                {
+                  "command": "terminal.previous",
+                  "shortcut": {
+                    "key": "[",
+                    "metaKey": true,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isMac"
+                    }
+                  }
+                },
+                {
+                  "command": "terminal.next",
+                  "shortcut": {
+                    "key": "]",
+                    "metaKey": true,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isMac"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.copyReference",
+                  "shortcut": {
+                    "key": "c",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.settle",
+                  "shortcut": {
+                    "key": "s",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.pin",
+                  "shortcut": {
+                    "key": "p",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "not",
+                    "node": {
+                      "type": "identifier",
+                      "name": "terminalFocus"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.undo",
+                  "shortcut": {
+                    "key": "z",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "terminalFocus"
+                      }
+                    },
+                    "right": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "editableFocus"
+                      }
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.1",
+                  "shortcut": {
+                    "key": "1",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.2",
+                  "shortcut": {
+                    "key": "2",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.3",
+                  "shortcut": {
+                    "key": "3",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.4",
+                  "shortcut": {
+                    "key": "4",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.5",
+                  "shortcut": {
+                    "key": "5",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.6",
+                  "shortcut": {
+                    "key": "6",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.7",
+                  "shortcut": {
+                    "key": "7",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.8",
+                  "shortcut": {
+                    "key": "8",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "thread.jump.9",
+                  "shortcut": {
+                    "key": "9",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "not",
+                      "node": {
+                        "type": "identifier",
+                        "name": "modelPickerOpen"
+                      }
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.1",
+                  "shortcut": {
+                    "key": "1",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.2",
+                  "shortcut": {
+                    "key": "2",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.3",
+                  "shortcut": {
+                    "key": "3",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.4",
+                  "shortcut": {
+                    "key": "4",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.5",
+                  "shortcut": {
+                    "key": "5",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.6",
+                  "shortcut": {
+                    "key": "6",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.7",
+                  "shortcut": {
+                    "key": "7",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.8",
+                  "shortcut": {
+                    "key": "8",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "modelPicker.jump.9",
+                  "shortcut": {
+                    "key": "9",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "and",
+                    "left": {
+                      "type": "identifier",
+                      "name": "modelPickerOpen"
+                    },
+                    "right": {
+                      "type": "identifier",
+                      "name": "isDesktop"
+                    }
+                  }
+                },
+                {
+                  "command": "usage.cost",
+                  "shortcut": {
+                    "key": "c",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "usagePageOpen"
+                  }
+                },
+                {
+                  "command": "usage.tokens",
+                  "shortcut": {
+                    "key": "t",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "usagePageOpen"
+                  }
+                },
+                {
+                  "command": "usage.limits",
+                  "shortcut": {
+                    "key": "l",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": false,
+                    "altKey": false,
+                    "modKey": false
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "usagePageOpen"
+                  }
+                },
+                {
+                  "command": "usage.period.day",
+                  "shortcut": {
+                    "key": "1",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "usagePageOpen"
+                  }
+                },
+                {
+                  "command": "usage.period.week",
+                  "shortcut": {
+                    "key": "2",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "usagePageOpen"
+                  }
+                },
+                {
+                  "command": "usage.period.month",
+                  "shortcut": {
+                    "key": "3",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "usagePageOpen"
+                  }
+                },
+                {
+                  "command": "usage.period.quarter",
+                  "shortcut": {
+                    "key": "4",
+                    "metaKey": false,
+                    "ctrlKey": false,
+                    "shiftKey": true,
+                    "altKey": false,
+                    "modKey": true
+                  },
+                  "whenAst": {
+                    "type": "identifier",
+                    "name": "usagePageOpen"
+                  }
+                }
+              ],
+              "issues": [],
+              "providers": [
+                {
+                  "instanceId": "codex",
+                  "driver": "codex",
+                  "displayName": "Codex",
+                  "continuation": {
+                    "groupKey": "codex:home:<home>\\user-home\\.codex"
+                  },
+                  "showInteractionModeToggle": true,
+                  "reportsContextWindow": true,
+                  "setup": {
+                    "canAuthenticate": false,
+                    "canInstall": false
+                  },
+                  "enabled": true,
+                  "installed": true,
+                  "version": "0.174.0",
+                  "status": "error",
+                  "auth": {
+                    "status": "unknown"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "Codex app-server provider probe failed: Codex App Server process exited with code 1: Error: CODEX_HOME points to \"<home>\\\\user-home\\\\.codex\", but that path does not exist.",
+                  "models": [],
+                  "slashCommands": [],
+                  "skills": [],
+                  "compatibilityAdvisory": {
+                    "status": "supported",
+                    "message": null,
+                    "recommendedVersion": null,
+                    "recommendedRange": ">=0.159.0"
+                  }
+                },
+                {
+                  "instanceId": "claudeAgent",
+                  "driver": "claudeAgent",
+                  "displayName": "Claude",
+                  "continuation": {
+                    "groupKey": "claude:home:<home>\\user-home\\.claude"
+                  },
+                  "showInteractionModeToggle": true,
+                  "reportsContextWindow": true,
+                  "setup": {
+                    "canAuthenticate": false,
+                    "canInstall": false
+                  },
+                  "enabled": true,
+                  "installed": true,
+                  "version": "2.1.337",
+                  "status": "error",
+                  "auth": {
+                    "status": "unauthenticated"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "Claude could not authenticate. For subscription login, run `claude auth login` on this environment's machine from \"<home>\\\\userdata\", with CLAUDE_CONFIG_DIR set to \"<home>\\\\user-home\\\\.claude\", then start a new thread. For API-key authentication, check this instance's configured credentials.",
+                  "models": [
+                    {
+                      "slug": "claude-opus-5-5",
+                      "name": "Claude Opus 5.5",
+                      "aliases": [
+                        "opus",
+                        "opus-5.5",
+                        "claude-opus-5.5"
+                      ],
+                      "isCustom": false,
+                      "isDefault": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "high",
+                                "label": "High"
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          },
+                          {
+                            "id": "fastMode",
+                            "label": "Fast Mode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-sonnet-5-5",
+                      "name": "Claude Sonnet 5.5",
+                      "aliases": [
+                        "sonnet",
+                        "sonnet-5.5",
+                        "claude-sonnet-5.5"
+                      ],
+                      "isCustom": false,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-fable-5-2",
+                      "name": "Claude Fable 5.2",
+                      "aliases": [
+                        "fable",
+                        "fable-5.2",
+                        "claude-fable-5.2"
+                      ],
+                      "isCustom": false,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "high",
+                                "label": "High"
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          },
+                          {
+                            "id": "fastMode",
+                            "label": "Fast Mode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-fable-5-1",
+                      "name": "Claude Fable 5.1",
+                      "aliases": [
+                        "fable-5.1",
+                        "claude-fable-5.1"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "high",
+                                "label": "High"
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-fable-5",
+                      "name": "Claude Fable 5",
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "high",
+                                "label": "High"
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-opus-5",
+                      "name": "Claude Opus 5",
+                      "aliases": [
+                        "opus-5",
+                        "claude-opus-5.0",
+                        "claude-opus-5-0"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          },
+                          {
+                            "id": "fastMode",
+                            "label": "Fast Mode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-opus-4-8",
+                      "name": "Claude Opus 4.8",
+                      "aliases": [
+                        "opus-4.8",
+                        "claude-opus-4.8"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          },
+                          {
+                            "id": "fastMode",
+                            "label": "Fast Mode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-opus-4-7",
+                      "name": "Claude Opus 4.7",
+                      "aliases": [
+                        "opus-4.7",
+                        "claude-opus-4.7"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High"
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "fastMode",
+                            "label": "Fast Mode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-opus-4-6",
+                      "name": "Claude Opus 4.6",
+                      "aliases": [
+                        "opus-4.6",
+                        "claude-opus-4.6",
+                        "claude-opus-4-6-20251117"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "fastMode",
+                            "label": "Fast Mode",
+                            "type": "boolean"
+                          },
+                          {
+                            "id": "contextWindow",
+                            "label": "Context Window",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "200k",
+                                "label": "200k"
+                              },
+                              {
+                                "id": "1m",
+                                "label": "1M",
+                                "isDefault": true
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-opus-4-5",
+                      "name": "Claude Opus 4.5",
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "fastMode",
+                            "label": "Fast Mode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-sonnet-5",
+                      "name": "Claude Sonnet 5",
+                      "aliases": [
+                        "sonnet-5",
+                        "claude-sonnet-5.0",
+                        "claude-sonnet-5-0"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-sonnet-4-6",
+                      "name": "Claude Sonnet 4.6",
+                      "aliases": [
+                        "sonnet-4.6",
+                        "claude-sonnet-4.6",
+                        "claude-sonnet-4-6-20251117"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium"
+                              },
+                              {
+                                "id": "high",
+                                "label": "High",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "contextWindow",
+                            "label": "Context Window",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "200k",
+                                "label": "200k",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "1m",
+                                "label": "1M"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-haiku-5-5",
+                      "name": "Claude Haiku 5.5",
+                      "aliases": [
+                        "haiku",
+                        "haiku-5.5",
+                        "claude-haiku-5.5"
+                      ],
+                      "isCustom": false,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Reasoning",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "high",
+                                "label": "High"
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              },
+                              {
+                                "id": "ultrathink",
+                                "label": "Ultrathink"
+                              }
+                            ],
+                            "promptInjectedValues": [
+                              "ultrathink"
+                            ]
+                          },
+                          {
+                            "id": "ultracode",
+                            "label": "Ultracode",
+                            "type": "boolean"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "slug": "claude-haiku-4-5",
+                      "name": "Claude Haiku 4.5",
+                      "aliases": [
+                        "haiku-4.5",
+                        "claude-haiku-4.5",
+                        "claude-haiku-4-5-20251001"
+                      ],
+                      "isCustom": false,
+                      "isLegacy": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "thinking",
+                            "label": "Thinking",
+                            "type": "boolean",
+                            "currentValue": true
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "slashCommands": [
+                    {
+                      "name": "compact",
+                      "description": "Summarize the conversation and reduce context usage",
+                      "input": {
+                        "hint": "<optional custom summarization instructions>"
+                      }
+                    },
+                    {
+                      "name": "401-403-bypass-techniques",
+                      "description": "401/403 bypass playbook. Use when encountering access-denied responses on admin panels, API endpoints, or restricted paths. Covers path manipulation, HTTP method tampering, header injection, protocol downgrade, and automated bypass tools. (project)"
+                    },
+                    {
+                      "name": "active-directory-acl-abuse",
+                      "description": "Active Directory ACL abuse playbook. Use when exploiting misconfigured AD permissions including GenericAll, WriteDACL, DCSync rights, shadow credentials, LAPS reading, GPO abuse, and BloodHound-guided attack paths. (project)"
+                    },
+                    {
+                      "name": "active-directory-certificate-services",
+                      "description": "AD Certificate Services attack playbook. Use when targeting misconfigured AD CS for privilege escalation via ESC1-ESC13 template abuse, NTLM relay to enrollment, CA officer abuse, and certificate-based persistence. (project)"
+                    },
+                    {
+                      "name": "active-directory-kerberos-attacks",
+                      "description": "Kerberos attack playbook for Active Directory. Use when targeting AD authentication via AS-REP roasting, Kerberoasting, golden/silver/diamond tickets, delegation abuse, or pass-the-ticket attacks. (project)"
+                    },
+                    {
+                      "name": "agent-desktop",
+                      "description": "Operate desktop applications on macOS, Windows and Linux through native accessibility trees, using the agent-desktop CLI. Use when an AI agent must see or act on a desktop GUI: click buttons, fill forms, read UI state, navigate menus, toggle checkboxes, scroll, drag, type text, press shortcuts, take screenshots, manage windows, use the clipboard, launch or close apps, read notifications. Triggers on: \"click button\", \"fill form\", \"open app\", \"read UI\", \"computer use\", \"operate desktop\", \"accessibility tree\", \"snapshot app\", \"type into field\", \"navigate menu\", \"toggle checkbox\", \"take screenshot\", \"desktop automation\", \"agent-desktop\", or any desktop GUI task on macOS, Windows or Linux. (project)"
+                    },
+                    {
+                      "name": "ai-ml-security",
+                      "description": "AI/ML security playbook. Use when assessing model supply chain attacks (pickle RCE, poisoned weights), adversarial examples, model poisoning, model stealing, data privacy attacks (membership inference, model inversion), and autonomous agent security risks. (project)"
+                    },
+                    {
+                      "name": "android-pentesting-tricks",
+                      "description": "Android pentesting playbook. Use when testing Android applications for SSL pinning bypass, exported component abuse, WebView vulnerabilities, intent redirection, root detection bypass, tapjacking, and backup extraction during authorized mobile security assessments. (project)"
+                    },
+                    {
+                      "name": "anti-debugging-techniques",
+                      "description": "Anti-debugging detection and bypass playbook. Use when reversing protected binaries that detect debuggers via ptrace, PEB flags, timing checks, or signal/exception handlers on Linux and Windows. (project)"
+                    },
+                    {
+                      "name": "api-auth-and-jwt-abuse",
+                      "description": "API authentication and JWT abuse playbook. Use when testing bearer tokens, API keys, claim trust, header spoofing, rate limits, and API auth boundary weaknesses. (project)"
+                    },
+                    {
+                      "name": "api-authorization-and-bola",
+                      "description": "API authorization and BOLA testing playbook. Use when APIs expose object identifiers, nested resources, hidden writable fields, or weak function-level authorization. (project)"
+                    },
+                    {
+                      "name": "api-recon-and-docs",
+                      "description": "API reconnaissance and documentation review playbook. Use when discovering endpoints, schemas, versions, OpenAPI specs, hidden docs, and surface area for API testing. (project)"
+                    },
+                    {
+                      "name": "api-sec",
+                      "description": "Entry P1 category router for API security. Use when choosing between API recon, authorization, token abuse, and hidden-parameter workflows before any deeper API topic skill. (project)"
+                    },
+                    {
+                      "name": "arbitrary-write-to-rce",
+                      "description": "Arbitrary write to RCE playbook. Use when you have an arbitrary write primitive (from heap exploitation, format string, or OOB write) and need to convert it into code execution by targeting GOT, hooks, _IO_FILE vtable, exit_funcs, TLS_dtor_list, modprobe_path, .fini_array, or C++ vtables. (project)"
+                    },
+                    {
+                      "name": "attack-surface-mapping",
+                      "description": "Draw a testable attack surface from one authorized target URL or one application. Use when the user says 攻击面, 供给面, 画攻击面, map the surface, application recon, find the business host, JS inventory, or when the only visible page is login. Derive hosts, APIs, keys, and the object graph from what the app already exposes. Do not open with directory brute or payload spray. Use when the user runs /attack-surface-mapping. (project)"
+                    },
+                    {
+                      "name": "auth-sec",
+                      "description": "Entry P1 category router for authentication and authorization. Use when testing login flows, sessions, object authorization, JWT, OAuth, CORS, CSRF, and enterprise SSO weaknesses before any deeper auth topic skill. (project)"
+                    },
+                    {
+                      "name": "authbypass-authentication-flaws",
+                      "description": "Authentication bypass testing playbook. Use when assessing login flows, password reset logic, account recovery, MFA bypass, token predictability, brute-force resistance, and session boundary flaws. (project)"
+                    },
+                    {
+                      "name": "binary-protection-bypass",
+                      "description": "Binary protection bypass playbook. Use when identifying and bypassing ASLR, PIE, NX/DEP, stack canary, RELRO, FORTIFY_SOURCE, CET, and MTE protections in ELF binaries to enable exploitation. (project)"
+                    },
+                    {
+                      "name": "browser-exploitation-v8",
+                      "description": "Browser and V8 exploitation playbook. Use when exploiting JavaScript engine vulnerabilities including JIT type confusion, incorrect bounds elimination, and V8 sandbox bypass to achieve renderer RCE and sandbox escape in Chrome/Chromium. (project)"
+                    },
+                    {
+                      "name": "business-logic-vuln",
+                      "description": "Entry P1 category router for business logic testing. Use when workflow abuse, race conditions, pricing flaws, or multi-step state attacks matter more than parser-level input injection. (project)"
+                    },
+                    {
+                      "name": "business-logic-vulnerabilities",
+                      "description": "Business logic vulnerability playbook. Use when reasoning about workflows, race conditions, price manipulation, coupon abuse, state machines, and multi-step authorization gaps. (project)"
+                    },
+                    {
+                      "name": "classical-cipher-analysis",
+                      "description": "Classical cipher analysis playbook. Use when encountering substitution ciphers, Vigenere, transposition, XOR, or encoded text in CTF challenges that requires frequency analysis, Kasiski examination, or known-plaintext cryptanalysis. (project)"
+                    },
+                    {
+                      "name": "clickjacking",
+                      "description": "Clickjacking playbook. Use when testing whether target pages can be framed, whether X-Frame-Options or CSP frame-ancestors are properly configured, and whether UI redress attacks can trigger sensitive actions. (project)"
+                    },
+                    {
+                      "name": "cmdi-command-injection",
+                      "description": "Command injection playbook. Use when user input may reach shell commands, process execution, converters, import pipelines, or blind out-of-band command sinks. (project)"
+                    },
+                    {
+                      "name": "code-obfuscation-deobfuscation",
+                      "description": "Code obfuscation analysis and deobfuscation playbook. Use when reversing binaries protected by junk code, opaque predicates, self-modifying code, control flow flattening, VM protection, or string encryption. (project)"
+                    },
+                    {
+                      "name": "container-escape-techniques",
+                      "description": "Container escape playbook. Use when operating inside a Docker container, LXC, or Kubernetes pod and need to escape to the host via privileged mode, capabilities, Docker socket, cgroup abuse, namespace tricks, or runtime vulnerabilities. (project)"
+                    },
+                    {
+                      "name": "cors-cross-origin-misconfiguration",
+                      "description": "CORS misconfiguration testing playbook. Use when analyzing cross-origin trust, credentialed browser reads, origin reflection, preflight policy bugs, and browser-based access to authenticated APIs. (project)"
+                    },
+                    {
+                      "name": "crlf-injection",
+                      "description": "CRLF injection playbook. Use when user input reaches HTTP response headers, Location redirects, Set-Cookie values, or log files where carriage-return/line-feed characters can split or inject content. (project)"
+                    },
+                    {
+                      "name": "csp-bypass-advanced",
+                      "description": "Advanced Content Security Policy bypass techniques. Use when XSS or data exfiltration is blocked by CSP and you need to find policy weaknesses, trusted endpoint abuse, nonce leakage, or exfiltration channels that CSP cannot block. (project)"
+                    },
+                    {
+                      "name": "csrf-cross-site-request-forgery",
+                      "description": "CSRF testing playbook. Use when reviewing state-changing web flows, anti-CSRF defenses, SameSite behavior, JSON CSRF, login CSRF, and OAuth state handling. (project)"
+                    },
+                    {
+                      "name": "csv-formula-injection",
+                      "description": "CSV/spreadsheet formula injection (DDE, Excel/LibreOffice, Google Sheets IMPORT*). Use when exports, imports, or user fields feed spreadsheets or reporting tools. (project)"
+                    },
+                    {
+                      "name": "dangling-markup-injection",
+                      "description": "Dangling markup injection playbook. Use when HTML injection is possible but JavaScript execution is blocked (CSP, sanitizer strips event handlers, WAF blocks script tags) — exfiltrate CSRF tokens, session data, and page content by injecting unclosed HTML tags that capture subsequent page content. (project)"
+                    },
+                    {
+                      "name": "defi-attack-patterns",
+                      "description": "DeFi attack pattern playbook. Use when analyzing flash loan attacks, price oracle manipulation, MEV sandwich attacks, governance exploits, bridge vulnerabilities, and token standard edge cases in decentralized finance protocols. (project)"
+                    },
+                    {
+                      "name": "dependency-confusion",
+                      "description": "Supply-chain testing via package-manager dependency confusion: when internal package names resolve to attacker-controlled public registries, leading to malicious install and script execution. Use for npm/pip/gem/Maven/Composer/Docker manifest review and authorized red-team supply-chain exercises. (project)"
+                    },
+                    {
+                      "name": "deserialization-insecure",
+                      "description": "Insecure deserialization playbook. Use when Java, PHP, or Python applications deserialize untrusted data via ObjectInputStream, unserialize, pickle, or similar mechanisms that may lead to RCE, file access, or privilege escalation. (project)"
+                    },
+                    {
+                      "name": "dns-rebinding-attacks",
+                      "description": "DNS rebinding attack playbook. Use when testing applications that trust DNS resolution for origin checks, interact with internal services from browser context, or when SSRF is not possible server-side but the target has client-side fetch/XHR to attacker-controlled domains. (project)"
+                    },
+                    {
+                      "name": "email-header-injection",
+                      "description": "Email header injection and spoofing playbook. Use when testing contact forms, email APIs, password reset flows, or any feature that constructs SMTP messages with user-controlled fields. Covers CRLF injection in headers, SPF/DKIM/DMARC bypass, and phishing amplification. (project)"
+                    },
+                    {
+                      "name": "expression-language-injection",
+                      "description": "Expression Language injection playbook. Use when Java EL, SpEL, OGNL, or MVEL expressions may evaluate attacker-controlled input in Spring, Struts2, Confluence, or similar frameworks. (project)"
+                    },
+                    {
+                      "name": "file-access-vuln",
+                      "description": "Entry P1 category router for file access and upload workflows. Use when testing download endpoints, file paths, local file inclusion, upload flows, preview pipelines, archive extraction, or storage and sharing boundaries. (project)"
+                    },
+                    {
+                      "name": "find-skills",
+                      "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill. (project)"
+                    },
+                    {
+                      "name": "format-string-exploitation",
+                      "description": "Format string exploitation playbook. Use when printf-family functions receive user-controlled format strings, enabling arbitrary stack reads (%p/%s), arbitrary memory writes (%n/%hn/%hhn), GOT/hook overwrites, and canary/libc/PIE leaks. (project)"
+                    },
+                    {
+                      "name": "ghost-bits-cast-attack",
+                      "description": "Java \"Ghost Bits\" / Cast Attack playbook (Black Hat Asia 2026). Use when attacking Java services where 16-bit char is silently narrowed to 8-bit byte to bypass WAF/IDS for SQL injection, deserialization RCE, file upload (Webshell), path traversal, CRLF injection, request smuggling, and SMTP injection. Affects Tomcat, Spring, Jetty, Undertow, Vert.x, Jackson, Fastjson, Apache Commons BCEL, Apache HttpClient, Angus Mail, JDK HttpServer, Lettuce, Jodd, XMLWriter and re-enables many \"patched\" CVEs through WAF bypass. (project)"
+                    },
+                    {
+                      "name": "graphql-and-hidden-parameters",
+                      "description": "GraphQL and hidden parameter testing playbook. Use when exploring introspection, batching, undocumented fields, hidden parameters, schema abuse, and GraphQL authorization gaps. (project)"
+                    },
+                    {
+                      "name": "hack",
+                      "description": "Entry P0 primary router and operating doctrine for HackSkills. Use when the task involves web application testing, API security assessment, recon, vulnerability triage, exploit path planning, authorized pentest, code audit, source-leak mining, middleware audit, SOC triage, detection engineering, incident response, or choosing the right next category skill before any deep topic skill. Also use when the user mentions 安全工程师, 渗透测试, 红队, 蓝队, 代码审计, 源码泄露, SRC. Enforce impact-first testing, finish the current asset cluster before expanding, follow half-chains to real control, and require live verification of secrets. (project)"
+                    },
+                    {
+                      "name": "hash-attack-techniques",
+                      "description": "Hash attack playbook. Use when exploiting length extension, MD5/SHA1 collisions, HMAC timing leaks, birthday attacks, or hash-based proof of work in CTF and authorized testing scenarios. (project)"
+                    },
+                    {
+                      "name": "heap-exploitation",
+                      "description": "Heap exploitation playbook. Use when targeting ptmalloc2/glibc heap vulnerabilities including UAF, double free, overflow, off-by-one/null, and leveraging tcache/fastbin/unsortedbin attacks for arbitrary write or code execution. (project)"
+                    },
+                    {
+                      "name": "http-host-header-attacks",
+                      "description": "HTTP Host header injection and routing abuse playbook. Use when the application trusts the Host header for generating URLs, routing requests, or access control — enabling password reset poisoning, web cache poisoning, SSRF via routing, and virtual host bypass. (project)"
+                    },
+                    {
+                      "name": "http-parameter-pollution",
+                      "description": "HTTP Parameter Pollution (HPP): duplicate query/body keys parsed differently by servers, proxies, WAFs, and app frameworks. Use when filters and application layers disagree on which value wins, enabling bypass, SSRF second URL, logic abuse, or CSRF token confusion. (project)"
+                    },
+                    {
+                      "name": "http2-specific-attacks",
+                      "description": "HTTP/2 protocol-specific attack playbook. Use when the target supports HTTP/2 and you need to exploit binary framing, HPACK compression, h2c upgrade smuggling, pseudo-header injection, stream multiplexing abuse, or H2→H1 downgrade translation flaws. (project)"
+                    },
+                    {
+                      "name": "idor-broken-object-authorization",
+                      "description": "IDOR and broken object authorization testing playbook. Use when requests expose object identifiers, tenant boundaries, writable fields, or missing object-level authorization checks. (project)"
+                    },
+                    {
+                      "name": "injection-checking",
+                      "description": "Entry P1 category router for injection testing. Use when routing between XSS, SQLi, SSRF, XXE, SSTI, command injection, and NoSQL injection workflows based on how attacker-controlled input is consumed. (project)"
+                    },
+                    {
+                      "name": "insecure-source-code-management",
+                      "description": "Source control and artifact exposure (.git, .svn, .hg, backups, .env). Use when recon finds VCS paths, 403 on hidden dirs, or backup/config leaks during authorized testing. (project)"
+                    },
+                    {
+                      "name": "ios-pentesting-tricks",
+                      "description": "iOS pentesting playbook. Use when testing iOS applications for keychain extraction, URL scheme hijacking, Universal Links exploitation, runtime manipulation, binary protection analysis, data storage issues, and transport security bypass during authorized mobile security assessments. (project)"
+                    },
+                    {
+                      "name": "jndi-injection",
+                      "description": "JNDI injection playbook. Use when Java applications perform JNDI lookups with attacker-controlled names, especially via Log4j2, Spring, or any code path reaching InitialContext.lookup(). (project)"
+                    },
+                    {
+                      "name": "jwt-oauth-token-attacks",
+                      "description": "JWT and OAuth token attack playbook. Use when validating token trust, signing algorithms, key handling, claim abuse, bearer flows, and OAuth account-binding weaknesses. (project)"
+                    },
+                    {
+                      "name": "karpathy-guidelines",
+                      "description": "Use when the user says \"use karpathy-guidelines\" while writing or editing CLAUDE.md, AGENTS.md, or any agent rules/instructions file. Merges Karpathy's four LLM-coding guidelines into that file seamlessly. (project)"
+                    },
+                    {
+                      "name": "kernel-exploitation",
+                      "description": "Linux kernel exploitation playbook. Use when exploiting kernel vulnerabilities (UAF, OOB, race condition, type confusion) for privilege escalation via commit_creds, modprobe_path overwrite, or kernel ROP chains in CTF and real-world scenarios. (project)"
+                    },
+                    {
+                      "name": "kubernetes-pentesting",
+                      "description": "Kubernetes penetration testing playbook. Use when targeting Kubernetes clusters via API server, RBAC enumeration, service account abuse, etcd access, Kubelet API, pod escape, cloud-specific metadata, admission webhook bypass, and registry secrets. (project)"
+                    },
+                    {
+                      "name": "lattice-crypto-attacks",
+                      "description": "Lattice-based cryptanalysis playbook. Use when attacking RSA via Coppersmith small roots, recovering DSA/ECDSA nonces from bias, solving knapsack problems, or applying LLL/BKZ reduction to cryptographic constructions. (project)"
+                    },
+                    {
+                      "name": "linux-lateral-movement",
+                      "description": "Linux lateral movement playbook. Use after gaining initial access to pivot across Linux hosts via SSH hijacking, credential harvesting, internal pivoting, D-Bus exploitation, sudo token reuse, and shared filesystem abuse. (project)"
+                    },
+                    {
+                      "name": "linux-privilege-escalation",
+                      "description": "Linux privilege escalation playbook. Use when you have low-privilege shell access and need to escalate to root via SUID/SGID binaries, capabilities, cron abuse, kernel exploits, misconfigurations, or credential harvesting on Linux systems. (project)"
+                    },
+                    {
+                      "name": "linux-security-bypass",
+                      "description": "Linux security mechanism bypass playbook. Use when facing restricted bash/rbash, read-only or noexec filesystems, AppArmor, SELinux, seccomp filters, or audit logging that must be evaded during post-exploitation. (project)"
+                    },
+                    {
+                      "name": "llm-prompt-injection",
+                      "description": "LLM prompt injection playbook. Use when testing AI/LLM applications for direct injection, indirect injection via RAG/browsing, tool abuse, data exfiltration, MCP security risks, and defense bypass techniques. (project)"
+                    },
+                    {
+                      "name": "macos-process-injection",
+                      "description": "macOS process injection playbook. Use when you need to inject code into running or launching macOS processes via dylib hijacking, DYLD environment variables, XPC exploitation, Mach port manipulation, or Electron/Chromium abuse. (project)"
+                    },
+                    {
+                      "name": "macos-security-bypass",
+                      "description": "macOS security bypass playbook. Use when targeting macOS endpoints and need to bypass TCC, Gatekeeper, SIP, sandbox, code signing, or entitlement-based protections during authorized red team or pentest engagements. (project)"
+                    },
+                    {
+                      "name": "memory-forensics-volatility",
+                      "description": "Memory forensics playbook using Volatility 2/3. Use when analyzing memory dumps for malware analysis, credential extraction, process investigation, code injection detection, and incident response timeline reconstruction. (project)"
+                    },
+                    {
+                      "name": "mobile-ssl-pinning-bypass",
+                      "description": "Mobile SSL pinning bypass playbook. Use when intercepting HTTPS traffic from mobile applications that implement certificate pinning, public key pinning, or SPKI hash pinning on Android and iOS, including React Native, Flutter, and Xamarin frameworks. (project)"
+                    },
+                    {
+                      "name": "network-protocol-attacks",
+                      "description": "Network protocol attack playbook. Use when exploiting layer 2/3 protocols including ARP spoofing, LLMNR/NBT-NS/mDNS poisoning, WPAD abuse, DHCPv6 attacks, VLAN hopping, STP manipulation, DNS spoofing, IPv6 attacks, and IDS/IPS evasion. (project)"
+                    },
+                    {
+                      "name": "no-ai-slop",
+                      "description": "Edit drafts into sharper, more human writing while preserving the writer's personal voice, or detect AI-slop patterns without rewriting. Use when the user wants a draft clearer, more direct, more opinionated, or less AI-sounding, or asks whether writing reads as AI. (project)"
+                    },
+                    {
+                      "name": "ntlm-relay-coercion",
+                      "description": "NTLM relay and authentication coercion playbook. Use when capturing and relaying NTLM authentication to escalate privileges via SMB, LDAP, HTTP, or MSSQL relay targets, combined with PetitPotam, PrinterBug, and other coercion methods. (project)"
+                    },
+                    {
+                      "name": "oauth-oidc-misconfiguration",
+                      "description": "OAuth and OIDC misconfiguration testing playbook. Use when reviewing redirect URI handling, state and nonce validation, PKCE, token audience, callback binding, and identity-provider trust flaws. (project)"
+                    },
+                    {
+                      "name": "open-redirect",
+                      "description": "Open redirect playbook. Use when URL parameters, form actions, or JavaScript sinks control navigation targets and may redirect users to attacker-controlled destinations. (project)"
+                    },
+                    {
+                      "name": "prompt-master",
+                      "description": "Generates optimized prompts for AI tools. Activates only when the user explicitly asks to write, fix, improve, or adapt a prompt for a specific AI tool (LLM, Cursor, Midjourney, image AI, video AI, coding agents, etc.). Does not activate for general conversation, coding tasks, document writing, or other non-prompt-engineering work. (project)"
+                    },
+                    {
+                      "name": "prototype-pollution",
+                      "description": "Prototype pollution testing for JavaScript stacks. Use when user input is merged into objects (query parsers, JSON bodies, deep assign), when configuring libraries via untrusted keys, or when hunting RCE gadgets via polluted Object.prototype in Node or the browser. (project)"
+                    },
+                    {
+                      "name": "prototype-pollution-advanced",
+                      "description": "Advanced prototype pollution playbook — server-side RCE, client-side gadgets, filter bypasses, and detection techniques. Companion to ../prototype-pollution/ for basics. Use when you've confirmed pollution and need to escalate to code execution or find framework-specific gadgets. (project)"
+                    },
+                    {
+                      "name": "race-condition",
+                      "description": "Race condition and TOCTOU testing for web apps. Use when testing one-time operations, concurrent HTTP abuse, rate-limit bypass, Turbo Intruder gates, HTTP/2 single-packet attacks, and CWE-362-style synchronization gaps. (project)"
+                    },
+                    {
+                      "name": "recon-and-methodology",
+                      "description": "Reconnaissance and methodology playbook. Use when mapping assets, discovering endpoints, fingerprinting technology, and building a structured testing plan for a new target. (project)"
+                    },
+                    {
+                      "name": "recon-for-sec",
+                      "description": "Entry P1 category router for reconnaissance and methodology. Use when mapping scope, drawing an attack surface from one application, discovering assets, fingerprinting technology, building endpoint inventory, and choosing the first high-value security testing path. (project)"
+                    },
+                    {
+                      "name": "request-smuggling",
+                      "description": "HTTP request smuggling and desynchronization testing. Use when front proxies, CDNs, or load balancers disagree with the origin on message framing (Content-Length vs Transfer-Encoding), on HTTP/2→HTTP/1 translation, or when exploring client-side desync via browser fetch pipelines. (project)"
+                    },
+                    {
+                      "name": "reverse-engineer-anything",
+                      "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis. (project)"
+                    },
+                    {
+                      "name": "rsa-attack-techniques",
+                      "description": "RSA attack playbook for CTF and real-world cryptanalysis. Use when given RSA parameters (n, e, c) and need to recover plaintext by exploiting weak keys, small exponents, shared factors, or padding oracles. (project)"
+                    },
+                    {
+                      "name": "saml-sso-assertion-attacks",
+                      "description": "SAML SSO assertion attack playbook. Use when testing signature validation, assertion wrapping, audience restrictions, ACS handling, XML trust boundaries, and enterprise SSO flaws. (project)"
+                    },
+                    {
+                      "name": "sandbox-escape-techniques",
+                      "description": "Sandbox escape playbook. Use when breaking out of Python sandbox, Lua sandbox, seccomp filter, chroot jail, container/Docker, browser sandbox, or namespace isolation to achieve unrestricted code execution or file access. (project)"
+                    },
+                    {
+                      "name": "smart-contract-vulnerabilities",
+                      "description": "Smart contract vulnerability playbook. Use when auditing Solidity/EVM contracts for reentrancy, integer overflow, access control, delegatecall, flash loan, signature replay, and MEV-related attack patterns. (project)"
+                    },
+                    {
+                      "name": "sqli-sql-injection",
+                      "description": "SQL injection playbook. Use when input reaches SQL queries, authentication logic, sorting, filtering, reporting, or DB-specific blind and out-of-band execution paths. (project)"
+                    },
+                    {
+                      "name": "ssrf-server-side-request-forgery",
+                      "description": "SSRF playbook. Use when the server fetches URLs, resolves hostnames, imports remote content, or can be driven toward internal networks, cloud metadata, or secondary protocols. (project)"
+                    },
+                    {
+                      "name": "ssti-server-side-template-injection",
+                      "description": "SSTI playbook. Use when template expressions, server-side rendering, preview features, or templating engines may evaluate attacker-controlled content. (project)"
+                    },
+                    {
+                      "name": "stack-overflow-and-rop",
+                      "description": "Stack overflow and ROP playbook. Use when exploiting buffer overflows to hijack control flow via return address overwrite, ROP chains, ret2libc, ret2csu, ret2dlresolve, or SROP on Linux userland binaries. (project)"
+                    },
+                    {
+                      "name": "steganography-techniques",
+                      "description": "Steganography detection and extraction playbook. Use when analyzing images (LSB, PNG chunks, JPEG DCT, EXIF), audio (spectrogram, DTMF), files (polyglots, appended data, ADS), and text (whitespace, zero-width, homoglyphs) for hidden data. (project)"
+                    },
+                    {
+                      "name": "subdomain-takeover",
+                      "description": "Subdomain takeover detection and exploitation playbook. Use when targets have dangling CNAME/NS/MX records pointing to deprovisioned cloud resources, expired third-party services, or unclaimed SaaS tenants that an attacker can register to serve content under the victim's domain. (project)"
+                    },
+                    {
+                      "name": "symbolic-execution-tools",
+                      "description": "Symbolic execution and constraint solving playbook. Use when solving CTF reversing challenges, recovering keys, bypassing checks, or automating binary analysis with angr, Z3, or Unicorn Engine. (project)"
+                    },
+                    {
+                      "name": "symmetric-cipher-attacks",
+                      "description": "Symmetric cipher attack playbook. Use when exploiting block cipher mode weaknesses (CBC padding oracle, ECB cut-and-paste, bit flipping), stream cipher key reuse, or meet-in-the-middle attacks. (project)"
+                    },
+                    {
+                      "name": "traffic-analysis-pcap",
+                      "description": "Traffic analysis and PCAP forensics playbook. Use when analyzing network captures including Wireshark filters, protocol analysis (HTTP/DNS/FTP/SMTP/USB/WiFi), data extraction, covert channel detection, PCAP repair, TLS decryption, and tshark command-line analysis. (project)"
+                    },
+                    {
+                      "name": "tunneling-and-pivoting",
+                      "description": "Tunneling and pivoting playbook. Use when establishing network tunnels through compromised hosts including SSH tunneling, Chisel, Ligolo-ng, socat, DNS/ICMP/HTTP tunneling, ProxyChains, and multi-layer pivoting strategies. (project)"
+                    },
+                    {
+                      "name": "type-juggling",
+                      "description": "PHP type juggling and weak comparison (`==`) bypass. Use when authentication, HMAC/signature checks, or token validation uses loose equality, numeric coercion, or hash comparisons without strict types — common in legacy PHP and CTF-style code paths. (project)"
+                    },
+                    {
+                      "name": "vm-and-bytecode-reverse",
+                      "description": "Custom VM and bytecode reverse engineering playbook. Use when CTF challenges or protected software implement custom virtual machines with proprietary bytecode, dispatcher loops, or maze-style challenges. (project)"
+                    },
+                    {
+                      "name": "waf-bypass-techniques",
+                      "description": "WAF bypass methodology and generic evasion techniques. Use when a web application firewall blocks injection payloads (SQLi, XSS, RCE) and you need to craft bypasses using encoding, protocol-level tricks, or WAF-specific weaknesses. (project)"
+                    },
+                    {
+                      "name": "web-cache-deception",
+                      "description": "Web cache deception and poisoning playbook. Use when CDN, reverse proxy, or application caching may serve sensitive authenticated content to other users due to path confusion or cache key manipulation. (project)"
+                    },
+                    {
+                      "name": "websocket-security",
+                      "description": "WebSocket handshake, CSWSH, tooling (wsrepl, ws-harness, Burp), and common flaws. Use when apps use real-time channels, chat, notifications, or WS-backed APIs. (project)"
+                    },
+                    {
+                      "name": "windows-av-evasion",
+                      "description": "AV/EDR evasion playbook for Windows. Use when bypassing AMSI, ETW, .NET assembly detection, shellcode execution, process injection, API hooking, and signature-based detection on Windows endpoints. (project)"
+                    },
+                    {
+                      "name": "windows-lateral-movement",
+                      "description": "Windows lateral movement playbook. Use when pivoting between Windows hosts via PsExec, WMI, WinRM, DCOM, RDP, pass-the-hash, overpass-the-hash, or pass-the-ticket techniques. (project)"
+                    },
+                    {
+                      "name": "windows-privilege-escalation",
+                      "description": "Windows local privilege escalation playbook. Use when you have low-privilege shell access on Windows and need to escalate via token abuse, Potato exploits, service misconfigurations, DLL hijacking, UAC bypass, or registry autoruns. (project)"
+                    },
+                    {
+                      "name": "xslt-injection",
+                      "description": "XSLT injection testing: processor fingerprinting, XXE and document() SSRF, EXSLT write primitives, PHP/Java/.NET extension RCE surfaces. Use when user-controlled XSLT/stylesheet input or transform endpoints are in scope. (project)"
+                    },
+                    {
+                      "name": "xss-cross-site-scripting",
+                      "description": "XSS playbook. Use when user-controlled content reaches HTML, attributes, JavaScript, DOM sinks, uploads, or multi-context rendering paths. (project)"
+                    },
+                    {
+                      "name": "xxe-xml-external-entity",
+                      "description": "XXE playbook. Use when XML, SVG, OOXML, SOAP, or parser-driven imports may resolve external entities, files, or internal network resources. (project)"
+                    },
+                    {
+                      "name": "progress-toggle",
+                      "description": "Show or hide the task progress bar in the status line (project)"
+                    },
+                    {
+                      "name": "deep-research",
+                      "description": "Deep research harness — fan-out web searches, fetch sources, adversarially verify claims, synthesize a cited report. (dynamic workflow)"
+                    },
+                    {
+                      "name": "design",
+                      "description": "Grant or revoke Claude agent access to your Design projects",
+                      "input": {
+                        "hint": "consent | revoke"
+                      }
+                    },
+                    {
+                      "name": "design-sync",
+                      "description": "Sync a React design system to Claude Design. Bundles the real component code (from Storybook or a bare package) and uploads it. Use when the user runs /design-sync or says \"sync my design system to Claude Design.\"",
+                      "input": {
+                        "hint": "[<project hint, e.g. \"Acme DS\">]"
+                      }
+                    },
+                    {
+                      "name": "dataviz",
+                      "description": "Use this skill whenever you are about to create ANY chart, graph, plot, dashboard, or data visualization, in ANY output medium — an HTML or React artifact, inline SVG, plotting code in any library (matplotlib, plotly, d3, Recharts, …), an image/PNG you will render and upload, or a chart shared into Slack. Read it BEFORE writing the first line of chart code, choosing chart colors, building a stat tile / meter / KPI row, or laying out a dashboard. When the destination is a first-party document connector (host-designated, never self-described) that renders live charts, hand it the rows (inline, or as an uploaded data file the chart cites) rather than a rendered PNG/SVG — a picture of a chart loses hover, data inspection and per-value comments. Produces visualizations that read as one system — elegant, accessible, consistent in light and dark — using a brand-neutral placeholder palette you swap for your own. Teaches a design-system-agnostic method: a form heuristic, a color formula with a runnable validator, mark specs, and interaction rules. A validated default palette is documented in `references/palette.md` — swap that file's values for your brand's. Triggers on: \"chart\", \"graph\", \"plot\", \"data viz\", \"visualization\", \"dashboard\", \"analytics\", \"visualize data\", \"categorical colors\", \"sequential / diverging palette\", \"stat tile\", \"sparkline\", \"heatmap\", \"legend\", \"axis\", \"tooltip\", \"chart colors\", \"color by series\"."
+                    },
+                    {
+                      "name": "artifact-diagramming",
+                      "description": "Diagramming know-how for Artifacts - when a picture earns its place, how to draw one that shows the real mechanism, and the inline-SVG mechanics that keep it legible in both themes."
+                    },
+                    {
+                      "name": "update-config",
+                      "description": "Use this skill to configure the Claude Code harness via settings.json. Automated behaviors (\"from now on when X\", \"each time X\", \"whenever X\", \"before/after X\") require hooks configured in settings.json - the harness executes these, not Claude, so memory/preferences cannot fulfill them. Also use for: permissions (\"allow X\", \"add permission\", \"move permission to\"), env vars (\"set X=Y\"), hook troubleshooting, or any changes to settings.json/settings.local.json files. Examples: \"allow npm commands\", \"add bq permission to global settings\", \"move permission to user settings\", \"set DEBUG=true\", \"when claude stops show X\". For simple settings like theme/model, suggest the /config command."
+                    },
+                    {
+                      "name": "verify",
+                      "description": "Verify that a code change actually does what it's supposed to by exercising it end-to-end and observing behavior — drive the affected flow, not just tests or typecheck. Run before committing nontrivial changes; bootstraps this repo's project verify skill if none exists yet. Don't invoke it on a diff that only touches tests, docs, or other code with no runtime surface to drive (a change to product source always has one) — there's nothing to observe."
+                    },
+                    {
+                      "name": "debug",
+                      "description": "Enable debug logging for this session and help diagnose issues",
+                      "input": {
+                        "hint": "[issue description]"
+                      }
+                    },
+                    {
+                      "name": "code-review",
+                      "description": "Review the current diff, or a PR number/branch/path target, for correctness bugs (plus broken CLAUDE.md rules and cleanups where the model's recipe covers them; see /simplify) at the effort level given first, before any target (low|medium|high|xhigh|max: from few high-confidence findings to many, some uncertain); with no level given, it reuses the level you typed last. Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up to n findings, or --max-findings all for every finding. The choice stays until you pass --max-findings default.",
+                      "input": {
+                        "hint": "[low|medium|high|xhigh|max] [--fix] [--comment] [<pr#>|<branch>|<path>] [--max-findings <n>|all]"
+                      }
+                    },
+                    {
+                      "name": "simplify",
+                      "description": "Review the changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — it does not hunt for bugs; use /code-review for that.",
+                      "input": {
+                        "hint": "[<target>]"
+                      }
+                    },
+                    {
+                      "name": "batch",
+                      "description": "Research and plan a large-scale change, then execute it in parallel across 5–30 isolated worktree agents that each open a PR.",
+                      "input": {
+                        "hint": "<instruction>"
+                      }
+                    },
+                    {
+                      "name": "fewer-permission-prompts",
+                      "description": "Scan your transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project .claude/settings.json to reduce permission prompts."
+                    },
+                    {
+                      "name": "doctor",
+                      "description": "Health-check the user's Claude Code setup and fix issues: diagnose installation health — what the `claude doctor` terminal diagnostics cover — from local data (duplicate or leftover installs, PATH, unparseable settings files, broken or colliding agent definitions, skills whose frontmatter fails to parse); find unused skills, MCP servers, and plugins versus their context cost and disable dead weight; deduplicate local CLAUDE.md files against checked-in ones; trim checked-in CLAUDE.md files by cutting content a session could derive from the codebase (directory layouts, tech-stack lists, architecture overviews) while keeping gotchas, rationale, and non-standard conventions; migrate always-loaded CLAUDE.md guidance into lazy skills and nested CLAUDE.md files; flag slow hooks and context-heavy extensions; check the installed version is current; make auto mode the default permission mode; and pre-approve frequently denied read-only commands. Use when the user asks for a doctor run, checkup, audit, tune-up, or cleanup of their Claude Code setup or configuration.",
+                      "input": {
+                        "hint": "[prompt-audit [<path>]]"
+                      }
+                    },
+                    {
+                      "name": "loop",
+                      "description": "Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo). Omit the interval to let the model self-pace.",
+                      "input": {
+                        "hint": "[interval] [prompt]"
+                      }
+                    },
+                    {
+                      "name": "claude-api",
+                      "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.\nTRIGGER — read FIRST, before you answer, run a command or open a file (already started? read it now); don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`, `agent_01…`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).\nSKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file; if nothing hits, load this skill)."
+                    },
+                    {
+                      "name": "workflow-authoring",
+                      "description": "Reference for writing a Workflow tool script (script API and gotchas, resume, quality patterns, worked examples). Load before authoring a script for a workflow the user already opted into; it does not itself authorize running one."
+                    },
+                    {
+                      "name": "run",
+                      "description": "Launch and drive this project's app to see a change working. Use when asked to run, start, or screenshot the app, or to confirm a change works in the real app (not just tests). First looks for a project skill that already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library)."
+                    },
+                    {
+                      "name": "run-skill-generator",
+                      "description": "Author or improve the run-<unit> skill - a per-project skill that tells agents how to build, launch, and drive this project's app. Use when the user asks to set up the project, get it running, write run instructions, or verify build/run steps work from a clean environment."
+                    },
+                    {
+                      "name": "plugin-authoring",
+                      "description": "Make a mod: a change to Claude's own interface or behaviour, such as a theme, a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls. Use to make, change or debug a mod or its hooks module."
+                    },
+                    {
+                      "name": "agents",
+                      "description": "(removed) Ask Claude to create/manage subagents, or edit .claude/agents/"
+                    },
+                    {
+                      "name": "auto-mode-setup",
+                      "description": "Teach auto mode about your environment, plus optional rule tweaks",
+                      "input": {
+                        "hint": "[--request-id <uuid>] (--wizard posture=… scope=… depth=… --propose | --expect-sha256 <64-hex> --apply-file <path>)"
+                      }
+                    },
+                    {
+                      "name": "autocompact",
+                      "description": "Set how full the context gets before auto-summarizing",
+                      "input": {
+                        "hint": "[auto|<tokens>]"
+                      }
+                    },
+                    {
+                      "name": "clear",
+                      "description": "Start a new session with empty context; loops carry over, and the old one stays in /resume",
+                      "input": {
+                        "hint": "[name]"
+                      }
+                    },
+                    {
+                      "name": "color",
+                      "description": "Set the prompt bar color for this session",
+                      "input": {
+                        "hint": "[red|blue|green|yellow|purple|orange|pink|cyan|default]"
+                      }
+                    },
+                    {
+                      "name": "config",
+                      "description": "Set a setting by key",
+                      "input": {
+                        "hint": "key=value"
+                      }
+                    },
+                    {
+                      "name": "output-style",
+                      "description": "List output styles or switch to one",
+                      "input": {
+                        "hint": "[style]"
+                      }
+                    },
+                    {
+                      "name": "context",
+                      "description": "Show current context usage"
+                    },
+                    {
+                      "name": "effort",
+                      "description": "Set the model's effort level",
+                      "input": {
+                        "hint": "<low|medium|high|xhigh|max|auto|ultracode [on|off]>"
+                      }
+                    },
+                    {
+                      "name": "fast",
+                      "description": "Toggle fast mode (Opus 5.5)",
+                      "input": {
+                        "hint": "[on|off]"
+                      }
+                    },
+                    {
+                      "name": "focus",
+                      "description": "Toggle focus view: just your prompt, summary, and response",
+                      "input": {
+                        "hint": "[on|off]"
+                      }
+                    },
+                    {
+                      "name": "heapdump",
+                      "description": "Dump the JS heap to the Desktop; on Linux with no Desktop folder, the home directory"
+                    },
+                    {
+                      "name": "init",
+                      "description": "Initialize a new CLAUDE.md file with codebase documentation"
+                    },
+                    {
+                      "name": "mcp",
+                      "description": "Manage MCP servers",
+                      "input": {
+                        "hint": "[reconnect|enable|disable [<server>|all]]"
+                      }
+                    },
+                    {
+                      "name": "model",
+                      "description": "Set the AI model for Claude Code",
+                      "input": {
+                        "hint": "<model>"
+                      }
+                    },
+                    {
+                      "name": "__remote-workflow",
+                      "description": "Run the workflow script delivered in this session environment (server-launched sessions only)"
+                    },
+                    {
+                      "name": "workflow-launch-exec",
+                      "description": "Execute a server-launched workflow handoff (workflow_launch event sessions only)"
+                    },
+                    {
+                      "name": "reload-plugins",
+                      "description": "Activate pending plugin changes in the current session",
+                      "input": {
+                        "hint": "[--force]"
+                      }
+                    },
+                    {
+                      "name": "reload-skills",
+                      "description": "Pick up skills added or changed on disk during this session"
+                    },
+                    {
+                      "name": "rename",
+                      "description": "Rename the current conversation",
+                      "input": {
+                        "hint": "[name]"
+                      }
+                    },
+                    {
+                      "name": "security-review",
+                      "description": "Complete a security review of the pending changes on the current branch"
+                    },
+                    {
+                      "name": "usage",
+                      "description": "Show session cost, plan usage, and what's contributing to your limits"
+                    },
+                    {
+                      "name": "insights",
+                      "description": "Generate a report analyzing your Claude Code sessions"
+                    },
+                    {
+                      "name": "recap",
+                      "description": "Generate a one-line session recap now"
+                    },
+                    {
+                      "name": "goal",
+                      "description": "Set a goal — keep working until the condition is met"
+                    },
+                    {
+                      "name": "design-consent",
+                      "description": "Grant Claude agent access to your Design projects"
+                    },
+                    {
+                      "name": "design-revoke",
+                      "description": "Revoke Claude agent access to your Design projects"
+                    },
+                    {
+                      "name": "list-agents",
+                      "description": "List subagents, teammates, and other Claude sessions you can message"
+                    },
+                    {
+                      "name": "team-onboarding",
+                      "description": "Help teammates ramp on Claude Code with a guide from your usage"
+                    }
+                  ],
+                  "skills": [],
+                  "compatibilityAdvisory": {
+                    "status": "supported",
+                    "message": null,
+                    "recommendedVersion": null,
+                    "recommendedRange": ">=2.1.301"
+                  }
+                },
+                {
+                  "instanceId": "cursor",
+                  "driver": "cursor",
+                  "displayName": "Grok Build",
+                  "continuation": {
+                    "groupKey": "cursor:instance:cursor"
+                  },
+                  "showInteractionModeToggle": true,
+                  "supportsConversationRollback": true,
+                  "setup": {
+                    "canAuthenticate": true,
+                    "canInstall": false
+                  },
+                  "enabled": false,
+                  "installed": false,
+                  "version": null,
+                  "status": "disabled",
+                  "auth": {
+                    "status": "unknown",
+                    "canLogout": true
+                  },
+                  "checkedAt": "<time>",
+                  "message": "Grok Build is disabled in T3 Code settings.",
+                  "models": [],
+                  "slashCommands": [],
+                  "skills": []
+                },
+                {
+                  "instanceId": "opencode",
+                  "driver": "opencode",
+                  "displayName": "OpenCode",
+                  "continuation": {
+                    "groupKey": "opencode:instance:opencode"
+                  },
+                  "showInteractionModeToggle": false,
+                  "setup": {
+                    "canAuthenticate": false,
+                    "canInstall": false
+                  },
+                  "enabled": false,
+                  "installed": false,
+                  "version": null,
+                  "status": "disabled",
+                  "auth": {
+                    "status": "unknown"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "OpenCode is disabled in T3 Code settings.",
+                  "models": [],
+                  "slashCommands": [],
+                  "skills": [],
+                  "usageLimits": {
+                    "checkedAt": "<time>",
+                    "windows": [],
+                    "needsUsageAccess": true
+                  }
+                },
+                {
+                  "instanceId": "antigravity",
+                  "driver": "antigravity",
+                  "displayName": "Antigravity",
+                  "continuation": {
+                    "groupKey": "antigravity:instance:antigravity"
+                  },
+                  "showInteractionModeToggle": false,
+                  "supportedRuntimeModes": [
+                    "approval-required",
+                    "auto-accept-edits",
+                    "full-access"
+                  ],
+                  "supportsConversationRollback": true,
+                  "supportsTextGeneration": false,
+                  "setup": {
+                    "canAuthenticate": true,
+                    "canInstall": true
+                  },
+                  "enabled": false,
+                  "installed": false,
+                  "version": null,
+                  "status": "disabled",
+                  "auth": {
+                    "status": "unknown",
+                    "type": "oauth-personal"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "Antigravity is disabled in T3 Code settings.",
+                  "models": [],
+                  "slashCommands": [],
+                  "skills": [],
+                  "workspaceSnapshots": []
+                },
+                {
+                  "instanceId": "fx",
+                  "driver": "fx",
+                  "displayName": "fx",
+                  "continuation": {
+                    "groupKey": "fx:instance:fx"
+                  },
+                  "showInteractionModeToggle": false,
+                  "supportedRuntimeModes": [
+                    "approval-required",
+                    "auto"
+                  ],
+                  "supportsTextGeneration": false,
+                  "setup": {
+                    "canAuthenticate": false,
+                    "canInstall": false
+                  },
+                  "enabled": false,
+                  "installed": false,
+                  "version": null,
+                  "status": "disabled",
+                  "auth": {
+                    "status": "unknown"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "fx is disabled in T3 Code settings.",
+                  "models": [
+                    {
+                      "slug": "default",
+                      "name": "Default",
+                      "isCustom": false,
+                      "isDefault": true,
+                      "capabilities": {
+                        "optionDescriptors": [
+                          {
+                            "id": "effort",
+                            "label": "Effort",
+                            "type": "select",
+                            "options": [
+                              {
+                                "id": "auto",
+                                "label": "Auto"
+                              },
+                              {
+                                "id": "low",
+                                "label": "Low"
+                              },
+                              {
+                                "id": "medium",
+                                "label": "Medium",
+                                "isDefault": true
+                              },
+                              {
+                                "id": "high",
+                                "label": "High"
+                              },
+                              {
+                                "id": "xhigh",
+                                "label": "Extra High"
+                              },
+                              {
+                                "id": "max",
+                                "label": "Max"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "slashCommands": [],
+                  "skills": []
+                },
+                {
+                  "instanceId": "kiro",
+                  "driver": "kiro",
+                  "displayName": "Kiro",
+                  "continuation": {
+                    "groupKey": "kiro:instance:kiro"
+                  },
+                  "showInteractionModeToggle": false,
+                  "supportedRuntimeModes": [
+                    "approval-required",
+                    "full-access"
+                  ],
+                  "setup": {
+                    "canAuthenticate": false,
+                    "canInstall": false
+                  },
+                  "enabled": false,
+                  "installed": false,
+                  "version": null,
+                  "status": "disabled",
+                  "auth": {
+                    "status": "unknown"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "Kiro is disabled in T3 Code settings.",
+                  "models": [
+                    {
+                      "slug": "default",
+                      "name": "Kiro default",
+                      "isCustom": false,
+                      "capabilities": {
+                        "optionDescriptors": []
+                      }
+                    }
+                  ],
+                  "slashCommands": [
+                    {
+                      "name": "compact",
+                      "description": "Summarize the conversation and reduce context usage"
+                    }
+                  ],
+                  "skills": []
+                },
+                {
+                  "instanceId": "muse",
+                  "driver": "muse",
+                  "displayName": "Muse Code",
+                  "continuation": {
+                    "groupKey": "muse:instance:muse"
+                  },
+                  "showInteractionModeToggle": false,
+                  "reportsContextWindow": true,
+                  "supportedRuntimeModes": [
+                    "approval-required",
+                    "full-access"
+                  ],
+                  "setup": {
+                    "canAuthenticate": false,
+                    "canInstall": false
+                  },
+                  "enabled": false,
+                  "installed": false,
+                  "version": null,
+                  "status": "disabled",
+                  "auth": {
+                    "status": "unknown"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "Muse Code is disabled in T3 Code settings.",
+                  "models": [],
+                  "slashCommands": [],
+                  "skills": []
+                },
+                {
+                  "instanceId": "pi",
+                  "driver": "pi",
+                  "displayName": "Pi",
+                  "continuation": {
+                    "groupKey": "pi:instance:pi"
+                  },
+                  "showInteractionModeToggle": false,
+                  "reportsContextWindow": true,
+                  "supportedRuntimeModes": [
+                    "approval-required",
+                    "auto-accept-edits",
+                    "full-access"
+                  ],
+                  "setup": {
+                    "canAuthenticate": false,
+                    "canInstall": false
+                  },
+                  "enabled": false,
+                  "installed": false,
+                  "version": null,
+                  "status": "disabled",
+                  "auth": {
+                    "status": "unknown"
+                  },
+                  "checkedAt": "<time>",
+                  "message": "Pi is disabled in T3 Code settings.",
+                  "models": [
+                    {
+                      "slug": "default",
+                      "name": "Pi default",
+                      "isCustom": false,
+                      "capabilities": {
+                        "optionDescriptors": []
+                      }
+                    }
+                  ],
+                  "slashCommands": [],
+                  "skills": []
+                }
+              ],
+              "availableEditors": [
+                "vscode",
+                "file-manager"
+              ],
+              "remoteOpenTargets": [
+                {
+                  "kind": "mdns",
+                  "host": "<host>.local",
+                  "username": "<user>"
+                }
+              ],
+              "directEndpoints": [],
+              "observability": {
+                "logsDirectoryPath": "<home>\\userdata\\logs",
+                "localTracingEnabled": true,
+                "otlpTracesEnabled": false,
+                "otlpMetricsEnabled": false,
+                "otlpLogsEnabled": false,
+                "relayTracingAllowed": true
+              },
+              "settings": {
+                "favorites": null,
+                "providerModelPreferences": null,
+                "worktreeCleanup": null,
+                "storageCleanup": {
+                  "worktreeKeepWhen": "uncommitted-changes",
+                  "worktreeAfterDays": null,
+                  "worktreeSettledAfterDays": null,
+                  "worktreeOnMerge": false,
+                  "worktreeOnDelete": false,
+                  "worktreeUnchanged": false,
+                  "browserArtifactsAfterDays": null,
+                  "logsAfterDays": null
+                },
+                "worktreesDirectory": "",
+                "fastWorktreeCheckout": false,
+                "previousWorktreesDirectories": [],
+                "responseStreamingMode": "paragraph",
+                "agentFeedback": {
+                  "mode": "off"
+                },
+                "enableProviderUpdateChecks": true,
+                "continueThreadsAfterServerUpdate": true,
+                "keepAwakeWhileAgentsWork": true,
+                "requireConnectDeviceApproval": false,
+                "enableAgentBrowserAccess": true,
+                "enablePreviewTunnel": true,
+                "cloudSpeechCredentials": {
+                  "openai": "",
+                  "xai": "",
+                  "openrouter": ""
+                },
+                "speechModelId": "handy-computer/parakeet-unified-en-0.6b-gguf",
+                "speechAcceleration": "auto",
+                "speechModelUnloadTimeout": "min_15",
+                "speechProjectCustomWords": [],
+                "speechPostProcessingModelSelection": null,
+                "projectAgentBrowserAccessOverrides": {},
+                "defaultAutoPull": false,
+                "defaultProjectScripts": [],
+                "projectScriptOverrides": {},
+                "projectAutoPullOverrides": {},
+                "defaultModelSelection": null,
+                "fallbackModelSelection": null,
+                "defaultRuntimeMode": "full-access",
+                "projectSettingsOverrides": {},
+                "projectSettingsFolded": false,
+                "providerDisplayNamesMigrated": true,
+                "enableAgentDeviceAccess": false,
+                "enableDeviceSupport": false,
+                "deviceOnboardingCompleted": false,
+                "githubStarPromptDismissed": false,
+                "deviceHosts": [],
+                "easDeviceHosts": [],
+                "simlockDeviceHosts": [],
+                "simlockDeviceHostsEnabled": false,
+                "sidebarAutoSettleAfterDays": 7,
+                "compactIdleThreads": false,
+                "idleCompaction": "onReturn",
+                "snoozeLimitedThreads": false,
+                "autoResumeLimitedThreads": false,
+                "snoozePresets": [
+                  {
+                    "kind": "after",
+                    "minutes": 60
+                  },
+                  {
+                    "kind": "after",
+                    "minutes": 180
+                  },
+                  {
+                    "kind": "at",
+                    "day": "today",
+                    "time": "18:00"
+                  },
+                  {
+                    "kind": "at",
+                    "day": "tomorrow",
+                    "time": "09:00"
+                  },
+                  {
+                    "kind": "at",
+                    "day": "monday",
+                    "time": "09:00"
+                  }
+                ],
+                "hiddenThreadTags": [],
+                "hideTaggedThreads": false,
+                "guestSharingEnabled": false,
+                "linkedEnvironmentsEnabled": false,
+                "workflowsEnabled": false,
+                "workflowSkippedRunsKept": 500,
+                "promptSuggestionsEnabled": false,
+                "mcpGatewayEnabled": false,
+                "sidebarAutoSettleKeepPullRequests": false,
+                "sidebarAutoSettleOnMerge": true,
+                "backgroundActivity": {
+                  "schemaVersion": 1,
+                  "profile": "balanced",
+                  "overrides": {}
+                },
+                "automaticGitFetchInterval": 30000,
+                "providerHealthRefreshInterval": 300000,
+                "backgroundActivityProfile": "balanced",
+                "defaultTheme": "",
+                "defaultThemeSetAt": "",
+                "defaultAppearance": "",
+                "defaultAppearanceSetAt": "",
+                "environmentIcon": null,
+                "newWorktreesStartFromOrigin": true,
+                "worktreeSubmodules": null,
+                "addProjectBaseDirectory": "",
+                "ghqCloneLayout": false,
+                "textGenerationModelSelection": {
+                  "instanceId": "codex",
+                  "model": "gpt-6-luna",
+                  "options": [
+                    {
+                      "id": "reasoningEffort",
+                      "value": "low"
+                    }
+                  ]
+                },
+                "threadTitleInstructions": "",
+                "branchNamingMode": "static",
+                "branchNamePrefix": "t3",
+                "branchNameInstructions": "",
+                "removeAgentCreditsOnMerge": false,
+                "sourceControlWritingStyle": {
+                  "mode": "repo_conventions",
+                  "customInstructions": "",
+                  "followChangeRequestTemplates": true
+                },
+                "sourceControlWriterModelSelection": null,
+                "reviewGuidesEnabled": false,
+                "reviewGuideModelSelection": null,
+                "reviewGuideInstructions": "",
+                "pullRequestMergeMethod": null,
+                "providerInstances": {},
+                "observability": {
+                  "otlpTracesUrl": "",
+                  "otlpMetricsUrl": "",
+                  "otlpLogsUrl": ""
+                },
+                "sourceControlHosts": {},
+                "offeredSourceControlProviders": {},
+                "usageLimitSources": {},
+                "textGenerators": {},
+                "secretProviders": {},
+                "usageHistoryRetentionDays": 92,
+                "usagePriceOverrides": {},
+                "usageModelAliases": {},
+                "mcpServers": {},
+                "disabledSkills": []
+              },
+              "shellResumeCompletionMarker": true,
+              "shellThreadFamilies": true,
+              "threadLinkMetadata": true,
+              "shellOlderSettled": true,
+              "shellRevealInFileManager": true,
+              "shellRevealInFileManagerKind": "file-explorer",
+              "threadResumeCompletionMarker": true,
+              "threadSnapshotPagination": true,
+              "threadFind": true,
+              "threadFindProgressive": true,
+              "featureFlags": {
+                "secretProviders": false,
+                "tanstackSource": false
+              },
+              "secretProviderSettings": true,
+              "secretReferences": true,
+              "secretRequestReferences": true,
+              "scratchWorkspaceRoot": "<home>\\scratch",
+              "newProjectsRoot": "<home>\\projects",
+              "serverTime": "<time>"
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

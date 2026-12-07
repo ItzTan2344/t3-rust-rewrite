@@ -1,0 +1,18 @@
+[request]
+method = "POST"
+path = "/api/auth/browser-session"
+body = """
+日本語 テキスト\r
+line two\r
+"""
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

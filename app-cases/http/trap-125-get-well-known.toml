@@ -1,0 +1,15 @@
+[request]
+method = "GET"
+path = "/.well-known/oauth-protected-resource/%E6%97%A5%E6%9C%AC%E8%AA%9E"
+
+[request.headers]
+accept = "application/json"
+
+[response]
+status = 503
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "text/plain"
+vary = "Accept-Encoding"

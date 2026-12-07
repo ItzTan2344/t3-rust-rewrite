@@ -1,0 +1,16 @@
+[request]
+method = "GET"
+path = "/api/assets/file"
+
+[request.headers]
+accept = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "text/plain"
+vary = "Accept-Encoding"

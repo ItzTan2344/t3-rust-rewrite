@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/api/auth/%E6%97%A5%E6%9C%AC%E8%AA%9E/revoke"
+body = "{}"
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

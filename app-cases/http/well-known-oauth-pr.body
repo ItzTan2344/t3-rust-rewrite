@@ -1,0 +1,1 @@
+{"resource":"http://127.0.0.1:[..]/mcp","authorization_servers":["http://127.0.0.1:[..]"],"scopes_supported":["orchestration:read","orchestration:operate"],"bearer_methods_supported":["header"],"resource_name":"T3 Code"}

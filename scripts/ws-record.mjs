@@ -1,0 +1,206 @@
+// WebSocket RPC cases (MAP Next 2): `app record` sees HTTP only, so /ws gets its own recorder.
+// Usage: node ws-record.mjs record|replay <case dir> -- <command that starts the server on PORT>
+// <case dir> holds inputs.jsonl and gets cases/<name>.json. Each input line:
+//   {"name", "requests": [{"tag", "payload"}], "chunks": 1, "timeout_ms": 15000}
+// Requests go out together on one socket. Stream chunks are Acked as the web client does; after
+// `chunks` chunks a stream is interrupted. Frames are grouped per request, since the server may
+// interleave them. `record` runs the server twice and keeps a case only when both runs agree.
+// Logs in with the minted fixture cookie (ADR-014), so the server must run on port 47831.
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+
+const PORT = 47831;
+const BASE = `http://127.0.0.1:${PORT}`;
+const [mode, dir, sep, ...command] = process.argv.slice(2);
+if (!["record", "replay"].includes(mode) || !dir || sep !== "--" || command.length === 0) {
+  console.error("usage: ws-record.mjs record|replay <case dir> -- <server command>");
+  process.exit(2);
+}
+const cookie = readFileSync(resolve(import.meta.dirname, "../authed/session-cookie.txt"), "utf8").trim();
+const inputs = readFileSync(join(dir, "inputs.jsonl"), "utf8")
+  .split("\n")
+  .filter((line) => line.trim())
+  .map((line) => JSON.parse(line));
+
+// Values that differ per run: the recorded shape keeps their kind, not their value.
+const NORMALIZE = [
+  [/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "<uuid>"],
+  [/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z/g, "<time>"],
+  [/\b[0-9a-f]{32}\b/g, "<trace>"],
+  [/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, "<token>"],
+  [/[A-Za-z]:\\\\[^"]*?t3-(front|port-record-desktop)-[^"\\]*/g, "<home>"],
+];
+const normalize = (value) => {
+  let text = JSON.stringify(value);
+  for (const [pattern, replacement] of NORMALIZE) text = text.replace(pattern, replacement);
+  text = text.replace(/"fiberId":\d+/g, '"fiberId":"<fiber>"');
+  // Epoch milliseconds of this decade.
+  text = text.replace(/(?<=[:\[,])1[789]\d{11}(?=[,\]}])/g, '"<ms>"');
+  // ADR-013: a provider's versionAdvisory and latestVersionStatus come from an online lookup that
+  // lands whenever it lands; they belong to the startup outbound cases (MAP Next 3), not here.
+  const outbound = new Set(["versionAdvisory", "latestVersionStatus"]);
+  return JSON.parse(text, (key, value) => (outbound.has(key) ? undefined : value));
+};
+
+// The JSON path and both values where two transcripts first differ.
+function firstDifference(a, b, path = "$") {
+  if (isDeepStrictEqual(a, b)) return undefined;
+  if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) {
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const found = firstDifference(a[key], b[key], `${path}.${key}`);
+      if (found) return found;
+    }
+  }
+  return `${path}: expected ${JSON.stringify(a)?.slice(0, 200)}, got ${JSON.stringify(b)?.slice(0, 200)}`;
+}
+
+// Removes the value at a `$.a.b.0` path and returns it, so the rest is compared without it.
+function takeAt(value, path) {
+  const keys = path.split(".").slice(1);
+  const last = keys.pop();
+  const parent = keys.reduce((v, k) => v?.[k], value);
+  if (parent === undefined || parent === null) return undefined;
+  const taken = parent[last];
+  delete parent[last];
+  return taken;
+}
+
+async function withServer(run) {
+  const child = spawn(command[0], command.slice(1), {
+    env: { ...process.env, PORT: String(PORT) },
+    stdio: ["ignore", "ignore", "inherit"],
+  });
+  try {
+    const deadline = Date.now() + 180_000;
+    for (;;) {
+      if (child.exitCode !== null) throw new Error(`server exited (${child.exitCode}) before it was ready`);
+      const ready = await fetch(`${BASE}/.well-known/t3/environment`).then((r) => r.ok, () => false);
+      if (ready) break;
+      if (Date.now() > deadline) throw new Error("server not ready after 180 s");
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    return await run();
+  } finally {
+    // shortcut: kills the direct child only; the front door's Windows job takes the original with it.
+    child.kill();
+    await new Promise((r) => (child.exitCode !== null ? r() : child.once("exit", r)));
+  }
+}
+
+async function runCase(input) {
+  const ticket = await fetch(`${BASE}/api/auth/websocket-ticket/rpc`, {
+    method: "POST",
+    headers: { cookie },
+  }).then((r) => r.json());
+  if (!ticket.ticket) throw new Error(`no ticket: ${JSON.stringify(ticket)}`);
+  const ws = new WebSocket(`ws://127.0.0.1:${PORT}/ws?orchestrationProtocol=2&wsTicket=${ticket.ticket}`);
+  const byRequest = Object.fromEntries(input.requests.map((_, i) => [String(i + 1), []]));
+  const other = [];
+  const chunkLimit = input.chunks ?? 1;
+  const chunks = {};
+  return await new Promise((done) => {
+    const finish = (end) => {
+      clearTimeout(timer);
+      ws.onclose = null;
+      ws.close();
+      done(normalize({ requests: byRequest, other, end }));
+    };
+    const timer = setTimeout(() => finish("timeout"), input.timeout_ms ?? 15_000);
+    const pending = () => Object.values(byRequest).some((frames) => !frames.some((f) => f._tag === "Exit"));
+    ws.onopen = () => {
+      input.requests.forEach(({ tag, payload }, i) =>
+        ws.send(JSON.stringify({ _tag: "Request", id: String(i + 1), tag, payload: payload ?? {}, headers: [] })),
+      );
+    };
+    ws.onmessage = (event) => {
+      for (const line of String(event.data).split("\n").filter(Boolean)) {
+        const frame = JSON.parse(line);
+        const id = frame.requestId === undefined ? undefined : String(frame.requestId);
+        if (id === undefined || !byRequest[id]) {
+          other.push(frame);
+          continue;
+        }
+        // Chunks already in flight when the Interrupt went out are timing, not behavior.
+        if (frame._tag === "Chunk" && chunks[id] >= chunkLimit) {
+          ws.send(JSON.stringify({ _tag: "Ack", requestId: id }));
+          continue;
+        }
+        byRequest[id].push(frame);
+        if (frame._tag === "Chunk") {
+          ws.send(JSON.stringify({ _tag: "Ack", requestId: id }));
+          chunks[id] = (chunks[id] ?? 0) + 1;
+          if (chunks[id] === chunkLimit) ws.send(JSON.stringify({ _tag: "Interrupt", requestId: id, interruptors: [] }));
+        }
+      }
+      if (!pending()) finish("all-exited");
+    };
+    ws.onclose = (event) => finish(`closed ${event.code}`);
+  });
+}
+
+// Provider checks run in the background after start; cases begin once none is pending, so the
+// answers do not depend on how fast the server came up.
+async function waitForProviderChecks() {
+  const deadline = Date.now() + 120_000;
+  for (;;) {
+    const config = await runCase({ requests: [{ tag: "server.getConfig" }] });
+    const pending = JSON.stringify(config).includes("has not been checked in this session yet");
+    if (!pending) return;
+    if (Date.now() > deadline) throw new Error("provider checks still pending after 120 s");
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
+
+async function runAll() {
+  return await withServer(async () => {
+    await waitForProviderChecks();
+    const results = {};
+    for (const input of inputs) results[input.name] = await runCase(input);
+    return results;
+  });
+}
+
+const casesDir = join(dir, "cases");
+if (mode === "record") {
+  const [first, second] = [await runAll(), await runAll()];
+  mkdirSync(casesDir, { recursive: true });
+  let kept = 0;
+  for (const input of inputs) {
+    if (!isDeepStrictEqual(first[input.name], second[input.name])) {
+      console.log(`UNSTABLE ${input.name}: the two runs differ, not saved`);
+      writeFileSync(join(casesDir, `${input.name}.unstable.json`), JSON.stringify([first[input.name], second[input.name]], null, 2));
+      continue;
+    }
+    writeFileSync(join(casesDir, `${input.name}.json`), JSON.stringify({ input, transcript: first[input.name] }, null, 2) + "\n");
+    kept++;
+  }
+  console.log(`${kept}/${inputs.length} cases recorded`);
+} else {
+  // Differences the user accepted: {"case", "path", "reason"} per line. Each must still differ.
+  const knownFile = join(dir, "known-diffs.jsonl");
+  const known = existsSync(knownFile)
+    ? readFileSync(knownFile, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l))
+    : [];
+  const results = await runAll();
+  let passed = 0, total = 0, accepted = 0;
+  for (const input of inputs) {
+    const file = join(casesDir, `${input.name}.json`);
+    if (!existsSync(file)) continue;
+    total++;
+    const expected = JSON.parse(readFileSync(file, "utf8")).transcript;
+    const actual = results[input.name];
+    let stale = false;
+    for (const { path } of known.filter((k) => k.case === input.name)) {
+      const [e, a] = [takeAt(expected, path), takeAt(actual, path)];
+      if (isDeepStrictEqual(e, a)) stale = true;
+      else accepted++;
+    }
+    if (stale) console.log(`FAIL ${input.name}: a known difference no longer differs; remove it from known-diffs.jsonl`);
+    else if (isDeepStrictEqual(expected, actual)) passed++;
+    else console.log(`FAIL ${input.name} at ${firstDifference(expected, results[input.name])}`);
+  }
+  console.log(`${passed}/${total} cases passed${accepted ? ` (weaker: ${accepted} accepted difference(s) from known-diffs.jsonl)` : ""}`);
+  process.exitCode = passed === total ? 0 : 1;
+}

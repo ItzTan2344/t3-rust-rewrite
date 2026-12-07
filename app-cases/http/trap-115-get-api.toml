@@ -1,0 +1,15 @@
+[request]
+method = "GET"
+path = "/api/fs/%F0%9F%91%8D%F0%9F%8F%BD%20thumbs/image.png"
+
+[request.headers]
+accept = "application/json"
+
+[response]
+status = 503
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "text/plain"
+vary = "Accept-Encoding"

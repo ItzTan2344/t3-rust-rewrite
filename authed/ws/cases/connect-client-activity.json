@@ -1,0 +1,42 @@
+{
+  "input": {
+    "name": "connect-client-activity",
+    "requests": [
+      {
+        "tag": "server.reportClientActivity",
+        "payload": {
+          "environmentId": "e3849aa6-dc7b-44fa-a55d-3bf4849be3a4",
+          "clientId": "5ccb9a2c-8882-4d91-a2d4-8c8fd308f51e",
+          "clientKind": "web",
+          "visible": true,
+          "focused": true,
+          "recentlyInteracted": true,
+          "appState": "active",
+          "scopes": [
+            {
+              "type": "provider-status"
+            }
+          ],
+          "ttlMs": 45000,
+          "observedAt": "2026-12-07T12:48:08.926Z"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": null
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

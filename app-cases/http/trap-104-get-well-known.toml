@@ -1,0 +1,15 @@
+[request]
+method = "GET"
+path = "/.well-known/a%C2%A0b"
+
+[request.headers]
+accept = "application/json"
+
+[response]
+status = 503
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "text/plain"
+vary = "Accept-Encoding"

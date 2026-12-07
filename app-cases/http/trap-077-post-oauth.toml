@@ -1,0 +1,17 @@
+[request]
+method = "POST"
+path = "/oauth/mcp/register"
+body = '{"zebra":1,"apple":2,"10":3,"2":4,"é":5,"Apple":6}'
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "application/json"
+vary = "Accept-Encoding"

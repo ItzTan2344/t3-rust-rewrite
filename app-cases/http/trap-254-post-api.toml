@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/api/e%CC%81/upload"
+body = ""
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

@@ -1,0 +1,6 @@
+target/
+*.node
+*.unstable.json
+# Throwaway login fixture (ADR-014): minted per machine by scripts/mint-auth-fixture.mjs.
+authed/fixture-home/
+authed/session-cookie.txt

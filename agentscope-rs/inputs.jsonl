@@ -1,0 +1,92 @@
+{"fn": "agentScopeLauncherScript", "args": [{"command": "claude", "args": ["--print", "hello world"]}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"]}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/usr/bin/env sh", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/s h", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "/bin/sh\u0000x", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "claude", "args": ["--print", "hello world"], "shell": "", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "codex", "args": []}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": []}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "codex", "args": [], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/bin/bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "codex", "args": [], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/usr/bin/env sh", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "codex", "args": [], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "codex", "args": [], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/bin/s h", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "codex", "args": [], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "/bin/sh\u0000x", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "codex", "args": [], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "codex", "args": [], "shell": "", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"]}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"]}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/usr/bin/env sh", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/s h", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "/bin/sh\u0000x", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "it's", "args": ["a 'quoted' arg", "$HOME", "`x`", "日本語 😀"], "shell": "", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"]}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"]}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/usr/bin/env sh"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/usr/bin/env sh", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "bash"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "bash", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/s h"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/s h", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/sh\u0000x"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "/bin/sh\u0000x", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": ""}]}
+{"fn": "agentScopeCommand", "args": [{"command": "/opt/my app/bin", "args": ["--flag=1"], "shell": "", "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": ["-p", "MemoryHigh=80%", "-p", "OOMPolicy=continue"]}}]}
+{"fn": "agentScopeCommand", "args": [{"command": "x", "args": ["y"], "scope": {"systemdRun": "/usr/bin/systemd-run", "slice": "app-t3code-agents.slice", "unit": "t3-agent-abc.scope", "runtimeDir": "/run/user/1000", "options": []}}]}
+{"fn": "agentScopeCommand", "args": [{"command": "x", "args": ["y"], "shell": null}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "x", "args": ["y"], "shell": null}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "x", "args": ["y"], "unit": "u"}]}
+{"fn": "agentScopeCommand", "args": [{"command": "x", "args": "ab"}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": "x", "args": "ab"}]}
+{"fn": "agentScopeCommand", "args": [{"command": 1, "args": [2, null, true]}]}
+{"fn": "agentScopeLauncherScript", "args": [{"command": 1, "args": [2]}]}

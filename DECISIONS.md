@@ -1,0 +1,107 @@
+# Port decisions
+
+## ADR-001: Port the server and the shared code it uses; UIs stay in TypeScript
+Status: accepted (2026-12-07)
+Context: `analyze --whole-app` at v0.1.14 lists 1.47M lines in 59 packages. The `t3` server (apps/server, 333k lines, 129 units) has no keep units; the web, mobile and marketing apps are mostly keep (UI). The server imports `@t3tools/shared` in 519 files and `@t3tools/client-runtime` in none.
+Decision: Port `apps/server` and the workspace packages it imports to Rust. The web, mobile, marketing and desktop (Electron) apps stay in TypeScript and keep talking to the server over its existing HTTP and WebSocket protocol. Source is pinned to tag `v0.1.14` on branch `port`, matching the installed T3 Code 0.1.14 used as reference.
+Consequences: `client-runtime` and UI packages are out of scope. Effect, used by 582 units, needs a replacement decision before any server unit that uses it is ported.
+
+## ADR-002: Axum front door proxies HTTP and WebSocket
+Status: accepted (2026-12-07)
+Context: `t3` is an HTTP + WebSocket server (apps/server/src/server.ts).
+Decision: `rust/app` is an axum server that owns the entry point and proxies every route and WebSocket not yet ported to the original server. The desktop app launches the Rust binary in place of the bundled server.
+Consequences: Units are wired by route; the fallback rate is measured per recorded request.
+
+## ADR-003: Equivalence bar
+Status: accepted (2026-12-07)
+Decision: Equal JSON values, key order ignored; ids and timestamps are wildcards. HTTP status and WebSocket message order must match exactly.
+
+## ADR-004: Compatibility
+Status: accepted (2026-12-07)
+Decision: Keep unchanged: the wire protocol (`packages/contracts`), the `statev2.sqlite` schema, `settings.json`, `secrets`, CLI flags and environment variables.
+Consequences: Web, desktop and mobile clients run against the Rust server unchanged. Recording and replay never use the live `~/.t3/userdata`; they run against a copied or empty state folder.
+
+## ADR-005: Runtime stack
+Status: accepted (2026-12-07)
+Decision: tokio, axum (HTTP + WebSocket), rusqlite (synchronous, like `node:sqlite`), serde_json, thiserror.
+
+## ADR-006: Effect is translated, not ported
+Status: accepted (2026-12-07)
+Decision: Each Effect service becomes a plain Rust struct or trait with async methods; typed errors become enums. Details follow `research/effect.md`.
+
+## ADR-007: Research before dependent units
+Status: accepted (2026-12-07)
+Decision: Background research notes in `rust/research/` for effect, sqlite, claude-agent-sdk and node-pty. Units that use a topic wait for its note; independent helpers proceed.
+
+## ADR-008: Targets
+Status: accepted (2026-12-07)
+Decision: Windows x64 first; macOS and Linux before cut-over.
+
+## ADR-009: Checkpoints
+Status: accepted (2026-12-07)
+Decision: Stop for the user's go-ahead after the first unit, then after each wave.
+
+## ADR-010: Blocked units stay behind the front door
+Status: accepted (2026-12-07)
+Decision: `apps/server/src/workflows/` and `apps/server/src/speech/` stay in the original until late. `apps/server/src/bin.ts` is not ported: the Rust binary is the entry point.
+
+## ADR-011: Shadow before cut-over
+Status: accepted (2026-12-07)
+Decision: Run the Rust server in front of the original on the real workload, logging mismatches, before it replaces the server in the desktop app.
+
+## ADR-012: Port artifacts live on the private `port` branch (superseded by ADR-020)
+Status: accepted (2026-12-07)
+Context: Upstream AGENTS.md says not to commit plans or research notes.
+Decision: `rust/` (MAP, ADRs, research, crates) is committed only on the user's `port` branch, never proposed upstream.
+
+## ADR-013: Background outbound calls are not part of HTTP cases
+Status: accepted (2026-12-07)
+Context: At startup the original connects to chatgpt.com, github.com and api.anthropic.com (provider and update probes). Recorded as HTTP effects, they land in whichever request is in flight, so 16 of 330 cases differed between runs of the original.
+Decision: HTTP cases are recorded without outbound effects. Startup outbound calls get their own cases later: start the server with no requests and log what it connects to.
+Consequences: Recording runs reach the real hosts as a normal start does. A port that drops or adds a startup probe is caught by the startup cases, not by route cases.
+
+## ADR-014: Logged-in cases run in desktop mode from a minted session fixture
+Status: accepted (2026-12-07)
+Context: The recorder sends fixed requests; its flow bindings reach URL paths only, never headers or cookies. A web-mode server prints a random pairing URL at startup, so no fixed request can log in. `T3CODE_DEV_AUTH_TOKEN` works only with `--dev-url`, which changes how pages are served.
+Decision: Logged-in cases are a second case set, `rust/authed/rust/app-cases/` (repo root `rust/authed`), recorded in desktop mode as the Electron app starts the server: `scripts/serve-original-desktop.mjs` passes a bootstrap line on a file descriptor with a fixed `desktopBootstrapToken`. `scripts/mint-auth-fixture.mjs` logs in once and saves the state folder (`rust/authed/fixture-home`, signing key and session row) and the cookie; every start copies that folder fresh. Cases send the saved cookie. The 330 web-mode cases stay as they are.
+Consequences: The cookie name carries the port (`t3_session_<port>`), so this set always runs on port 47831. The session expires 30 days after minting (current: 2027-01-06); before then, re-run the mint script and re-record this set. The fixture holds throwaway keys only, never data from `~/.t3`. The front door cannot replay this set until it can start the original in desktop mode (MAP Next 4).
+
+## ADR-015: Scope cut for a local, self-hosted server
+Status: accepted (2026-12-07). Supersedes ADR-010 for `workflows/` and `speech/`; narrows ADR-001.
+Context: The user runs T3 Code locally / self-hosted and does not need every feature.
+Decision: The Rust server leaves out, with no port and no proxy to the original:
+- Cloud & remote links: `cloud/`, `relay/`, `peer/`, `guest/` (T3 Connect, tunnels, peer and guest links).
+- Devices & previews: `device/`, `preview/`, `htmlRender/`, `mcpApps/`.
+- Extras: `workflows/`, `speech/` (voice), `scheduledTasks/`, `triage/`, `issue/`, `desktopUpdate/`.
+- Providers other than Claude Code, Codex, OpenCode and Antigravity.
+Kept: everything else, including telemetry, feedback and observability (not chosen for removal).
+Consequences: A dropped route answers as an unknown route does. Recorded cases that exercise dropped features are removed or waived (`obligations waive`), not ported. Wire contracts for kept features stay exact (ADR-004).
+
+## ADR-016: Desktop is a thin Tauri shell later; Electron is out of scope
+Status: accepted (2026-12-07). Narrows ADR-001 and ADR-002.
+Context: Keeping Electron keeps Chromium and a Node runtime in the app after the server is Rust. Its shell (`apps/desktop`, ~51k lines) mostly serves features dropped in ADR-015. The web UI calls `window.desktopBridge` almost always as `desktopBridge?.…`, so it already runs with no bridge, as it does in a browser.
+Decision: Until the Rust server runs without the original, the client is the web UI in a browser. After that, a thin Tauri shell starts the Rust server and loads the web UI with no bridge; bridge methods (likely `pickFolder`, `openExternal`, context menu, notifications) are added one at a time when missed.
+Consequences: The Electron desktop app is not a target. Desktop-mode launch details (bootstrap fd, ADR-014) only need to match what the Tauri shell sends. Serving the built web UI from the Rust server is in scope.
+
+## ADR-017: Auth routes unit: local set, proven on desktop-mode cases
+Status: accepted (2026-12-07)
+Context: The auth group has 11 routes. Two (connect-devices approve/revoke) serve T3 Connect, dropped in ADR-015. `/oauth/token` (DPoP exchange) serves mobile and remote clients. Desktop-mode session cookies are named after the listening port (`t3_session_<port>`), and the original listens on a port of its own behind the front door.
+Decision: The unit ports `GET /api/auth/session`, `POST /api/auth/browser-session`, `/api/auth/websocket-ticket` (and `/:use`), `/pairing-token`, `/pairing-links/revoke`, `/clients/revoke`, `/clients/revoke-others`. Connect-device routes are dropped; `/oauth/token` and MCP OAuth stay in the original for now. The Rust code shares the original's state folder (SQLite `auth_*` tables, the signing secret) so either side accepts the other's sessions. Front door: `--desktop <state folder>` starts the original in desktop mode, `--port <n>` sets its own port, and the session cookie is renamed between the two ports in `Cookie`/`Set-Cookie` (and in the `/api/auth/session` body until that route is Rust). The rename goes at the lift.
+Consequences: The logged-in set replays through the front door: `app replay rust/authed --build "<t3> --desktop <abs fixture-home> --port 47831" --port 47831`. It records success paths (login, tickets, pairing, self-revoke) with tokens, ids, trace ids and cookie expiry as wildcards. Because those are wildcards, the read path was also checked live: tickets Rust signs open the original's `/ws`, and the web-mode cookie name (port + sha256 of the state folder) matches the original's. Until the error paths are ported, Rust answers only a request it reproduces exactly (no credential, or a live browser-session cookie with no Authorization or Origin header) and sends the rest to the original.
+
+## ADR-018: Auth write routes move with the session store and `/ws`
+Status: accepted (2026-12-07). Narrows ADR-017.
+Context: The original keeps auth state in memory: seeded bootstrap grants (PairingGrantStore), connected sessions, and change PubSubs (SessionStore). A revoke publishes `clientRemoved`, which closes that session's live `/ws` sockets (`awaitInvalidation`). A Rust write to the shared SQLite file would skip that, so a revoked client would stay connected until its session expired.
+Decision: `browser-session`, `pairing-token`, `pairing-links/revoke`, `clients/revoke` and `clients/revoke-others` stay in the original. They move to Rust together with SessionStore, PairingGrantStore and the `/ws` server, once WebSocket RPC is recorded (MAP Next 2).
+Consequences: The auth unit stays at "read path done" until then. The next work is the WS recorder.
+
+## ADR-019: WebSocket cases: isolated provider home, accepted cookie-name difference
+Status: accepted (2026-12-07)
+Context: Config RPCs report provider status. The original read the user's real Codex sign-in (Codex finds the profile folder through Windows, not `USERPROFILE`), so cases held an account email and live usage numbers, and changed between runs. The raw `/ws` tunnel passes `auth.sessionCookieName` through with the original's own port.
+Decision: The desktop launcher sets `HOME`, `USERPROFILE`, `CODEX_HOME` and `CLAUDE_CONFIG_DIR` to an empty folder inside the run's state folder. The front door uses the same launcher. The cookie-name difference is accepted by the user (no client reads it) and listed per case in `authed/ws/known-diffs.jsonl`; replay reports it as a weaker pass and fails once it no longer differs.
+Consequences: Cases record a machine with no provider sign-ins; signed-in provider behavior needs its own fake fixture later. The known differences go at the lift, when Rust listens on its own port. Paths to installed provider CLIs (e.g. `~/.local/bin/claude.exe`) still appear in cases: machine detail, not account data.
+
+## ADR-020: The port lives in its own public repository
+Status: accepted (2026-12-07). Supersedes ADR-012.
+Decision: `rust/` is its own git repository, pushed to https://github.com/ItzTan2344/t3-rust-rewrite and cloned into a T3 Code checkout at `rust/`. Nothing goes upstream. The login fixture (`authed/fixture-home/`, `authed/session-cookie.txt`) stays on each machine and is gitignored. Files are stored byte for byte (`.gitattributes`), since the gate hashes recorded cases.
+Consequences: The T3 Code checkout ignores `rust/` (`.git/info/exclude`). A fresh clone mints its own fixture and re-records the logged-in sets before replaying them.

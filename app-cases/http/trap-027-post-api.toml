@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/api/h%C3%A9llo%20w%C3%B6rld/v1/traces"
+body = "{}"
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

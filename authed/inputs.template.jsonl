@@ -1,0 +1,38 @@
+{"name": "authed-session", "method": "GET", "path": "/api/auth/session", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-environment", "method": "GET", "path": "/api/environment", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-well-known-environment", "method": "GET", "path": "/.well-known/t3/environment", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-ws-ticket", "method": "POST", "path": "/api/auth/websocket-ticket", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-ws-ticket-unknown-use", "method": "POST", "path": "/api/auth/websocket-ticket/not-a-use", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-pairing-token", "method": "POST", "path": "/api/auth/pairing-token", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-pairing-token-junk", "method": "POST", "path": "/api/auth/pairing-token", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{not json"}
+{"name": "authed-pairing-link-revoke-unknown", "method": "POST", "path": "/api/auth/pairing-links/revoke", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{\"id\":\"no-such-link\"}"}
+{"name": "authed-client-revoke-unknown", "method": "POST", "path": "/api/auth/clients/revoke", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{\"sessionId\":\"no-such-session\"}"}
+{"name": "authed-client-revoke-empty", "method": "POST", "path": "/api/auth/clients/revoke", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-clients-revoke-others", "method": "POST", "path": "/api/auth/clients/revoke-others", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-connect-device-approve-unknown", "method": "POST", "path": "/api/auth/connect-devices/approve", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-shell-snapshot", "method": "GET", "path": "/api/orchestration/shell", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-thread-unknown", "method": "GET", "path": "/api/orchestration/threads/no-such-thread", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-thread-unknown-transcript", "method": "GET", "path": "/api/orchestration/threads/no-such-thread/transcript", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-thread-unknown-bounded", "method": "GET", "path": "/api/orchestration/threads/no-such-thread/bounded", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-thread-unknown-history", "method": "GET", "path": "/api/orchestration/threads/no-such-thread/history", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-projects", "method": "GET", "path": "/api/projects", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-projects-mutate-empty", "method": "POST", "path": "/api/projects/mutate", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-connect-relay-config", "method": "GET", "path": "/api/connect/relay-config", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-devices", "method": "GET", "path": "/api/devices", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-assets-no-path", "method": "GET", "path": "/api/assets/file", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-fs-read-missing", "method": "GET", "path": "/api/fs/read/image.png", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-attachments-upload-empty", "method": "POST", "path": "/api/attachments/upload", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": ""}
+{"name": "authed-traces-empty", "method": "POST", "path": "/api/observability/v1/traces", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-ws-plain-get", "method": "GET", "path": "/ws", "headers": {"accept": "application/json", "cookie": "{{SESSION_COOKIE}}"}}
+{"name": "authed-bad-cookie", "method": "GET", "path": "/api/environment", "headers": {"accept": "application/json", "cookie": "t3_session_x=not-a-session"}}
+{"name": "authed-session-no-cookie", "method": "GET", "path": "/api/auth/session", "headers": {"accept": "application/json"}}
+{"name": "authed-session-bad-bearer", "method": "GET", "path": "/api/auth/session", "headers": {"accept": "application/json", "authorization": "Bearer not-a-token"}}
+{"name": "authed-ws-ticket-rpc", "method": "POST", "path": "/api/auth/websocket-ticket/rpc", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-ws-ticket-media", "method": "POST", "path": "/api/auth/websocket-ticket/media", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{}"}
+{"name": "authed-ws-ticket-no-cookie", "method": "POST", "path": "/api/auth/websocket-ticket/rpc", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{}"}
+{"name": "authed-pairing-token-scopes-empty", "method": "POST", "path": "/api/auth/pairing-token", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{\"scopes\":[]}"}
+{"name": "authed-pairing-token-scopes-dup", "method": "POST", "path": "/api/auth/pairing-token", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{\"scopes\":[\"orchestration:read\",\"orchestration:read\"]}"}
+{"name": "authed-pairing-token-label", "method": "POST", "path": "/api/auth/pairing-token", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{\"label\":\"Phone\"}"}
+{"name": "authed-client-revoke-self", "method": "POST", "path": "/api/auth/clients/revoke", "headers": {"accept": "application/json", "content-type": "application/json", "cookie": "{{SESSION_COOKIE}}"}, "body": "{\"sessionId\":\"3ce68852-ae4f-48da-851e-e27a835ceb91\"}"}
+{"name": "authed-browser-session-wrong", "method": "POST", "path": "/api/auth/browser-session", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{\"credential\":\"wrong-token\"}"}
+{"name": "authed-browser-session-bootstrap", "method": "POST", "path": "/api/auth/browser-session", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{\"credential\":\"rust-anything-recording-bootstrap-token-v1\"}"}

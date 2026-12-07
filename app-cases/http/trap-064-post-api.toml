@@ -1,0 +1,18 @@
+[request]
+method = "POST"
+path = "/api/auth/browser-session"
+body = """
+naïve café 👍🏽
+second line
+"""
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

@@ -1,0 +1,31 @@
+{
+  "input": {
+    "name": "unknown-method",
+    "requests": [
+      {
+        "tag": "no.such.method"
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Failure",
+            "cause": [
+              {
+                "_tag": "Die",
+                "defect": "Unknown request tag: no.such.method"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

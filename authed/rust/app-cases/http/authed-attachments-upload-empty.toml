@@ -1,0 +1,18 @@
+[request]
+method = "POST"
+path = "/api/attachments/upload"
+body = ""
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "text/plain"
+vary = "Accept-Encoding"

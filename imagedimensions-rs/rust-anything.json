@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/shared/src/imageDimensions.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "imagedimensions-rs",
+  "exports": [
+    {
+      "name": "readImageDimensions",
+      "file": "packages/shared/src/imageDimensions.ts",
+      "line": 9,
+      "params": [
+        {
+          "name": "bytes",
+          "ts_type": "Uint8Array",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ImageDimensions | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

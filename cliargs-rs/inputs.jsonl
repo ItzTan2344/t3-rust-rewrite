@@ -1,0 +1,183 @@
+{"fn": "tokenizeCliArgs", "args": [""]}
+{"fn": "parseCliArgs", "args": [""]}
+{"fn": "tokenizeCliArgs", "args": ["a b"]}
+{"fn": "parseCliArgs", "args": ["a b"]}
+{"fn": "tokenizeCliArgs", "args": ["  a   b  "]}
+{"fn": "parseCliArgs", "args": ["  a   b  "]}
+{"fn": "tokenizeCliArgs", "args": ["'a b' c"]}
+{"fn": "parseCliArgs", "args": ["'a b' c"]}
+{"fn": "tokenizeCliArgs", "args": ["\"a b\" c"]}
+{"fn": "parseCliArgs", "args": ["\"a b\" c"]}
+{"fn": "tokenizeCliArgs", "args": ["\"a \\\" b\""]}
+{"fn": "parseCliArgs", "args": ["\"a \\\" b\""]}
+{"fn": "tokenizeCliArgs", "args": ["\"a \\\\ b\""]}
+{"fn": "parseCliArgs", "args": ["\"a \\\\ b\""]}
+{"fn": "tokenizeCliArgs", "args": ["\"a \\$x \\` \\n\""]}
+{"fn": "parseCliArgs", "args": ["\"a \\$x \\` \\n\""]}
+{"fn": "tokenizeCliArgs", "args": ["'a \\' b'"]}
+{"fn": "parseCliArgs", "args": ["'a \\' b'"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\ b"]}
+{"fn": "parseCliArgs", "args": ["a\\ b"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\'b"]}
+{"fn": "parseCliArgs", "args": ["a\\'b"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\\"b"]}
+{"fn": "parseCliArgs", "args": ["a\\\"b"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\x"]}
+{"fn": "parseCliArgs", "args": ["a\\x"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\"]}
+{"fn": "parseCliArgs", "args": ["a\\"]}
+{"fn": "tokenizeCliArgs", "args": ["''"]}
+{"fn": "parseCliArgs", "args": ["''"]}
+{"fn": "tokenizeCliArgs", "args": ["\"\""]}
+{"fn": "parseCliArgs", "args": ["\"\""]}
+{"fn": "tokenizeCliArgs", "args": ["x''y"]}
+{"fn": "parseCliArgs", "args": ["x''y"]}
+{"fn": "tokenizeCliArgs", "args": ["a\tb\nc\rd\fe\u000bf"]}
+{"fn": "parseCliArgs", "args": ["a\tb\nc\rd\fe\u000bf"]}
+{"fn": "tokenizeCliArgs", "args": ["a b"]}
+{"fn": "parseCliArgs", "args": ["a b"]}
+{"fn": "tokenizeCliArgs", "args": ["a b"]}
+{"fn": "parseCliArgs", "args": ["a b"]}
+{"fn": "tokenizeCliArgs", "args": ["--flag=1 --b c -- d e"]}
+{"fn": "parseCliArgs", "args": ["--flag=1 --b c -- d e"]}
+{"fn": "tokenizeCliArgs", "args": ["'unterminated"]}
+{"fn": "parseCliArgs", "args": ["'unterminated"]}
+{"fn": "tokenizeCliArgs", "args": ["\"unterminated \\\""]}
+{"fn": "parseCliArgs", "args": ["\"unterminated \\\""]}
+{"fn": "tokenizeCliArgs", "args": ["日本 😀"]}
+{"fn": "parseCliArgs", "args": ["日本 😀"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\ b"]}
+{"fn": "parseCliArgs", "args": ["a\\ b"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\ b"]}
+{"fn": "parseCliArgs", "args": ["a\\ b"]}
+{"fn": "tokenizeCliArgs", "args": ["a﻿b"]}
+{"fn": "parseCliArgs", "args": ["a﻿b"]}
+{"fn": "tokenizeCliArgs", "args": ["a\\﻿b"]}
+{"fn": "parseCliArgs", "args": ["a\\﻿b"]}
+{"fn": "tokenizeCliArgs", "args": [null]}
+{"fn": "parseCliArgs", "args": [["--a", "1", "--b", "--c=2", "pos", "--", "--x", "y"]]}
+{"fn": "parseCliArgs", "args": [["--a", "1", "--b", "--c=2", "pos", "--", "--x", "y"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--a", "1", "--b", "--c=2", "pos", "--", "--x", "y"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--a", "1", "--b", "--c=2", "pos", "--", "--x", "y"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--a", "1", "--b", "--c=2", "pos", "--", "--x", "y"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--a", "1", "--b", "--c=2", "pos", "--", "--x", "y"], {}]}
+{"fn": "parseCliArgs", "args": [["--a", "1", "--b", "--c=2", "pos", "--", "--x", "y"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--verbose", "file"]]}
+{"fn": "parseCliArgs", "args": [["--verbose", "file"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--verbose", "file"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--verbose", "file"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--verbose", "file"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--verbose", "file"], {}]}
+{"fn": "parseCliArgs", "args": [["--verbose", "file"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--model", "--fast"]]}
+{"fn": "parseCliArgs", "args": [["--model", "--fast"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--model", "--fast"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--model", "--fast"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--model", "--fast"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--model", "--fast"], {}]}
+{"fn": "parseCliArgs", "args": [["--model", "--fast"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--10", "a", "--2", "b", "--x", "c", "--10", "d"]]}
+{"fn": "parseCliArgs", "args": [["--10", "a", "--2", "b", "--x", "c", "--10", "d"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--10", "a", "--2", "b", "--x", "c", "--10", "d"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--10", "a", "--2", "b", "--x", "c", "--10", "d"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--10", "a", "--2", "b", "--x", "c", "--10", "d"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--10", "a", "--2", "b", "--x", "c", "--10", "d"], {}]}
+{"fn": "parseCliArgs", "args": [["--10", "a", "--2", "b", "--x", "c", "--10", "d"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--__proto__", "x"]]}
+{"fn": "parseCliArgs", "args": [["--__proto__", "x"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--__proto__", "x"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--__proto__", "x"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--__proto__", "x"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--__proto__", "x"], {}]}
+{"fn": "parseCliArgs", "args": [["--__proto__", "x"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--__proto__"]]}
+{"fn": "parseCliArgs", "args": [["--__proto__"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--__proto__"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--__proto__"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--__proto__"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--__proto__"], {}]}
+{"fn": "parseCliArgs", "args": [["--__proto__"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--constructor", "x"]]}
+{"fn": "parseCliArgs", "args": [["--constructor", "x"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--constructor", "x"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--constructor", "x"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--constructor", "x"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--constructor", "x"], {}]}
+{"fn": "parseCliArgs", "args": [["--constructor", "x"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--=v"]]}
+{"fn": "parseCliArgs", "args": [["--=v"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--=v"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--=v"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--=v"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--=v"], {}]}
+{"fn": "parseCliArgs", "args": [["--=v"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--", "--"]]}
+{"fn": "parseCliArgs", "args": [["--", "--"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--", "--"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--", "--"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--", "--"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--", "--"], {}]}
+{"fn": "parseCliArgs", "args": [["--", "--"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["-a", "--"]]}
+{"fn": "parseCliArgs", "args": [["-a", "--"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["-a", "--"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["-a", "--"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["-a", "--"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["-a", "--"], {}]}
+{"fn": "parseCliArgs", "args": [["-a", "--"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [[1, "--a"]]}
+{"fn": "parseCliArgs", "args": [[1, "--a"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [[1, "--a"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [[1, "--a"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [[1, "--a"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [[1, "--a"], {}]}
+{"fn": "parseCliArgs", "args": [[1, "--a"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--a", 1]]}
+{"fn": "parseCliArgs", "args": [["--a", 1], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--a", 1], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--a", 1], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--a", 1], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--a", 1], {}]}
+{"fn": "parseCliArgs", "args": [["--a", 1], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--a", null]]}
+{"fn": "parseCliArgs", "args": [["--a", null], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--a", null], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--a", null], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--a", null], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--a", null], {}]}
+{"fn": "parseCliArgs", "args": [["--a", null], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--", 1, null]]}
+{"fn": "parseCliArgs", "args": [["--", 1, null], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--", 1, null], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--", 1, null], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--", 1, null], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--", 1, null], {}]}
+{"fn": "parseCliArgs", "args": [["--", 1, null], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--k=", "--k"]]}
+{"fn": "parseCliArgs", "args": [["--k=", "--k"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--k=", "--k"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--k=", "--k"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--k=", "--k"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--k=", "--k"], {}]}
+{"fn": "parseCliArgs", "args": [["--k=", "--k"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--toString", "1"]]}
+{"fn": "parseCliArgs", "args": [["--toString", "1"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--toString", "1"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--toString", "1"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--toString", "1"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--toString", "1"], {}]}
+{"fn": "parseCliArgs", "args": [["--toString", "1"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": [["--4294967294", "a", "--4294967295", "b", "--01", "c", "--0", "d"]]}
+{"fn": "parseCliArgs", "args": [["--4294967294", "a", "--4294967295", "b", "--01", "c", "--0", "d"], {"booleanFlags": ["verbose", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--4294967294", "a", "--4294967295", "b", "--01", "c", "--0", "d"], {"valueFlags": ["model", "a"]}]}
+{"fn": "parseCliArgs", "args": [["--4294967294", "a", "--4294967295", "b", "--01", "c", "--0", "d"], {"booleanFlags": ["fast"], "valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [["--4294967294", "a", "--4294967295", "b", "--01", "c", "--0", "d"], {"booleanFlags": "ab"}]}
+{"fn": "parseCliArgs", "args": [["--4294967294", "a", "--4294967295", "b", "--01", "c", "--0", "d"], {}]}
+{"fn": "parseCliArgs", "args": [["--4294967294", "a", "--4294967295", "b", "--01", "c", "--0", "d"], {"valueFlags": []}]}
+{"fn": "parseCliArgs", "args": ["--model --fast x", {"valueFlags": ["model"]}]}
+{"fn": "parseCliArgs", "args": [{}, null]}
+{"fn": "parseCliArgs", "args": [{"length": 2, "0": "--a"}]}
+{"fn": "parseCliArgs", "args": [5]}
+{"fn": "parseCliArgs", "args": [null]}
+{"fn": "parseCliArgs", "args": [["--a"], {"booleanFlags": 5}]}
+{"fn": "parseCliArgs", "args": [["--a"], {"booleanFlags": {"a": 1}}]}

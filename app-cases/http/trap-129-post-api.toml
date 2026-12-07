@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/api/auth/browser-session"
+body = '{"n":9007199254740993,"f":1e21,"t":0.1,"neg":-7}'
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

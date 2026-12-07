@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/api/%C4%B1l%C4%B1k%20%C4%B1rmak/pairing-token"
+body = "{}"
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

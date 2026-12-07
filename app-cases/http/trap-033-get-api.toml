@@ -1,0 +1,15 @@
+[request]
+method = "GET"
+path = "/api/auth/h%C3%A9llo%20w%C3%B6rld"
+
+[request.headers]
+accept = "application/json"
+
+[response]
+status = 503
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "text/plain"
+vary = "Accept-Encoding"

@@ -1,0 +1,98 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/shared/src/oauthScope.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "oauthscope-rs",
+  "exports": [
+    {
+      "name": "parseOAuthScope",
+      "file": "packages/shared/src/oauthScope.ts",
+      "line": 18,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ReadonlyArray<string> | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "encodeOAuthScope",
+      "file": "packages/shared/src/oauthScope.ts",
+      "line": 31,
+      "params": [
+        {
+          "name": "scopes",
+          "ts_type": "ReadonlyArray<string>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "oauthScopeSetEquals",
+      "file": "packages/shared/src/oauthScope.ts",
+      "line": 50,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "expectedScopes",
+          "ts_type": "ReadonlyArray<string>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseAllowedOAuthScope",
+      "file": "packages/shared/src/oauthScope.ts",
+      "line": 59,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "{\n  readonly value: string;\n  readonly allowedScopes: ReadonlySet<(string)>;\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ReadonlyArray<(string)> | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "OAuthScopeEncodingError",
+      "file": "packages/shared/src/oauthScope.ts",
+      "line": 5,
+      "reason": "class: extends another class, accessor `message`"
+    }
+  ],
+  "end_state": "scaffold"
+}

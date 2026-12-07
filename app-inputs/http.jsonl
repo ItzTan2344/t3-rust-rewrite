@@ -1,0 +1,27 @@
+{"name": "well-known-environment", "method": "GET", "path": "/.well-known/t3/environment", "headers": {"accept": "application/json"}}
+{"name": "well-known-oauth-as", "method": "GET", "path": "/.well-known/oauth-authorization-server", "headers": {"accept": "application/json"}}
+{"name": "well-known-oauth-pr", "method": "GET", "path": "/.well-known/oauth-protected-resource", "headers": {"accept": "application/json"}}
+{"name": "well-known-oauth-pr-mcp", "method": "GET", "path": "/.well-known/oauth-protected-resource/mcp", "headers": {"accept": "application/json"}}
+{"name": "auth-session", "method": "GET", "path": "/api/auth/session", "headers": {"accept": "application/json"}}
+{"name": "auth-ws-ticket-unauth", "method": "POST", "path": "/api/auth/websocket-ticket", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{}"}
+{"name": "auth-pairing-token-unauth", "method": "POST", "path": "/api/auth/pairing-token", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{}"}
+{"name": "auth-browser-session-bad", "method": "POST", "path": "/api/auth/browser-session", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{\"token\":\"not-a-token\"}"}
+{"name": "auth-browser-session-empty", "method": "POST", "path": "/api/auth/browser-session", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": ""}
+{"name": "auth-browser-session-junk", "method": "POST", "path": "/api/auth/browser-session", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{not json"}
+{"name": "auth-clients-revoke-unauth", "method": "POST", "path": "/api/auth/clients/revoke", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{}"}
+{"name": "environment-unauth", "method": "GET", "path": "/api/environment", "headers": {"accept": "application/json"}}
+{"name": "assets-unauth", "method": "GET", "path": "/api/assets/file", "headers": {"accept": "application/json"}}
+{"name": "attachments-upload-unauth", "method": "POST", "path": "/api/attachments/upload", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": ""}
+{"name": "fs-read-unauth", "method": "GET", "path": "/api/fs/read/image.png", "headers": {"accept": "application/json"}}
+{"name": "devices-unauth", "method": "GET", "path": "/api/devices", "headers": {"accept": "application/json"}}
+{"name": "connect-relay-config-unauth", "method": "GET", "path": "/api/connect/relay-config", "headers": {"accept": "application/json"}}
+{"name": "oauth-usage-unauth", "method": "GET", "path": "/api/oauth/usage", "headers": {"accept": "application/json"}}
+{"name": "mcp-unauth-get", "method": "GET", "path": "/mcp", "headers": {"accept": "application/json"}}
+{"name": "mcp-unauth-post", "method": "POST", "path": "/mcp", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\"}"}
+{"name": "oauth-mcp-register-empty", "method": "POST", "path": "/oauth/mcp/register", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{}"}
+{"name": "ws-plain-get", "method": "GET", "path": "/ws", "headers": {"accept": "application/json"}}
+{"name": "api-unknown", "method": "GET", "path": "/api/does-not-exist", "headers": {"accept": "application/json"}}
+{"name": "api-root", "method": "GET", "path": "/api", "headers": {"accept": "application/json"}}
+{"name": "unknown-emoji-path", "method": "GET", "path": "/api/%F0%9F%98%80", "headers": {"accept": "application/json"}}
+{"name": "traces-unauth", "method": "POST", "path": "/api/observability/v1/traces", "headers": {"accept": "application/json", "content-type": "application/json"}, "body": "{}"}
+{"name": "options-cors", "method": "OPTIONS", "path": "/api/auth/session", "headers": {"accept": "application/json", "origin": "http://127.0.0.1:5173", "access-control-request-method": "POST"}}

@@ -1,0 +1,27 @@
+{
+  "unit": "packages/shared/src/semver.ts",
+  "files": 1,
+  "fingerprint": "f63f8daf23d94478",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1816,
+  "cases_hash": "8c8b2ef7f1b1a1c2",
+  "coverage": {
+    "lines": 210,
+    "reached": 198,
+    "files": [
+      {
+        "file": "packages/shared/src/semver.ts",
+        "lines": 210,
+        "reached": 198,
+        "missed": "40-41, 54-55, 67-68, 176-177, 180-181, 224-225"
+      }
+    ]
+  },
+  "generated": 1816,
+  "dropped": 0,
+  "inapplicable": 0
+}

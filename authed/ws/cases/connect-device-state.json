@@ -1,0 +1,87 @@
+{
+  "input": {
+    "name": "connect-device-state",
+    "requests": [
+      {
+        "tag": "subscribeDeviceState"
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Chunk",
+          "requestId": "1",
+          "values": [
+            {
+              "supportsHostRetry": true,
+              "supportsToolUpdate": true,
+              "supportsToolInspection": true,
+              "supportsEasHosts": true,
+              "supportsSimlockHosts": true,
+              "hostStatus": "disabled",
+              "hostStatuses": {},
+              "devices": [],
+              "sessions": [],
+              "onboardingCompleted": false,
+              "agentAccessEnabled": false,
+              "hubBasePath": "/api/device-hub",
+              "revision": 0,
+              "hosts": [
+                {
+                  "id": "local",
+                  "label": "This machine",
+                  "platforms": [
+                    {
+                      "platform": "ios",
+                      "available": false,
+                      "reason": "iOS Simulators need macOS with Xcode."
+                    },
+                    {
+                      "platform": "android",
+                      "available": false,
+                      "reason": "Android SDK was not found. Install it with Android Studio or set ANDROID_HOME to your SDK directory."
+                    }
+                  ],
+                  "tools": {
+                    "hub": {
+                      "requiredVersion": "0.26.1",
+                      "installedVersions": [],
+                      "runningVersion": null
+                    },
+                    "agent": {
+                      "requiredVersion": "0.21.41",
+                      "installedVersions": [],
+                      "runningVersion": null
+                    }
+                  },
+                  "hubInstalled": false,
+                  "agentDeviceInstalled": false,
+                  "kind": "local"
+                }
+              ],
+              "easHosts": [],
+              "simlockHosts": []
+            }
+          ]
+        },
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Failure",
+            "cause": [
+              {
+                "_tag": "Interrupt",
+                "fiberId": "<fiber>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

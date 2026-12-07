@@ -1,0 +1,20 @@
+[request]
+method = "POST"
+path = "/api/auth/browser-session"
+body = '{"credential":"rust-anything-recording-bootstrap-token-v1"}'
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+cache-control = "no-store"
+content-type = "application/json"
+pragma = "no-cache"
+set-cookie = "t3_session_47831=[..]; Path=/; Expires=Wed, 06 Jan 2027 [..] GMT; HttpOnly; SameSite=Lax"
+vary = "Accept-Encoding"

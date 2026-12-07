@@ -1,0 +1,27 @@
+{
+  "unit": "packages/shared/src/oauthScope.ts",
+  "files": 1,
+  "fingerprint": "47f09ca0ca3ebf3a",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 918,
+  "cases_hash": "e304b877adbc5ae5",
+  "coverage": {
+    "lines": 62,
+    "reached": 62,
+    "files": [
+      {
+        "file": "packages/shared/src/oauthScope.ts",
+        "lines": 62,
+        "reached": 62,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 918,
+  "dropped": 0,
+  "inapplicable": 0
+}

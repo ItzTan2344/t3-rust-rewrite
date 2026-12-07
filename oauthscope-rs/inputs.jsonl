@@ -1,0 +1,64 @@
+{"fn": "parseOAuthScope", "args": ["read write"]}
+{"fn": "oauthScopeSetEquals", "args": ["read write", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read write", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read write", []]}
+{"fn": "parseOAuthScope", "args": ["read  write"]}
+{"fn": "oauthScopeSetEquals", "args": ["read  write", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read  write", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read  write", []]}
+{"fn": "parseOAuthScope", "args": ["read read write"]}
+{"fn": "oauthScopeSetEquals", "args": ["read read write", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read read write", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read read write", []]}
+{"fn": "parseOAuthScope", "args": [" read"]}
+{"fn": "oauthScopeSetEquals", "args": [" read", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": [" read", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": [" read", []]}
+{"fn": "parseOAuthScope", "args": ["read "]}
+{"fn": "oauthScopeSetEquals", "args": ["read ", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read ", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read ", []]}
+{"fn": "parseOAuthScope", "args": ["read\twrite"]}
+{"fn": "oauthScopeSetEquals", "args": ["read\twrite", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read\twrite", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["read\twrite", []]}
+{"fn": "parseOAuthScope", "args": ["a\"b"]}
+{"fn": "oauthScopeSetEquals", "args": ["a\"b", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["a\"b", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["a\"b", []]}
+{"fn": "parseOAuthScope", "args": ["a\b"]}
+{"fn": "oauthScopeSetEquals", "args": ["a\b", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["a\b", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["a\b", []]}
+{"fn": "parseOAuthScope", "args": ["!#[]~"]}
+{"fn": "oauthScopeSetEquals", "args": ["!#[]~", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["!#[]~", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["!#[]~", []]}
+{"fn": "parseOAuthScope", "args": ["é"]}
+{"fn": "oauthScopeSetEquals", "args": ["é", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["é", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["é", []]}
+{"fn": "parseOAuthScope", "args": ["a b c b a"]}
+{"fn": "oauthScopeSetEquals", "args": ["a b c b a", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["a b c b a", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["a b c b a", []]}
+{"fn": "parseOAuthScope", "args": ["orchestration:read environment:maintain"]}
+{"fn": "oauthScopeSetEquals", "args": ["orchestration:read environment:maintain", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["orchestration:read environment:maintain", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["orchestration:read environment:maintain", []]}
+{"fn": "parseOAuthScope", "args": [""]}
+{"fn": "oauthScopeSetEquals", "args": ["", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["", []]}
+{"fn": "parseOAuthScope", "args": ["x y z"]}
+{"fn": "oauthScopeSetEquals", "args": ["x y z", ["read", "write"]]}
+{"fn": "oauthScopeSetEquals", "args": ["x y z", ["read", "write", "read"]]}
+{"fn": "oauthScopeSetEquals", "args": ["x y z", []]}
+{"fn": "encodeOAuthScope", "args": [["read", "write"]]}
+{"fn": "encodeOAuthScope", "args": [[]]}
+{"fn": "encodeOAuthScope", "args": [["read", "read"]]}
+{"fn": "encodeOAuthScope", "args": [["a b"]]}
+{"fn": "encodeOAuthScope", "args": [["ok", "bad\"x", "ok"]]}
+{"fn": "encodeOAuthScope", "args": [["é"]]}
+{"fn": "encodeOAuthScope", "args": [[""]]}
+{"fn": "encodeOAuthScope", "args": [["x", "y", "x", "y", "z", "z"]]}

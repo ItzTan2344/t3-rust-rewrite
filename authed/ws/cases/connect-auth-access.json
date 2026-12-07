@@ -1,0 +1,91 @@
+{
+  "input": {
+    "name": "connect-auth-access",
+    "requests": [
+      {
+        "tag": "subscribeAuthAccess"
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Chunk",
+          "requestId": "1",
+          "values": [
+            {
+              "version": 1,
+              "revision": 1,
+              "type": "snapshot",
+              "payload": {
+                "pairingLinks": [],
+                "clientSessions": [
+                  {
+                    "sessionId": "<uuid>",
+                    "subject": "desktop-bootstrap",
+                    "scopes": [
+                      "orchestration:read",
+                      "orchestration:operate",
+                      "terminal:operate",
+                      "relay:read",
+                      "access:read",
+                      "access:write",
+                      "relay:write"
+                    ],
+                    "permissions": [
+                      "orchestration:read",
+                      "orchestration:operate",
+                      "settings:write",
+                      "providers:manage",
+                      "environment:maintain",
+                      "preview:operate",
+                      "diagnostics:read",
+                      "terminal:read",
+                      "terminal:operate",
+                      "source-control:write",
+                      "filesystem:read",
+                      "filesystem:write",
+                      "relay:read",
+                      "access:read",
+                      "access:write",
+                      "relay:write",
+                      "relay:configure"
+                    ],
+                    "method": "browser-session-cookie",
+                    "client": {
+                      "ipAddress": "127.0.0.1",
+                      "userAgent": "node",
+                      "deviceType": "desktop"
+                    },
+                    "issuedAt": "<time>",
+                    "expiresAt": "<time>",
+                    "lastConnectedAt": "<time>",
+                    "connected": true,
+                    "current": true
+                  }
+                ],
+                "connectDevices": []
+              }
+            }
+          ]
+        },
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Failure",
+            "cause": [
+              {
+                "_tag": "Interrupt",
+                "fiberId": "<fiber>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

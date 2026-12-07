@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/shared/src/cliArgs.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cliargs-rs",
+  "exports": [
+    {
+      "name": "tokenizeCliArgs",
+      "file": "packages/shared/src/cliArgs.ts",
+      "line": 12,
+      "params": [
+        {
+          "name": "args",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "ReadonlyArray<string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseCliArgs",
+      "file": "packages/shared/src/cliArgs.ts",
+      "line": 69,
+      "params": [
+        {
+          "name": "args",
+          "ts_type": "string | readonly string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "ParseCliArgsOptions",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "ParsedCliArgs",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

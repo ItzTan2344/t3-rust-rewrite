@@ -1,0 +1,54 @@
+mod auth;
+mod original;
+mod units;
+mod upgrade;
+
+use std::net::SocketAddr;
+
+use axum::serve::ListenerExt;
+use original::shutdown_signal;
+
+#[tokio::main]
+async fn main() {
+    original::report_fallbacks();
+    // `--desktop <state folder>` and `--port <n>` are the front door's; the rest go to the original.
+    let (mut desktop, mut port_arg, mut rest) = (None, None, Vec::new());
+    let mut args = std::env::args_os().skip(1);
+    while let Some(arg) = args.next() {
+        match arg.to_str() {
+            Some("--desktop") => {
+                desktop = args
+                    .next()
+                    .map(|d| std::path::absolute(&d).unwrap_or(d.into()).into_os_string())
+            }
+            Some("--port") => port_arg = args.next().and_then(|p| p.to_str()?.parse().ok()),
+            _ => rest.push(arg),
+        }
+    }
+    let port = port_arg
+        .or_else(|| std::env::var("PORT").ok()?.parse().ok())
+        .unwrap_or(8080);
+    let original = original::Original::start(desktop, port, rest).await;
+    let mut routes = units::router();
+    // Kill switch, as `app wire` writes them: RUST_ANYTHING_UNIT_AUTH=original.
+    if std::env::var("RUST_ANYTHING_UNIT_AUTH").as_deref() != Ok("original") {
+        routes = auth::router().merge(routes);
+    }
+    let app = routes.with_state(original.clone());
+    // shortcut: loopback only, like `t3` without --host/--lan; pass those flags through once the CLI is ported.
+    let listener = tokio::net::TcpListener::bind(SocketAddr::from(([127, 0, 0, 1], port)))
+        .await
+        .expect("binding the port");
+    let listener = listener.tap_io(|tcp| {
+        let _ = tcp.set_nodelay(true);
+    });
+    let serving = axum::serve(listener, app).with_graceful_shutdown(shutdown_signal());
+    tokio::select! {
+        served = std::future::IntoFuture::into_future(serving) => served.expect("serving"),
+        () = async {
+            shutdown_signal().await;
+            tokio::time::sleep(std::time::Duration::from_secs(10)).await;
+        } => {}
+    }
+    original.stop();
+}

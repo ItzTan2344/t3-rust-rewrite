@@ -1,0 +1,14 @@
+[request]
+method = "GET"
+path = "/api/orchestration/threads/no-such-thread"
+
+[request.headers]
+accept = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

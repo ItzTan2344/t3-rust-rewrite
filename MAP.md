@@ -1,0 +1,50 @@
+# Port map: T3 Code server to Rust
+
+Goal: a standalone Rust `t3` server (HTTP + WebSocket) that the unchanged web, desktop and mobile clients use. Source pinned at `v0.1.14` (branch `port`).
+
+Decisions: [DECISIONS.md](DECISIONS.md) — scope ADR-001, front door ADR-002, equivalence ADR-003, compatibility ADR-004, stack ADR-005, Effect ADR-006, checkpoints ADR-009.
+Rules: [RULES.md](RULES.md). Measured state: `rust-anything map --write` -> `PORT_MAP.md`.
+
+## Research (ADR-007)
+| Topic | File | State |
+|---|---|---|
+| effect | research/effect.md | done: plain structs + tokio; serde needs custom codecs for Schema traps (NaN, Int, dates, optional keys) |
+| sqlite | research/sqlite.md | done: rusqlite 0.43 bundled (SQLite 3.54.1 = Node 26.13.1); 1 writer + 4 readers, BEGIN IMMEDIATE; numbers bound as REAL |
+| claude-agent-sdk | research/claude-agent-sdk.md | done: own tokio::process driver over stream-JSON; fixtures need a fake CLI |
+| node-pty | research/node-pty.md | done: portable-pty 0.9; check ConPTY inherit-cursor hang on Windows first |
+
+## Units
+| Unit | Crate | State | Gate | Notes |
+|---|---|---|---|---|
+| packages/shared/src/imageDimensions.ts | imagedimensions-rs | done 2026-12-07 | pass, 296/296, 100% lines | scaffold; 0.08x speed across the napi bridge, so not enabled in TS; called natively once AssetAccess moves |
+| packages/shared/src/semver.ts | semver-rs | done 2026-12-07 | pass, 1816/1816, 94% lines | localeCompare fallback via icu_collator en-US (matches Node's default collator) |
+| packages/shared/src/AgentScope.ts | agentscope-rs | done 2026-12-07 | pass, 492/492, 95% lines | pure helpers only; Effect context refs move with callers (ADR-006). Linux/systemd launch, unused on Windows |
+| packages/shared/src/gitPatchPath.ts | gitpatchpath-rs | done 2026-12-07 | pass, 504/504, 100% lines | |
+| packages/shared/src/oauthScope.ts | oauthscope-rs | done 2026-12-07 | pass, 918/918, 100% lines | `OAuthScopeEncodingError` class stays TS until auth moves |
+| packages/shared/src/cliArgs.ts | cliargs-rs | done 2026-12-07 | pass, 594/594, 100% lines | flags keep JS key order (index keys first, no `__proto__`) |
+| packages/shared/src/changedFileKind.ts | changedfilekind-rs | done 2026-12-07 | pass, 662/662, 100% lines | classify/summarize declared by hand (bridge skipped the contracts type) |
+| apps/server/src/auth (routes, ADR-017) | app/src/auth.rs | claimed 2026-12-07: read path done | replay 38/38 + 298/298; `cargo test` 2 | Rust answers session (no cookie / valid cookie) and websocket-ticket (+ /rpc, /media); errors, bearer, DPoP, Origin fall back. Write routes blocked: they share in-memory state with the original (ADR-018) |
+| packages/shared/src/String.ts | string-rs | done 2026-12-07 | pass, 901/901, 100% lines | Unicode tables generated from V8 (`scripts/gen-tables.mjs`, Unicode 17); regenerate when Node's Unicode changes |
+
+Everything else in `analyze --whole-app` within ADR-001 scope: open.
+
+## Front door (ADR-002) — 2026-12-07
+- Original runs under Node 26.13.1 (Vite+ runtime, called by path) via `scripts/serve-original.mjs`: fresh temp base dir per start, never `~/.t3`.
+- `app-cases/http/`: 330 cases (30 hand-written in `app-inputs/http.jsonl`, 300 traps), no outbound effects (ADR-013). Original replays 330/330.
+- `app/`: axum front door, replays 330/330 at fallback rate 100%. Additions over the scaffold: WebSocket/Upgrade tunnel (`src/upgrade.rs`), loopback-only bind, Windows kill-on-close job so a killed front door never orphans the original.
+- `authed/rust/app-cases/http/`: 38 logged-in cases (auth success paths added, ADR-017) (ADR-014), desktop mode, port 47831, from `authed/inputs.template.jsonl`. Original replays 38/38; front door 38/38 (fallback 86.8%) with `--desktop <abs fixture-home> --port 47831`. Session fixture expires 2027-01-06: re-run `scripts/mint-auth-fixture.mjs`, then re-record.
+- Desktop launcher runs the original with an empty user home (`HOME`, `USERPROFILE`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR` inside the state folder), so provider checks never read the user's real sign-ins (ADR-019).
+- Run manually with `scripts/ws-probe.mjs`: unauthenticated `/ws` is refused identically direct and through the front door. Accepted 101 tested 2026-12-07: `/ws?orchestrationProtocol=2&wsTicket=<ticket>` opens through the tunnel with a Rust-signed ticket; a media ticket is refused on `/ws`.
+- The front door makes the original's state folder (`%TEMP%/t3-front-<pid>-<port>`, passed as `T3_PORT_HOME`) and reads it for auth. It deletes the folder on a clean stop. A front door that is killed (as `app replay` does) leaves its folder until the next start, which removes folders whose `.front-door.lock` no longer has a live owner.
+
+## Next
+0. Auth write routes move with SessionStore, PairingGrantStore and `/ws` (ADR-018). So: Next 2 first.
+1. Logged-in cases still missing valid inputs: `/api/orchestration/shell` and thread routes answer 400 to the bare requests (need their query parameters and real thread ids); POST `/api/connect/relay-config`.
+2. WebSocket RPC: recorder `scripts/ws-record.mjs`, cases in `authed/ws/` (16). Run from the repo root: `node rust/scripts/ws-record.mjs record|replay rust/authed/ws -- <server command>`. It waits for provider checks to settle, Acks stream chunks, interrupts after N, drops chunks in flight after the interrupt, and drops the online-lookup fields `versionAdvisory`/`latestVersionStatus` (ADR-013). Covers what the web client sends on connect (captured from the real UI, 2026-12-07): subscribeServerConfig, orchestration.subscribeShell, subscribeServerLifecycle, subscribeProjectClones, subscribeAuthAccess, server.reportClientActivity, plus subscribeDeviceState and preview.reportProfiles (dropped features, ADR-015: decide what Rust answers). `server.refreshProviders` is left out: it probes live provider accounts. Original 16/16 stable; front door 16/16 with 3 accepted cookie-name differences (`authed/ws/known-diffs.jsonl`, ADR-019). Next: orchestration RPCs (thread/project reads), then port the connect set.
+3. Startup outbound-call cases (ADR-013).
+4. Front door: `--desktop`/`--port` done (ADR-017). Still to pass: `--host`, `--lan`, `--base-dir`, `--bootstrap-fd`.
+5. Shared codec crate for Schema rules (research/effect.md) before `packages/contracts`. Fold in the JS helpers wave 1 repeated per crate: `String()` of a value, JS whitespace, `$num`/`$undefined`/`$utf16` markers, `+=` coercion.
+6. `desktopBootstrapToken.ts`: Effect functions, ported with auth (needed by the Tauri shell, ADR-016).
+
+## Out of scope
+UI apps (web, mobile, mobile-nitro, marketing), desktop Electron shell (replaced later by a thin Tauri shell, ADR-016), `client-runtime` (ADR-001). Dropped (ADR-015): cloud/relay/peer/guest, device/preview/htmlRender/mcpApps, workflows/speech/scheduledTasks/triage/issue/desktopUpdate, and providers other than Claude Code, Codex, OpenCode, Antigravity.

@@ -1,0 +1,38 @@
+{
+  "input": {
+    "name": "connect-project-clones",
+    "requests": [
+      {
+        "tag": "subscribeProjectClones"
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Chunk",
+          "requestId": "1",
+          "values": [
+            []
+          ]
+        },
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Failure",
+            "cause": [
+              {
+                "_tag": "Interrupt",
+                "fiberId": "<fiber>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

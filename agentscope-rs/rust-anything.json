@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/shared/src/AgentScope.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "agentscope-rs",
+  "exports": [
+    {
+      "name": "agentScopeLauncherScript",
+      "file": "packages/shared/src/AgentScope.ts",
+      "line": 112,
+      "params": [
+        {
+          "name": "launch",
+          "ts_type": "AgentScopeCommand",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "agentScopeCommand",
+      "file": "packages/shared/src/AgentScope.ts",
+      "line": 120,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "{\n  readonly command: string;\n  readonly args: ReadonlyArray<string>;\n  readonly scope?: AgentSystemdScope | undefined;\n  readonly shell?: string | undefined;\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "AgentScopeCommand",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

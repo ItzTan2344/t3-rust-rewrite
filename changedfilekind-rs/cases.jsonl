@@ -1,0 +1,662 @@
+{"fn":"summarizeChangedFiles","args":[0],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[["a",1]],"error":"Cannot read properties of undefined (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[{"a":{"b":"c"}}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[true],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":["x"],"error":"Cannot read properties of undefined (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[{}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[null],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[[]],"ok":{"code":{"additions":0,"deletions":0},"tests":{"additions":0,"deletions":0},"mocks":{"additions":0,"deletions":0},"generated":{"additions":0,"deletions":0},"docs":{"additions":0,"deletions":0}},"post":true}
+{"fn":"summarizeChangedFiles","args":[{"a":"b"}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[[3,1,2]],"error":"Cannot read properties of undefined (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"isTestChangedFile","args":["{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ns:key.path"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leadingns:key.path"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[""],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["straße"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abtab\tseparated"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["trailing."],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["  padded  "],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀ca😀b😀c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ünïcödé"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a..b"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["HELLO"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ab"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abc"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["Hello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[":"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2a"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["😀"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["é"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a:b:cİstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.b.c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hellostraße"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparated"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["emoji 👍🏽 mixab"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["日本語のテキスト日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["helloemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ns:key.pathΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abcns:key.path"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leading😀"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ünïcödé😀"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["Hello World{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["  padded  a😀b😀c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparateda:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ΣΊΣΥΦΟΣab"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["trailing.a"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.b.cİstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["straßea😀b😀c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["src/a/b.tsHELLO"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.b.chello"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["  padded  ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.b.ca"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.jsonhello"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["helloHello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["emoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2a.b.c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["日本語のテキスト:"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.jsona:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["日本語のテキストhello"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["éHello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["﻿bom  padded  "],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["HELLO.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a..bemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a  padded  "],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abc.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abcsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀cemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ΣΊΣΥΦΟΣ.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["é﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparatedHello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["HELLO日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ab:"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abca.b.c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["﻿bom{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a..bab"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["{name} has {count} itemsé"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["aba.b.c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀ca..b"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abab"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a:b:cHello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1line1\nline2"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["HELLOtab\tseparated"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["  padded  src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbula😀b😀c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ΣΊΣΥΦΟΣ:"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["src/a/b.ts😀"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.jsonünïcödé"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["{name} has {count} itemskey_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["日本語のテキストé"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["trailing.é"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.b.ca:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ünïcödéhello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["{name} has {count} itemsabc"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello worldtrailing."],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["  padded  hello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2emoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["src/a/b.tsünïcödé"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀cHELLO"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2ns:key.path"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.b.cline1\nline2"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leadinga.b.c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ns:key.path日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparated.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["src/a/b.tstrailing."],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["﻿bom﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbul日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["{name} has {count} items./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ΣΊΣΥΦΟΣİstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparatedkey_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ns:key.pathkey_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["﻿bomkey_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["::"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbul./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["😀é"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leadingemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a..bhello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.json.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbulhello"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leadingkey_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["😀a:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparatedtab\tseparated"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.b.cünïcödé"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[":😀"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["﻿bom.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a..b日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbul﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[":{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leadingHELLO"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1trailing."],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["HELLO﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a:b:ckey_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["HELLOstraße"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["{name} has {count} itemsns:key.path"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["atab\tseparated"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello  padded  "],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1a.b.c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbulline1\nline2"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["emoji 👍🏽 mix.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbula:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["emoji 👍🏽 mixhello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["helloa.b.c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀c﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ünïcödé﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a:b:chello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ünïcödéİstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["  padded  key_name-1"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbulhello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[":abc"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abcHello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello worldİstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["helloünïcödé"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["éa:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["  padded    padded  "],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leadinghello world"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abstraße"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["{name} has {count} items日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello worlda..b"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2İstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["src/a/b.tsİstanbul"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀cstraße"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["line1\nline2tab\tseparated"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.jsonHello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["İstanbulHello World"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["hello world:"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["key_name-1ab"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["emoji 👍🏽 mixstraße"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["aba:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["src/a/b.tssrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a:b:c﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a..b./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["Hello World.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparated﻿bom"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["tab\tseparated日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["./x/**/*.jsonHELLO"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["﻿bom日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b😀ca:b:c"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["😀a..b"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ns:key.path{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["HELLO😀"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":[".leading{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["日本語のテキストsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["emoji 👍🏽 mixemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["straße.leading"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a:b:c  padded  "],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ns:key.pathstraße"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["abcΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ns:key.patha"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["straßehello"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["héllo wörld"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["👍🏽 thumbs"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["日本語"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ılık ırmak"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["👨‍👩‍👧 family"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a b"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a😀b"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a²b x½ y①"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["aⅠb Ⅻ"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a𐐀b 𝐀bc"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["कि ٣٤"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["Iı İi"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["K K k"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ſ s S"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["x‍y 👨‍👩‍👧"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["a b c　d"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["١٢٣ ٤٥"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["𝟘𝟙 ²³"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["snake_case foo-bar o'neil"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ǅungla Ǆ"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["one\r\ntwo threefour"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["café café"],"ok":false,"post":true}
+{"fn":"isTestChangedFile","args":["ΣΑΣ σας ς"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["é"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[".leading"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mix"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["straße"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["line1\nline2"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["  padded  "],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[":"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["İstanbul"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.ts:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["日本語のテキスト"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing."],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["HELLO"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["tab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abcé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[""],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["key_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello Worldkey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ns:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello world"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello World"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a.b.cab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ésrc/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.ΣΊΣΥΦΟΣ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[".leadingé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a😀b😀c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["./x/**/*.json"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abc"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a:b:c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a😀b😀cHELLO"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello world😀"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["{name} has {count} items"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello Worlda"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a:b:ca.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[".leadingsrc/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ΣΊΣΥΦΟΣ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["{name} has {count} itemsünïcödé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[".leading{name} has {count} items"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["  padded  ﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello Worldns:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["HELLOa..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ékey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["./x/**/*.jsonünïcödé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello worldstraße"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödéa..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["{name} has {count} itemskey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mixa"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["éa😀b😀c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.trailing."],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello Worlda..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["日本語のテキストΣΊΣΥΦΟΣ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ab./x/**/*.json"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a.b.ckey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello worlda.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀line1\nline2"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aline1\nline2"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a.b.ca"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["İstanbulHELLO"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["tab\tseparated{name} has {count} items"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aa"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ns:key.pathabc"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a😀b😀cns:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["  padded  hello world"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abca..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödéns:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["line1\nline2a:b:c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["İstanbulkey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["﻿boma:b:c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.hello world"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mixa.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello World﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["HELLOline1\nline2"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[".leadinga"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.ns:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödétab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aa..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello Worldline1\nline2"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["é﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["line1\nline2ünïcödé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.tskey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aba.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.key_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["﻿bomtab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["éhello world"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.src/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a.b.ctrailing."],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abΣΊΣΥΦΟΣ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a😀b😀cline1\nline2"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["﻿bomab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.tsab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mixab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["{name} has {count} items.leading"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..bab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.ts./x/**/*.json"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mixkey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["helloHELLO"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödéhello world"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["日本語のテキスト  padded  "],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["  padded  line1\nline2"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ans:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.a..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aa:b:c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..bΣΊΣΥΦΟΣ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abemoji 👍🏽 mix"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["İstanbulünïcödé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["İstanbul:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a:b:c﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a😀b😀c:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["{name} has {count} items😀"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abcHello World"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mixİstanbul"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀a"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["straßeHello World"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["line1\nline2tab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["straßeé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀straße"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödéé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mix:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.tshello"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a  padded  "],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aba"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a.b.cns:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["HELLOemoji 👍🏽 mix"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["tab\tseparatedtrailing."],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abtrailing."],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["helloa..b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..b日本語のテキスト"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a😀b😀ctab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..btab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.😀"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ahello"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["éa"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödé﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello WorldHello World"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["asrc/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..bstraße"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[":straße"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[":.leading"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a:b:ca"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["HELLOhello"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello{name} has {count} items"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["./x/**/*.jsonhello"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀hello world"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀src/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abcemoji 👍🏽 mix"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.tstab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["éab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["HELLO﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.ünïcödé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödékey_name-1"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["tab\tseparatedns:key.path"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["./x/**/*.jsona.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[":HELLO"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ns:key.path:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello Worldhello world"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["helloé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["line1\nline2:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ünïcödé😀"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ns:key.pathsrc/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["helloΣΊΣΥΦΟΣ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mixa:b:c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["  padded  src/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/a/b.tsa:b:c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ΣΊΣΥΦΟΣa.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["éé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["éa.b.c"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Hello World日本語のテキスト"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["straßeİstanbul"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..b.leading"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["./x/**/*.json:"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["abhello"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a..ba"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["line1\nline2ab"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ns:key.path﻿bom"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["hello worldhello"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["emoji 👍🏽 mix😀"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":[":a"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["line1\nline2İstanbul"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a.b.c./x/**/*.json"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["key_name-1tab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀ΣΊΣΥΦΟΣ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["İstanbultrailing."],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ababc"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀emoji 👍🏽 mix"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["😀İstanbul"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["trailing.tab\tseparated"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["İstanbulé"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["﻿bomsrc/a/b.ts"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["héllo wörld"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["👍🏽 thumbs"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["日本語"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ılık ırmak"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["👨‍👩‍👧 family"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a😀b"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a²b x½ y①"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["aⅠb Ⅻ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a𐐀b 𝐀bc"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["कि ٣٤"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["Iı İi"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["K K k"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ſ s S"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["x‍y 👨‍👩‍👧"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["a b c　d"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["١٢٣ ٤٥"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["𝟘𝟙 ²³"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["snake_case foo-bar o'neil"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ǅungla Ǆ"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["one\r\ntwo threefour"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["café café"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["ΣΑΣ σας ς"],"ok":"code","post":true}
+{"fn":"classifyChangedFile","args":["src/app.ts"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["src/app.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["src/app.test.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["src/app.test.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["src/app.spec.tsx"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["src/app.spec.tsx"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["src/__tests__/x.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["src/__tests__/x.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["tests/a.py"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["tests/a.py"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["test_foo.py"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["test_foo.py"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["conftest.py"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["conftest.py"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["vitest.setup.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["vitest.setup.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["jest.setup.js"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["jest.setup.js"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["foo_test.go"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["foo_test.go"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["foo_spec.rb"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["foo_spec.rb"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["FooTest.java"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["FooTest.java"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["FooTests.kt"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["FooTests.kt"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["Latest.java"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["Latest.java"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["fooTest.java"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["fooTest.java"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["FooSpec.swift"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["FooSpec.swift"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.test-d.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a.test-d.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.cy.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a.cy.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.e2e.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a.e2e.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.stories.tsx"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a.stories.tsx"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.eval.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a.eval.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["pnpm-lock.yaml"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["pnpm-lock.yaml"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["Cargo.lock"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["Cargo.lock"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["CARGO.LOCK"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["CARGO.LOCK"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["go.sum"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["go.sum"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.generated.ts"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x.generated.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.gen.go"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x.gen.go"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.g.dart"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x.g.dart"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.pb.go"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x.pb.go"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x_pb2.py"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x_pb2.py"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x_pb2_grpc.py"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x_pb2_grpc.py"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.pb.cc"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x.pb.cc"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.pb.h"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x.pb.h"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.min.js"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["a.min.js"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.min.css"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["a.min.css"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.js.map"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["a.js.map"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.mjs.map"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["a.mjs.map"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.d.ts.map"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["a.d.ts.map"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.d.mts.map"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["a.d.mts.map"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.css.map"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["a.css.map"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["generated/a.ts"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["generated/a.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["__generated__/x"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["__generated__/x"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["Generated/x.ts"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["Generated/x.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.snap"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["a.snap"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["__snapshots__/a.snap"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["__snapshots__/a.snap"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.mock.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["a.mock.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.mocks.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["a.mocks.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.fixture.json"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["a.fixture.json"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.fixtures.json"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["a.fixtures.json"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.stub.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["a.stub.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a.fake.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["a.fake.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["MockClock.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["MockClock.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["Mockup.ts"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["Mockup.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["mocks.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["mocks.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["Mocks"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["Mocks"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["fixture-a.json"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["fixture-a.json"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["Fixtures_x"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["Fixtures_x"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["stubs"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["stubs"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["Fake.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["Fake.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["fakeData.ts"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["fakeData.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["testdata/a.go"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["testdata/a.go"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["Mock"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["Mock"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["README.md"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["README.md"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["docs/a.mdx"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["docs/a.mdx"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.markdown"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["a.markdown"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.rst"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["a.rst"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.adoc"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["a.adoc"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["notes.txt"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["notes.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["requirements.txt"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["requirements.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["requirements-dev.txt"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["requirements-dev.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["constraints.txt"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["constraints.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["CMakeLists.txt"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["CMakeLists.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["cmakelists.txt"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["cmakelists.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["robots.txt"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["robots.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["llms.txt"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["llms.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["LICENSE"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["LICENSE"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.TEST.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a.TEST.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["A.MD"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["A.MD"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.PB.GO"],"ok":"generated","post":true}
+{"fn":"isTestChangedFile","args":["x.PB.GO"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["K.md"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["K.md"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.teſt.ts"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["a.teſt.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["İ/test.ts"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["İ/test.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["TEST/a.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["TEST/a.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["Tests/a.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["Tests/a.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a\b.test.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a\b.test.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["a/b\\c/d.ts"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["a/b\\c/d.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":[""],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":[""],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["/"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["/"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a/"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["a/"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["test_\n.py"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["test_\n.py"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["test_a .py"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["test_a .py"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["requirements\n.txt"],"ok":"docs","post":true}
+{"fn":"isTestChangedFile","args":["requirements\n.txt"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["dir.test.ts/file.go"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["dir.test.ts/file.go"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a.test."],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["a.test."],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["a..test.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":["a..test.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":[".test.ts"],"ok":"tests","post":true}
+{"fn":"isTestChangedFile","args":[".test.ts"],"ok":true,"post":true}
+{"fn":"classifyChangedFile","args":["x.spec.d.ts"],"ok":"code","post":true}
+{"fn":"isTestChangedFile","args":["x.spec.d.ts"],"ok":false,"post":true}
+{"fn":"classifyChangedFile","args":["x.test.ts.snap"],"ok":"mocks","post":true}
+{"fn":"isTestChangedFile","args":["x.test.ts.snap"],"ok":true,"post":true}
+{"fn":"summarizeChangedFiles","args":[[{"path":"src/app.ts","additions":0,"deletions":0},{"path":"src/app.test.ts","additions":1,"deletions":2},{"path":"src/app.spec.tsx","additions":2,"deletions":4},{"path":"src/__tests__/x.ts","additions":3,"deletions":6},{"path":"tests/a.py","additions":4,"deletions":8},{"path":"test_foo.py","additions":5,"deletions":10},{"path":"conftest.py","additions":6,"deletions":12},{"path":"vitest.setup.ts","additions":7,"deletions":14},{"path":"jest.setup.js","additions":8,"deletions":16},{"path":"foo_test.go","additions":9,"deletions":18},{"path":"foo_spec.rb","additions":10,"deletions":20},{"path":"FooTest.java","additions":11,"deletions":22},{"path":"FooTests.kt","additions":12,"deletions":24},{"path":"Latest.java","additions":13,"deletions":26},{"path":"fooTest.java","additions":14,"deletions":28},{"path":"FooSpec.swift","additions":15,"deletions":30},{"path":"a.test-d.ts","additions":16,"deletions":32},{"path":"a.cy.ts","additions":17,"deletions":34},{"path":"a.e2e.ts","additions":18,"deletions":36},{"path":"a.stories.tsx","additions":19,"deletions":38},{"path":"a.eval.ts","additions":20,"deletions":40},{"path":"pnpm-lock.yaml","additions":21,"deletions":42},{"path":"Cargo.lock","additions":22,"deletions":44},{"path":"CARGO.LOCK","additions":23,"deletions":46},{"path":"go.sum","additions":24,"deletions":48},{"path":"x.generated.ts","additions":25,"deletions":50},{"path":"x.gen.go","additions":26,"deletions":52},{"path":"x.g.dart","additions":27,"deletions":54},{"path":"x.pb.go","additions":28,"deletions":56},{"path":"x_pb2.py","additions":29,"deletions":58},{"path":"x_pb2_grpc.py","additions":30,"deletions":60},{"path":"x.pb.cc","additions":31,"deletions":62},{"path":"x.pb.h","additions":32,"deletions":64},{"path":"a.min.js","additions":33,"deletions":66},{"path":"a.min.css","additions":34,"deletions":68},{"path":"a.js.map","additions":35,"deletions":70},{"path":"a.mjs.map","additions":36,"deletions":72},{"path":"a.d.ts.map","additions":37,"deletions":74},{"path":"a.d.mts.map","additions":38,"deletions":76},{"path":"a.css.map","additions":39,"deletions":78}]],"ok":{"code":{"additions":13,"deletions":26},"tests":{"additions":197,"deletions":394},"mocks":{"additions":0,"deletions":0},"generated":{"additions":570,"deletions":1140},"docs":{"additions":0,"deletions":0}},"post":true}
+{"fn":"summarizeChangedFiles","args":[[]],"ok":{"code":{"additions":0,"deletions":0},"tests":{"additions":0,"deletions":0},"mocks":{"additions":0,"deletions":0},"generated":{"additions":0,"deletions":0},"docs":{"additions":0,"deletions":0}},"post":true}
+{"fn":"summarizeChangedFiles","args":[[{"path":"a.ts","additions":1.5,"deletions":-2},{"path":"a.ts","additions":"3","deletions":null},{"path":"b.md","additions":true,"deletions":[1,2]},{"path":"c.md","additions":{"a":1},"deletions":0}]],"ok":{"code":{"additions":"1.53","deletions":-2},"tests":{"additions":0,"deletions":0},"mocks":{"additions":0,"deletions":0},"generated":{"additions":0,"deletions":0},"docs":{"additions":"1[object Object]","deletions":"01,20"}},"post":true}
+{"fn":"summarizeChangedFiles","args":[[{"path":"a.ts"}]],"ok":{"code":{"additions":{"$num":"NaN"},"deletions":{"$num":"NaN"}},"tests":{"additions":0,"deletions":0},"mocks":{"additions":0,"deletions":0},"generated":{"additions":0,"deletions":0},"docs":{"additions":0,"deletions":0}},"post":true}
+{"fn":"summarizeChangedFiles","args":[[{"path":1,"additions":1,"deletions":1}]],"error":"path.split is not a function","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[[null]],"error":"Cannot read properties of null (reading 'path')","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":["ab"],"error":"Cannot read properties of undefined (reading 'split')","error_type":"TypeError","post":true}
+{"fn":"summarizeChangedFiles","args":[[{"path":"x.ts","additions":1e+308,"deletions":0},{"path":"y.ts","additions":1e+308,"deletions":0}]],"ok":{"code":{"additions":{"$num":"Infinity"},"deletions":0},"tests":{"additions":0,"deletions":0},"mocks":{"additions":0,"deletions":0},"generated":{"additions":0,"deletions":0},"docs":{"additions":0,"deletions":0}},"post":true}

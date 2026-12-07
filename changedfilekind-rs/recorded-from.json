@@ -1,0 +1,27 @@
+{
+  "unit": "packages/shared/src/changedFileKind.ts",
+  "files": 1,
+  "fingerprint": "9fb67833bc9f6c7f",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 662,
+  "cases_hash": "fcfb73c8d1744504",
+  "coverage": {
+    "lines": 100,
+    "reached": 100,
+    "files": [
+      {
+        "file": "packages/shared/src/changedFileKind.ts",
+        "lines": 100,
+        "reached": 100,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 662,
+  "dropped": 0,
+  "inapplicable": 0
+}

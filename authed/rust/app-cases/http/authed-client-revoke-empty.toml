@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/auth/clients/revoke"
+body = "{}"
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

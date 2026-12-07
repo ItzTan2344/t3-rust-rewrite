@@ -1,0 +1,408 @@
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 0]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 1]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 2]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 3]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 4]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 5]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 6]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 8]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 10]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 20]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating"]}
+{"fn": "truncate", "args": ["éééé", 0]}
+{"fn": "truncate", "args": ["éééé", 1]}
+{"fn": "truncate", "args": ["éééé", 2]}
+{"fn": "truncate", "args": ["éééé", 3]}
+{"fn": "truncate", "args": ["éééé", 4]}
+{"fn": "truncate", "args": ["éééé", 5]}
+{"fn": "truncate", "args": ["éééé", 6]}
+{"fn": "truncate", "args": ["éééé", 8]}
+{"fn": "truncate", "args": ["éééé", 10]}
+{"fn": "truncate", "args": ["éééé", 20]}
+{"fn": "truncate", "args": ["éééé"]}
+{"fn": "truncate", "args": ["각각", 0]}
+{"fn": "truncate", "args": ["각각", 1]}
+{"fn": "truncate", "args": ["각각", 2]}
+{"fn": "truncate", "args": ["각각", 3]}
+{"fn": "truncate", "args": ["각각", 4]}
+{"fn": "truncate", "args": ["각각", 5]}
+{"fn": "truncate", "args": ["각각", 6]}
+{"fn": "truncate", "args": ["각각", 8]}
+{"fn": "truncate", "args": ["각각", 10]}
+{"fn": "truncate", "args": ["각각", 20]}
+{"fn": "truncate", "args": ["각각"]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 0]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 1]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 2]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 3]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 4]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 5]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 6]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 8]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 10]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 20]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다"]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 0]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 1]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 2]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 3]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 4]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 5]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 6]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 8]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 10]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 20]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष"]}
+{"fn": "truncate", "args": ["क्‍षक", 0]}
+{"fn": "truncate", "args": ["क्‍षक", 1]}
+{"fn": "truncate", "args": ["क्‍षक", 2]}
+{"fn": "truncate", "args": ["क्‍षक", 3]}
+{"fn": "truncate", "args": ["क्‍षक", 4]}
+{"fn": "truncate", "args": ["क्‍षक", 5]}
+{"fn": "truncate", "args": ["क्‍षक", 6]}
+{"fn": "truncate", "args": ["क्‍षक", 8]}
+{"fn": "truncate", "args": ["क्‍षक", 10]}
+{"fn": "truncate", "args": ["क्‍षक", 20]}
+{"fn": "truncate", "args": ["क्‍षक"]}
+{"fn": "truncate", "args": ["क्‌ष", 0]}
+{"fn": "truncate", "args": ["क्‌ष", 1]}
+{"fn": "truncate", "args": ["क्‌ष", 2]}
+{"fn": "truncate", "args": ["क्‌ष", 3]}
+{"fn": "truncate", "args": ["क्‌ष", 4]}
+{"fn": "truncate", "args": ["क्‌ष", 5]}
+{"fn": "truncate", "args": ["क्‌ष", 6]}
+{"fn": "truncate", "args": ["क्‌ष", 8]}
+{"fn": "truncate", "args": ["क्‌ष", 10]}
+{"fn": "truncate", "args": ["क्‌ष", 20]}
+{"fn": "truncate", "args": ["क्‌ष"]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 0]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 1]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 2]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 3]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 4]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 5]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 6]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 8]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 10]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽", 20]}
+{"fn": "truncate", "args": ["👩‍👩‍👧‍👦👩‍👧👍🏽👍🏽"]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 0]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 1]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 2]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 3]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 4]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 5]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 6]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 8]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 10]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x", 20]}
+{"fn": "truncate", "args": ["🇯🇵🇺🇸🇫🇷x"]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 0]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 1]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 2]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 3]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 4]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 5]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 6]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 8]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 10]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷", 20]}
+{"fn": "truncate", "args": ["a🇯🇵🇺🇸🇫🇷"]}
+{"fn": "truncate", "args": ["؀١؀ abc", 0]}
+{"fn": "truncate", "args": ["؀١؀ abc", 1]}
+{"fn": "truncate", "args": ["؀١؀ abc", 2]}
+{"fn": "truncate", "args": ["؀١؀ abc", 3]}
+{"fn": "truncate", "args": ["؀١؀ abc", 4]}
+{"fn": "truncate", "args": ["؀١؀ abc", 5]}
+{"fn": "truncate", "args": ["؀١؀ abc", 6]}
+{"fn": "truncate", "args": ["؀١؀ abc", 8]}
+{"fn": "truncate", "args": ["؀١؀ abc", 10]}
+{"fn": "truncate", "args": ["؀١؀ abc", 20]}
+{"fn": "truncate", "args": ["؀١؀ abc"]}
+{"fn": "truncate", "args": ["abc ؀؀def", 0]}
+{"fn": "truncate", "args": ["abc ؀؀def", 1]}
+{"fn": "truncate", "args": ["abc ؀؀def", 2]}
+{"fn": "truncate", "args": ["abc ؀؀def", 3]}
+{"fn": "truncate", "args": ["abc ؀؀def", 4]}
+{"fn": "truncate", "args": ["abc ؀؀def", 5]}
+{"fn": "truncate", "args": ["abc ؀؀def", 6]}
+{"fn": "truncate", "args": ["abc ؀؀def", 8]}
+{"fn": "truncate", "args": ["abc ؀؀def", 10]}
+{"fn": "truncate", "args": ["abc ؀؀def", 20]}
+{"fn": "truncate", "args": ["abc ؀؀def"]}
+{"fn": "truncate", "args": ["abำำcd", 0]}
+{"fn": "truncate", "args": ["abำำcd", 1]}
+{"fn": "truncate", "args": ["abำำcd", 2]}
+{"fn": "truncate", "args": ["abำำcd", 3]}
+{"fn": "truncate", "args": ["abำำcd", 4]}
+{"fn": "truncate", "args": ["abำำcd", 5]}
+{"fn": "truncate", "args": ["abำำcd", 6]}
+{"fn": "truncate", "args": ["abำำcd", 8]}
+{"fn": "truncate", "args": ["abำำcd", 10]}
+{"fn": "truncate", "args": ["abำำcd", 20]}
+{"fn": "truncate", "args": ["abำำcd"]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 0]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 1]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 2]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 3]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 4]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 5]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 6]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 8]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 10]}
+{"fn": "truncate", "args": ["กำลังทำงาน", 20]}
+{"fn": "truncate", "args": ["กำลังทำงาน"]}
+{"fn": "truncate", "args": ["a‍‍b", 0]}
+{"fn": "truncate", "args": ["a‍‍b", 1]}
+{"fn": "truncate", "args": ["a‍‍b", 2]}
+{"fn": "truncate", "args": ["a‍‍b", 3]}
+{"fn": "truncate", "args": ["a‍‍b", 4]}
+{"fn": "truncate", "args": ["a‍‍b", 5]}
+{"fn": "truncate", "args": ["a‍‍b", 6]}
+{"fn": "truncate", "args": ["a‍‍b", 8]}
+{"fn": "truncate", "args": ["a‍‍b", 10]}
+{"fn": "truncate", "args": ["a‍‍b", 20]}
+{"fn": "truncate", "args": ["a‍‍b"]}
+{"fn": "truncate", "args": ["a­­b", 0]}
+{"fn": "truncate", "args": ["a­­b", 1]}
+{"fn": "truncate", "args": ["a­­b", 2]}
+{"fn": "truncate", "args": ["a­­b", 3]}
+{"fn": "truncate", "args": ["a­­b", 4]}
+{"fn": "truncate", "args": ["a­­b", 5]}
+{"fn": "truncate", "args": ["a­­b", 6]}
+{"fn": "truncate", "args": ["a­­b", 8]}
+{"fn": "truncate", "args": ["a­­b", 10]}
+{"fn": "truncate", "args": ["a­­b", 20]}
+{"fn": "truncate", "args": ["a­­b"]}
+{"fn": "truncate", "args": ["a b c", 0]}
+{"fn": "truncate", "args": ["a b c", 1]}
+{"fn": "truncate", "args": ["a b c", 2]}
+{"fn": "truncate", "args": ["a b c", 3]}
+{"fn": "truncate", "args": ["a b c", 4]}
+{"fn": "truncate", "args": ["a b c", 5]}
+{"fn": "truncate", "args": ["a b c", 6]}
+{"fn": "truncate", "args": ["a b c", 8]}
+{"fn": "truncate", "args": ["a b c", 10]}
+{"fn": "truncate", "args": ["a b c", 20]}
+{"fn": "truncate", "args": ["a b c"]}
+{"fn": "truncate", "args": ["  padded   text  ", 0]}
+{"fn": "truncate", "args": ["  padded   text  ", 1]}
+{"fn": "truncate", "args": ["  padded   text  ", 2]}
+{"fn": "truncate", "args": ["  padded   text  ", 3]}
+{"fn": "truncate", "args": ["  padded   text  ", 4]}
+{"fn": "truncate", "args": ["  padded   text  ", 5]}
+{"fn": "truncate", "args": ["  padded   text  ", 6]}
+{"fn": "truncate", "args": ["  padded   text  ", 8]}
+{"fn": "truncate", "args": ["  padded   text  ", 10]}
+{"fn": "truncate", "args": ["  padded   text  ", 20]}
+{"fn": "truncate", "args": ["  padded   text  "]}
+{"fn": "truncate", "args": ["x️y️", 0]}
+{"fn": "truncate", "args": ["x️y️", 1]}
+{"fn": "truncate", "args": ["x️y️", 2]}
+{"fn": "truncate", "args": ["x️y️", 3]}
+{"fn": "truncate", "args": ["x️y️", 4]}
+{"fn": "truncate", "args": ["x️y️", 5]}
+{"fn": "truncate", "args": ["x️y️", 6]}
+{"fn": "truncate", "args": ["x️y️", 8]}
+{"fn": "truncate", "args": ["x️y️", 10]}
+{"fn": "truncate", "args": ["x️y️", 20]}
+{"fn": "truncate", "args": ["x️y️"]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 0]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 1]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 2]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 3]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 4]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 5]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 6]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 8]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 10]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈", 20]}
+{"fn": "truncate", "args": ["🏳️‍🌈🏳️‍🌈"]}
+{"fn": "truncate", "args": ["ൎക", 0]}
+{"fn": "truncate", "args": ["ൎക", 1]}
+{"fn": "truncate", "args": ["ൎക", 2]}
+{"fn": "truncate", "args": ["ൎക", 3]}
+{"fn": "truncate", "args": ["ൎക", 4]}
+{"fn": "truncate", "args": ["ൎക", 5]}
+{"fn": "truncate", "args": ["ൎക", 6]}
+{"fn": "truncate", "args": ["ൎക", 8]}
+{"fn": "truncate", "args": ["ൎക", 10]}
+{"fn": "truncate", "args": ["ൎക", 20]}
+{"fn": "truncate", "args": ["ൎക"]}
+{"fn": "truncate", "args": ["𑂽कx", 0]}
+{"fn": "truncate", "args": ["𑂽कx", 1]}
+{"fn": "truncate", "args": ["𑂽कx", 2]}
+{"fn": "truncate", "args": ["𑂽कx", 3]}
+{"fn": "truncate", "args": ["𑂽कx", 4]}
+{"fn": "truncate", "args": ["𑂽कx", 5]}
+{"fn": "truncate", "args": ["𑂽कx", 6]}
+{"fn": "truncate", "args": ["𑂽कx", 8]}
+{"fn": "truncate", "args": ["𑂽कx", 10]}
+{"fn": "truncate", "args": ["𑂽कx", 20]}
+{"fn": "truncate", "args": ["𑂽कx"]}
+{"fn": "truncate", "args": ["", 0]}
+{"fn": "truncate", "args": ["", 1]}
+{"fn": "truncate", "args": ["", 2]}
+{"fn": "truncate", "args": ["", 3]}
+{"fn": "truncate", "args": ["", 4]}
+{"fn": "truncate", "args": ["", 5]}
+{"fn": "truncate", "args": ["", 6]}
+{"fn": "truncate", "args": ["", 8]}
+{"fn": "truncate", "args": ["", 10]}
+{"fn": "truncate", "args": ["", 20]}
+{"fn": "truncate", "args": [""]}
+{"fn": "truncate", "args": [" ", 0]}
+{"fn": "truncate", "args": [" ", 1]}
+{"fn": "truncate", "args": [" ", 2]}
+{"fn": "truncate", "args": [" ", 3]}
+{"fn": "truncate", "args": [" ", 4]}
+{"fn": "truncate", "args": [" ", 5]}
+{"fn": "truncate", "args": [" ", 6]}
+{"fn": "truncate", "args": [" ", 8]}
+{"fn": "truncate", "args": [" ", 10]}
+{"fn": "truncate", "args": [" ", 20]}
+{"fn": "truncate", "args": [" "]}
+{"fn": "truncate", "args": ["日本語のテキストです", 0]}
+{"fn": "truncate", "args": ["日本語のテキストです", 1]}
+{"fn": "truncate", "args": ["日本語のテキストです", 2]}
+{"fn": "truncate", "args": ["日本語のテキストです", 3]}
+{"fn": "truncate", "args": ["日本語のテキストです", 4]}
+{"fn": "truncate", "args": ["日本語のテキストです", 5]}
+{"fn": "truncate", "args": ["日本語のテキストです", 6]}
+{"fn": "truncate", "args": ["日本語のテキストです", 8]}
+{"fn": "truncate", "args": ["日本語のテキストです", 10]}
+{"fn": "truncate", "args": ["日本語のテキストです", 20]}
+{"fn": "truncate", "args": ["日本語のテキストです"]}
+{"fn": "truncate", "args": ["a\tb\nc", 0]}
+{"fn": "truncate", "args": ["a\tb\nc", 1]}
+{"fn": "truncate", "args": ["a\tb\nc", 2]}
+{"fn": "truncate", "args": ["a\tb\nc", 3]}
+{"fn": "truncate", "args": ["a\tb\nc", 4]}
+{"fn": "truncate", "args": ["a\tb\nc", 5]}
+{"fn": "truncate", "args": ["a\tb\nc", 6]}
+{"fn": "truncate", "args": ["a\tb\nc", 8]}
+{"fn": "truncate", "args": ["a\tb\nc", 10]}
+{"fn": "truncate", "args": ["a\tb\nc", 20]}
+{"fn": "truncate", "args": ["a\tb\nc"]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", -1]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", -5]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 2.5]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", -0.5]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", 1e+20]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", -1e+20]}
+{"fn": "truncate", "args": ["hello world, this is a fairly long sentence that needs truncating", null]}
+{"fn": "truncate", "args": ["éééé", -1]}
+{"fn": "truncate", "args": ["éééé", -5]}
+{"fn": "truncate", "args": ["éééé", 2.5]}
+{"fn": "truncate", "args": ["éééé", -0.5]}
+{"fn": "truncate", "args": ["éééé", 1e+20]}
+{"fn": "truncate", "args": ["éééé", -1e+20]}
+{"fn": "truncate", "args": ["éééé", null]}
+{"fn": "truncate", "args": ["각각", -1]}
+{"fn": "truncate", "args": ["각각", -5]}
+{"fn": "truncate", "args": ["각각", 2.5]}
+{"fn": "truncate", "args": ["각각", -0.5]}
+{"fn": "truncate", "args": ["각각", 1e+20]}
+{"fn": "truncate", "args": ["각각", -1e+20]}
+{"fn": "truncate", "args": ["각각", null]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", -1]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", -5]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 2.5]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", -0.5]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", 1e+20]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", -1e+20]}
+{"fn": "truncate", "args": ["한국어 텍스트입니다", null]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", -1]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", -5]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 2.5]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", -0.5]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", 1e+20]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", -1e+20]}
+{"fn": "truncate", "args": ["क्षत्रिय क्ष", null]}
+{"fn": "truncate", "args": ["क्‍षक", -1]}
+{"fn": "truncate", "args": ["क्‍षक", -5]}
+{"fn": "truncate", "args": ["क्‍षक", 2.5]}
+{"fn": "truncate", "args": ["क्‍षक", -0.5]}
+{"fn": "truncate", "args": ["क्‍षक", 1e+20]}
+{"fn": "truncate", "args": ["क्‍षक", -1e+20]}
+{"fn": "truncate", "args": ["क्‍षक", null]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", ""]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", "d"]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", "́"]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", "‍"]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", "\n"]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", "­"]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", " "]}
+{"fn": "trimCutPrefix", "args": ["abc ؀", " "]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", ""]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", "d"]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", "́"]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", "‍"]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", "\n"]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", "­"]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", " "]}
+{"fn": "trimCutPrefix", "args": ["abc؀؀", " "]}
+{"fn": "trimCutPrefix", "args": ["abc ", ""]}
+{"fn": "trimCutPrefix", "args": ["abc ", "d"]}
+{"fn": "trimCutPrefix", "args": ["abc ", "́"]}
+{"fn": "trimCutPrefix", "args": ["abc ", "‍"]}
+{"fn": "trimCutPrefix", "args": ["abc ", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["abc ", "\n"]}
+{"fn": "trimCutPrefix", "args": ["abc ", "­"]}
+{"fn": "trimCutPrefix", "args": ["abc ", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["abc ", " "]}
+{"fn": "trimCutPrefix", "args": ["abc ", " "]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", ""]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", "d"]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", "́"]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", "‍"]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", "\n"]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", "­"]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", " "]}
+{"fn": "trimCutPrefix", "args": ["abc؀ ", " "]}
+{"fn": "trimCutPrefix", "args": ["؀", ""]}
+{"fn": "trimCutPrefix", "args": ["؀", "d"]}
+{"fn": "trimCutPrefix", "args": ["؀", "́"]}
+{"fn": "trimCutPrefix", "args": ["؀", "‍"]}
+{"fn": "trimCutPrefix", "args": ["؀", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["؀", "\n"]}
+{"fn": "trimCutPrefix", "args": ["؀", "­"]}
+{"fn": "trimCutPrefix", "args": ["؀", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["؀", " "]}
+{"fn": "trimCutPrefix", "args": ["؀", " "]}
+{"fn": "trimCutPrefix", "args": ["", ""]}
+{"fn": "trimCutPrefix", "args": ["", "d"]}
+{"fn": "trimCutPrefix", "args": ["", "́"]}
+{"fn": "trimCutPrefix", "args": ["", "‍"]}
+{"fn": "trimCutPrefix", "args": ["", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["", "\n"]}
+{"fn": "trimCutPrefix", "args": ["", "­"]}
+{"fn": "trimCutPrefix", "args": ["", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["", " "]}
+{"fn": "trimCutPrefix", "args": ["", " "]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", ""]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", "d"]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", "́"]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", "‍"]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", "\n"]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", "­"]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", " "]}
+{"fn": "trimCutPrefix", "args": ["abc\t؀؁", " "]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", ""]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", "d"]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", "́"]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", "‍"]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", "\u0000"]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", "\n"]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", "­"]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", "󠀁"]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", " "]}
+{"fn": "trimCutPrefix", "args": ["x؅۝", " "]}

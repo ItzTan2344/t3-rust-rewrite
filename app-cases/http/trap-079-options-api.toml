@@ -1,0 +1,18 @@
+[request]
+method = "OPTIONS"
+path = "/api/%F0%9F%91%8D%F0%9F%8F%BD%20thumbs/session"
+
+[request.headers]
+accept = "application/json"
+access-control-request-method = "POST"
+origin = "http://127.0.0.1:5173"
+
+[response]
+status = 204
+optional_headers = []
+
+[response.headers]
+access-control-allow-headers = "authorization,b3,traceparent,content-type,dpop,x-t3-orchestration-protocol"
+access-control-allow-methods = "GET, POST, OPTIONS"
+access-control-allow-origin = "*"
+access-control-max-age = "600"

@@ -1,0 +1,57 @@
+{
+  "input": {
+    "name": "connect-shell",
+    "requests": [
+      {
+        "tag": "orchestration.subscribeShell",
+        "payload": {
+          "requestCompletionMarker": true,
+          "omitIdleSubagents": true,
+          "omitOlderSettled": true
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Chunk",
+          "requestId": "1",
+          "values": [
+            {
+              "kind": "snapshot",
+              "snapshot": {
+                "schemaVersion": 2,
+                "snapshotSequence": 0,
+                "threads": [],
+                "archivedThreads": [],
+                "projects": [],
+                "olderSettled": {
+                  "before": "<time>",
+                  "asOfSequence": 0,
+                  "counts": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Failure",
+            "cause": [
+              {
+                "_tag": "Interrupt",
+                "fiberId": "<fiber>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

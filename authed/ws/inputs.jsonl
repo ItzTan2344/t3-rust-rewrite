@@ -1,0 +1,16 @@
+{"name": "probe", "requests": [{"tag": "server.probe"}]}
+{"name": "get-settings", "requests": [{"tag": "server.getSettings"}]}
+{"name": "get-config", "requests": [{"tag": "server.getConfig"}]}
+{"name": "unknown-method", "requests": [{"tag": "no.such.method"}]}
+{"name": "probe-bad-payload", "requests": [{"tag": "server.probe", "payload": "nope"}]}
+{"name": "two-at-once", "requests": [{"tag": "server.probe"}, {"tag": "server.getSettings"}]}
+{"name": "terminal-metadata-stream", "requests": [{"tag": "subscribeTerminalMetadata"}], "chunks": 1}
+{"name": "connect-server-config", "requests": [{"tag": "subscribeServerConfig", "payload": {"environmentThemes": true, "usageLimitSources": true, "hostPressure": true, "usageLimitsCommand": true, "workspaceSnapshotsOnDemand": true, "modelCapabilityProfiles": true}}]}
+{"name": "connect-shell", "requests": [{"tag": "orchestration.subscribeShell", "payload": {"requestCompletionMarker": true, "omitIdleSubagents": true, "omitOlderSettled": true}}]}
+{"name": "connect-server-lifecycle", "requests": [{"tag": "subscribeServerLifecycle"}]}
+{"name": "connect-device-state", "requests": [{"tag": "subscribeDeviceState"}]}
+{"name": "connect-project-clones", "requests": [{"tag": "subscribeProjectClones"}]}
+{"name": "connect-client-activity", "requests": [{"tag": "server.reportClientActivity", "payload": {"environmentId": "e3849aa6-dc7b-44fa-a55d-3bf4849be3a4", "clientId": "5ccb9a2c-8882-4d91-a2d4-8c8fd308f51e", "clientKind": "web", "visible": true, "focused": true, "recentlyInteracted": true, "appState": "active", "scopes": [{"type": "provider-status"}], "ttlMs": 45000, "observedAt": "2026-12-07T12:48:08.926Z"}}]}
+{"name": "connect-preview-profiles", "requests": [{"tag": "preview.reportProfiles", "payload": {"profiles": [], "defaultProfileId": "default", "recordingFrameRate": 30}}]}
+{"name": "connect-auth-access", "requests": [{"tag": "subscribeAuthAccess"}]}
+{"name": "connect-burst", "requests": [{"tag": "subscribeServerConfig", "payload": {"environmentThemes": true, "usageLimitSources": true, "hostPressure": true, "usageLimitsCommand": true, "workspaceSnapshotsOnDemand": true, "modelCapabilityProfiles": true}}, {"tag": "orchestration.subscribeShell", "payload": {"requestCompletionMarker": true, "omitIdleSubagents": true, "omitOlderSettled": true}}, {"tag": "subscribeServerLifecycle"}, {"tag": "subscribeServerLifecycle"}, {"tag": "subscribeProjectClones"}, {"tag": "subscribeAuthAccess"}]}

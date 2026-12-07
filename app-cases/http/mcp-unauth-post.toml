@@ -1,0 +1,18 @@
+[request]
+method = "POST"
+path = "/mcp"
+body = '{"jsonrpc":"2.0","id":1,"method":"initialize"}'
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+
+[response]
+status = 401
+optional_headers = []
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json"
+vary = "Accept-Encoding"
+www-authenticate = 'Bearer resource_metadata="http://127.0.0.1:[..]/.well-known/oauth-protected-resource/mcp"'

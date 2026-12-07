@@ -1,0 +1,20 @@
+[request]
+method = "POST"
+path = "/api/auth/websocket-ticket/media"
+body = "{}"
+
+[request.headers]
+accept = "application/json"
+content-type = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+
+[response]
+status = 200
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+cache-control = "no-store"
+content-type = "application/json"
+pragma = "no-cache"
+vary = "Accept-Encoding"

@@ -1,0 +1,27 @@
+{
+  "unit": "packages/shared/src/AgentScope.ts",
+  "files": 1,
+  "fingerprint": "ab13fad5dd5ccb51",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 492,
+  "cases_hash": "845d359c382a5562",
+  "coverage": {
+    "lines": 136,
+    "reached": 130,
+    "files": [
+      {
+        "file": "packages/shared/src/AgentScope.ts",
+        "lines": 136,
+        "reached": 130,
+        "missed": "67-72"
+      }
+    ]
+  },
+  "generated": 492,
+  "dropped": 0,
+  "inapplicable": 0
+}

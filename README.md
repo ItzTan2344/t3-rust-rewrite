@@ -16,6 +16,12 @@ git clone https://github.com/ItzTan2344/t3-rust-rewrite rust
 vp i                              # T3 Code's dependencies (Node 26)
 ```
 
+The original runs under Vite+'s Node 26, reached through a junction so no user profile path is committed. In `cmd`, from `rust/`:
+
+```bat
+mklink /J .node26 "%LOCALAPPDATA%\vite-plus\data\js_runtime\node\26.13.1"
+```
+
 - `app/`: the Rust front door (axum). It answers the routes ported so far and passes the rest to the original.
 - `*-rs/`: ported units from `packages/shared`, each with its recorded `cases.jsonl`.
 - `app-cases/`, `app-inputs/`: logged-out HTTP cases.
@@ -25,7 +31,16 @@ vp i                              # T3 Code's dependencies (Node 26)
 
 ## Logged-in cases need a local fixture
 
-`authed/fixture-home/` and `authed/session-cookie.txt` are not in the repository: they are a throwaway login made on each machine (ADR-014). Make them with `node rust/scripts/mint-auth-fixture.mjs`, then record the logged-in sets again. The recorded cases still carry the session token of the fixture they were made with. That token only works with that fixture's signing key, which never leaves the machine that made it.
+`authed/fixture-home/` and `authed/session-cookie.txt` are not in the repository: they are a throwaway login made on each machine (ADR-014). Make them with `node rust/scripts/mint-auth-fixture.mjs`, then record the logged-in sets again.
+
+The recorded cases send that session cookie, but commits hold `{{SESSION_COOKIE}}` in its place. A git filter swaps it in and out; set it up once, from `rust/`:
+
+```sh
+git config filter.session-cookie.clean "sed -E 's/t3_session_[0-9]+=eyJ[A-Za-z0-9_.-]+/{{SESSION_COOKIE}}/g'"
+git config filter.session-cookie.smudge "sh -c 'c=\$(cat authed/session-cookie.txt 2>/dev/null); if [ -n \"\$c\" ]; then sed \"s|{{SESSION_COOKIE}}|\$c|g\"; else cat; fi'"
+```
+
+After minting, run `git checkout -- authed/rust/app-cases/http` (or record again) so the cases carry the new cookie.
 
 ## License
 

@@ -16,7 +16,8 @@ const ROOT: &str = match option_env!("RUST_ANYTHING_REPO") {
     None => concat!(env!("CARGO_MANIFEST_DIR"), "/../.."),
 };
 const RUN: &[&str] = &[
-    "C:\\Users\\<user>\\AppData\\Local\\vite-plus\\data\\js_runtime\\node\\26.13.1\\node.exe",
+    // A junction to Vite+'s Node 26 (README setup), so no user profile path is committed.
+    "rust/.node26/node.exe",
     "rust/scripts/serve-original.mjs",
 ];
 /// Desktop-mode launcher (ADR-014); takes the state folder to copy as its one argument.

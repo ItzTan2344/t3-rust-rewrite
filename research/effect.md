@@ -7,7 +7,7 @@ Scope: `apps/server` at tag v0.1.14, going from Effect v4 to plain Rust on tokio
 - **[E]** is `D:\t3_rust\t3code\.repos\effect\packages\effect`, the vendored Effect source (read-only). Its `package.json` and `CHANGELOG.md` say **4.1.6**. The server runs **effect 4.2.0** (`pnpm-workspace.yaml` lines 77 and 199), patched by `patches/effect@4.2.0.patch`. That patch touches only `dist/ai/Mcp*` and the MCP internals. Every claim below about non-MCP behavior is read from 4.1.6. Re-check it against 4.2.0 before relying on an exact edge case. There is no `node_modules/effect` in the repo.
 - **[LLMS]** is `.repos/effect/LLMS.md`.
 - **[SVC]** is `docs/internals/02_effect-services.md` (the repo's own service rules).
-- **[CR]** is the local cargo registry `C:\Users\<user>\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\`. Each crate fact is also cited by its docs.rs URL. The versions read were tokio 1.54.1, tokio-util 0.7.18, serde 1.0.229 (serde_core 1.0.229), serde_json 1.0.157, serde_with 3.24.0, rusqlite 0.32.1 and tracing 0.1.44.
+- **[CR]** is the local cargo registry `%USERPROFILE%\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\`. Each crate fact is also cited by its docs.rs URL. The versions read were tokio 1.54.1, tokio-util 0.7.18, serde 1.0.229 (serde_core 1.0.229), serde_json 1.0.157, serde_with 3.24.0, rusqlite 0.32.1 and tracing 0.1.44.
 - Paths without a prefix are relative to `D:\t3_rust\t3code`.
 
 ## 1. What the server actually uses

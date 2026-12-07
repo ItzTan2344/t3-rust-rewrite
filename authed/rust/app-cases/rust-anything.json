@@ -2,7 +2,7 @@
   "schema": "rust-anything/app-cases@1",
   "name": "t3",
   "run": [
-    "C:\\Users\\<user>\\AppData\\Local\\vite-plus\\data\\js_runtime\\node\\26.13.1\\node.exe",
+    "../.node26/node.exe",
     "../scripts/serve-original-desktop.mjs",
     "fixture-home"
   ],

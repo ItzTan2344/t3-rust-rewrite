@@ -1,2 +1,4 @@
 # Recorded cases are hashed by the gate: keep every byte as written.
 * -text
+# The throwaway session cookie stays local: commits hold {{SESSION_COOKIE}} (filter setup in README).
+authed/rust/app-cases/http/*.toml filter=session-cookie

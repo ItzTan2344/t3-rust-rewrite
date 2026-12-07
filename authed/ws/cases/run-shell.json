@@ -1,0 +1,318 @@
+{
+  "input": {
+    "name": "run-shell",
+    "any_sequence": true,
+    "requests": [
+      {
+        "tag": "orchestration.subscribeShell",
+        "payload": {
+          "requestCompletionMarker": true,
+          "omitIdleSubagents": true,
+          "omitOlderSettled": true
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Chunk",
+          "requestId": "1",
+          "values": [
+            {
+              "kind": "snapshot",
+              "snapshot": {
+                "schemaVersion": 2,
+                "snapshotSequence": "<seq>",
+                "threads": [
+                  {
+                    "createdBy": "user",
+                    "creationSource": "web",
+                    "id": "thread-ws-1",
+                    "projectId": "project-ws-1",
+                    "title": "First thread",
+                    "providerInstanceId": "codex",
+                    "modelSelection": {
+                      "instanceId": "codex",
+                      "model": "gpt-5.5"
+                    },
+                    "runtimeMode": "approval-required",
+                    "interactionMode": "default",
+                    "branch": null,
+                    "worktreePath": null,
+                    "pullRequests": [],
+                    "lineage": {
+                      "parentThreadId": null,
+                      "relationshipToParent": null,
+                      "rootThreadId": "thread-ws-1"
+                    },
+                    "forkedFrom": null,
+                    "activeProviderThreadId": null,
+                    "latestRunId": null,
+                    "latestRunRequestedAt": null,
+                    "latestRunStartedAt": null,
+                    "latestRunCompletedAt": null,
+                    "latestRunStopRequested": false,
+                    "latestRunBackgroundWake": false,
+                    "activeRunId": null,
+                    "activityRunStartedAt": null,
+                    "activityRunStatus": null,
+                    "blockedOnThreadWait": false,
+                    "status": "idle",
+                    "lastError": null,
+                    "lastErrorClass": null,
+                    "lastErrorCode": null,
+                    "usageLimitResetAt": null,
+                    "pendingRuntimeRequest": null,
+                    "pendingGuestMessageCount": 0,
+                    "latestVisibleMessage": null,
+                    "latestUserMessageAt": null,
+                    "latestUserAuthoredMessageAt": null,
+                    "hasActionableProposedPlan": false,
+                    "pendingBackgroundTasks": [],
+                    "providerInstanceHistory": [],
+                    "goal": null,
+                    "itemCount": 0,
+                    "visibleItemCount": 0,
+                    "createdAt": "<time>",
+                    "updatedAt": "<time>",
+                    "archivedAt": null,
+                    "settledOverride": null,
+                    "settledAt": null,
+                    "unsettledAt": null,
+                    "snoozedUntil": null,
+                    "snoozedAt": null,
+                    "limitRecovery": null,
+                    "pinnedAt": null,
+                    "autoSettleDisabledAt": null,
+                    "pinOrderKey": null,
+                    "lastVisitedAt": null,
+                    "opens": null,
+                    "titleRegeneration": null,
+                    "lastTitleRegeneration": null,
+                    "deletedAt": null
+                  },
+                  {
+                    "createdBy": "user",
+                    "creationSource": "web",
+                    "id": "thread-ws-2",
+                    "projectId": "project-ws-1",
+                    "title": "Worktree thread",
+                    "providerInstanceId": "codex",
+                    "modelSelection": {
+                      "instanceId": "codex",
+                      "model": "gpt-5.5"
+                    },
+                    "runtimeMode": "approval-required",
+                    "interactionMode": "default",
+                    "branch": null,
+                    "worktreePath": "<workspace>",
+                    "pullRequests": [],
+                    "lineage": {
+                      "parentThreadId": null,
+                      "relationshipToParent": null,
+                      "rootThreadId": "thread-ws-2"
+                    },
+                    "forkedFrom": null,
+                    "activeProviderThreadId": null,
+                    "latestRunId": null,
+                    "latestRunRequestedAt": null,
+                    "latestRunStartedAt": null,
+                    "latestRunCompletedAt": null,
+                    "latestRunStopRequested": false,
+                    "latestRunBackgroundWake": false,
+                    "activeRunId": null,
+                    "activityRunStartedAt": null,
+                    "activityRunStatus": null,
+                    "blockedOnThreadWait": false,
+                    "status": "idle",
+                    "lastError": null,
+                    "lastErrorClass": null,
+                    "lastErrorCode": null,
+                    "usageLimitResetAt": null,
+                    "pendingRuntimeRequest": null,
+                    "pendingGuestMessageCount": 0,
+                    "latestVisibleMessage": null,
+                    "latestUserMessageAt": null,
+                    "latestUserAuthoredMessageAt": null,
+                    "hasActionableProposedPlan": false,
+                    "pendingBackgroundTasks": [],
+                    "providerInstanceHistory": [],
+                    "goal": null,
+                    "itemCount": 0,
+                    "visibleItemCount": 0,
+                    "createdAt": "<time>",
+                    "updatedAt": "<time>",
+                    "archivedAt": null,
+                    "settledOverride": null,
+                    "settledAt": null,
+                    "unsettledAt": null,
+                    "snoozedUntil": null,
+                    "snoozedAt": null,
+                    "limitRecovery": null,
+                    "pinnedAt": null,
+                    "autoSettleDisabledAt": null,
+                    "pinOrderKey": null,
+                    "lastVisitedAt": null,
+                    "opens": null,
+                    "titleRegeneration": null,
+                    "lastTitleRegeneration": null,
+                    "deletedAt": null
+                  },
+                  {
+                    "createdBy": "user",
+                    "creationSource": "web",
+                    "id": "thread-ws-3",
+                    "projectId": "project-ws-1",
+                    "title": "Replay thread",
+                    "providerInstanceId": "replay-ws",
+                    "modelSelection": {
+                      "instanceId": "replay-ws",
+                      "model": "showcase"
+                    },
+                    "runtimeMode": "full-access",
+                    "interactionMode": "default",
+                    "branch": null,
+                    "worktreePath": null,
+                    "pullRequests": [],
+                    "lineage": {
+                      "parentThreadId": null,
+                      "relationshipToParent": null,
+                      "rootThreadId": "thread-ws-3"
+                    },
+                    "forkedFrom": null,
+                    "activeProviderThreadId": "provider-thread:provider:acpRegistry:native-thread:pending%3Arun%3Athread%3Athread-ws-3%3Aordinal%3A1",
+                    "latestRunId": "run:thread:thread-ws-3:ordinal:1",
+                    "latestRunRequestedAt": "<time>",
+                    "latestRunStartedAt": "<time>",
+                    "latestRunCompletedAt": "<time>",
+                    "latestRunStopRequested": false,
+                    "latestRunBackgroundWake": false,
+                    "activeRunId": null,
+                    "activityRunStartedAt": null,
+                    "activityRunStatus": null,
+                    "blockedOnThreadWait": false,
+                    "status": "completed",
+                    "lastError": null,
+                    "lastErrorClass": null,
+                    "lastErrorCode": null,
+                    "usageLimitResetAt": null,
+                    "pendingRuntimeRequest": null,
+                    "pendingGuestMessageCount": 0,
+                    "latestVisibleMessage": null,
+                    "latestUserMessageAt": "<time>",
+                    "latestUserAuthoredMessageAt": "<time>",
+                    "hasActionableProposedPlan": false,
+                    "pendingBackgroundTasks": [],
+                    "providerInstanceHistory": [
+                      "replay-ws"
+                    ],
+                    "goal": null,
+                    "itemCount": 9,
+                    "visibleItemCount": 9,
+                    "createdAt": "<time>",
+                    "updatedAt": "<time>",
+                    "archivedAt": null,
+                    "settledOverride": null,
+                    "settledAt": null,
+                    "unsettledAt": null,
+                    "snoozedUntil": null,
+                    "snoozedAt": null,
+                    "limitRecovery": null,
+                    "pinnedAt": null,
+                    "autoSettleDisabledAt": null,
+                    "pinOrderKey": null,
+                    "lastVisitedAt": "<time>",
+                    "opens": null,
+                    "titleRegeneration": null,
+                    "lastTitleRegeneration": null,
+                    "deletedAt": null
+                  }
+                ],
+                "archivedThreads": [],
+                "projects": [
+                  {
+                    "id": "project-ws-1",
+                    "title": "WS cases",
+                    "hasCustomTitle": false,
+                    "workspaceRoot": "<workspace>",
+                    "repositoryIdentity": null,
+                    "defaultModelSelection": null,
+                    "defaultThreadEnvMode": null,
+                    "autoPull": false,
+                    "faviconPath": null,
+                    "projectIcon": null,
+                    "scripts": [],
+                    "trackedFolders": [],
+                    "pinnedAt": null,
+                    "archivedAt": null,
+                    "createdAt": "<time>",
+                    "updatedAt": "<time>"
+                  }
+                ],
+                "olderSettled": {
+                  "before": "<time>",
+                  "asOfSequence": "<seq>",
+                  "counts": []
+                }
+              }
+            },
+            {
+              "kind": "snapshot",
+              "snapshot": {
+                "schemaVersion": 2,
+                "snapshotSequence": "<seq>",
+                "threads": [],
+                "archivedThreads": [],
+                "projects": [
+                  {
+                    "id": "project-ws-1",
+                    "title": "WS cases",
+                    "hasCustomTitle": false,
+                    "workspaceRoot": "<workspace>",
+                    "repositoryIdentity": null,
+                    "defaultModelSelection": null,
+                    "defaultThreadEnvMode": null,
+                    "autoPull": false,
+                    "faviconPath": null,
+                    "projectIcon": null,
+                    "scripts": [],
+                    "trackedFolders": [],
+                    "pinnedAt": null,
+                    "archivedAt": null,
+                    "createdAt": "<time>",
+                    "updatedAt": "<time>"
+                  }
+                ],
+                "olderSettled": {
+                  "before": "<time>",
+                  "asOfSequence": "<seq>",
+                  "counts": []
+                }
+              },
+              "resolvedRepositoryIdentityRoots": [
+                "<workspace>"
+              ]
+            }
+          ]
+        },
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Failure",
+            "cause": [
+              {
+                "_tag": "Interrupt",
+                "fiberId": "<fiber>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

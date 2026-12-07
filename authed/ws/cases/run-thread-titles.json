@@ -1,0 +1,37 @@
+{
+  "input": {
+    "name": "run-thread-titles",
+    "requests": [
+      {
+        "tag": "orchestration.getThreadTitles",
+        "payload": {
+          "threadIds": [
+            "thread-ws-1",
+            "thread-ws-2",
+            "thread-ws-3"
+          ]
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "thread-ws-1": "First thread",
+              "thread-ws-2": "Worktree thread",
+              "thread-ws-3": "Replay thread"
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

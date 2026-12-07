@@ -1,0 +1,41 @@
+{
+  "input": {
+    "name": "run-send-message",
+    "requests": [
+      {
+        "tag": "orchestration.dispatchCommand",
+        "payload": {
+          "type": "message.dispatch",
+          "commandId": "cmd-ws-msg-1",
+          "createdBy": "user",
+          "creationSource": "web",
+          "threadId": "thread-ws-3",
+          "messageId": "msg-ws-1",
+          "text": "Show me around",
+          "attachments": [],
+          "dispatchMode": {
+            "type": "start_immediately"
+          }
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "sequence": 12
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

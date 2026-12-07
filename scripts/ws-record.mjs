@@ -1,13 +1,13 @@
 // WebSocket RPC cases (MAP Next 2): `app record` sees HTTP only, so /ws gets its own recorder.
 // Usage: node ws-record.mjs record|replay <case dir> -- <command that starts the server on PORT>
 // <case dir> holds inputs.jsonl and gets cases/<name>.json. Each input line:
-//   {"name", "requests": [{"tag", "payload"}], "chunks": 1, "timeout_ms": 15000}
+//   {"name", "requests": [{"tag", "payload"}], "chunks": 1, "timeout_ms": 15000, "wait_ms": 0, "any_sequence": false}
 // Requests go out together on one socket. Stream chunks are Acked as the web client does; after
 // `chunks` chunks a stream is interrupted. Frames are grouped per request, since the server may
 // interleave them. `record` runs the server twice and keeps a case only when both runs agree.
 // Logs in with the minted fixture cookie (ADR-014), so the server must run on port 47831.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { hostname, tmpdir, userInfo } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
@@ -23,10 +23,23 @@ const cookie = readFileSync(resolve(import.meta.dirname, "../authed/session-cook
 // `{{WORKSPACE}}` in an input is an empty folder made fresh for each server run, so project cases
 // carry no machine path; answers name it `<workspace>`.
 const WORKSPACE = join(tmpdir(), "t3-ws-cases-workspace");
+// `{{REPLAY_AGENT}}`: T3's free dev ACP agent (apps/server/scripts/dev-replay-agent.ts) with its
+// showcase transcript, copied fresh for each run beside the workspace, so cases can start real runs
+// without a paid model. `{{NODE}}` runs it. Answers name them `<replay>` and `<node>`.
+const REPLAY = join(tmpdir(), "t3-ws-cases-replay");
+const SCRIPTS = resolve(import.meta.dirname, "../../apps/server/scripts");
+const jsonInner = (text) => JSON.stringify(text).slice(1, -1);
 const rawInputs = readFileSync(join(dir, "inputs.jsonl"), "utf8")
   .split("\n")
   .filter((line) => line.trim());
-const inputs = rawInputs.map((line) => JSON.parse(line.replaceAll("{{WORKSPACE}}", JSON.stringify(WORKSPACE).slice(1, -1))));
+const inputs = rawInputs.map((line) =>
+  JSON.parse(
+    line
+      .replaceAll("{{WORKSPACE}}", jsonInner(WORKSPACE))
+      .replaceAll("{{REPLAY_AGENT}}", jsonInner(join(REPLAY, "dev-replay-agent.ts")))
+      .replaceAll("{{NODE}}", jsonInner(process.execPath)),
+  ),
+);
 
 // Values that differ per run: the recorded shape keeps their kind, not their value.
 const NORMALIZE = [
@@ -36,8 +49,11 @@ const NORMALIZE = [
   [/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, "<token>"],
   [/[A-Za-z]:\\\\[^"]*?t3-(front|port-record-desktop)-[^"\\]*/g, "<home>"],
 ];
-const normalize = (value) => {
-  let text = JSON.stringify(value).replaceAll(JSON.stringify(WORKSPACE).slice(1, -1), "<workspace>");
+const normalize = (value, anySequence = false) => {
+  let text = JSON.stringify(value)
+    .replaceAll(jsonInner(WORKSPACE), "<workspace>")
+    .replaceAll(jsonInner(REPLAY), "<replay>")
+    .replaceAll(jsonInner(process.execPath), "<node>");
   for (const [pattern, replacement] of NORMALIZE) text = text.replace(pattern, replacement);
   text = text.replace(/"fiberId":\d+/g, '"fiberId":"<fiber>"');
   // Epoch milliseconds of this decade.
@@ -48,9 +64,21 @@ const normalize = (value) => {
   // The machine's user and host names (remoteOpenTargets) stay out of the public cases.
   const machine = { [userInfo().username]: "<user>", [hostname()]: "<host>", [`${hostname()}.local`]: "<host>.local" };
   return JSON.parse(text, (key, value) =>
-    outbound.has(key) ? undefined : typeof value === "string" && Object.hasOwn(machine, value) ? machine[value] : value,
+    outbound.has(key)
+      ? undefined
+      : // How long a replayed turn's steps took: wall-clock, not behavior.
+        key === "durationMs" && typeof value === "number"
+        ? "<duration>"
+        : // `any_sequence`: after a streamed turn, how many events it wrote is timing.
+          anySequence && SEQUENCE_KEYS.has(key) && typeof value === "number"
+          ? "<seq>"
+        : typeof value === "string" && Object.hasOwn(machine, value)
+          ? machine[value]
+          : value,
   );
 };
+
+const SEQUENCE_KEYS = new Set(["sequence", "snapshotSequence", "asOfSequence"]);
 
 // The JSON path and both values where two transcripts first differ.
 function firstDifference(a, b, path = "$") {
@@ -78,6 +106,10 @@ function takeAt(value, path) {
 async function withServer(run) {
   rmSync(WORKSPACE, { recursive: true, force: true });
   mkdirSync(WORKSPACE, { recursive: true });
+  rmSync(REPLAY, { recursive: true, force: true });
+  mkdirSync(join(REPLAY, "dev-replay"), { recursive: true });
+  cpSync(join(SCRIPTS, "dev-replay-agent.ts"), join(REPLAY, "dev-replay-agent.ts"));
+  cpSync(join(SCRIPTS, "dev-replay", "showcase_transcript.ndjson"), join(REPLAY, "dev-replay", "showcase_transcript.ndjson"));
   const child = spawn(command[0], command.slice(1), {
     env: { ...process.env, PORT: String(PORT) },
     stdio: ["ignore", "ignore", "inherit"],
@@ -100,6 +132,8 @@ async function withServer(run) {
 }
 
 async function runCase(input) {
+  // `wait_ms`: let background work (a provider turn) settle before this case reads its result.
+  if (input.wait_ms) await new Promise((r) => setTimeout(r, input.wait_ms));
   const ticket = await fetch(`${BASE}/api/auth/websocket-ticket/rpc`, {
     method: "POST",
     headers: { cookie },
@@ -115,7 +149,7 @@ async function runCase(input) {
       clearTimeout(timer);
       ws.onclose = null;
       ws.close();
-      done(normalize({ requests: byRequest, other, end }));
+      done(normalize({ requests: byRequest, other, end }, input.any_sequence));
     };
     const timer = setTimeout(() => finish("timeout"), input.timeout_ms ?? 15_000);
     const pending = () => Object.values(byRequest).some((frames) => !frames.some((f) => f._tag === "Exit"));

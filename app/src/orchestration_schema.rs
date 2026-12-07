@@ -242,21 +242,201 @@ struct ShellThread {
     deleted_at: Option<UtcDate>,
 }
 
+/// Schema.optional(Schema.NullOr(record)), presented as `record ?? null`.
+fn nullable_record<T: serde::de::DeserializeOwned + Serialize>(
+    value: Option<&Value>,
+) -> Option<Value> {
+    let record = match value {
+        Some(value) => Option::<T>::deserialize(value).ok()?,
+        None => None,
+    };
+    serde_json::to_value(record).ok()
+}
+
+/// Schema.Finite, written the way JSON.stringify writes a number.
+#[derive(Deserialize)]
+struct Finite(#[serde(with = "schema::finite")] f64);
+
+impl Serialize for Finite {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        if self.0.fract() == 0.0 && self.0.abs() < 9_007_199_254_740_992.0 {
+            serializer.serialize_i64(self.0 as i64)
+        } else {
+            serializer.serialize_f64(self.0)
+        }
+    }
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(try_from = "String")]
+struct PickQuery(String);
+
+impl TryFrom<String> for PickQuery {
+    type Error = &'static str;
+
+    fn try_from(query: String) -> Result<Self, Self::Error> {
+        // isMaxLength counts UTF-16 code units, as JavaScript string length does.
+        if query.encode_utf16().count() <= 32 {
+            Ok(Self(query))
+        } else {
+            Err("Expected at most 32 characters")
+        }
+    }
+}
+
+#[derive(Deserialize, Serialize)]
+struct OpenPick {
+    query: PickQuery,
+    at: Finite,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct ThreadOpens {
+    opened_at: Finite,
+    #[serde(
+        default,
+        deserialize_with = "optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    scored_at: Option<Finite>,
+    #[serde(deserialize_with = "non_negative")]
+    score: Finite,
+    #[serde(deserialize_with = "at_most_three")]
+    picks: Vec<OpenPick>,
+}
+
+fn non_negative<'de, D: Deserializer<'de>>(d: D) -> Result<Finite, D::Error> {
+    let score = Finite::deserialize(d)?;
+    if score.0 >= 0.0 {
+        Ok(score)
+    } else {
+        Err(serde::de::Error::custom(
+            "Expected a value greater than or equal to 0",
+        ))
+    }
+}
+
+fn at_most_three<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<OpenPick>, D::Error> {
+    let picks = Vec::<OpenPick>::deserialize(d)?;
+    if picks.len() <= 3 {
+        Ok(picks)
+    } else {
+        Err(serde::de::Error::custom("Expected at most 3 items"))
+    }
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct TitleRegeneration {
+    request_id: Text,
+    started_at: UtcDate,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum TitleRegenerationStatus {
+    Renamed,
+    Unchanged,
+    Failed,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct LastTitleRegeneration {
+    status: TitleRegenerationStatus,
+    #[serde(
+        default,
+        deserialize_with = "optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    message: Option<String>,
+    request_id: Text,
+    completed_at: UtcDate,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct LimitRecovery {
+    #[serde(
+        default,
+        deserialize_with = "optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    request_id: Option<Text>,
+    run_id: Text,
+    reset_at: String,
+    auto_resume: bool,
+    #[serde(
+        default,
+        deserialize_with = "optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    snooze: Option<bool>,
+}
+
+/// ThreadToolOverrides: optionalKey records keyed by TrimmedNonEmptyString.
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct ToolOverrides {
+    #[serde(
+        default,
+        deserialize_with = "optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    mcp_servers: Option<Switches>,
+    #[serde(
+        default,
+        deserialize_with = "optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    skills: Option<Switches>,
+}
+
+#[derive(Serialize)]
+struct Switches(Map<String, Value>);
+
+impl<'de> Deserialize<'de> for Switches {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let mut switches = Map::new();
+        for (name, on) in Map::<String, Value>::deserialize(d)? {
+            let Text(name) =
+                Text::deserialize(Value::String(name)).map_err(serde::de::Error::custom)?;
+            let on = on
+                .as_bool()
+                .ok_or_else(|| serde::de::Error::custom("Expected a boolean"))?;
+            switches.insert(name, Value::Bool(on));
+        }
+        Ok(Self(switches))
+    }
+}
+
 pub fn shell_thread(payload: &str) -> Option<(Map<String, Value>, Vec<Task>)> {
     let data: Value = serde_json::from_str(payload).ok()?;
     let fields = data.as_object()?;
-    // shortcut: defer nested thread records until their contracts are ported.
     let mut shell = Map::new();
-    for key in [
-        "opens",
-        "titleRegeneration",
-        "lastTitleRegeneration",
-        "limitRecovery",
-    ] {
-        if fields.get(key).is_some_and(|value| !value.is_null()) {
-            return None;
-        }
-        shell.insert(key.into(), Value::Null);
+    // LenientThreadOpens: a shape this build cannot read becomes null instead of failing.
+    let opens = fields
+        .get("opens")
+        .and_then(|value| Option::<ThreadOpens>::deserialize(value).ok().flatten());
+    shell.insert("opens".into(), serde_json::to_value(opens).ok()?);
+    shell.insert(
+        "titleRegeneration".into(),
+        nullable_record::<TitleRegeneration>(fields.get("titleRegeneration"))?,
+    );
+    shell.insert(
+        "lastTitleRegeneration".into(),
+        nullable_record::<LastTitleRegeneration>(fields.get("lastTitleRegeneration"))?,
+    );
+    shell.insert(
+        "limitRecovery".into(),
+        nullable_record::<LimitRecovery>(fields.get("limitRecovery"))?,
+    );
+    if let Some(value) = fields.get("toolOverrides") {
+        shell.insert(
+            "toolOverrides".into(),
+            serde_json::to_value(ToolOverrides::deserialize(value).ok()?).ok()?,
+        );
     }
     let pull_requests = match fields.get("pullRequests") {
         Some(value) => Vec::<PullRequest>::deserialize(value).ok()?,
@@ -283,13 +463,7 @@ pub fn shell_thread(payload: &str) -> Option<(Map<String, Value>, Vec<Task>)> {
             shell.insert(key.into(), serde_json::to_value(link).ok()?);
         }
     }
-    for key in [
-        "linkOrigin",
-        "delegatedFrom",
-        "workflowRun",
-        "handoff",
-        "toolOverrides",
-    ] {
+    for key in ["linkOrigin", "delegatedFrom", "workflowRun", "handoff"] {
         if fields.contains_key(key) {
             return None;
         }

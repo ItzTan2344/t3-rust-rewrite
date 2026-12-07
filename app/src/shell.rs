@@ -1440,4 +1440,148 @@ mod tests {
         let terminal = shell(&row, 0, &[], &[]).unwrap();
         assert_eq!(terminal["lastErrorCode"], "limit");
     }
+
+    /// Expected values from OrchestrationV2AppThreadJson + shellFromState, run in Node.
+    #[test]
+    fn nested_thread_records_match_the_original() {
+        let keys = [
+            "opens",
+            "titleRegeneration",
+            "lastTitleRegeneration",
+            "limitRecovery",
+            "toolOverrides",
+        ];
+        for (patch, expected) in [
+            (
+                json!({}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": {"openedAt": 1733.0, "score": 2.5, "picks": [{"query": "ab", "at": 5}], "extra": 1}}),
+                Some(
+                    json!({"opens": {"openedAt": 1733, "score": 2.5, "picks": [{"query": "ab", "at": 5}]}, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": {"openedAt": 1, "scoredAt": 2, "score": 0, "picks": []}}),
+                Some(
+                    json!({"opens": {"openedAt": 1, "scoredAt": 2, "score": 0, "picks": []}, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": {"openedAt": 1, "score": -1, "picks": []}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": {"openedAt": 1, "score": 1, "picks": [{"query": "a", "at": 1}, {"query": "a", "at": 1}, {"query": "a", "at": 1}, {"query": "a", "at": 1}]}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": {"openedAt": 1, "score": 1, "picks": [{"query": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀", "at": 1}]}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": {"openedAt": 1, "score": 1, "picks": [{"query": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀", "at": 1}]}}),
+                Some(
+                    json!({"opens": {"openedAt": 1, "score": 1, "picks": [{"query": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀", "at": 1}]}, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": "garbage"}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"opens": {"openedAt": 1, "scoredAt": null, "score": 1, "picks": []}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"titleRegeneration": {"requestId": " r ", "startedAt": "2026-12-07T01:02:03Z"}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": {"requestId": "r", "startedAt": "2026-12-07T01:02:03.000Z"}, "lastTitleRegeneration": null, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"titleRegeneration": {"requestId": "", "startedAt": "2026-12-07T01:02:03Z"}}),
+                None,
+            ),
+            (
+                json!({"lastTitleRegeneration": {"status": "failed", "message": "x", "requestId": "r", "completedAt": "2026-12-07T01:02:03.5+01:00"}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": {"status": "failed", "message": "x", "requestId": "r", "completedAt": "2026-12-07T00:02:03.500Z"}, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"lastTitleRegeneration": {"status": "renamed", "requestId": "r", "completedAt": "2026-12-07T01:02:03Z"}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": {"status": "renamed", "requestId": "r", "completedAt": "2026-12-07T01:02:03.000Z"}, "limitRecovery": null}),
+                ),
+            ),
+            (
+                json!({"lastTitleRegeneration": {"status": "other", "requestId": "r", "completedAt": "2026-12-07T01:02:03Z"}}),
+                None,
+            ),
+            (
+                json!({"limitRecovery": {"runId": "run", "resetAt": "whenever", "autoResume": true}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": {"runId": "run", "resetAt": "whenever", "autoResume": true}}),
+                ),
+            ),
+            (
+                json!({"limitRecovery": {"requestId": "c", "runId": "run", "resetAt": "2026", "autoResume": false, "snooze": true}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": {"requestId": "c", "runId": "run", "resetAt": "2026", "autoResume": false, "snooze": true}}),
+                ),
+            ),
+            (
+                json!({"limitRecovery": {"runId": "run", "resetAt": "x", "autoResume": true, "snooze": null}}),
+                None,
+            ),
+            (
+                json!({"toolOverrides": {}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null, "toolOverrides": {}}),
+                ),
+            ),
+            (
+                json!({"toolOverrides": {"mcpServers": {" a ": true, "b": false}, "skills": {"s": true}}}),
+                Some(
+                    json!({"opens": null, "titleRegeneration": null, "lastTitleRegeneration": null, "limitRecovery": null, "toolOverrides": {"mcpServers": {"a": true, "b": false}, "skills": {"s": true}}}),
+                ),
+            ),
+            (json!({"toolOverrides": {"mcpServers": {" ": true}}}), None),
+            (json!({"toolOverrides": {"skills": null}}), None),
+            (json!({"toolOverrides": {"skills": {"s": 1}}}), None),
+        ] {
+            let mut payload = thread();
+            for (key, value) in patch.as_object().unwrap() {
+                payload[key] = value.clone();
+            }
+            let got = shell(&row(payload), 0, &[], &[]).map(|shell| {
+                Value::Object(
+                    keys.iter()
+                        .filter_map(|k| Some((k.to_string(), shell.get(*k)?.clone())))
+                        .collect(),
+                )
+            });
+            assert_eq!(got, expected, "{patch}");
+        }
+    }
 }

@@ -9,6 +9,8 @@ use axum::extract::{FromRequestParts, Request, State};
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use futures_util::{SinkExt, StreamExt};
+use std::collections::HashSet;
+
 use serde_json::{Value, json};
 use tokio::sync::mpsc;
 use tokio_tungstenite::tungstenite::{self, client::IntoClientRequest};
@@ -20,7 +22,11 @@ pub async fn socket(State(original): State<Original>, req: Request) -> Response 
         return original::proxy(State(original), req).await;
     }
     let (mut parts, _) = req.into_parts();
-    let target = parts.uri.path_and_query().map_or("/ws", |p| p.as_str()).to_string();
+    let target = parts
+        .uri
+        .path_and_query()
+        .map_or("/ws", |p| p.as_str())
+        .to_string();
     let Some(host) = original.base.strip_prefix("http://") else {
         return bad_gateway("original is not plain http");
     };
@@ -58,7 +64,11 @@ pub async fn socket(State(original): State<Original>, req: Request) -> Response 
         Err(_) => return bad_gateway("original refused the WebSocket"),
     };
     let Ok(mut upgrade) = WebSocketUpgrade::from_request_parts(&mut parts, &()).await else {
-        return (StatusCode::BAD_REQUEST, "front door: not a WebSocket upgrade").into_response();
+        return (
+            StatusCode::BAD_REQUEST,
+            "front door: not a WebSocket upgrade",
+        )
+            .into_response();
     };
     if let Some(chosen) = answer
         .headers()
@@ -76,7 +86,8 @@ pub async fn socket(State(original): State<Original>, req: Request) -> Response 
         .on_upgrade(move |client| relay(client, upstream, names))
 }
 
-type Upstream = tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
+type Upstream =
+    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
 
 async fn relay(client: WebSocket, upstream: Upstream, names: std::sync::Arc<(String, String)>) {
     let (mut client_tx, mut client_rx) = client.split();
@@ -133,12 +144,16 @@ async fn relay(client: WebSocket, upstream: Upstream, names: std::sync::Arc<(Str
         }
     };
     let from_client = async move {
+        // Streams Rust serves on this socket, by request id.
+        let mut streams = HashSet::new();
         while let Some(Ok(message)) = client_rx.next().await {
             let forward = match message {
-                Message::Text(text) => match answer_natively(text.as_str(), &to_client) {
-                    Some(rest) => tungstenite::Message::Text(rest.into()),
-                    None => continue,
-                },
+                Message::Text(text) => {
+                    match answer_natively(text.as_str(), &to_client, &mut streams) {
+                        Some(rest) => tungstenite::Message::Text(rest.into()),
+                        None => continue,
+                    }
+                }
                 Message::Binary(bytes) => tungstenite::Message::Binary(bytes),
                 Message::Close(frame) => {
                     let _ = to_up.send(tungstenite::Message::Close(frame.map(|f| {
@@ -163,7 +178,11 @@ async fn relay(client: WebSocket, upstream: Upstream, names: std::sync::Arc<(Str
 
 /// Answers the frames Rust owns and returns what is left for the original (`None`: nothing).
 /// Text that is not a frame Rust reads goes on unchanged, so the original's errors stay its own.
-fn answer_natively(text: &str, to_client: &mpsc::UnboundedSender<Message>) -> Option<String> {
+fn answer_natively(
+    text: &str,
+    to_client: &mpsc::UnboundedSender<Message>,
+    streams: &mut HashSet<String>,
+) -> Option<String> {
     let Ok(parsed) = serde_json::from_str::<Value>(text) else {
         return Some(text.to_string());
     };
@@ -175,10 +194,12 @@ fn answer_natively(text: &str, to_client: &mpsc::UnboundedSender<Message>) -> Op
     let mut rest = Vec::with_capacity(frames.len());
     let mut answered = false;
     for frame in frames {
-        match native_exit(&frame) {
-            Some(exit) => {
+        match native_answer(&frame, streams) {
+            Some(answers) => {
                 answered = true;
-                let _ = to_client.send(Message::Text(exit.to_string().into()));
+                for answer in answers {
+                    let _ = to_client.send(Message::Text(answer.to_string().into()));
+                }
             }
             None => rest.push(frame),
         }
@@ -193,24 +214,68 @@ fn answer_natively(text: &str, to_client: &mpsc::UnboundedSender<Message>) -> Op
     }
 }
 
-/// The `Exit` frame for a request Rust answers itself.
-fn native_exit(frame: &Value) -> Option<Value> {
-    if frame.get("_tag")? != "Request" {
-        return None;
+/// The frames that answer a frame Rust owns (an `Ack` of a Rust stream gets none); `None`: not Rust's.
+fn native_answer(frame: &Value, streams: &mut HashSet<String>) -> Option<Vec<Value>> {
+    match frame.get("_tag")?.as_str()? {
+        "Request" => {}
+        // A Rust stream sends one chunk and then waits, so Acks need no answer.
+        "Ack" => return streams.contains(request_id(frame)?).then(Vec::new),
+        "Interrupt" => {
+            let id = request_id(frame)?;
+            if !streams.remove(id) {
+                return None;
+            }
+            return Some(vec![json!({
+                "_tag": "Exit",
+                "requestId": id,
+                "exit": { "_tag": "Failure", "cause": [{ "_tag": "Interrupt", "fiberId": 0 }] },
+            })]);
+        }
+        _ => return None,
     }
     let id = frame.get("id")?.as_str()?;
     let value = match frame.get("tag")?.as_str()? {
+        // Devices are dropped (ADR-015): one empty, disabled snapshot, then nothing until interrupted.
+        "subscribeDeviceState" => {
+            streams.insert(id.to_string());
+            return Some(vec![json!({
+                "_tag": "Chunk",
+                "requestId": id,
+                "values": [{
+                    "supportsHostRetry": false,
+                    "supportsToolUpdate": false,
+                    "supportsToolInspection": false,
+                    "supportsEasHosts": false,
+                    "supportsSimlockHosts": false,
+                    "hostStatus": "disabled",
+                    "hostStatuses": {},
+                    "devices": [],
+                    "sessions": [],
+                    "onboardingCompleted": false,
+                    "agentAccessEnabled": false,
+                    "hubBasePath": "/api/device-hub",
+                    "revision": 0,
+                    "hosts": [],
+                    "easHosts": [],
+                    "simlockHosts": [],
+                }],
+            })]);
+        }
         // ws.ts server.probe: the payload is not read.
         "server.probe" => json!({ "serverTime": now_iso() }),
         // Previews are dropped (ADR-015): the report is taken and ignored, as the original answers.
         "preview.reportProfiles" => Value::Null,
         _ => return None,
     };
-    Some(json!({
+    Some(vec![json!({
         "_tag": "Exit",
         "requestId": id,
         "exit": { "_tag": "Success", "value": value },
-    }))
+    })])
+}
+
+fn request_id(frame: &Value) -> Option<&str> {
+    frame.get("requestId")?.as_str()
 }
 
 fn now_iso() -> String {
@@ -242,24 +307,66 @@ mod tests {
     #[test]
     fn native_frames_are_answered_and_the_rest_forwarded() {
         let (tx, mut rx) = mpsc::unbounded_channel();
+        let mut streams = HashSet::new();
         let probe = r#"{"_tag":"Request","id":"1","tag":"server.probe","payload":{},"headers":[]}"#;
-        assert_eq!(answer_natively(probe, &tx), None);
-        let Some(Message::Text(exit)) = rx.try_recv().ok() else { panic!("no answer") };
+        assert_eq!(answer_natively(probe, &tx, &mut streams), None);
+        let Some(Message::Text(exit)) = rx.try_recv().ok() else {
+            panic!("no answer")
+        };
         let exit: Value = serde_json::from_str(exit.as_str()).unwrap();
         assert_eq!(exit["requestId"], "1");
         assert_eq!(exit["exit"]["_tag"], "Success");
 
-        let other = r#"{"_tag":"Request","id":"2","tag":"server.getConfig","payload":{},"headers":[]}"#;
-        assert_eq!(answer_natively(other, &tx).as_deref(), Some(other));
+        let other =
+            r#"{"_tag":"Request","id":"2","tag":"server.getConfig","payload":{},"headers":[]}"#;
+        assert_eq!(
+            answer_natively(other, &tx, &mut streams).as_deref(),
+            Some(other)
+        );
         let batch = format!("[{probe},{other}]");
-        let rest: Value = serde_json::from_str(&answer_natively(&batch, &tx).unwrap()).unwrap();
+        let rest: Value =
+            serde_json::from_str(&answer_natively(&batch, &tx, &mut streams).unwrap()).unwrap();
         assert_eq!(rest.as_array().map(Vec::len), Some(1));
-        assert_eq!(answer_natively("not json", &tx).as_deref(), Some("not json"));
+        assert_eq!(
+            answer_natively("not json", &tx, &mut streams).as_deref(),
+            Some("not json")
+        );
+
+        // A Rust stream: one chunk, Acks taken, Interrupt ends it; others' Acks go on.
+        let devices =
+            r#"{"_tag":"Request","id":"7","tag":"subscribeDeviceState","payload":{},"headers":[]}"#;
+        while rx.try_recv().is_ok() {}
+        assert_eq!(answer_natively(devices, &tx, &mut streams), None);
+        assert!(matches!(rx.try_recv(), Ok(Message::Text(t)) if t.as_str().contains("\"Chunk\"")));
+        assert_eq!(
+            answer_natively(r#"{"_tag":"Ack","requestId":"7"}"#, &tx, &mut streams),
+            None
+        );
+        let other_ack = r#"{"_tag":"Ack","requestId":"8"}"#;
+        assert_eq!(
+            answer_natively(other_ack, &tx, &mut streams).as_deref(),
+            Some(other_ack)
+        );
+        assert_eq!(
+            answer_natively(
+                r#"{"_tag":"Interrupt","requestId":"7","interruptors":[]}"#,
+                &tx,
+                &mut streams
+            ),
+            None
+        );
+        assert!(
+            matches!(rx.try_recv(), Ok(Message::Text(t)) if t.as_str().contains("\"Interrupt\""))
+        );
+        assert!(streams.is_empty());
     }
 
     #[test]
     fn cookie_names_are_renamed_whole() {
-        let names = ("t3_session_47831".to_string(), "t3_session_5000".to_string());
+        let names = (
+            "t3_session_47831".to_string(),
+            "t3_session_5000".to_string(),
+        );
         assert_eq!(
             rename_in_text(r#"{"a":"t3_session_5000","b":"t3_session_50001"}"#, &names),
             r#"{"a":"t3_session_47831","b":"t3_session_50001"}"#

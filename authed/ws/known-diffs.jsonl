@@ -1,0 +1,1 @@
+{"case": "connect-device-state", "path": "$.requests.1.0.values.0", "reason": "Devices are dropped (ADR-015): Rust sends one empty, disabled snapshot (no hosts, no support flags) instead of probing the machine for simulators and SDKs. Chosen by the user 2026-12-07."}

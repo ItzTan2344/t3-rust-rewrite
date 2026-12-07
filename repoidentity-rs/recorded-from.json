@@ -1,0 +1,63 @@
+{
+  "unit": "apps/server/src/project/repositoryIdentityEntry.ts",
+  "files": 8,
+  "fingerprint": "baa68d88d5076bcc",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 384,
+  "cases_hash": "8c192dbe534cd8b7",
+  "coverage": {
+    "lines": 1605,
+    "reached": 1016,
+    "files": [
+      {
+        "file": "apps/server/src/observability/Attributes.ts",
+        "lines": 47,
+        "reached": 9,
+        "missed": "10-26, 29-33, 36-51"
+      },
+      {
+        "file": "apps/server/src/observability/Metrics.ts",
+        "lines": 189,
+        "reached": 146,
+        "missed": "147, 151-153, 170-176, 178-183, 185-198, 203-207, 219-225"
+      },
+      {
+        "file": "apps/server/src/processRunner.ts",
+        "lines": 379,
+        "reached": 129,
+        "missed": "57-64, 78-79, 91-92, 105-106, 115-116, 127-128, 153-175, 177-183, 185-210, 212-224, 227-232, 234-264, 269-281, 283-293, 295-319, 321-338, 340-369, 371-383, 385-394, 399, 401-402, 404-406"
+      },
+      {
+        "file": "apps/server/src/project/RepositoryIdentityResolver.ts",
+        "lines": 426,
+        "reached": 426,
+        "missed": ""
+      },
+      {
+        "file": "apps/server/src/project/repositoryIdentityEntry.ts",
+        "lines": 84,
+        "reached": 84,
+        "missed": ""
+      },
+      {
+        "file": "apps/server/src/sourceControl/sourceControlDefinitions.ts",
+        "lines": 66,
+        "reached": 42,
+        "missed": "30-31, 50-71"
+      },
+      {
+        "file": "apps/server/src/vcs/VcsProcess.ts",
+        "lines": 414,
+        "reached": 180,
+        "missed": "132-134, 136-137, 162-166, 193-197, 199-207, 209-218, 220, 225, 236, 240-253, 255-317, 319-333, 335-341, 343, 345-364, 366-368, 370-400, 402-411, 413-444, 446"
+      }
+    ]
+  },
+  "generated": 384,
+  "dropped": 0,
+  "inapplicable": 0
+}

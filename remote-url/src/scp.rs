@@ -31,8 +31,12 @@ pub fn userless_scp_remote_host(remote_url: String) -> Result<Option<String>, St
 
 /// Port of `isSshRemoteUrl` (`packages/shared/src/sourceControl.ts:12`).
 pub fn is_ssh_remote_url(remote_url: String) -> Result<bool, String> {
-    let trimmed = js_trim(&remote_url);
-    Ok(SCP_SSH.is_match(trimmed)
+    Ok(is_ssh_remote(&remote_url))
+}
+
+pub fn is_ssh_remote(remote_url: &str) -> bool {
+    let trimmed = js_trim(remote_url);
+    SCP_SSH.is_match(trimmed)
         || trimmed.to_lowercase().starts_with("ssh://")
-        || userless_host(trimmed).is_some())
+        || userless_host(trimmed).is_some()
 }

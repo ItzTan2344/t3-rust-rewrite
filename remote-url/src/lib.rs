@@ -6,4 +6,6 @@ pub mod clone;
 pub mod forge;
 pub mod git;
 pub mod host;
+pub mod registry;
+pub mod resolver;
 pub mod scp;

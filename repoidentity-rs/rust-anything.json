@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "apps/server/src/project/repositoryIdentityEntry.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "repoidentity-rs",
+  "exports": [
+    {
+      "name": "resolveRepositoryIdentity",
+      "file": "apps/server/src/project/repositoryIdentityEntry.ts",
+      "line": 28,
+      "params": [
+        {
+          "name": "cwd",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "world",
+          "ts_type": "World",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Promise<string>",
+      "is_async": true,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

@@ -7,6 +7,10 @@ publish = false
 
 [dependencies]
 codec-rs = { path = "../codec-rs" }
+fancy-regex = "0.21.0"
+icu_collator = "2"
+icu_locale = "2"
+indexmap = "2.14.2"
 regex = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 url = "2.5.9"

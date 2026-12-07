@@ -1,0 +1,103 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "remoteidentity-rs",
+  "exports": [
+    {
+      "name": "parseGitRemoteHost",
+      "file": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+      "line": 6,
+      "params": [
+        {
+          "name": "remoteUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "recognizeRemote",
+      "file": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+      "line": 11,
+      "params": [
+        {
+          "name": "remoteUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repositoryKeyFromRemote",
+      "file": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+      "line": 16,
+      "params": [
+        {
+          "name": "remoteUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "publicHostKind",
+      "file": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+      "line": 20,
+      "params": [
+        {
+          "name": "hostname",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "repositoryPathFromRemoteUrl",
+      "file": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+      "line": 24,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string | null",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/shared/src/git.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "gitremote-rs",
+  "exports": [
+    {
+      "name": "canonicalRepositoryPath",
+      "file": "packages/shared/src/git.ts",
+      "line": 148,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseGitRemoteRepository",
+      "file": "packages/shared/src/git.ts",
+      "line": 165,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{ readonly keepGitSuffix?: boolean }",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{ readonly host: string; readonly path: string } | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeGitRemoteUrl",
+      "file": "packages/shared/src/git.ts",
+      "line": 217,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "sanitizeBranchFragment",
+      "file": "packages/shared/src/git.ts",
+      "line": 23,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "formatGeneratedBranchName",
+      "file": "packages/shared/src/git.ts",
+      "line": 41,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "sanitizeFeatureBranchName",
+      "file": "packages/shared/src/git.ts",
+      "line": 58,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "resolveAutoFeatureBranchName",
+      "file": "packages/shared/src/git.ts",
+      "line": 65,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "deriveLocalBranchNameFromRemoteRef",
+      "file": "packages/shared/src/git.ts",
+      "line": 97,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "buildTemporaryWorktreeBranchName",
+      "file": "packages/shared/src/git.ts",
+      "line": 111,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "flattenTemporaryWorktreeBranchName",
+      "file": "packages/shared/src/git.ts",
+      "line": 122,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "isTemporaryWorktreeBranch",
+      "file": "packages/shared/src/git.ts",
+      "line": 129,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "isBareGitConfig",
+      "file": "packages/shared/src/git.ts",
+      "line": 303,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "parseOriginUrlFromGitConfig",
+      "file": "packages/shared/src/git.ts",
+      "line": 323,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "foldRefSearchText",
+      "file": "packages/shared/src/git.ts",
+      "line": 355,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "sanitizeNewRefName",
+      "file": "packages/shared/src/git.ts",
+      "line": 360,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "dedupeRemoteBranchesWithLocalMatches",
+      "file": "packages/shared/src/git.ts",
+      "line": 364,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "mergeGitStatusParts",
+      "file": "packages/shared/src/git.ts",
+      "line": 391,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "applyGitStatusStreamEvent",
+      "file": "packages/shared/src/git.ts",
+      "line": 429,
+      "reason": "not used by repository identity"
+    }
+  ],
+  "end_state": "scaffold"
+}

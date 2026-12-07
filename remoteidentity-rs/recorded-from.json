@@ -1,0 +1,33 @@
+{
+  "unit": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+  "files": 2,
+  "fingerprint": "49bae16070da07d3",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 1727,
+  "cases_hash": "ed6fafdda481c4eb",
+  "coverage": {
+    "lines": 68,
+    "reached": 68,
+    "files": [
+      {
+        "file": "packages/source-control-definitions/src/registry.ts",
+        "lines": 47,
+        "reached": 47,
+        "missed": ""
+      },
+      {
+        "file": "packages/source-control-definitions/src/remoteIdentityEntry.ts",
+        "lines": 21,
+        "reached": 21,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 1727,
+  "dropped": 0,
+  "inapplicable": 0
+}

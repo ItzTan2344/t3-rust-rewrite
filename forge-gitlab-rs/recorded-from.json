@@ -1,0 +1,45 @@
+{
+  "unit": "packages/source-control-gitlab/src/shared/remoteEntry.ts",
+  "files": 4,
+  "fingerprint": "1b1841c2b6139cf4",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 628,
+  "cases_hash": "d2d81139145f7634",
+  "coverage": {
+    "lines": 244,
+    "reached": 158,
+    "files": [
+      {
+        "file": "packages/source-control-gitlab/src/shared/definition.ts",
+        "lines": 128,
+        "reached": 109,
+        "missed": "47-52, 54-56, 76-77, 126-131, 134-135"
+      },
+      {
+        "file": "packages/source-control-gitlab/src/shared/icon.ts",
+        "lines": 22,
+        "reached": 22,
+        "missed": ""
+      },
+      {
+        "file": "packages/source-control-gitlab/src/shared/referenceAutolinks.ts",
+        "lines": 81,
+        "reached": 14,
+        "missed": "17-83"
+      },
+      {
+        "file": "packages/source-control-gitlab/src/shared/remoteEntry.ts",
+        "lines": 13,
+        "reached": 13,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 628,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,672 @@
+{"fn":"userlessScpRemoteHost","args":["ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ünïcödé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["line1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["abc"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["{name} has {count} items"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["é"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[".leading"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["./x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["aba:b:c"],"ok":"aba","post":true}
+{"fn":"userlessScpRemoteHost","args":["ns:key.path"],"ok":"ns","post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキスト"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  padded  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello world"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[":"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["HELLO  padded  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a..b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["İstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["key_name-1"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["tab\tseparatedΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ns:key.pathİstanbul"],"ok":"ns","post":true}
+{"fn":"userlessScpRemoteHost","args":["Hello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["emoji 👍🏽 mixsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bom"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a😀b😀c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a.b.c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["line1\nline2ünïcödé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.HELLO"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["éemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["tab\tseparated"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing."],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a😀b😀cHELLO"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a..bsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["straßea:b:c"],"ok":"straßea","post":true}
+{"fn":"userlessScpRemoteHost","args":["ünïcödé日本語のテキスト"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.ts日本語のテキスト"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["HELLO"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["straße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ab"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキストİstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.tsé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.tsİstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["😀.leading"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  padded  hello world"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.ünïcödé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["./x/**/*.jsonHello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["atab\tseparated"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["line1\nline2src/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキスト.leading"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello worldns:key.path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[""],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["tab\tseparatedab"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a😀b😀chello"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a.b.cab"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["{name} has {count} itemsa.b.c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello worldstraße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.tstrailing."],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["é./x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["./x/**/*.json😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ns:key.path./x/**/*.json"],"ok":"ns","post":true}
+{"fn":"userlessScpRemoteHost","args":["HELLOabc"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a..bhello"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[".leadingİstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  padded  a..b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.tsa"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a..b﻿bom"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[":a😀b😀c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bom:"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello world  padded  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:cabc"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a.b.ctrailing."],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["key_name-1.leading"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["abünïcödé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello worldhello world"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["İstanbulHello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["key_name-1ab"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["helloa😀b😀c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["{name} has {count} itemsünïcödé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.tsstraße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキストline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.hello world"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["tab\tseparatedtab\tseparated"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ünïcödé{name} has {count} items"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["😀a😀b😀c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ünïcödé😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ab😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:ckey_name-1"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.tab\tseparated"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a😀b😀cHello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ünïcödéa😀b😀c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["😀HELLO"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["{name} has {count} items﻿bom"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["éünïcödé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.ts﻿bom"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["İstanbul日本語のテキスト"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["Hello World.leading"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.key_name-1"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a😀b😀ctab\tseparated"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["key_name-1HELLO"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[":straße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["emoji 👍🏽 mix./x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello worldemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ab./x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a.b.cΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["helloab"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:cline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ΣΊΣΥΦΟΣns:key.path"],"ok":"ΣΊΣΥΦΟΣns","post":true}
+{"fn":"userlessScpRemoteHost","args":[":{name} has {count} items"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bomHello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["abcline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["abemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bomemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a😀b😀cline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bom./x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a..bkey_name-1"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["./x/**/*.json:"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.src/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["HELLOa"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["key_name-1İstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello  padded  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.tsΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bom{name} has {count} items"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキスト{name} has {count} items"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello﻿bom"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["😀a"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:c:"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["emoji 👍🏽 mixhello"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:c😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[":src/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["éHello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing.a:b:c"],"ok":"trailing.a","post":true}
+{"fn":"userlessScpRemoteHost","args":["😀straße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["straßeHello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキストstraße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:cΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["HELLOsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[":./x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキストΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["trailing../x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["key_name-1Hello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["Hello Worldé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  padded  ns:key.path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["line1\nline2İstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["straße:"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["é:"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["Hello World  padded  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello worldabc"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["HELLOHELLO"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ns:key.patha"],"ok":"ns","post":true}
+{"fn":"userlessScpRemoteHost","args":["tab\tseparated{name} has {count} items"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["éΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["src/a/b.tsline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["line1\nline2a:b:c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ns:key.patha😀b😀c"],"ok":"ns","post":true}
+{"fn":"userlessScpRemoteHost","args":["  padded  a.b.c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["İstanbula😀b😀c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ünïcödéünïcödé"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["tab\tseparatedhello world"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  padded  İstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキストhello world"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ΣΊΣΥΦΟΣtrailing."],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["abHello World"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bomtrailing."],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["emoji 👍🏽 mixkey_name-1"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["abstraße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[".leadingline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["helloline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["key_name-1  padded  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["emoji 👍🏽 mixa:b:c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  padded  😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ünïcödé./x/**/*.json"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a..btrailing."],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["tab\tseparateda..b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["straßea..b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["emoji 👍🏽 mixstraße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["./x/**/*.jsonstraße"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[":日本語のテキスト"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ΣΊΣΥΦΟΣİstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["{name} has {count} itemsemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ΣΊΣΥΦΟΣsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["éabc"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキストab"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語のテキストtab\tseparated"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a..bline1\nline2"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["./x/**/*.jsontab\tseparated"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["line1\nline2hello world"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ns:key.pathHELLO"],"ok":"ns","post":true}
+{"fn":"userlessScpRemoteHost","args":["é  padded  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["﻿bomsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["hello world😀"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["{name} has {count} itemsİstanbul"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a.b.ckey_name-1"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["héllo wörld"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["👍🏽 thumbs"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["日本語"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ılık ırmak"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["👨‍👩‍👧 family"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a😀b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a²b x½ y①"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["aⅠb Ⅻ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a𐐀b 𝐀bc"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["कि ٣٤"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["Iı İi"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["K K k"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ſ s S"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["x‍y 👨‍👩‍👧"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a b c　d"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["١٢٣ ٤٥"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["𝟘𝟙 ²³"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["snake_case foo-bar o'neil"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ǅungla Ǆ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["one\r\ntwo threefour"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["café café"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ΣΑΣ σας ς"],"ok":null,"post":true}
+{"fn":"isSshRemoteUrl","args":["HELLO"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a..b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello WorldΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["line1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a..bHello World"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hello"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straße"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello World"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["İstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["trailing.emoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[""],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["😀"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a:b:c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["﻿bomé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[":"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello Worldünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[".leading"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ab"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a.b.c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキスト.leading"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["key_name-1"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["emoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["trailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["tab\tseparated"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["İstanbul  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキストİstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["{name} has {count} itemsünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀cünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΊΣΥΦΟΣİstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["İstanbulünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abckey_name-1"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀cİstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödéabc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["é"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["﻿bom"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["HELLO.leading"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["HELLOhello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ns:key.path"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["line1\nline2line1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["😀ΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["aba.b.c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hellokey_name-1"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abcabc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[":trailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["src/a/b.ts:"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["atrailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["emoji 👍🏽 mixİstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀cé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hello world./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hellons:key.path"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["HELLOHELLO"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödéa😀b😀c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["  padded  :"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ns:key.path:"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["atab\tseparated"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["éHELLO"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキスト日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["line1\nline2hello"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["./x/**/*.jsonHELLO"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["absrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[".leadingünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello Worldé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΊΣΥΦΟΣ.leading"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straßeé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["emoji 👍🏽 mixtrailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキストabc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀ca"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello Worldline1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["./x/**/*.json﻿bom"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hello worldsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["tab\tseparatedabc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["trailing.trailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["aΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straßetrailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["﻿bomHello World"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a..b{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["line1\nline2a.b.c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a.b.cİstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["helloemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["line1\nline2a"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["é﻿bom"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straße😀"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["😀a😀b😀c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ab  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abc.leading"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straße./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a..btab\tseparated"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödé:"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["aa.b.c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello World  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[".leadingline1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["key_name-1{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["line1\nline2😀"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a.b.chello"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["  padded  Hello World"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abca..b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["src/a/b.tshello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["HELLOsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["éhello"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["trailing.abc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキストa..b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀c:"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["İstanbultab\tseparated"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀c  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[":é"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[":./x/**/*.json"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödéns:key.path"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["key_name-1abc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["key_name-1hello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a..bé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["src/a/b.tstab\tseparated"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["HELLOHello World"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["key_name-1a.b.c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΊΣΥΦΟΣ  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödésrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀ca..b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a..btrailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["﻿bom﻿bom"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["﻿bom.leading"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["﻿bomns:key.path"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":[":emoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ab😀"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["😀src/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abcemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["{name} has {count} itemsİstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straßeemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abctab\tseparated"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["tab\tseparateda.b.c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a.b.csrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hello worldΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a.b.cé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello Worldabc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ns:key.path﻿bom"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ab.leading"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["😀a..b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["éa:b:c"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["emoji 👍🏽 mixline1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["src/a/b.tsİstanbul"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straßeΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["src/a/b.tsa😀b😀c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀cHello World"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a.b.ckey_name-1"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキスト{name} has {count} items"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abchello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["{name} has {count} itemsΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello Worldhello"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straßea😀b😀c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΊΣΥΦΟΣns:key.path"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["  padded  HELLO"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["  padded  line1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ab﻿bom"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a:b:cünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["trailing.tab\tseparated"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["tab\tseparated😀"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["trailing.日本語のテキスト"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΊΣΥΦΟΣa:b:c"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["hello😀"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["hello  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["./x/**/*.jsona.b.c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abab"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["abline1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello Worldstraße"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello Worldemoji 👍🏽 mix"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["😀a"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["trailing.ns:key.path"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["hellostraße"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["straßeHello World"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödétrailing."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀chello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキストHELLO"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["{name} has {count} itemsa😀b😀c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[".leadingsrc/a/b.ts"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["﻿bomünïcödé"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["{name} has {count} itemshello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["src/a/b.tskey_name-1"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["😀line1\nline2"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b😀cab"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΊΣΥΦΟΣ😀"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a.b.cstraße"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Hello World:"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ünïcödékey_name-1"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語のテキスト  padded  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ahello world"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["tab\tseparatedΣΊΣΥΦΟΣ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["héllo wörld"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["👍🏽 thumbs"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["日本語"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ılık ırmak"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["👨‍👩‍👧 family"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a😀b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a²b x½ y①"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["aⅠb Ⅻ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a𐐀b 𝐀bc"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["कि ٣٤"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["Iı İi"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["K K k"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ſ s S"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["x‍y 👨‍👩‍👧"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a b c　d"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["١٢٣ ٤٥"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["𝟘𝟙 ²³"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["snake_case foo-bar o'neil"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ǅungla Ǆ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["one\r\ntwo threefour"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["café café"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ΣΑΣ σας ς"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/Owner/Repo.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/owner/repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/owner/repo/"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/owner/repo.git/"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@github.com:Owner/Repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@github.com:/owner/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://git@github.com/owner/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://git@github.com:22/owner/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://git@[::1]:2222/owner/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@[::1]:owner/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["[::1]:owner/repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["git://github.com/owner/repo.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["http://user:pass@example.com:8080/a/b.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://user@gitlab.com/group/sub/proj.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://gitlab.com/group/sub/proj.git?x=1#frag"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://token:x-oauth@github.com/o/r.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://dev.azure.com/org/proj/_git/repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@ssh.dev.azure.com:v3/org/proj/repo"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://org.visualstudio.com/proj/_git/repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://bitbucket.org/team/repo.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@bitbucket.org:team/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["file:///home/me/repo.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["/home/me/repo.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["C:Usersme\repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["C:/Users/me/repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["D:repo/x"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["../other/repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["gb-local=."],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["github:owner/repo"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["gh:o/r"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["myalias:owner/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["host.example:owner/repo"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["-oProxyCommand=x:owner/repo"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@-host:o/r"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["persistent-https::https://github.com/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["remote-ext::ssh -i key host %S /r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["GCRYPT::rsync://host/path"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/owner"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["not a url"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[""],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["  https://github.com/o/r.git  "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["HTTPS://GitHub.COM/O/R.GIT"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/r%20x.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/a%20(b)"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/a%20%28b%29"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/%E0%A4%A"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/%C3%84rger"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/Ärger"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o//r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/r.git.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/r.GIT"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://xn--bcher-kva.example/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://bücher.example/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://example.com:443/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://example.com:99999/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://[fe80::1%25eth0]/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://user@host.com/~user/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://host.com/path/to/repo"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["user@host.com:path/to/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["user@host.com:~/repo.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["host.com:repo"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["user@host:repo"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@gitlab.com:group/sub/sub2/proj.git"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://gitea.example.com/o/r.git"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://codeberg.org/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://git.sr.ht/~o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://git@git.sr.ht/~o/r"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://cursor.com/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://example.com/a/b?token=secret"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://u:p@host/a/b?q=1"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git+ssh://u:p@host/a/b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh+git://u@host/a/b?q"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ftp://u:p@host/a/b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://host/a/b#x?y"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://host/a b/c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@host:a b/c"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@host:a//b"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@host:a/b/"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@host:a/b//"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["git@host: a/b"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["\tgit@host:a/b\n"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://user@na me.com/a/b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://exa mple.com/a/b"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://git@github.com/owner/repo.git\r"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/r "],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":[" https://github.com/o/r"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/O/İ"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/ß"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://github.com/o/K"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["git+ssh://u:p@h/a?q#f"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh+git://u:p@@h/a?q"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://a@b@host/x?y=1#z"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh://a@b@host/x"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["persistent-https::https://u:p@h/a?q"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["  ssh://u:p@h/a"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["HTTPS://U:P@H/A?Q"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["sSh://u:p@h/a"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["ssh:/u@h/a"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["https://u:p@h"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["h:path"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["h::path"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["x-h:/path/to"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["-h:path"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["a:b:c"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["user@host:path"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["@host:path"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["u@h:/"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["ab:/"],"ok":false,"post":true}
+{"fn":"isSshRemoteUrl","args":["host:dir/"],"ok":true,"post":true}
+{"fn":"isSshRemoteUrl","args":["host:a//b//"],"ok":true,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/Owner/Repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/owner/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/owner/repo/"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/owner/repo.git/"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@github.com:Owner/Repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@github.com:/owner/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://git@github.com/owner/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://git@github.com:22/owner/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://git@[::1]:2222/owner/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@[::1]:owner/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["[::1]:owner/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git://github.com/owner/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["http://user:pass@example.com:8080/a/b.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://user@gitlab.com/group/sub/proj.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://gitlab.com/group/sub/proj.git?x=1#frag"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://token:x-oauth@github.com/o/r.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://dev.azure.com/org/proj/_git/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@ssh.dev.azure.com:v3/org/proj/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://org.visualstudio.com/proj/_git/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://bitbucket.org/team/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@bitbucket.org:team/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["file:///home/me/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["/home/me/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["C:Usersme\repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["C:/Users/me/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["D:repo/x"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["../other/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["gb-local=."],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["github:owner/repo"],"ok":"github","post":true}
+{"fn":"userlessScpRemoteHost","args":["gh:o/r"],"ok":"gh","post":true}
+{"fn":"userlessScpRemoteHost","args":["myalias:owner/repo.git"],"ok":"myalias","post":true}
+{"fn":"userlessScpRemoteHost","args":["host.example:owner/repo"],"ok":"host.example","post":true}
+{"fn":"userlessScpRemoteHost","args":["-oProxyCommand=x:owner/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@-host:o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["persistent-https::https://github.com/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["remote-ext::ssh -i key host %S /r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["GCRYPT::rsync://host/path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/owner"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["not a url"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[""],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  https://github.com/o/r.git  "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["HTTPS://GitHub.COM/O/R.GIT"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/r%20x.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/a%20(b)"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/a%20%28b%29"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/%E0%A4%A"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/%C3%84rger"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/Ärger"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o//r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/r.git.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/r.GIT"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://xn--bcher-kva.example/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://bücher.example/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://example.com:443/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://example.com:99999/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://[fe80::1%25eth0]/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://user@host.com/~user/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://host.com/path/to/repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["user@host.com:path/to/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["user@host.com:~/repo.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["host.com:repo"],"ok":"host.com","post":true}
+{"fn":"userlessScpRemoteHost","args":["user@host:repo"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@gitlab.com:group/sub/sub2/proj.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://gitea.example.com/o/r.git"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://codeberg.org/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://git.sr.ht/~o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://git@git.sr.ht/~o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://cursor.com/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://example.com/a/b?token=secret"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://u:p@host/a/b?q=1"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git+ssh://u:p@host/a/b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh+git://u@host/a/b?q"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ftp://u:p@host/a/b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://host/a/b#x?y"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://host/a b/c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@host:a b/c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@host:a//b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@host:a/b/"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@host:a/b//"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git@host: a/b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["\tgit@host:a/b\n"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://user@na me.com/a/b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://exa mple.com/a/b"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://git@github.com/owner/repo.git\r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/r "],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":[" https://github.com/o/r"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/O/İ"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/ß"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://github.com/o/K"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["git+ssh://u:p@h/a?q#f"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh+git://u:p@@h/a?q"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["https://a@b@host/x?y=1#z"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh://a@b@host/x"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["persistent-https::https://u:p@h/a?q"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["  ssh://u:p@h/a"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["HTTPS://U:P@H/A?Q"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["sSh://u:p@h/a"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ssh:/u@h/a"],"ok":"ssh","post":true}
+{"fn":"userlessScpRemoteHost","args":["https://u:p@h"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["h:path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["h::path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["x-h:/path/to"],"ok":"x-h","post":true}
+{"fn":"userlessScpRemoteHost","args":["-h:path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["a:b:c"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["user@host:path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["@host:path"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["u@h:/"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["ab:/"],"ok":null,"post":true}
+{"fn":"userlessScpRemoteHost","args":["host:dir/"],"ok":"host","post":true}
+{"fn":"userlessScpRemoteHost","args":["host:a//b//"],"ok":"host","post":true}

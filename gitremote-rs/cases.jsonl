@@ -1,0 +1,1144 @@
+{"fn":"canonicalRepositoryPath","args":["😀Hello World"],"ok":"%f0%9f%98%80hello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["HELLO"],"ok":"hello","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello world"],"ok":"hello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["ns:key.path"],"ok":"ns%3akey.path","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing.straße"],"ok":"trailing.stra%c3%9fe","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b😀c"],"ok":"a%f0%9f%98%80b%f0%9f%98%80c","post":true}
+{"fn":"canonicalRepositoryPath","args":[""],"ok":"","post":true}
+{"fn":"canonicalRepositoryPath","args":["tab\tseparated"],"ok":"tab%09separated","post":true}
+{"fn":"canonicalRepositoryPath","args":["abc"],"ok":"abc","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello World😀"],"ok":"hello%20world%f0%9f%98%80","post":true}
+{"fn":"canonicalRepositoryPath","args":["😀"],"ok":"%f0%9f%98%80","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello😀"],"ok":"hello%f0%9f%98%80","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing.  padded  "],"ok":"trailing.%20%20padded%20%20","post":true}
+{"fn":"canonicalRepositoryPath","args":["İstanbul"],"ok":"i%cc%87stanbul","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b😀c{name} has {count} items"],"ok":"a%f0%9f%98%80b%f0%9f%98%80c%7bname%7d%20has%20%7bcount%7d%20items","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing.emoji 👍🏽 mix"],"ok":"trailing.emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing."],"ok":"trailing.","post":true}
+{"fn":"canonicalRepositoryPath","args":["key_name-1"],"ok":"key_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":["日本語のテキスト"],"ok":"%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["{name} has {count} items"],"ok":"%7bname%7d%20has%20%7bcount%7d%20items","post":true}
+{"fn":"canonicalRepositoryPath","args":["src/a/b.ts"],"ok":"src/a/b.ts","post":true}
+{"fn":"canonicalRepositoryPath","args":["a:b:c"],"ok":"a%3ab%3ac","post":true}
+{"fn":"canonicalRepositoryPath","args":["a:b:c日本語のテキスト"],"ok":"a%3ab%3ac%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["a.b.c"],"ok":"a.b.c","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello World"],"ok":"hello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["a"],"ok":"a","post":true}
+{"fn":"canonicalRepositoryPath","args":["straßekey_name-1"],"ok":"stra%c3%9fekey_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":["emoji 👍🏽 mix"],"ok":"emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix","post":true}
+{"fn":"canonicalRepositoryPath","args":["é"],"ok":"e%cc%81","post":true}
+{"fn":"canonicalRepositoryPath","args":["straße﻿bom"],"ok":"stra%c3%9fe%ef%bb%bfbom","post":true}
+{"fn":"canonicalRepositoryPath","args":[".leading"],"ok":".leading","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello"],"ok":"hello","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣtab\tseparated"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%83tab%09separated","post":true}
+{"fn":"canonicalRepositoryPath","args":["straße"],"ok":"stra%c3%9fe","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello Worldab"],"ok":"hello%20worldab","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..b"],"ok":"a..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["İstanbul﻿bom"],"ok":"i%cc%87stanbul%ef%bb%bfbom","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2"],"ok":"line1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["a  padded  "],"ok":"a%20%20padded%20%20","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödé"],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["a.b.cab"],"ok":"a.b.cab","post":true}
+{"fn":"canonicalRepositoryPath","args":["{name} has {count} itemsa..b"],"ok":"%7bname%7d%20has%20%7bcount%7d%20itemsa..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  é"],"ok":"%20%20padded%20%20e%cc%81","post":true}
+{"fn":"canonicalRepositoryPath","args":["ab"],"ok":"ab","post":true}
+{"fn":"canonicalRepositoryPath","args":["a:b:cΣΊΣΥΦΟΣ"],"ok":"a%3ab%3ac%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%82","post":true}
+{"fn":"canonicalRepositoryPath","args":[":"],"ok":"%3a","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2é"],"ok":"line1%0aline2e%cc%81","post":true}
+{"fn":"canonicalRepositoryPath","args":["﻿bom"],"ok":"%ef%bb%bfbom","post":true}
+{"fn":"canonicalRepositoryPath","args":["😀a.b.c"],"ok":"%f0%9f%98%80a.b.c","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣemoji 👍🏽 mix"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%83emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix","post":true}
+{"fn":"canonicalRepositoryPath","args":["./x/**/*.json"],"ok":"./x/**/*.json","post":true}
+{"fn":"canonicalRepositoryPath","args":["ns:key.pathns:key.path"],"ok":"ns%3akey.pathns%3akey.path","post":true}
+{"fn":"canonicalRepositoryPath","args":["éhello"],"ok":"e%cc%81hello","post":true}
+{"fn":"canonicalRepositoryPath","args":["helloemoji 👍🏽 mix"],"ok":"helloemoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix","post":true}
+{"fn":"canonicalRepositoryPath","args":["a.b.c{name} has {count} items"],"ok":"a.b.c%7bname%7d%20has%20%7bcount%7d%20items","post":true}
+{"fn":"canonicalRepositoryPath","args":[":./x/**/*.json"],"ok":"%3a./x/**/*.json","post":true}
+{"fn":"canonicalRepositoryPath","args":["a:b:c:"],"ok":"a%3ab%3ac%3a","post":true}
+{"fn":"canonicalRepositoryPath","args":["key_name-1HELLO"],"ok":"key_name-1hello","post":true}
+{"fn":"canonicalRepositoryPath","args":["abemoji 👍🏽 mix"],"ok":"abemoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  "],"ok":"%20%20padded%20%20","post":true}
+{"fn":"canonicalRepositoryPath","args":["emoji 👍🏽 mixa😀b😀c"],"ok":"emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mixa%f0%9f%98%80b%f0%9f%98%80c","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣ"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%82","post":true}
+{"fn":"canonicalRepositoryPath","args":["helloΣΊΣΥΦΟΣ"],"ok":"hello%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%82","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..bhello"],"ok":"a..bhello","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  a:b:c"],"ok":"%20%20padded%20%20a%3ab%3ac","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  trailing."],"ok":"%20%20padded%20%20trailing.","post":true}
+{"fn":"canonicalRepositoryPath","args":["emoji 👍🏽 mix日本語のテキスト"],"ok":"emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["key_name-1abc"],"ok":"key_name-1abc","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b😀cline1\nline2"],"ok":"a%f0%9f%98%80b%f0%9f%98%80cline1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello worldabc"],"ok":"hello%20worldabc","post":true}
+{"fn":"canonicalRepositoryPath","args":["aab"],"ok":"aab","post":true}
+{"fn":"canonicalRepositoryPath","args":["İstanbulline1\nline2"],"ok":"i%cc%87stanbulline1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["😀hello world"],"ok":"%f0%9f%98%80hello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["emoji 👍🏽 mixabc"],"ok":"emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mixabc","post":true}
+{"fn":"canonicalRepositoryPath","args":["abHello World"],"ok":"abhello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..b./x/**/*.json"],"ok":"a..b./x/**/*.json","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello worldstraße"],"ok":"hello%20worldstra%c3%9fe","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2abc"],"ok":"line1%0aline2abc","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello Worldline1\nline2"],"ok":"hello%20worldline1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  ./x/**/*.json"],"ok":"%20%20padded%20%20./x/**/*.json","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣünïcödé"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%83%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["ab😀"],"ok":"ab%f0%9f%98%80","post":true}
+{"fn":"canonicalRepositoryPath","args":["abca😀b😀c"],"ok":"abca%f0%9f%98%80b%f0%9f%98%80c","post":true}
+{"fn":"canonicalRepositoryPath","args":["a.b.ctrailing."],"ok":"a.b.ctrailing.","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello Worldünïcödé"],"ok":"hello%20world%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["key_name-1a..b"],"ok":"key_name-1a..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2hello world"],"ok":"line1%0aline2hello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["a:b:cns:key.path"],"ok":"a%3ab%3acns%3akey.path","post":true}
+{"fn":"canonicalRepositoryPath","args":[":é"],"ok":"%3ae%cc%81","post":true}
+{"fn":"canonicalRepositoryPath","args":["😀line1\nline2"],"ok":"%f0%9f%98%80line1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello worldab"],"ok":"hello%20worldab","post":true}
+{"fn":"canonicalRepositoryPath","args":[":straße"],"ok":"%3astra%c3%9fe","post":true}
+{"fn":"canonicalRepositoryPath","args":["İstanbulΣΊΣΥΦΟΣ"],"ok":"i%cc%87stanbul%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%82","post":true}
+{"fn":"canonicalRepositoryPath","args":["tab\tseparated:"],"ok":"tab%09separated%3a","post":true}
+{"fn":"canonicalRepositoryPath","args":["étrailing."],"ok":"e%cc%81trailing.","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing.key_name-1"],"ok":"trailing.key_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":["日本語のテキストİstanbul"],"ok":"%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88i%cc%87stanbul","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödéhello world"],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9hello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello Worldİstanbul"],"ok":"hello%20worldi%cc%87stanbul","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  tab\tseparated"],"ok":"%20%20padded%20%20tab%09separated","post":true}
+{"fn":"canonicalRepositoryPath","args":["日本語のテキストemoji 👍🏽 mix"],"ok":"%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix","post":true}
+{"fn":"canonicalRepositoryPath","args":[".leadinga.b.c"],"ok":".leadinga.b.c","post":true}
+{"fn":"canonicalRepositoryPath","args":["HELLO  padded  "],"ok":"hello%20%20padded%20%20","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..babc"],"ok":"a..babc","post":true}
+{"fn":"canonicalRepositoryPath","args":["tab\tseparatedünïcödé"],"ok":"tab%09separated%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["a.b.cünïcödé"],"ok":"a.b.c%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..bstraße"],"ok":"a..bstra%c3%9fe","post":true}
+{"fn":"canonicalRepositoryPath","args":["straßea..b"],"ok":"stra%c3%9fea..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["a:b:c😀"],"ok":"a%3ab%3ac%f0%9f%98%80","post":true}
+{"fn":"canonicalRepositoryPath","args":[":key_name-1"],"ok":"%3akey_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":[":日本語のテキスト"],"ok":"%3a%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  日本語のテキスト"],"ok":"%20%20padded%20%20%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["emoji 👍🏽 mix  padded  "],"ok":"emoji%20%f0%9f%91%8d%f0%9f%8f%bd%20mix%20%20padded%20%20","post":true}
+{"fn":"canonicalRepositoryPath","args":["﻿boma😀b😀c"],"ok":"%ef%bb%bfboma%f0%9f%98%80b%f0%9f%98%80c","post":true}
+{"fn":"canonicalRepositoryPath","args":["src/a/b.tshello world"],"ok":"src/a/b.tshello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":[":{name} has {count} items"],"ok":"%3a%7bname%7d%20has%20%7bcount%7d%20items","post":true}
+{"fn":"canonicalRepositoryPath","args":["a.b.ca.b.c"],"ok":"a.b.ca.b.c","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b😀ca:b:c"],"ok":"a%f0%9f%98%80b%f0%9f%98%80ca%3ab%3ac","post":true}
+{"fn":"canonicalRepositoryPath","args":["./x/**/*.json:"],"ok":"./x/**/*.json%3a","post":true}
+{"fn":"canonicalRepositoryPath","args":[".leadingstraße"],"ok":".leadingstra%c3%9fe","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello world./x/**/*.json"],"ok":"hello%20world./x/**/*.json","post":true}
+{"fn":"canonicalRepositoryPath","args":["HELLOHello World"],"ok":"hellohello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödékey_name-1"],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9key_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..bline1\nline2"],"ok":"a..bline1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣline1\nline2"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%83line1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello Worldns:key.path"],"ok":"hello%20worldns%3akey.path","post":true}
+{"fn":"canonicalRepositoryPath","args":["aé"],"ok":"ae%cc%81","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello worldünïcödé"],"ok":"hello%20world%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing..leading"],"ok":"trailing..leading","post":true}
+{"fn":"canonicalRepositoryPath","args":["abcİstanbul"],"ok":"abci%cc%87stanbul","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödéa:b:c"],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9a%3ab%3ac","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b😀c  padded  "],"ok":"a%f0%9f%98%80b%f0%9f%98%80c%20%20padded%20%20","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing.trailing."],"ok":"trailing.trailing.","post":true}
+{"fn":"canonicalRepositoryPath","args":["HELLO日本語のテキスト"],"ok":"hello%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["İstanbulhello world"],"ok":"i%cc%87stanbulhello%20world","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣab"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%83ab","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2:"],"ok":"line1%0aline2%3a","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  key_name-1"],"ok":"%20%20padded%20%20key_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":["helloünïcödé"],"ok":"hello%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2a.b.c"],"ok":"line1%0aline2a.b.c","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödé日本語のテキスト"],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["éa:b:c"],"ok":"e%cc%81a%3ab%3ac","post":true}
+{"fn":"canonicalRepositoryPath","args":["key_name-1.leading"],"ok":"key_name-1.leading","post":true}
+{"fn":"canonicalRepositoryPath","args":["abns:key.path"],"ok":"abns%3akey.path","post":true}
+{"fn":"canonicalRepositoryPath","args":["HELLOHELLO"],"ok":"hellohello","post":true}
+{"fn":"canonicalRepositoryPath","args":["abchello"],"ok":"abchello","post":true}
+{"fn":"canonicalRepositoryPath","args":["ns:key.pathtab\tseparated"],"ok":"ns%3akey.pathtab%09separated","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..btrailing."],"ok":"a..btrailing.","post":true}
+{"fn":"canonicalRepositoryPath","args":["😀HELLO"],"ok":"%f0%9f%98%80hello","post":true}
+{"fn":"canonicalRepositoryPath","args":["İstanbulünïcödé"],"ok":"i%cc%87stanbul%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["tab\tseparatedsrc/a/b.ts"],"ok":"tab%09separatedsrc/a/b.ts","post":true}
+{"fn":"canonicalRepositoryPath","args":["日本語のテキストa..b"],"ok":"%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88a..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..bab"],"ok":"a..bab","post":true}
+{"fn":"canonicalRepositoryPath","args":["étab\tseparated"],"ok":"e%cc%81tab%09separated","post":true}
+{"fn":"canonicalRepositoryPath","args":["aa:b:c"],"ok":"aa%3ab%3ac","post":true}
+{"fn":"canonicalRepositoryPath","args":["😀ab"],"ok":"%f0%9f%98%80ab","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello worldns:key.path"],"ok":"hello%20worldns%3akey.path","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing../x/**/*.json"],"ok":"trailing../x/**/*.json","post":true}
+{"fn":"canonicalRepositoryPath","args":["abckey_name-1"],"ok":"abckey_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":[":ünïcödé"],"ok":"%3a%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödétab\tseparated"],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9tab%09separated","post":true}
+{"fn":"canonicalRepositoryPath","args":["{name} has {count} itemstrailing."],"ok":"%7bname%7d%20has%20%7bcount%7d%20itemstrailing.","post":true}
+{"fn":"canonicalRepositoryPath","args":["abc:"],"ok":"abc%3a","post":true}
+{"fn":"canonicalRepositoryPath","args":["日本語のテキストHELLO"],"ok":"%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88hello","post":true}
+{"fn":"canonicalRepositoryPath","args":["tab\tseparated﻿bom"],"ok":"tab%09separated%ef%bb%bfbom","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödé  padded  "],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9%20%20padded%20%20","post":true}
+{"fn":"canonicalRepositoryPath","args":["ünïcödéünïcödé"],"ok":"%c3%bcn%c3%afc%c3%b6d%c3%a9%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b😀ca..b"],"ok":"a%f0%9f%98%80b%f0%9f%98%80ca..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["key_name-1:"],"ok":"key_name-1%3a","post":true}
+{"fn":"canonicalRepositoryPath","args":["./x/**/*.jsonstraße"],"ok":"./x/**/*.jsonstra%c3%9fe","post":true}
+{"fn":"canonicalRepositoryPath","args":["a..btab\tseparated"],"ok":"a..btab%09separated","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello Worlda"],"ok":"hello%20worlda","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣ{name} has {count} items"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%82%7bname%7d%20has%20%7bcount%7d%20items","post":true}
+{"fn":"canonicalRepositoryPath","args":["./x/**/*.jsonünïcödé"],"ok":"./x/**/*.json%c3%bcn%c3%afc%c3%b6d%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["abİstanbul"],"ok":"abi%cc%87stanbul","post":true}
+{"fn":"canonicalRepositoryPath","args":["HELLO😀"],"ok":"hello%f0%9f%98%80","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΊΣΥΦΟΣabc"],"ok":"%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%83abc","post":true}
+{"fn":"canonicalRepositoryPath","args":["😀a"],"ok":"%f0%9f%98%80a","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2key_name-1"],"ok":"line1%0aline2key_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":["ans:key.path"],"ok":"ans%3akey.path","post":true}
+{"fn":"canonicalRepositoryPath","args":["hello{name} has {count} items"],"ok":"hello%7bname%7d%20has%20%7bcount%7d%20items","post":true}
+{"fn":"canonicalRepositoryPath","args":["aΣΊΣΥΦΟΣ"],"ok":"a%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%82","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing.a..b"],"ok":"trailing.a..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["hellosrc/a/b.ts"],"ok":"hellosrc/a/b.ts","post":true}
+{"fn":"canonicalRepositoryPath","args":["a:b:ca😀b😀c"],"ok":"a%3ab%3aca%f0%9f%98%80b%f0%9f%98%80c","post":true}
+{"fn":"canonicalRepositoryPath","args":["HELLOab"],"ok":"helloab","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2ab"],"ok":"line1%0aline2ab","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b😀cabc"],"ok":"a%f0%9f%98%80b%f0%9f%98%80cabc","post":true}
+{"fn":"canonicalRepositoryPath","args":["trailing.日本語のテキスト"],"ok":"trailing.%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["line1\nline2﻿bom"],"ok":"line1%0aline2%ef%bb%bfbom","post":true}
+{"fn":"canonicalRepositoryPath","args":["Hello Worldé"],"ok":"hello%20worlde%cc%81","post":true}
+{"fn":"canonicalRepositoryPath","args":["src/a/b.ts日本語のテキスト"],"ok":"src/a/b.ts%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88","post":true}
+{"fn":"canonicalRepositoryPath","args":["ns:key.patha..b"],"ok":"ns%3akey.patha..b","post":true}
+{"fn":"canonicalRepositoryPath","args":["key_name-1key_name-1"],"ok":"key_name-1key_name-1","post":true}
+{"fn":"canonicalRepositoryPath","args":["  padded  abc"],"ok":"%20%20padded%20%20abc","post":true}
+{"fn":"canonicalRepositoryPath","args":["abab"],"ok":"abab","post":true}
+{"fn":"canonicalRepositoryPath","args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":"./x/**/*.json%cf%83%ce%af%cf%83%cf%85%cf%86%ce%bf%cf%82","post":true}
+{"fn":"canonicalRepositoryPath","args":["日本語のテキストhello"],"ok":"%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e3%83%86%e3%82%ad%e3%82%b9%e3%83%88hello","post":true}
+{"fn":"canonicalRepositoryPath","args":[".leadingline1\nline2"],"ok":".leadingline1%0aline2","post":true}
+{"fn":"canonicalRepositoryPath","args":["tab\tseparatedhello"],"ok":"tab%09separatedhello","post":true}
+{"fn":"canonicalRepositoryPath","args":["héllo wörld"],"ok":"h%c3%a9llo%20w%c3%b6rld","post":true}
+{"fn":"canonicalRepositoryPath","args":["👍🏽 thumbs"],"ok":"%f0%9f%91%8d%f0%9f%8f%bd%20thumbs","post":true}
+{"fn":"canonicalRepositoryPath","args":["日本語"],"ok":"%e6%97%a5%e6%9c%ac%e8%aa%9e","post":true}
+{"fn":"canonicalRepositoryPath","args":["ılık ırmak"],"ok":"%c4%b1l%c4%b1k%20%c4%b1rmak","post":true}
+{"fn":"canonicalRepositoryPath","args":["👨‍👩‍👧 family"],"ok":"%f0%9f%91%a8%e2%80%8d%f0%9f%91%a9%e2%80%8d%f0%9f%91%a7%20family","post":true}
+{"fn":"canonicalRepositoryPath","args":["a b"],"ok":"a%c2%a0b","post":true}
+{"fn":"canonicalRepositoryPath","args":["a😀b"],"ok":"a%f0%9f%98%80b","post":true}
+{"fn":"canonicalRepositoryPath","args":["a²b x½ y①"],"ok":"a%c2%b2b%20x%c2%bd%20y%e2%91%a0","post":true}
+{"fn":"canonicalRepositoryPath","args":["aⅠb Ⅻ"],"ok":"a%e2%85%b0b%20%e2%85%bb","post":true}
+{"fn":"canonicalRepositoryPath","args":["a𐐀b 𝐀bc"],"ok":"a%f0%90%90%a8b%20%f0%9d%90%80bc","post":true}
+{"fn":"canonicalRepositoryPath","args":["कि ٣٤"],"ok":"%e0%a4%95%e0%a4%bf%20%d9%a3%d9%a4","post":true}
+{"fn":"canonicalRepositoryPath","args":["Iı İi"],"ok":"i%c4%b1%20i%cc%87i","post":true}
+{"fn":"canonicalRepositoryPath","args":["K K k"],"ok":"k%20k%20k","post":true}
+{"fn":"canonicalRepositoryPath","args":["ſ s S"],"ok":"%c5%bf%20s%20s","post":true}
+{"fn":"canonicalRepositoryPath","args":["x‍y 👨‍👩‍👧"],"ok":"x%e2%80%8dy%20%f0%9f%91%a8%e2%80%8d%f0%9f%91%a9%e2%80%8d%f0%9f%91%a7","post":true}
+{"fn":"canonicalRepositoryPath","args":["a b c　d"],"ok":"a%c2%a0b%e2%80%89c%e3%80%80d","post":true}
+{"fn":"canonicalRepositoryPath","args":["١٢٣ ٤٥"],"ok":"%d9%a1%d9%a2%d9%a3%20%d9%a4%d9%a5","post":true}
+{"fn":"canonicalRepositoryPath","args":["𝟘𝟙 ²³"],"ok":"%f0%9d%9f%98%f0%9d%9f%99%20%c2%b2%c2%b3","post":true}
+{"fn":"canonicalRepositoryPath","args":["snake_case foo-bar o'neil"],"ok":"snake_case%20foo-bar%20o'neil","post":true}
+{"fn":"canonicalRepositoryPath","args":["ǅungla Ǆ"],"ok":"%c7%86ungla%20%c7%86","post":true}
+{"fn":"canonicalRepositoryPath","args":["one\r\ntwo threefour"],"ok":"one%0d%0atwo%e2%80%a8three%c2%85four","post":true}
+{"fn":"canonicalRepositoryPath","args":["café café"],"ok":"cafe%cc%81%20caf%c3%a9","post":true}
+{"fn":"canonicalRepositoryPath","args":["ΣΑΣ σας ς"],"ok":"%cf%83%ce%b1%cf%82%20%cf%83%ce%b1%cf%82%20%cf%82","post":true}
+{"fn":"parseGitRemoteRepository","args":["İstanbul",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["İstanbul",{"a":"b"}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello world","x"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a😀b😀cİstanbul",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a:b:c",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["é",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ab",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc{name} has {count} items"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello world.leading",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc日本語のテキスト",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["./x/**/*.json",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["😀﻿bom",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["trailing.",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["{name} has {count} items",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abkey_name-1",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.ts"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a..b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["éünïcödé",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["line1\nline2",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straße",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ΣΊΣΥΦΟΣ",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straße",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.pathünïcödé"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO","LO"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["﻿bom",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["Hello World",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.path",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a..b",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a:b:c",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["./x/**/*.json",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["é.leading",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödé",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["😀",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a..b",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello worldabc",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödé  padded  ",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["./x/**/*.json",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["é"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello world",0],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödé",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ΣΊΣΥΦΟΣ",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["😀",true],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straße",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.path",0],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["Hello World﻿bom",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["Hello World"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[".leading",0],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a😀b😀c",null],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["😀",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["日本語のテキスト",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["﻿bom",{"a":"b"}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödétab\tseparated",["a",1]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.path",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["line1\nline2"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["aa:b:c","x"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.patha..b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["key_name-1",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["Hello World",{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["  padded  hello world",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["İstanbul"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO",true],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[".leading",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["trailing."],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["  padded  ",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straßea..b",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[".leading",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["aİstanbul",["a",1]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a","x"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["trailing.",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["Hello World",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straße",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a😀b😀c",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["helloa..b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.tsHello World",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["trailing.",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["tab\tseparated",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["é",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.ts",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.path",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLOhello world"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["trailing.key_name-1",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[".leading",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello world",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.ts",0],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["  padded  é",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["{name} has {count} items  padded  ",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[".leading",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a.b.c",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["{name} has {count} items",true],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[""],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc",0],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["İstanbul",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a..b"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["./x/**/*.json",null],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["./x/**/*.json",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["emoji 👍🏽 mix",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["emoji 👍🏽 mix",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.ts",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["﻿bom",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.ts",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hellosrc/a/b.ts",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a:b:c",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":é",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["﻿bom",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["emoji 👍🏽 mix",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödé",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ab",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ΣΊΣΥΦΟΣ",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["  padded  a:b:c"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["é",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["é",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["emoji 👍🏽 mix",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.path",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["key_name-1",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ab",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello{name} has {count} items",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["./x/**/*.json"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":İstanbul",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["{name} has {count} items",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a.b.c",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello world",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a😀b😀c",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a..bHELLO",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["","x"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello world"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["tab\tseparated:",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["tab\tseparated",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["﻿bomHello World",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödéns:key.path",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a.b.cstraße",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc",["a",1]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a😀b😀c日本語のテキスト",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straße"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.tsns:key.path",{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straße","x"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["😀hello"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödé",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["helloHELLO",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.pathline1\nline2",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ns:key.patha:b:c",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.ts",null],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["😀",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello world",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["emoji 👍🏽 mixns:key.path",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["  padded  "],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a😀b😀c",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["abc"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ünïcödé"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a..ba.b.c",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a.b.c:","x"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a:b:c.leading",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[".leading"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["key_name-1",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["key_name-1",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["日本語のテキスト",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["Hello World",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["  padded  ",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hellohello world",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["src/a/b.ts",["a",1]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ab"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO",[]],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["İstanbulline1\nline2",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["﻿bom"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["line1\nline2",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ΣΊΣΥΦΟΣ",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["trailing.{name} has {count} items",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a.b.c😀",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["{name} has {count} items",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["{name} has {count} items",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["straßeΣΊΣΥΦΟΣ",{}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["HELLO.leading",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":[":",{"a":"b"}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["hello",{"$undefined":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["héllo wörld",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["👍🏽 thumbs",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["日本語",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ılık ırmak",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["👨‍👩‍👧 family",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a😀b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a²b x½ y①",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["aⅠb Ⅻ",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a𐐀b 𝐀bc",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["कि ٣٤",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["Iı İi",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["K K k",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ſ s S",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["x‍y 👨‍👩‍👧",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["a b c　d",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["١٢٣ ٤٥",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["𝟘𝟙 ²³",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["snake_case foo-bar o'neil",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ǅungla Ǆ",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["one\r\ntwo threefour",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["café café",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ΣΑΣ σας ς",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.tsΣΊΣΥΦΟΣ"],"ok":"src/a/b.tsσίσυφος","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["key_name-1"],"ok":"key_name-1","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a:b:c"],"ok":"a:b:c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ünïcödé"],"ok":"ünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.tsa"],"ok":"src/a/b.tsa","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbul"],"ok":"i̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hello"],"ok":"hello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a.b.c"],"ok":"a.b.c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀"],"ok":"😀","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["{name} has {count} items"],"ok":"{name} has {count} items","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hello worldtab\tseparated"],"ok":"hello worldtab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["日本語のテキスト"],"ok":"日本語のテキスト","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣİstanbul"],"ok":"σίσυφοσi̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["trailing."],"ok":"trailing.","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  "],"ok":"padded","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["tab\tseparated"],"ok":"tab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣ"],"ok":"σίσυφος","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[""],"ok":"","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a😀b😀cabc"],"ok":"a😀b😀cabc","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["emoji 👍🏽 mix"],"ok":"emoji 👍🏽 mix","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["line1\nline2"],"ok":"line1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.tstab\tseparated"],"ok":"src/a/b.tstab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ns:key.path"],"ok":"ns:key.path","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ns:key.path﻿bom"],"ok":"ns:key.path﻿bom","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.ts"],"ok":"src/a/b.ts","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hello world"],"ok":"hello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["Hello World"],"ok":"hello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["./x/**/*.json"],"ok":"./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ab  padded  "],"ok":"ab  padded","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["abHELLO"],"ok":"abhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straße"],"ok":"straße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a:b:ca😀b😀c"],"ok":"a:b:ca😀b😀c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HELLO"],"ok":"hello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ab"],"ok":"ab","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣ日本語のテキスト"],"ok":"σίσυφος日本語のテキスト","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[":"],"ok":":","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["﻿bom"],"ok":"bom","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leadingline1\nline2"],"ok":".leadingline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["line1\nline2日本語のテキスト"],"ok":"line1\nline2日本語のテキスト","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["é"],"ok":"é","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straße:"],"ok":"straße:","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["::"],"ok":"::","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leading"],"ok":".leading","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣHello World"],"ok":"σίσυφοσhello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.tsünïcödé"],"ok":"src/a/b.tsünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["./x/**/*.jsonemoji 👍🏽 mix"],"ok":"./x/**/*.jsonemoji 👍🏽 mix","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["abc"],"ok":"abc","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..b"],"ok":"a..b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀Hello World"],"ok":"😀hello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hellostraße"],"ok":"hellostraße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straßeabc"],"ok":"straßeabc","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ns:key.path{name} has {count} items"],"ok":"ns:key.path{name} has {count} items","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a😀b😀ca..b"],"ok":"a😀b😀ca..b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.ts:"],"ok":"src/a/b.ts:","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a😀b😀c"],"ok":"a😀b😀c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a"],"ok":"a","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  日本語のテキスト"],"ok":"padded  日本語のテキスト","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["emoji 👍🏽 mixünïcödé"],"ok":"emoji 👍🏽 mixünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["{name} has {count} itemsİstanbul"],"ok":"{name} has {count} itemsi̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["./x/**/*.jsonns:key.path"],"ok":"./x/**/*.jsonns:key.path","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["Hello World  padded  "],"ok":"hello world  padded","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀abc"],"ok":"😀abc","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HELLOé"],"ok":"helloé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  ünïcödé"],"ok":"padded  ünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣünïcödé"],"ok":"σίσυφοσünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["emoji 👍🏽 mixa.b.c"],"ok":"emoji 👍🏽 mixa.b.c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"],"ok":"σίσυφοσσίσυφος","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[":./x/**/*.json"],"ok":":./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  a:b:c"],"ok":"padded  a:b:c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a😀b😀ca"],"ok":"a😀b😀ca","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["éhello"],"ok":"éhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["trailing.Hello World"],"ok":"trailing.hello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hello worldHello World"],"ok":"hello worldhello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["tab\tseparated﻿bom"],"ok":"tab\tseparated﻿bom","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["éΣΊΣΥΦΟΣ"],"ok":"éσίσυφος","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ab./x/**/*.json"],"ok":"ab./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a.b.chello world"],"ok":"a.b.chello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straßeé"],"ok":"straßeé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["key_name-1src/a/b.ts"],"ok":"key_name-1src/a/b.ts","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leadingtab\tseparated"],"ok":".leadingtab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..bkey_name-1"],"ok":"a..bkey_name-1","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["./x/**/*.json./x/**/*.json"],"ok":"./x/**/*.json./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["line1\nline2HELLO"],"ok":"line1\nline2hello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["abc./x/**/*.json"],"ok":"abc./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leadingstraße"],"ok":".leadingstraße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣ{name} has {count} items"],"ok":"σίσυφος{name} has {count} items","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["helloa..b"],"ok":"helloa..b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["key_name-1tab\tseparated"],"ok":"key_name-1tab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["line1\nline2.leading"],"ok":"line1\nline2.leading","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["atab\tseparated"],"ok":"atab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣHELLO"],"ok":"σίσυφοσhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  a..b"],"ok":"padded  a..b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["abstraße"],"ok":"abstraße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["éé"],"ok":"éé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  .leading"],"ok":"padded  .leading","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["./x/**/*.jsonab"],"ok":"./x/**/*.jsonab","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["./x/**/*.jsonİstanbul"],"ok":"./x/**/*.jsoni̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["emoji 👍🏽 mixİstanbul"],"ok":"emoji 👍🏽 mixi̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straßesrc/a/b.ts"],"ok":"straßesrc/a/b.ts","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ns:key.pathHello World"],"ok":"ns:key.pathhello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["helloünïcödé"],"ok":"helloünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣ  padded  "],"ok":"σίσυφος  padded","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ünïcödéHELLO"],"ok":"ünïcödéhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["éemoji 👍🏽 mix"],"ok":"éemoji 👍🏽 mix","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["trailing.:"],"ok":"trailing.:","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["tab\tseparated  padded  "],"ok":"tab\tseparated  padded","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..b{name} has {count} items"],"ok":"a..b{name} has {count} items","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["日本語のテキストé"],"ok":"日本語のテキストé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbulstraße"],"ok":"i̇stanbulstraße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.tsİstanbul"],"ok":"src/a/b.tsi̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HELLOa:b:c"],"ok":"helloa:b:c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  trailing."],"ok":"padded  trailing.","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbulhello"],"ok":"i̇stanbulhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbulemoji 👍🏽 mix"],"ok":"i̇stanbulemoji 👍🏽 mix","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..ba.b.c"],"ok":"a..ba.b.c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["abé"],"ok":"abé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣhello"],"ok":"σίσυφοσhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a😀b😀cİstanbul"],"ok":"a😀b😀ci̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["日本語のテキストkey_name-1"],"ok":"日本語のテキストkey_name-1","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a:b:cstraße"],"ok":"a:b:cstraße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["﻿bom./x/**/*.json"],"ok":"bom./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["éns:key.path"],"ok":"éns:key.path","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["line1\nline2ΣΊΣΥΦΟΣ"],"ok":"line1\nline2σίσυφος","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ns:key.path  padded  "],"ok":"ns:key.path  padded","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leadingns:key.path"],"ok":".leadingns:key.path","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straße.leading"],"ok":"straße.leading","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["emoji 👍🏽 mixHELLO"],"ok":"emoji 👍🏽 mixhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[":straße"],"ok":":straße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbulé"],"ok":"i̇stanbulé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbul﻿bom"],"ok":"i̇stanbul﻿bom","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbul😀"],"ok":"i̇stanbul😀","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hello worldünïcödé"],"ok":"hello worldünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["{name} has {count} items./x/**/*.json"],"ok":"{name} has {count} items./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leading:"],"ok":".leading:","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a.b.cline1\nline2"],"ok":"a.b.cline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["tab\tseparatedİstanbul"],"ok":"tab\tseparatedi̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["key_name-1hello"],"ok":"key_name-1hello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["{name} has {count} itemsemoji 👍🏽 mix"],"ok":"{name} has {count} itemsemoji 👍🏽 mix","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣa"],"ok":"σίσυφοσa","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a.b.c.leading"],"ok":"a.b.c.leading","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["{name} has {count} itemsa..b"],"ok":"{name} has {count} itemsa..b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HELLOab"],"ok":"helloab","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["helloΣΊΣΥΦΟΣ"],"ok":"helloσίσυφος","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["helloHELLO"],"ok":"hellohello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a:b:c日本語のテキスト"],"ok":"a:b:c日本語のテキスト","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["tab\tseparatedtab\tseparated"],"ok":"tab\tseparatedtab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ünïcödéa:b:c"],"ok":"ünïcödéa:b:c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀hello"],"ok":"😀hello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ns:key.path.leading"],"ok":"ns:key.path.leading","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straßeHello World"],"ok":"straßehello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["aab"],"ok":"aab","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["./x/**/*.jsonhello world"],"ok":"./x/**/*.jsonhello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a.b.cé"],"ok":"a.b.cé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["emoji 👍🏽 mixline1\nline2"],"ok":"emoji 👍🏽 mixline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["{name} has {count} itemsabc"],"ok":"{name} has {count} itemsabc","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a:b:cé"],"ok":"a:b:cé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ns:key.path./x/**/*.json"],"ok":"ns/key.path./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀a.b.c"],"ok":"😀a.b.c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["é😀"],"ok":"é😀","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HELLOline1\nline2"],"ok":"helloline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  key_name-1"],"ok":"padded  key_name-1","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leadinga..b"],"ok":".leadinga..b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..bİstanbul"],"ok":"a..bi̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a./x/**/*.json"],"ok":"a./x/**/*.json","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HELLOhello"],"ok":"hellohello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["line1\nline2trailing."],"ok":"line1\nline2trailing.","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[".leadinga:b:c"],"ok":".leadinga:b:c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hellotrailing."],"ok":"hellotrailing.","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a.b.cİstanbul"],"ok":"a.b.ci̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":[":tab\tseparated"],"ok":":tab\tseparated","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["key_name-1straße"],"ok":"key_name-1straße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀😀"],"ok":"😀😀","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HELLOabc"],"ok":"helloabc","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["line1\nline2{name} has {count} items"],"ok":"line1\nline2{name} has {count} items","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["tab\tseparatedstraße"],"ok":"tab\tseparatedstraße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["key_name-1😀"],"ok":"key_name-1😀","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀.leading"],"ok":"😀.leading","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["İstanbula.b.c"],"ok":"i̇stanbula.b.c","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["abctrailing."],"ok":"abctrailing.","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["hello worldab"],"ok":"hello worldab","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["Hello Worldemoji 👍🏽 mix"],"ok":"hello worldemoji 👍🏽 mix","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..b😀"],"ok":"a..b😀","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["src/a/b.tskey_name-1"],"ok":"src/a/b.tskey_name-1","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["﻿bomΣΊΣΥΦΟΣ"],"ok":"bomσίσυφος","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  padded  hello"],"ok":"padded  hello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["日本語のテキスト{name} has {count} items"],"ok":"日本語のテキスト{name} has {count} items","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straßeünïcödé"],"ok":"straßeünïcödé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["trailing.{name} has {count} items"],"ok":"trailing.{name} has {count} items","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["éHELLO"],"ok":"éhello","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["straßestraße"],"ok":"straßestraße","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a😀b😀cemoji 👍🏽 mix"],"ok":"a😀b😀cemoji 👍🏽 mix","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["abİstanbul"],"ok":"abi̇stanbul","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΊΣΥΦΟΣline1\nline2"],"ok":"σίσυφοσline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["Hello Worldline1\nline2"],"ok":"hello worldline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..bhello world"],"ok":"a..bhello world","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["Hello Worldab"],"ok":"hello worldab","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["😀key_name-1"],"ok":"😀key_name-1","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["日本語のテキストline1\nline2"],"ok":"日本語のテキストline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["éline1\nline2"],"ok":"éline1\nline2","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a..bé"],"ok":"a..bé","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["héllo wörld"],"ok":"héllo wörld","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["👍🏽 thumbs"],"ok":"👍🏽 thumbs","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["日本語"],"ok":"日本語","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ılık ırmak"],"ok":"ılık ırmak","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["👨‍👩‍👧 family"],"ok":"👨‍👩‍👧 family","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a b"],"ok":"a b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a😀b"],"ok":"a😀b","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a²b x½ y①"],"ok":"a²b x½ y①","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["aⅠb Ⅻ"],"ok":"aⅰb ⅻ","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a𐐀b 𝐀bc"],"ok":"a𐐨b 𝐀bc","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["कि ٣٤"],"ok":"कि ٣٤","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["Iı İi"],"ok":"iı i̇i","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["K K k"],"ok":"k k k","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ſ s S"],"ok":"ſ s s","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["x‍y 👨‍👩‍👧"],"ok":"x‍y 👨‍👩‍👧","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["a b c　d"],"ok":"a b c　d","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["١٢٣ ٤٥"],"ok":"١٢٣ ٤٥","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["𝟘𝟙 ²³"],"ok":"𝟘𝟙 ²³","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["snake_case foo-bar o'neil"],"ok":"snake_case foo-bar o'neil","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ǅungla Ǆ"],"ok":"ǆungla ǆ","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["one\r\ntwo threefour"],"ok":"one\r\ntwo threefour","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["café café"],"ok":"café café","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ΣΑΣ σας ς"],"ok":"σας σας ς","post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/Owner/Repo.git"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/Owner/Repo.git"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/Owner/Repo.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/Owner/Repo.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/Owner/Repo.git",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/owner/repo"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/owner/repo/"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo/"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo/",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo/",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo/",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/owner/repo.git/"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo.git/"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo.git/",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo.git/",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner/repo.git/",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@github.com:Owner/Repo.git"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:Owner/Repo.git"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:Owner/Repo.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:Owner/Repo.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:Owner/Repo.git",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@github.com:/owner/repo.git"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:/owner/repo.git"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:/owner/repo.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:/owner/repo.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@github.com:/owner/repo.git",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://git@github.com/owner/repo.git"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://git@github.com:22/owner/repo.git"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com:22/owner/repo.git"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com:22/owner/repo.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com:22/owner/repo.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com:22/owner/repo.git",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://git@[::1]:2222/owner/repo.git"],"ok":"[::1]/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@[::1]:2222/owner/repo.git"],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@[::1]:2222/owner/repo.git",{"keepGitSuffix":true}],"ok":{"host":"[::1]","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@[::1]:2222/owner/repo.git",{"keepGitSuffix":false}],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@[::1]:2222/owner/repo.git",{}],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@[::1]:owner/repo.git"],"ok":"[::1]/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@[::1]:owner/repo.git"],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@[::1]:owner/repo.git",{"keepGitSuffix":true}],"ok":{"host":"[::1]","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@[::1]:owner/repo.git",{"keepGitSuffix":false}],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@[::1]:owner/repo.git",{}],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["[::1]:owner/repo"],"ok":"[::1]/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["[::1]:owner/repo"],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["[::1]:owner/repo",{"keepGitSuffix":true}],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["[::1]:owner/repo",{"keepGitSuffix":false}],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["[::1]:owner/repo",{}],"ok":{"host":"[::1]","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git://github.com/owner/repo.git"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["git://github.com/owner/repo.git"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git://github.com/owner/repo.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git://github.com/owner/repo.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git://github.com/owner/repo.git",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["http://user:pass@example.com:8080/a/b.git"],"ok":"example.com/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["http://user:pass@example.com:8080/a/b.git"],"ok":{"host":"example.com","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["http://user:pass@example.com:8080/a/b.git",{"keepGitSuffix":true}],"ok":{"host":"example.com","path":"a/b.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["http://user:pass@example.com:8080/a/b.git",{"keepGitSuffix":false}],"ok":{"host":"example.com","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["http://user:pass@example.com:8080/a/b.git",{}],"ok":{"host":"example.com","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://user@gitlab.com/group/sub/proj.git"],"ok":"gitlab.com/group/sub/proj","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@gitlab.com/group/sub/proj.git"],"ok":{"host":"gitlab.com","path":"group/sub/proj"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@gitlab.com/group/sub/proj.git",{"keepGitSuffix":true}],"ok":{"host":"gitlab.com","path":"group/sub/proj.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@gitlab.com/group/sub/proj.git",{"keepGitSuffix":false}],"ok":{"host":"gitlab.com","path":"group/sub/proj"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@gitlab.com/group/sub/proj.git",{}],"ok":{"host":"gitlab.com","path":"group/sub/proj"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://gitlab.com/group/sub/proj.git?x=1#frag"],"ok":"gitlab.com/group/sub/proj","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitlab.com/group/sub/proj.git?x=1#frag"],"ok":{"host":"gitlab.com","path":"group/sub/proj"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitlab.com/group/sub/proj.git?x=1#frag",{"keepGitSuffix":true}],"ok":{"host":"gitlab.com","path":"group/sub/proj.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitlab.com/group/sub/proj.git?x=1#frag",{"keepGitSuffix":false}],"ok":{"host":"gitlab.com","path":"group/sub/proj"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitlab.com/group/sub/proj.git?x=1#frag",{}],"ok":{"host":"gitlab.com","path":"group/sub/proj"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://token:x-oauth@github.com/o/r.git"],"ok":"github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://token:x-oauth@github.com/o/r.git"],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://token:x-oauth@github.com/o/r.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://token:x-oauth@github.com/o/r.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://token:x-oauth@github.com/o/r.git",{}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://dev.azure.com/org/proj/_git/repo"],"ok":"dev.azure.com/org/proj/_git/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://dev.azure.com/org/proj/_git/repo"],"ok":{"host":"dev.azure.com","path":"org/proj/_git/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://dev.azure.com/org/proj/_git/repo",{"keepGitSuffix":true}],"ok":{"host":"dev.azure.com","path":"org/proj/_git/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://dev.azure.com/org/proj/_git/repo",{"keepGitSuffix":false}],"ok":{"host":"dev.azure.com","path":"org/proj/_git/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://dev.azure.com/org/proj/_git/repo",{}],"ok":{"host":"dev.azure.com","path":"org/proj/_git/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@ssh.dev.azure.com:v3/org/proj/repo"],"ok":"ssh.dev.azure.com/v3/org/proj/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@ssh.dev.azure.com:v3/org/proj/repo"],"ok":{"host":"ssh.dev.azure.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@ssh.dev.azure.com:v3/org/proj/repo",{"keepGitSuffix":true}],"ok":{"host":"ssh.dev.azure.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@ssh.dev.azure.com:v3/org/proj/repo",{"keepGitSuffix":false}],"ok":{"host":"ssh.dev.azure.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@ssh.dev.azure.com:v3/org/proj/repo",{}],"ok":{"host":"ssh.dev.azure.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo"],"ok":"vs-ssh.visualstudio.com/v3/org/proj/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo"],"ok":{"host":"vs-ssh.visualstudio.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo",{"keepGitSuffix":true}],"ok":{"host":"vs-ssh.visualstudio.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo",{"keepGitSuffix":false}],"ok":{"host":"vs-ssh.visualstudio.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo",{}],"ok":{"host":"vs-ssh.visualstudio.com","path":"v3/org/proj/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://org.visualstudio.com/proj/_git/repo"],"ok":"org.visualstudio.com/proj/_git/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://org.visualstudio.com/proj/_git/repo"],"ok":{"host":"org.visualstudio.com","path":"proj/_git/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://org.visualstudio.com/proj/_git/repo",{"keepGitSuffix":true}],"ok":{"host":"org.visualstudio.com","path":"proj/_git/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://org.visualstudio.com/proj/_git/repo",{"keepGitSuffix":false}],"ok":{"host":"org.visualstudio.com","path":"proj/_git/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://org.visualstudio.com/proj/_git/repo",{}],"ok":{"host":"org.visualstudio.com","path":"proj/_git/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://bitbucket.org/team/repo.git"],"ok":"bitbucket.org/team/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bitbucket.org/team/repo.git"],"ok":{"host":"bitbucket.org","path":"team/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bitbucket.org/team/repo.git",{"keepGitSuffix":true}],"ok":{"host":"bitbucket.org","path":"team/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bitbucket.org/team/repo.git",{"keepGitSuffix":false}],"ok":{"host":"bitbucket.org","path":"team/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bitbucket.org/team/repo.git",{}],"ok":{"host":"bitbucket.org","path":"team/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@bitbucket.org:team/repo.git"],"ok":"bitbucket.org/team/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@bitbucket.org:team/repo.git"],"ok":{"host":"bitbucket.org","path":"team/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@bitbucket.org:team/repo.git",{"keepGitSuffix":true}],"ok":{"host":"bitbucket.org","path":"team/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@bitbucket.org:team/repo.git",{"keepGitSuffix":false}],"ok":{"host":"bitbucket.org","path":"team/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@bitbucket.org:team/repo.git",{}],"ok":{"host":"bitbucket.org","path":"team/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["file:///home/me/repo.git"],"ok":"file:///home/me/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["file:///home/me/repo.git"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["file:///home/me/repo.git",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["file:///home/me/repo.git",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["file:///home/me/repo.git",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["/home/me/repo.git"],"ok":"/home/me/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["/home/me/repo.git"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["/home/me/repo.git",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["/home/me/repo.git",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["/home/me/repo.git",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["C:Usersme\repo"],"ok":"c:usersme\repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["C:Usersme\repo"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["C:Usersme\repo",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["C:Usersme\repo",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["C:Usersme\repo",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["C:/Users/me/repo"],"ok":"c:/users/me/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["C:/Users/me/repo"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["C:/Users/me/repo",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["C:/Users/me/repo",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["C:/Users/me/repo",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["D:repo/x"],"ok":"d:repo/x","post":true}
+{"fn":"parseGitRemoteRepository","args":["D:repo/x"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["D:repo/x",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["D:repo/x",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["D:repo/x",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["../other/repo"],"ok":"../other/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["../other/repo"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["../other/repo",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["../other/repo",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["../other/repo",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["gb-local=."],"ok":"gb-local=.","post":true}
+{"fn":"parseGitRemoteRepository","args":["gb-local=."],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["gb-local=.",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["gb-local=.",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["gb-local=.",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["github:owner/repo"],"ok":"github/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["github:owner/repo"],"ok":{"host":"github","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["github:owner/repo",{"keepGitSuffix":true}],"ok":{"host":"github","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["github:owner/repo",{"keepGitSuffix":false}],"ok":{"host":"github","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["github:owner/repo",{}],"ok":{"host":"github","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["gh:o/r"],"ok":"gh/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["gh:o/r"],"ok":{"host":"gh","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["gh:o/r",{"keepGitSuffix":true}],"ok":{"host":"gh","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["gh:o/r",{"keepGitSuffix":false}],"ok":{"host":"gh","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["gh:o/r",{}],"ok":{"host":"gh","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["myalias:owner/repo.git"],"ok":"myalias/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["myalias:owner/repo.git"],"ok":{"host":"myalias","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["myalias:owner/repo.git",{"keepGitSuffix":true}],"ok":{"host":"myalias","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["myalias:owner/repo.git",{"keepGitSuffix":false}],"ok":{"host":"myalias","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["myalias:owner/repo.git",{}],"ok":{"host":"myalias","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["host.example:owner/repo"],"ok":"host.example/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["host.example:owner/repo"],"ok":{"host":"host.example","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["host.example:owner/repo",{"keepGitSuffix":true}],"ok":{"host":"host.example","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["host.example:owner/repo",{"keepGitSuffix":false}],"ok":{"host":"host.example","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["host.example:owner/repo",{}],"ok":{"host":"host.example","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["-oProxyCommand=x:owner/repo"],"ok":"-oproxycommand=x/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["-oProxyCommand=x:owner/repo"],"ok":{"host":"-oproxycommand=x","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["-oProxyCommand=x:owner/repo",{"keepGitSuffix":true}],"ok":{"host":"-oproxycommand=x","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["-oProxyCommand=x:owner/repo",{"keepGitSuffix":false}],"ok":{"host":"-oproxycommand=x","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["-oProxyCommand=x:owner/repo",{}],"ok":{"host":"-oproxycommand=x","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@-host:o/r"],"ok":"-host/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@-host:o/r"],"ok":{"host":"-host","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@-host:o/r",{"keepGitSuffix":true}],"ok":{"host":"-host","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@-host:o/r",{"keepGitSuffix":false}],"ok":{"host":"-host","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@-host:o/r",{}],"ok":{"host":"-host","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["persistent-https::https://github.com/o/r"],"ok":"persistent-https::github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["persistent-https::https://github.com/o/r"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["persistent-https::https://github.com/o/r",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["persistent-https::https://github.com/o/r",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["persistent-https::https://github.com/o/r",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["remote-ext::ssh -i key host %S /r"],"ok":"remote-ext::ssh -i key host %s /r","post":true}
+{"fn":"parseGitRemoteRepository","args":["remote-ext::ssh -i key host %S /r"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["remote-ext::ssh -i key host %S /r",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["remote-ext::ssh -i key host %S /r",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["remote-ext::ssh -i key host %S /r",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["GCRYPT::rsync://host/path"],"ok":"gcrypt::rsync://host/path","post":true}
+{"fn":"parseGitRemoteRepository","args":["GCRYPT::rsync://host/path"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["GCRYPT::rsync://host/path",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["GCRYPT::rsync://host/path",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["GCRYPT::rsync://host/path",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/owner"],"ok":"https://github.com/owner","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/owner",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com"],"ok":"https://github.com","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://"],"ok":"https:","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["not a url"],"ok":"not a url","post":true}
+{"fn":"parseGitRemoteRepository","args":["not a url"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["not a url",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["not a url",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["not a url",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":[""],"ok":"","post":true}
+{"fn":"parseGitRemoteRepository","args":[""],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["  https://github.com/o/r.git  "],"ok":"github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["  https://github.com/o/r.git  "],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["  https://github.com/o/r.git  ",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["  https://github.com/o/r.git  ",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["  https://github.com/o/r.git  ",{}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["HTTPS://GitHub.COM/O/R.GIT"],"ok":"github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["HTTPS://GitHub.COM/O/R.GIT"],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["HTTPS://GitHub.COM/O/R.GIT",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["HTTPS://GitHub.COM/O/R.GIT",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["HTTPS://GitHub.COM/O/R.GIT",{}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/r%20x.git"],"ok":"github.com/o/r%20x","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r%20x.git"],"ok":{"host":"github.com","path":"o/r%20x"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r%20x.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r%20x.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r%20x.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r%20x"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r%20x.git",{}],"ok":{"host":"github.com","path":"o/r%20x"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/a%20(b)"],"ok":"github.com/o/a%20(b)","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20(b)"],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20(b)",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20(b)",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20(b)",{}],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/a%20%28b%29"],"ok":"github.com/o/a%20(b)","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20%28b%29"],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20%28b%29",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20%28b%29",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/a%20%28b%29",{}],"ok":{"host":"github.com","path":"o/a%20(b)"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/%E0%A4%A"],"ok":"github.com/o/%e0%a4%a","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%E0%A4%A"],"ok":{"host":"github.com","path":"o/%e0%a4%a"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%E0%A4%A",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/%e0%a4%a"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%E0%A4%A",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/%e0%a4%a"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%E0%A4%A",{}],"ok":{"host":"github.com","path":"o/%e0%a4%a"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/%C3%84rger"],"ok":"github.com/o/%c3%a4rger","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%C3%84rger"],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%C3%84rger",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%C3%84rger",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/%C3%84rger",{}],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/Ärger"],"ok":"github.com/o/%c3%a4rger","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/Ärger"],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/Ärger",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/Ärger",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/Ärger",{}],"ok":{"host":"github.com","path":"o/%c3%a4rger"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o//r"],"ok":"github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o//r"],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o//r",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o//r",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o//r",{}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/r.git.git"],"ok":"github.com/o/r.git","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.git.git"],"ok":{"host":"github.com","path":"o/r.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.git.git",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r.git.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.git.git",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.git.git",{}],"ok":{"host":"github.com","path":"o/r.git"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/r.GIT"],"ok":"github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.GIT"],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.GIT",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.GIT",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r.GIT",{}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://xn--bcher-kva.example/o/r"],"ok":"xn--bcher-kva.example/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://xn--bcher-kva.example/o/r"],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://xn--bcher-kva.example/o/r",{"keepGitSuffix":true}],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://xn--bcher-kva.example/o/r",{"keepGitSuffix":false}],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://xn--bcher-kva.example/o/r",{}],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://bücher.example/o/r"],"ok":"xn--bcher-kva.example/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bücher.example/o/r"],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bücher.example/o/r",{"keepGitSuffix":true}],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bücher.example/o/r",{"keepGitSuffix":false}],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://bücher.example/o/r",{}],"ok":{"host":"xn--bcher-kva.example","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://example.com:443/o/r"],"ok":"example.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:443/o/r"],"ok":{"host":"example.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:443/o/r",{"keepGitSuffix":true}],"ok":{"host":"example.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:443/o/r",{"keepGitSuffix":false}],"ok":{"host":"example.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:443/o/r",{}],"ok":{"host":"example.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://example.com:99999/o/r"],"ok":"https://example.com:99999/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:99999/o/r"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:99999/o/r",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:99999/o/r",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com:99999/o/r",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://[fe80::1%25eth0]/o/r"],"ok":"https://[fe80::1%25eth0]/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://[fe80::1%25eth0]/o/r"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://[fe80::1%25eth0]/o/r",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://[fe80::1%25eth0]/o/r",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://[fe80::1%25eth0]/o/r",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://user@host.com/~user/repo.git"],"ok":"host.com/~user/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://user@host.com/~user/repo.git"],"ok":{"host":"host.com","path":"~user/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://user@host.com/~user/repo.git",{"keepGitSuffix":true}],"ok":{"host":"host.com","path":"~user/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://user@host.com/~user/repo.git",{"keepGitSuffix":false}],"ok":{"host":"host.com","path":"~user/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://user@host.com/~user/repo.git",{}],"ok":{"host":"host.com","path":"~user/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://host.com/path/to/repo"],"ok":"host.com/path/to/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://host.com/path/to/repo"],"ok":{"host":"host.com","path":"path/to/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://host.com/path/to/repo",{"keepGitSuffix":true}],"ok":{"host":"host.com","path":"path/to/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://host.com/path/to/repo",{"keepGitSuffix":false}],"ok":{"host":"host.com","path":"path/to/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://host.com/path/to/repo",{}],"ok":{"host":"host.com","path":"path/to/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["user@host.com:path/to/repo.git"],"ok":"host.com/path/to/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:path/to/repo.git"],"ok":{"host":"host.com","path":"path/to/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:path/to/repo.git",{"keepGitSuffix":true}],"ok":{"host":"host.com","path":"path/to/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:path/to/repo.git",{"keepGitSuffix":false}],"ok":{"host":"host.com","path":"path/to/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:path/to/repo.git",{}],"ok":{"host":"host.com","path":"path/to/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["user@host.com:~/repo.git"],"ok":"host.com/~/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:~/repo.git"],"ok":{"host":"host.com","path":"~/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:~/repo.git",{"keepGitSuffix":true}],"ok":{"host":"host.com","path":"~/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:~/repo.git",{"keepGitSuffix":false}],"ok":{"host":"host.com","path":"~/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host.com:~/repo.git",{}],"ok":{"host":"host.com","path":"~/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["host.com:repo"],"ok":"host.com:repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["host.com:repo"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["host.com:repo",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["host.com:repo",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["host.com:repo",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["user@host:repo"],"ok":"user@host:repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host:repo"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host:repo",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host:repo",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["user@host:repo",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@gitlab.com:group/sub/sub2/proj.git"],"ok":"gitlab.com/group/sub/sub2/proj","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@gitlab.com:group/sub/sub2/proj.git"],"ok":{"host":"gitlab.com","path":"group/sub/sub2/proj"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@gitlab.com:group/sub/sub2/proj.git",{"keepGitSuffix":true}],"ok":{"host":"gitlab.com","path":"group/sub/sub2/proj.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@gitlab.com:group/sub/sub2/proj.git",{"keepGitSuffix":false}],"ok":{"host":"gitlab.com","path":"group/sub/sub2/proj"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@gitlab.com:group/sub/sub2/proj.git",{}],"ok":{"host":"gitlab.com","path":"group/sub/sub2/proj"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://gitea.example.com/o/r.git"],"ok":"gitea.example.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitea.example.com/o/r.git"],"ok":{"host":"gitea.example.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitea.example.com/o/r.git",{"keepGitSuffix":true}],"ok":{"host":"gitea.example.com","path":"o/r.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitea.example.com/o/r.git",{"keepGitSuffix":false}],"ok":{"host":"gitea.example.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://gitea.example.com/o/r.git",{}],"ok":{"host":"gitea.example.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://codeberg.org/o/r"],"ok":"codeberg.org/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://codeberg.org/o/r"],"ok":{"host":"codeberg.org","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://codeberg.org/o/r",{"keepGitSuffix":true}],"ok":{"host":"codeberg.org","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://codeberg.org/o/r",{"keepGitSuffix":false}],"ok":{"host":"codeberg.org","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://codeberg.org/o/r",{}],"ok":{"host":"codeberg.org","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://git.sr.ht/~o/r"],"ok":"git.sr.ht/~o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://git.sr.ht/~o/r"],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://git.sr.ht/~o/r",{"keepGitSuffix":true}],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://git.sr.ht/~o/r",{"keepGitSuffix":false}],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://git.sr.ht/~o/r",{}],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://git@git.sr.ht/~o/r"],"ok":"git.sr.ht/~o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@git.sr.ht/~o/r"],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@git.sr.ht/~o/r",{"keepGitSuffix":true}],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@git.sr.ht/~o/r",{"keepGitSuffix":false}],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@git.sr.ht/~o/r",{}],"ok":{"host":"git.sr.ht","path":"~o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://cursor.com/o/r"],"ok":"cursor.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://cursor.com/o/r"],"ok":{"host":"cursor.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://cursor.com/o/r",{"keepGitSuffix":true}],"ok":{"host":"cursor.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://cursor.com/o/r",{"keepGitSuffix":false}],"ok":{"host":"cursor.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://cursor.com/o/r",{}],"ok":{"host":"cursor.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://example.com/a/b?token=secret"],"ok":"example.com/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com/a/b?token=secret"],"ok":{"host":"example.com","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com/a/b?token=secret",{"keepGitSuffix":true}],"ok":{"host":"example.com","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com/a/b?token=secret",{"keepGitSuffix":false}],"ok":{"host":"example.com","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://example.com/a/b?token=secret",{}],"ok":{"host":"example.com","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://u:p@host/a/b?q=1"],"ok":"host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://u:p@host/a/b?q=1"],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://u:p@host/a/b?q=1",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://u:p@host/a/b?q=1",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://u:p@host/a/b?q=1",{}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git+ssh://u:p@host/a/b"],"ok":"git+ssh://host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["git+ssh://u:p@host/a/b"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["git+ssh://u:p@host/a/b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["git+ssh://u:p@host/a/b",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["git+ssh://u:p@host/a/b",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh+git://u@host/a/b?q"],"ok":"ssh+git://host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh+git://u@host/a/b?q"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh+git://u@host/a/b?q",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh+git://u@host/a/b?q",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh+git://u@host/a/b?q",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ftp://u:p@host/a/b"],"ok":"ftp://host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["ftp://u:p@host/a/b"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ftp://u:p@host/a/b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ftp://u:p@host/a/b",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["ftp://u:p@host/a/b",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://host/a/b#x?y"],"ok":"host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a/b#x?y"],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a/b#x?y",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a/b#x?y",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a/b#x?y",{}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://host/a b/c"],"ok":"host/a%20b/c","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a b/c"],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a b/c",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a b/c",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://host/a b/c",{}],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@host:a b/c"],"ok":"host/a%20b/c","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a b/c"],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a b/c",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a b/c",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a b/c",{}],"ok":{"host":"host","path":"a%20b/c"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@host:a//b"],"ok":"host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a//b"],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a//b",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a//b",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a//b",{}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@host:a/b/"],"ok":"host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b/"],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b/",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b/",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b/",{}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@host:a/b//"],"ok":"host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b//"],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b//",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b//",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host:a/b//",{}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["git@host: a/b"],"ok":"host/%20a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host: a/b"],"ok":{"host":"host","path":"%20a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host: a/b",{"keepGitSuffix":true}],"ok":{"host":"host","path":"%20a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host: a/b",{"keepGitSuffix":false}],"ok":{"host":"host","path":"%20a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["git@host: a/b",{}],"ok":{"host":"host","path":"%20a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["\tgit@host:a/b\n"],"ok":"host/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["\tgit@host:a/b\n"],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["\tgit@host:a/b\n",{"keepGitSuffix":true}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["\tgit@host:a/b\n",{"keepGitSuffix":false}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["\tgit@host:a/b\n",{}],"ok":{"host":"host","path":"a/b"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://user@na me.com/a/b"],"ok":"https://na me.com/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@na me.com/a/b"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@na me.com/a/b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@na me.com/a/b",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://user@na me.com/a/b",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://exa mple.com/a/b"],"ok":"https://exa mple.com/a/b","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://exa mple.com/a/b"],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://exa mple.com/a/b",{"keepGitSuffix":true}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://exa mple.com/a/b",{"keepGitSuffix":false}],"ok":null,"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://exa mple.com/a/b",{}],"ok":null,"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["ssh://git@github.com/owner/repo.git\r"],"ok":"github.com/owner/repo","post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git\r"],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git\r",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"owner/repo.git"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git\r",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["ssh://git@github.com/owner/repo.git\r",{}],"ok":{"host":"github.com","path":"owner/repo"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/r "],"ok":"github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r "],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r ",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r ",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/r ",{}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":[" https://github.com/o/r"],"ok":"github.com/o/r","post":true}
+{"fn":"parseGitRemoteRepository","args":[" https://github.com/o/r"],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":[" https://github.com/o/r",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":[" https://github.com/o/r",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"parseGitRemoteRepository","args":[" https://github.com/o/r",{}],"ok":{"host":"github.com","path":"o/r"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/O/İ"],"ok":"github.com/o/i%cc%87","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/O/İ"],"ok":{"host":"github.com","path":"o/i%cc%87"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/O/İ",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/i%cc%87"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/O/İ",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/i%cc%87"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/O/İ",{}],"ok":{"host":"github.com","path":"o/i%cc%87"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/ß"],"ok":"github.com/o/%c3%9f","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/ß"],"ok":{"host":"github.com","path":"o/%c3%9f"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/ß",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/%c3%9f"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/ß",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/%c3%9f"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/ß",{}],"ok":{"host":"github.com","path":"o/%c3%9f"},"post":true}
+{"fn":"normalizeGitRemoteUrl","args":["https://github.com/o/K"],"ok":"github.com/o/k","post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/K"],"ok":{"host":"github.com","path":"o/k"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/K",{"keepGitSuffix":true}],"ok":{"host":"github.com","path":"o/k"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/K",{"keepGitSuffix":false}],"ok":{"host":"github.com","path":"o/k"},"post":true}
+{"fn":"parseGitRemoteRepository","args":["https://github.com/o/K",{}],"ok":{"host":"github.com","path":"o/k"},"post":true}
+{"fn":"canonicalRepositoryPath","args":["o/r"],"ok":"o/r","post":true}
+{"fn":"canonicalRepositoryPath","args":["O/R.git"],"ok":"o/r.git","post":true}
+{"fn":"canonicalRepositoryPath","args":["a%20(b)"],"ok":"a%20(b)","post":true}
+{"fn":"canonicalRepositoryPath","args":["a%20%28b%29"],"ok":"a%20(b)","post":true}
+{"fn":"canonicalRepositoryPath","args":["%E0%A4%A"],"ok":"%e0%a4%a","post":true}
+{"fn":"canonicalRepositoryPath","args":["%zz/x"],"ok":"%zz/x","post":true}
+{"fn":"canonicalRepositoryPath","args":["Ärger/%C3%84"],"ok":"%c3%a4rger/%c3%a4","post":true}
+{"fn":"canonicalRepositoryPath","args":["a//b"],"ok":"a//b","post":true}
+{"fn":"canonicalRepositoryPath","args":["/a/b/"],"ok":"/a/b/","post":true}
+{"fn":"canonicalRepositoryPath","args":["~user/r"],"ok":"~user/r","post":true}
+{"fn":"canonicalRepositoryPath","args":["%"],"ok":"%","post":true}
+{"fn":"canonicalRepositoryPath","args":["%25"],"ok":"%25","post":true}
+{"fn":"canonicalRepositoryPath","args":["a+b"],"ok":"a%2bb","post":true}
+{"fn":"canonicalRepositoryPath","args":["a%2Fb"],"ok":"a%2fb","post":true}
+{"fn":"canonicalRepositoryPath","args":["İ/K"],"ok":"i%cc%87/k","post":true}

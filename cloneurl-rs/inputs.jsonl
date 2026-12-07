@@ -1,0 +1,113 @@
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/Owner/Repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner/repo/"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner/repo.git/"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@github.com:Owner/Repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@github.com:/owner/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@github.com/owner/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@github.com:22/owner/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@[::1]:2222/owner/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@[::1]:owner/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["[::1]:owner/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git://github.com/owner/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["http://user:pass@example.com:8080/a/b.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://user@gitlab.com/group/sub/proj.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://gitlab.com/group/sub/proj.git?x=1#frag"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://token:x-oauth@github.com/o/r.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://dev.azure.com/org/proj/_git/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@ssh.dev.azure.com:v3/org/proj/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://org.visualstudio.com/proj/_git/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://bitbucket.org/team/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@bitbucket.org:team/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["file:///home/me/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["/home/me/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["C:Usersme\repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["C:/Users/me/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["D:repo/x"]}
+{"fn":"withoutRemoteUrlCredentials","args":["../other/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["gb-local=."]}
+{"fn":"withoutRemoteUrlCredentials","args":["github:owner/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["gh:o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["myalias:owner/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["host.example:owner/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["-oProxyCommand=x:owner/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@-host:o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["persistent-https::https://github.com/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["remote-ext::ssh -i key host %S /r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["GCRYPT::rsync://host/path"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://"]}
+{"fn":"withoutRemoteUrlCredentials","args":["not a url"]}
+{"fn":"withoutRemoteUrlCredentials","args":[""]}
+{"fn":"withoutRemoteUrlCredentials","args":["  https://github.com/o/r.git  "]}
+{"fn":"withoutRemoteUrlCredentials","args":["HTTPS://GitHub.COM/O/R.GIT"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r%20x.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/a%20(b)"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/a%20%28b%29"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/%E0%A4%A"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/%C3%84rger"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/Ärger"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o//r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r.git.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r.GIT"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://xn--bcher-kva.example/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://bücher.example/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://example.com:443/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://example.com:99999/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://[fe80::1%25eth0]/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://user@host.com/~user/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://host.com/path/to/repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host.com:path/to/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host.com:~/repo.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["host.com:repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host:repo"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@gitlab.com:group/sub/sub2/proj.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://gitea.example.com/o/r.git"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://codeberg.org/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://git.sr.ht/~o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@git.sr.ht/~o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://cursor.com/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://example.com/a/b?token=secret"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://u:p@host/a/b?q=1"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git+ssh://u:p@host/a/b"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh+git://u@host/a/b?q"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ftp://u:p@host/a/b"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://host/a/b#x?y"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://host/a b/c"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a b/c"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a//b"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a/b/"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a/b//"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host: a/b"]}
+{"fn":"withoutRemoteUrlCredentials","args":["\tgit@host:a/b\n"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://user@na me.com/a/b"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://exa mple.com/a/b"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@github.com/owner/repo.git\r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r "]}
+{"fn":"withoutRemoteUrlCredentials","args":[" https://github.com/o/r"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/O/İ"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/ß"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/K"]}
+{"fn":"withoutRemoteUrlCredentials","args":["git+ssh://u:p@h/a?q#f"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh+git://u:p@@h/a?q"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://a@b@host/x?y=1#z"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://a@b@host/x"]}
+{"fn":"withoutRemoteUrlCredentials","args":["persistent-https::https://u:p@h/a?q"]}
+{"fn":"withoutRemoteUrlCredentials","args":["  ssh://u:p@h/a"]}
+{"fn":"withoutRemoteUrlCredentials","args":["HTTPS://U:P@H/A?Q"]}
+{"fn":"withoutRemoteUrlCredentials","args":["sSh://u:p@h/a"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh:/u@h/a"]}
+{"fn":"withoutRemoteUrlCredentials","args":["https://u:p@h"]}
+{"fn":"withoutRemoteUrlCredentials","args":["h:path"]}
+{"fn":"withoutRemoteUrlCredentials","args":["h::path"]}
+{"fn":"withoutRemoteUrlCredentials","args":["x-h:/path/to"]}
+{"fn":"withoutRemoteUrlCredentials","args":["-h:path"]}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:c"]}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host:path"]}
+{"fn":"withoutRemoteUrlCredentials","args":["@host:path"]}
+{"fn":"withoutRemoteUrlCredentials","args":["u@h:/"]}
+{"fn":"withoutRemoteUrlCredentials","args":["ab:/"]}
+{"fn":"withoutRemoteUrlCredentials","args":["host:dir/"]}
+{"fn":"withoutRemoteUrlCredentials","args":["host:a//b//"]}

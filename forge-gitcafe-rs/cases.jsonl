@@ -1,0 +1,386 @@
+{"fn":"recognizeRemote","args":["a.b.c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["{name} has {count} items"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["😀"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["line1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[".leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["İstanbul"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello world﻿bom"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["straße"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b😀c😀"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["abc"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["﻿bom"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[":"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["helloé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[":﻿bom"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["./x/**/*.json"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b😀c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  padded  "],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["{name} has {count} itemsünïcödé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1tab\tseparated"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ab.leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello worldtab\tseparated"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["src/a/b.ts"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["é"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b😀ctrailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HELLO"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["trailing.ab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..bé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b😀ca.b.c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ns:key.path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[""],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["trailing.ns:key.path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["helloline1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b😀c:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.b.cemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b😀c{name} has {count} items"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["日本語のテキストé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HELLOHello World"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hellotrailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["./x/**/*.json.leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["emoji 👍🏽 mix日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1line1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["trailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello world"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["tab\tseparatedns:key.path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["Hello World"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["abcns:key.path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[".leadingΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..b:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["😀a:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["abc﻿bom"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["日本語のテキストΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["日本語のテキストtrailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  padded  straße"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["line1\nline2key_name-1"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:b:cns:key.path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["éa"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["aa"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1﻿bom"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["😀ab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ΣΊΣΥΦΟΣabc"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["abline1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HELLO:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1ΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["éa😀b😀c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HELLOhello world"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["trailing.line1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["aünïcödé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["é.leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["é  padded  "],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["tab\tseparated"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ns:key.pathΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["emoji 👍🏽 mixhello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["日本語のテキストemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["{name} has {count} itemsns:key.path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["Hello Worldemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.b.ckey_name-1"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["src/a/b.tsİstanbul"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["src/a/b.tsstraße"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  padded  line1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["helloab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.b.ca..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  padded  {name} has {count} items"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["absrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["{name} has {count} items  padded  "],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["./x/**/*.jsona..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["İstanbulline1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:b:ca"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["abHELLO"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["tab\tseparatedhello world"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  padded  ﻿bom"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..ba..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..bHELLO"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["abtrailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["aİstanbul"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödéünïcödé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello world日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..bHello World"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["src/a/b.tsab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["aa😀b😀c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["﻿boma:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HELLOabc"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[":a"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["src/a/b.tsΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödéab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[".leadinga..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:b:ca😀b😀c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["Hello Worlda"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..bsrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ab./x/**/*.json"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.b.cΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b😀cΣΊΣΥΦΟΣ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ns:key.path:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HELLOünïcödé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["tab\tseparated:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["tab\tseparatedHello World"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[":./x/**/*.json"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödéİstanbul"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["trailing.﻿bom"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["emoji 👍🏽 mixline1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["İstanbulhello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ΣΊΣΥΦΟΣHello World"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello worldé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["é:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["trailing.straße"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödésrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..ba.b.c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["{name} has {count} items./x/**/*.json"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[".leading😀"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["😀.leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ΣΊΣΥΦΟΣkey_name-1"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödéa..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["emoji 👍🏽 mix:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["tab\tseparatedtrailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["emoji 👍🏽 mixünïcödé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ns:key.path日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["日本語のテキストhello world"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["src/a/b.tsemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..btrailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["straßea:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..bİstanbul"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["😀a.b.c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["Hello Worlda:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1😀"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["trailing.a"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödéns:key.path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["{name} has {count} itemstrailing."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["﻿bom.leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["İstanbula"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ns:key.path😀"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["abstraße"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:b:c./x/**/*.json"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ΣΊΣΥΦΟΣa:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ΣΊΣΥΦΟΣ:"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.b.cline1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1ab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.b.cHELLO"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a..bhello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ΣΊΣΥΦΟΣemoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["straßesrc/a/b.ts"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["Hello World日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["İstanbula..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["éHello World"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["Hello Worldline1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["key_name-1emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["{name} has {count} items日本語のテキスト"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["aline1\nline2"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["./x/**/*.jsonhello world"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["straßea.b.c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:b:cHello World"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["éa:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödéhello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["helloa..b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["tab\tseparatedünïcödé"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ns:key.pathhello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["﻿bom  padded  "],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["./x/**/*.jsonab"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello😀"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[".leading{name} has {count} items"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ünïcödé.leading"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  padded  key_name-1"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["aa.b.c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["./x/**/*.jsonhello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["./x/**/*.json😀"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  padded  emoji 👍🏽 mix"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a.b.chello"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["Hello Worldstraße"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["hello worldabc"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["héllo wörld"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["👍🏽 thumbs"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["日本語"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ılık ırmak"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["👨‍👩‍👧 family"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a😀b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a²b x½ y①"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["aⅠb Ⅻ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a𐐀b 𝐀bc"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["कि ٣٤"],"ok":null,"post":true}
+{"fn":"publicHost","args":[],"ok":"git.cafe","post":true}
+{"fn":"recognizeRemote","args":["https://github.com/Owner/Repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/owner/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/owner/repo/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/owner/repo.git/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@github.com:Owner/Repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@github.com:/owner/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@github.com/owner/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@github.com:22/owner/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@[::1]:2222/owner/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@[::1]:owner/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["[::1]:owner/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git://github.com/owner/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["http://user:pass@example.com:8080/a/b.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://user@gitlab.com/group/sub/proj.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://gitlab.com/group/sub/proj.git?x=1#frag"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://token:x-oauth@github.com/o/r.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://dev.azure.com/org/proj/_git/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@ssh.dev.azure.com:v3/org/proj/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://org.visualstudio.com/proj/_git/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://bitbucket.org/team/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@bitbucket.org:team/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["file:///home/me/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["/home/me/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["C:Usersme\repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["C:/Users/me/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["D:repo/x"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["../other/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["gb-local=."],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["github:owner/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["gh:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["myalias:owner/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["host.example:owner/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["-oProxyCommand=x:owner/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@-host:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["persistent-https::https://github.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["remote-ext::ssh -i key host %S /r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["GCRYPT::rsync://host/path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/owner"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["not a url"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[""],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  https://github.com/o/r.git  "],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HTTPS://GitHub.COM/O/R.GIT"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/r%20x.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/a%20(b)"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/a%20%28b%29"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/%E0%A4%A"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/%C3%84rger"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/Ärger"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o//r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/r.git.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/r.GIT"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://xn--bcher-kva.example/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://bücher.example/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://example.com:443/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://example.com:99999/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://[fe80::1%25eth0]/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://user@host.com/~user/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://host.com/path/to/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["user@host.com:path/to/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["user@host.com:~/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["host.com:repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["user@host:repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@gitlab.com:group/sub/sub2/proj.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://gitea.example.com/o/r.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://codeberg.org/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://git.sr.ht/~o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@git.sr.ht/~o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://cursor.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://example.com/a/b?token=secret"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://u:p@host/a/b?q=1"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git+ssh://u:p@host/a/b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh+git://u@host/a/b?q"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ftp://u:p@host/a/b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://host/a/b#x?y"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://host/a b/c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@host:a b/c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@host:a//b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@host:a/b/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@host:a/b//"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@host: a/b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["\tgit@host:a/b\n"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://user@na me.com/a/b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://exa mple.com/a/b"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@github.com/owner/repo.git\r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/r "],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":[" https://github.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/O/İ"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/ß"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/K"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git+ssh://u:p@h/a?q#f"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh+git://u:p@@h/a?q"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://a@b@host/x?y=1#z"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://a@b@host/x"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["persistent-https::https://u:p@h/a?q"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["  ssh://u:p@h/a"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HTTPS://U:P@H/A?Q"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["sSh://u:p@h/a"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh:/u@h/a"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://u:p@h"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["h:path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["h::path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["x-h:/path/to"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["-h:path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:b:c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["user@host:path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["@host:path"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["u@h:/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ab:/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["host:dir/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["host:a//b//"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@ssh.dev.azure.com:v3/Org/Proj/Repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@ssh.dev.azure.com/v3/org/proj/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://org@dev.azure.com/org/proj/_git/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://org.visualstudio.com/DefaultCollection/proj/_git/repo"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://tfs.corp.dev.azure.com/a/b/_git/c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@altssh.bitbucket.org:team/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@altssh.bitbucket.org:443/team/repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@ssh.bitbucket.org:team/Repo.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://bitbucket.corp.example/scm/p/r.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@origin.cursor.com:o/r.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://origin.cursor.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://codeberg.org/o/r.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://git.forgejo.example:3000/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["http://gitea.local/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["HTTPS://Codeberg.org/O/R"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://git.cafe/o/r"],"ok":"{\"kind\":\"gitcafe\",\"name\":\"GitCafe\",\"baseUrl\":\"https://git.cafe\"}","post":true}
+{"fn":"recognizeRemote","args":["git@staging.git.cafe:o/r.git"],"ok":"{\"kind\":\"gitcafe\",\"name\":\"GitCafe\",\"baseUrl\":\"https://staging.git.cafe\"}","post":true}
+{"fn":"recognizeRemote","args":["https://github.example.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://acme.ghe.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@github.com-personal:o/r.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://gitlab.example.com:8443/g/s/p.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@altssh.gitlab.com:443/g/p.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@gitlab.com:G/Sub/P.GIT"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://source.tanstack.com/@owner/name.git"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@source.tanstack.com:@owner/name"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://source.tanstack.com/%40owner/name"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://source.tanstack.com/owner/name"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://user:pw@github.com:8080/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://[::1]:8080/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@[::1]:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["u@[::1]:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["[::1]:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["-x:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["a:-b/c"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["user@host:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["@host:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["host:a"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ab:cd"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@exa mple.com:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://exa%20mple.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://example.com:/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://例子.测试/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://例子.测试/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@例子.测试:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/r with space"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/r%20x/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@github.com:o/r.git/"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o/r.git?x#y"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com/o"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://github.com/o"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://GitHub.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://code.github.example/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://acme.GHE.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://ghe.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://x.ghe.com.evil/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://notgithub.com/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github.com:8443/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["ssh://git@github.com:22/o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["git@GITHUB.COM:o/r"],"ok":null,"post":true}
+{"fn":"recognizeRemote","args":["https://github/o/r"],"ok":null,"post":true}
+{"fn":"publicHost","args":[],"ok":"git.cafe","post":true}

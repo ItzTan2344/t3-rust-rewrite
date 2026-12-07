@@ -1,0 +1,336 @@
+{"fn":"withoutRemoteUrlCredentials","args":["﻿bom"],"ok":"bom","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} items"],"ok":"{name} has {count} items","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a.b.c"],"ok":"a.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing."],"ok":"trailing.","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ns:key.pathabc"],"ok":"ns:key.pathabc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["key_name-1"],"ok":"key_name-1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a"],"ok":"a","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..b"],"ok":"a..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ab"],"ok":"ab","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ns:key.path"],"ok":"ns:key.path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["emoji 👍🏽 mix"],"ok":"emoji 👍🏽 mix","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello"],"ok":"hello","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["tab\tseparated"],"ok":"tab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  padded  "],"ok":"padded  ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΊΣΥΦΟΣ"],"ok":"ΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[""],"ok":"","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["İstanbul"],"ok":"İstanbul","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:c"],"ok":"a:b:c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[".leading.leading"],"ok":".leading.leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a😀b😀c"],"ok":"a😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.tstab\tseparated"],"ok":"src/a/b.tstab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  padded  {name} has {count} items"],"ok":"padded  {name} has {count} items","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HELLO"],"ok":"HELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["line1\nline2"],"ok":"line1\nline2","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["abc"],"ok":"abc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:cab"],"ok":"a:b:cab","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["😀"],"ok":"😀","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[".leadingHello World"],"ok":".leadingHello World","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["./x/**/*.json"],"ok":"./x/**/*.json","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello worlda..b"],"ok":"hello worlda..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.ts"],"ok":"src/a/b.ts","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["é"],"ok":"é","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["tab\tseparated😀"],"ok":"tab\tseparated😀","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[":ns:key.path"],"ok":":ns:key.path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["straße"],"ok":"straße","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[":tab\tseparated"],"ok":":tab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hellostraße"],"ok":"hellostraße","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["key_name-1.leading"],"ok":"key_name-1.leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["日本語のテキスト"],"ok":"日本語のテキスト","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["😀ab"],"ok":"😀ab","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:cns:key.path"],"ok":"a:b:cns:key.path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:cline1\nline2"],"ok":"a:b:cline1\nline2","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΊΣΥΦΟΣhello world"],"ok":"ΣΊΣΥΦΟΣhello world","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello world"],"ok":"hello world","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[":"],"ok":":","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["Hello Worldhello world"],"ok":"Hello Worldhello world","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..bHELLO"],"ok":"a..bHELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["line1\nline2  padded  "],"ok":"line1\nline2  padded  ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["Hello World"],"ok":"Hello World","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["line1\nline2Hello World"],"ok":"line1\nline2Hello World","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemsabc"],"ok":"{name} has {count} itemsabc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a日本語のテキスト"],"ok":"a日本語のテキスト","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[".leading"],"ok":".leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello world./x/**/*.json"],"ok":"hello world./x/**/*.json","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  padded  a😀b😀c"],"ok":"padded  a😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["😀日本語のテキスト"],"ok":"😀日本語のテキスト","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["aünïcödé"],"ok":"aünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["İstanbul😀"],"ok":"İstanbul😀","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ünïcödéHello World"],"ok":"ünïcödéHello World","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..ba:b:c"],"ok":"a..ba:b:c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["éline1\nline2"],"ok":"éline1\nline2","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ünïcödé"],"ok":"ünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..bsrc/a/b.ts"],"ok":"a..bsrc/a/b.ts","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  padded  ﻿bom"],"ok":"padded  ﻿bom","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:"],"ok":"a:","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a.b.c.leading"],"ok":"a.b.c.leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["éstraße"],"ok":"éstraße","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["日本語のテキストtab\tseparated"],"ok":"日本語のテキストtab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemsHELLO"],"ok":"{name} has {count} itemsHELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.a:b:c"],"ok":"trailing.a:b:c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello worlda😀b😀c"],"ok":"hello worlda😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ns:key.patha.b.c"],"ok":"ns:key.patha.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a😀b😀cemoji 👍🏽 mix"],"ok":"a😀b😀cemoji 👍🏽 mix","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["😀é"],"ok":"😀é","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["./x/**/*.jsona..b"],"ok":"./x/**/*.jsona..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΊΣΥΦΟΣa..b"],"ok":"ΣΊΣΥΦΟΣa..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["helloHELLO"],"ok":"helloHELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[":日本語のテキスト"],"ok":":日本語のテキスト","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.ab"],"ok":"trailing.ab","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["éa.b.c"],"ok":"éa.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  padded  line1\nline2"],"ok":"padded  line1\nline2","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["Hello Worldline1\nline2"],"ok":"Hello Worldline1\nline2","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemstab\tseparated"],"ok":"{name} has {count} itemstab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["aa.b.c"],"ok":"aa.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["tab\tseparatedns:key.path"],"ok":"tab\tseparatedns:key.path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["tab\tseparatedsrc/a/b.ts"],"ok":"tab\tseparatedsrc/a/b.ts","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["straßea.b.c"],"ok":"straßea.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemsΣΊΣΥΦΟΣ"],"ok":"{name} has {count} itemsΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a.b.ca😀b😀c"],"ok":"a.b.ca😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ünïcödéline1\nline2"],"ok":"ünïcödéline1\nline2","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["İstanbulhello world"],"ok":"İstanbulhello world","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["éünïcödé"],"ok":"éünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.tsünïcödé"],"ok":"src/a/b.tsünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemshello"],"ok":"{name} has {count} itemshello","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["abtab\tseparated"],"ok":"abtab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΊΣΥΦΟΣemoji 👍🏽 mix"],"ok":"ΣΊΣΥΦΟΣemoji 👍🏽 mix","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["Hello WorldHello World"],"ok":"Hello WorldHello World","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.tsabc"],"ok":"src/a/b.tsabc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.tsab"],"ok":"src/a/b.tsab","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello worldhello"],"ok":"hello worldhello","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ahello world"],"ok":"ahello world","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  padded  a"],"ok":"padded  a","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["./x/**/*.jsonemoji 👍🏽 mix"],"ok":"./x/**/*.jsonemoji 👍🏽 mix","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.ts  padded  "],"ok":"src/a/b.ts  padded  ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["straße.leading"],"ok":"straße.leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["😀hello world"],"ok":"😀hello world","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HELLOa..b"],"ok":"HELLOa..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello worldHELLO"],"ok":"hello worldHELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:cΣΊΣΥΦΟΣ"],"ok":"a:b:cΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["key_name-1İstanbul"],"ok":"key_name-1İstanbul","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ünïcödékey_name-1"],"ok":"ünïcödékey_name-1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["emoji 👍🏽 mixa..b"],"ok":"emoji 👍🏽 mixa..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.key_name-1"],"ok":"trailing.key_name-1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[":key_name-1"],"ok":":key_name-1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a😀b😀cstraße"],"ok":"a😀b😀cstraße","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["étab\tseparated"],"ok":"étab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..bns:key.path"],"ok":"a..bns:key.path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["./x/**/*.jsonİstanbul"],"ok":"./x/**/*.jsonİstanbul","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["./x/**/*.json  padded  "],"ok":"./x/**/*.json  padded  ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["straßekey_name-1"],"ok":"straßekey_name-1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΊΣΥΦΟΣhello"],"ok":"ΣΊΣΥΦΟΣhello","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["﻿bom.leading"],"ok":"bom.leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["abünïcödé"],"ok":"abünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["straßeabc"],"ok":"straßeabc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ab😀"],"ok":"ab😀","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["helloa😀b😀c"],"ok":"helloa😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΊΣΥΦΟΣkey_name-1"],"ok":"ΣΊΣΥΦΟΣkey_name-1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["😀ns:key.path"],"ok":"😀ns:key.path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a😀b😀cünïcödé"],"ok":"a😀b😀cünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["abab"],"ok":"abab","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["emoji 👍🏽 mixa😀b😀c"],"ok":"emoji 👍🏽 mixa😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.ünïcödé"],"ok":"trailing.ünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["straße😀"],"ok":"straße😀","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["straßeemoji 👍🏽 mix"],"ok":"straßeemoji 👍🏽 mix","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["key_name-1Hello World"],"ok":"key_name-1Hello World","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["tab\tseparated﻿bom"],"ok":"tab\tseparated﻿bom","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["Hello Worldkey_name-1"],"ok":"Hello Worldkey_name-1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a.leading"],"ok":"a.leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemsns:key.path"],"ok":"{name} has {count} itemsns:key.path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.tab\tseparated"],"ok":"trailing.tab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.tsİstanbul"],"ok":"src/a/b.tsİstanbul","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["line1\nline2日本語のテキスト"],"ok":"line1\nline2日本語のテキスト","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.ΣΊΣΥΦΟΣ"],"ok":"trailing.ΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ünïcödétrailing."],"ok":"ünïcödétrailing.","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["﻿bom  padded  "],"ok":"bom  padded  ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["line1\nline2a..b"],"ok":"line1\nline2a..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["key_name-1a"],"ok":"key_name-1a","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["İstanbulΣΊΣΥΦΟΣ"],"ok":"İstanbulΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[".leading﻿bom"],"ok":".leading﻿bom","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ab:"],"ok":"ab:","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HELLOab"],"ok":"HELLOab","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ns:key.pathünïcödé"],"ok":"ns:key.pathünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["﻿boma.b.c"],"ok":"boma.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a😀b😀cİstanbul"],"ok":"a😀b😀cİstanbul","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[".leading./x/**/*.json"],"ok":".leading./x/**/*.json","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["日本語のテキストΣΊΣΥΦΟΣ"],"ok":"日本語のテキストΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a😀b😀cé"],"ok":"a😀b😀cé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["日本語のテキストa.b.c"],"ok":"日本語のテキストa.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["emoji 👍🏽 mixtrailing."],"ok":"emoji 👍🏽 mixtrailing.","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["aba:b:c"],"ok":"aba:b:c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[":ΣΊΣΥΦΟΣ"],"ok":":ΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello worldabc"],"ok":"hello worldabc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.tshello"],"ok":"src/a/b.tshello","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["﻿boma:b:c"],"ok":"boma:b:c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["emoji 👍🏽 mixHello World"],"ok":"emoji 👍🏽 mixHello World","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.HELLO"],"ok":"trailing.HELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[".leadingΣΊΣΥΦΟΣ"],"ok":".leadingΣΊΣΥΦΟΣ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["日本語のテキストline1\nline2"],"ok":"日本語のテキストline1\nline2","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..b😀"],"ok":"a..b😀","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..b{name} has {count} items"],"ok":"a..b{name} has {count} items","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ünïcödéabc"],"ok":"ünïcödéabc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemshello world"],"ok":"{name} has {count} itemshello world","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemsa"],"ok":"{name} has {count} itemsa","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["line1\nline2straße"],"ok":"line1\nline2straße","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["emoji 👍🏽 mixhello"],"ok":"emoji 👍🏽 mixhello","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["./x/**/*.jsontrailing."],"ok":"./x/**/*.jsontrailing.","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΊΣΥΦΟΣé"],"ok":"ΣΊΣΥΦΟΣé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:c﻿bom"],"ok":"a:b:c﻿bom","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a..bünïcödé"],"ok":"a..bünïcödé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[":{name} has {count} items"],"ok":":{name} has {count} items","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HELLO  padded  "],"ok":"HELLO  padded  ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a.b.cabc"],"ok":"a.b.cabc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[".leading日本語のテキスト"],"ok":".leading日本語のテキスト","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["{name} has {count} itemsİstanbul"],"ok":"{name} has {count} itemsİstanbul","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["﻿bomHELLO"],"ok":"bomHELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["tab\tseparateda😀b😀c"],"ok":"tab\tseparateda😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["İstanbultab\tseparated"],"ok":"İstanbultab\tseparated","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["﻿boma..b"],"ok":"boma..b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HELLOHELLO"],"ok":"HELLOHELLO","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["trailing.a😀b😀c"],"ok":"trailing.a😀b😀c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a.b.chello"],"ok":"a.b.chello","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ab﻿bom"],"ok":"ab﻿bom","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["Hello World.leading"],"ok":"Hello World.leading","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["﻿boma"],"ok":"boma","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["hello😀"],"ok":"hello😀","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HELLOa.b.c"],"ok":"HELLOa.b.c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["src/a/b.tsstraße"],"ok":"src/a/b.tsstraße","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a.b.cé"],"ok":"a.b.cé","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["aİstanbul"],"ok":"aİstanbul","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  padded  src/a/b.ts"],"ok":"padded  src/a/b.ts","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["héllo wörld"],"ok":"héllo wörld","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["👍🏽 thumbs"],"ok":"👍🏽 thumbs","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["日本語"],"ok":"日本語","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ılık ırmak"],"ok":"ılık ırmak","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["👨‍👩‍👧 family"],"ok":"👨‍👩‍👧 family","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a b"],"ok":"a b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a😀b"],"ok":"a😀b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a²b x½ y①"],"ok":"a²b x½ y①","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["aⅠb Ⅻ"],"ok":"aⅠb Ⅻ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a𐐀b 𝐀bc"],"ok":"a𐐀b 𝐀bc","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["कि ٣٤"],"ok":"कि ٣٤","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["Iı İi"],"ok":"Iı İi","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["K K k"],"ok":"K K k","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ſ s S"],"ok":"ſ s S","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["x‍y 👨‍👩‍👧"],"ok":"x‍y 👨‍👩‍👧","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a b c　d"],"ok":"a b c　d","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["١٢٣ ٤٥"],"ok":"١٢٣ ٤٥","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["𝟘𝟙 ²³"],"ok":"𝟘𝟙 ²³","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["snake_case foo-bar o'neil"],"ok":"snake_case foo-bar o'neil","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ǅungla Ǆ"],"ok":"ǅungla Ǆ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["one\r\ntwo threefour"],"ok":"one\r\ntwo threefour","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["café café"],"ok":"café café","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ΣΑΣ σας ς"],"ok":"ΣΑΣ σας ς","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/Owner/Repo.git"],"ok":"https://github.com/Owner/Repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner/repo"],"ok":"https://github.com/owner/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner/repo/"],"ok":"https://github.com/owner/repo/","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner/repo.git/"],"ok":"https://github.com/owner/repo.git/","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@github.com:Owner/Repo.git"],"ok":"git@github.com:Owner/Repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@github.com:/owner/repo.git"],"ok":"git@github.com:/owner/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@github.com/owner/repo.git"],"ok":"ssh://git@github.com/owner/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@github.com:22/owner/repo.git"],"ok":"ssh://git@github.com:22/owner/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@[::1]:2222/owner/repo.git"],"ok":"ssh://git@[::1]:2222/owner/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@[::1]:owner/repo.git"],"ok":"git@[::1]:owner/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["[::1]:owner/repo"],"ok":"[::1]:owner/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git://github.com/owner/repo.git"],"ok":"git://github.com/owner/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["http://user:pass@example.com:8080/a/b.git"],"ok":"http://example.com:8080/a/b.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://user@gitlab.com/group/sub/proj.git"],"ok":"https://gitlab.com/group/sub/proj.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://gitlab.com/group/sub/proj.git?x=1#frag"],"ok":"https://gitlab.com/group/sub/proj.git#frag","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://token:x-oauth@github.com/o/r.git"],"ok":"https://github.com/o/r.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://dev.azure.com/org/proj/_git/repo"],"ok":"https://dev.azure.com/org/proj/_git/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@ssh.dev.azure.com:v3/org/proj/repo"],"ok":"git@ssh.dev.azure.com:v3/org/proj/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["org@vs-ssh.visualstudio.com:v3/org/proj/repo"],"ok":"org@vs-ssh.visualstudio.com:v3/org/proj/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://org.visualstudio.com/proj/_git/repo"],"ok":"https://org.visualstudio.com/proj/_git/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://bitbucket.org/team/repo.git"],"ok":"https://bitbucket.org/team/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@bitbucket.org:team/repo.git"],"ok":"git@bitbucket.org:team/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["file:///home/me/repo.git"],"ok":"file:///home/me/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["/home/me/repo.git"],"ok":"/home/me/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["C:Usersme\repo"],"ok":"C:Usersme\repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["C:/Users/me/repo"],"ok":"C:/Users/me/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["D:repo/x"],"ok":"D:repo/x","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["../other/repo"],"ok":"../other/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["gb-local=."],"ok":"gb-local=.","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["github:owner/repo"],"ok":"github:owner/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["gh:o/r"],"ok":"gh:o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["myalias:owner/repo.git"],"ok":"myalias:owner/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["host.example:owner/repo"],"ok":"host.example:owner/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["-oProxyCommand=x:owner/repo"],"ok":"-oProxyCommand=x:owner/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@-host:o/r"],"ok":"git@-host:o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["persistent-https::https://github.com/o/r"],"ok":"persistent-https::https://github.com/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["remote-ext::ssh -i key host %S /r"],"ok":"remote-ext::ssh -i key host %S /r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["GCRYPT::rsync://host/path"],"ok":"GCRYPT::rsync://host/path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/owner"],"ok":"https://github.com/owner","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com"],"ok":"https://github.com","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://"],"ok":"https://","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["not a url"],"ok":"not a url","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[""],"ok":"","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  https://github.com/o/r.git  "],"ok":"https://github.com/o/r.git  ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HTTPS://GitHub.COM/O/R.GIT"],"ok":"HTTPS://GitHub.COM/O/R.GIT","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r%20x.git"],"ok":"https://github.com/o/r%20x.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/a%20(b)"],"ok":"https://github.com/o/a%20(b)","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/a%20%28b%29"],"ok":"https://github.com/o/a%20%28b%29","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/%E0%A4%A"],"ok":"https://github.com/o/%E0%A4%A","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/%C3%84rger"],"ok":"https://github.com/o/%C3%84rger","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/Ärger"],"ok":"https://github.com/o/Ärger","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o//r"],"ok":"https://github.com/o//r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r.git.git"],"ok":"https://github.com/o/r.git.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r.GIT"],"ok":"https://github.com/o/r.GIT","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://xn--bcher-kva.example/o/r"],"ok":"https://xn--bcher-kva.example/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://bücher.example/o/r"],"ok":"https://bücher.example/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://example.com:443/o/r"],"ok":"https://example.com:443/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://example.com:99999/o/r"],"ok":"https://example.com:99999/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://[fe80::1%25eth0]/o/r"],"ok":"https://[fe80::1%25eth0]/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://user@host.com/~user/repo.git"],"ok":"ssh://user@host.com/~user/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://host.com/path/to/repo"],"ok":"ssh://host.com/path/to/repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host.com:path/to/repo.git"],"ok":"user@host.com:path/to/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host.com:~/repo.git"],"ok":"user@host.com:~/repo.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["host.com:repo"],"ok":"host.com:repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host:repo"],"ok":"user@host:repo","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@gitlab.com:group/sub/sub2/proj.git"],"ok":"git@gitlab.com:group/sub/sub2/proj.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://gitea.example.com/o/r.git"],"ok":"https://gitea.example.com/o/r.git","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://codeberg.org/o/r"],"ok":"https://codeberg.org/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://git.sr.ht/~o/r"],"ok":"https://git.sr.ht/~o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@git.sr.ht/~o/r"],"ok":"ssh://git@git.sr.ht/~o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://cursor.com/o/r"],"ok":"https://cursor.com/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://example.com/a/b?token=secret"],"ok":"https://example.com/a/b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://u:p@host/a/b?q=1"],"ok":"ssh://u@host/a/b?q=1","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git+ssh://u:p@host/a/b"],"ok":"git+ssh://u@host/a/b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh+git://u@host/a/b?q"],"ok":"ssh+git://u@host/a/b?q","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ftp://u:p@host/a/b"],"ok":"ftp://host/a/b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://host/a/b#x?y"],"ok":"https://host/a/b#x","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://host/a b/c"],"ok":"https://host/a b/c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a b/c"],"ok":"git@host:a b/c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a//b"],"ok":"git@host:a//b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a/b/"],"ok":"git@host:a/b/","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host:a/b//"],"ok":"git@host:a/b//","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git@host: a/b"],"ok":"git@host: a/b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["\tgit@host:a/b\n"],"ok":"git@host:a/b\n","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://user@na me.com/a/b"],"ok":"https://na me.com/a/b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://exa mple.com/a/b"],"ok":"https://exa mple.com/a/b","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://git@github.com/owner/repo.git\r"],"ok":"ssh://git@github.com/owner/repo.git\r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/r "],"ok":"https://github.com/o/r ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":[" https://github.com/o/r"],"ok":"https://github.com/o/r","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/O/İ"],"ok":"https://github.com/O/İ","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/ß"],"ok":"https://github.com/o/ß","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://github.com/o/K"],"ok":"https://github.com/o/K","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["git+ssh://u:p@h/a?q#f"],"ok":"git+ssh://u@h/a?q#f","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh+git://u:p@@h/a?q"],"ok":"ssh+git://u@h/a?q","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://a@b@host/x?y=1#z"],"ok":"https://host/x#z","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh://a@b@host/x"],"ok":"ssh://a@b@host/x","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["persistent-https::https://u:p@h/a?q"],"ok":"persistent-https::https://h/a","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["  ssh://u:p@h/a"],"ok":"ssh://u@h/a","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["HTTPS://U:P@H/A?Q"],"ok":"HTTPS://H/A","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["sSh://u:p@h/a"],"ok":"sSh://h/a","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ssh:/u@h/a"],"ok":"ssh:/u@h/a","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["https://u:p@h"],"ok":"https://h","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["h:path"],"ok":"h:path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["h::path"],"ok":"h::path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["x-h:/path/to"],"ok":"x-h:/path/to","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["-h:path"],"ok":"-h:path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["a:b:c"],"ok":"a:b:c","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["user@host:path"],"ok":"user@host:path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["@host:path"],"ok":"@host:path","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["u@h:/"],"ok":"u@h:/","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["ab:/"],"ok":"ab:/","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["host:dir/"],"ok":"host:dir/","post":true}
+{"fn":"withoutRemoteUrlCredentials","args":["host:a//b//"],"ok":"host:a//b//","post":true}

@@ -14,6 +14,7 @@ cd t3code
 git checkout -b port c0eed7328d   # v0.1.14, the commit every recording was made from
 git clone https://github.com/ItzTan2344/t3-rust-rewrite rust
 vp i                              # T3 Code's dependencies (Node 26)
+cp -r rust/scaffold/packages .    # entry files some units are recorded through (delete at cut-over)
 ```
 
 The original runs under Vite+'s Node 26, reached through a junction so no user profile path is committed. In `cmd`, from `rust/`:
@@ -23,7 +24,8 @@ mklink /J .node26 "%LOCALAPPDATA%\vite-plus\data\js_runtime\node\26.13.1"
 ```
 
 - `app/`: the Rust front door (axum). It answers the routes ported so far and passes the rest to the original.
-- `*-rs/`: ported units from `packages/shared`, each with its recorded `cases.jsonl`.
+- `*-rs/`: ported units, each with its recorded `cases.jsonl`. `remote-url/` and `codec-rs/` are plain libraries the units share.
+- `scaffold/`: entry files placed in the original's packages so registry and forge rules can be recorded (ADR-023).
 - `app-cases/`, `app-inputs/`: logged-out HTTP cases.
 - `authed/`: logged-in HTTP cases (`rust/app-cases/http/`) and WebSocket RPC cases (`ws/`).
 - `scripts/`: launchers for the original, the fixture minting script, the WebSocket recorder.

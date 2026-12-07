@@ -1,0 +1,39 @@
+{
+  "unit": "packages/source-control-bitbucket/src/shared/remoteEntry.ts",
+  "files": 3,
+  "fingerprint": "7998ffc565cb3940",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 628,
+  "cases_hash": "1bc42efffa884969",
+  "coverage": {
+    "lines": 198,
+    "reached": 164,
+    "files": [
+      {
+        "file": "packages/source-control-bitbucket/src/shared/definition.ts",
+        "lines": 157,
+        "reached": 123,
+        "missed": "45-50, 52-59, 114-115, 130-133, 139-144, 157-162, 165-166"
+      },
+      {
+        "file": "packages/source-control-bitbucket/src/shared/icon.ts",
+        "lines": 28,
+        "reached": 28,
+        "missed": ""
+      },
+      {
+        "file": "packages/source-control-bitbucket/src/shared/remoteEntry.ts",
+        "lines": 13,
+        "reached": 13,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 628,
+  "dropped": 0,
+  "inapplicable": 0
+}

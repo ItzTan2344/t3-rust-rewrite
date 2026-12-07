@@ -1,0 +1,42 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/source-control-forgejo/src/shared/remoteEntry.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "forge-forgejo-rs",
+  "exports": [
+    {
+      "name": "recognizeRemote",
+      "file": "packages/source-control-forgejo/src/shared/remoteEntry.ts",
+      "line": 5,
+      "params": [
+        {
+          "name": "remoteUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "publicHost",
+      "file": "packages/source-control-forgejo/src/shared/remoteEntry.ts",
+      "line": 10,
+      "params": [],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

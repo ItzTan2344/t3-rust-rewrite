@@ -1,0 +1,12 @@
+[package]
+name = "remote-url"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[dependencies]
+codec-rs = { path = "../codec-rs" }
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+url = "2.5.9"

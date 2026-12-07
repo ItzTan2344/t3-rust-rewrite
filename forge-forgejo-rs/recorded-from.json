@@ -1,0 +1,39 @@
+{
+  "unit": "packages/source-control-forgejo/src/shared/remoteEntry.ts",
+  "files": 3,
+  "fingerprint": "2653c4fed7372a0b",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 386,
+  "cases_hash": "559f22d07b5695e7",
+  "coverage": {
+    "lines": 187,
+    "reached": 134,
+    "files": [
+      {
+        "file": "packages/source-control-forgejo/src/shared/definition.ts",
+        "lines": 165,
+        "reached": 112,
+        "missed": "47-55, 58-70, 94-95, 99-100, 110-114, 126-127, 149-157, 161-171"
+      },
+      {
+        "file": "packages/source-control-forgejo/src/shared/icon.ts",
+        "lines": 12,
+        "reached": 12,
+        "missed": ""
+      },
+      {
+        "file": "packages/source-control-forgejo/src/shared/remoteEntry.ts",
+        "lines": 10,
+        "reached": 10,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 386,
+  "dropped": 0,
+  "inapplicable": 0
+}

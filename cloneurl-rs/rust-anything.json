@@ -1,0 +1,62 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "packages/shared/src/cloneUrl.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "cloneurl-rs",
+  "exports": [
+    {
+      "name": "withoutRemoteUrlCredentials",
+      "file": "packages/shared/src/cloneUrl.ts",
+      "line": 42,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "isScpLikeCloneUrl",
+      "file": "packages/shared/src/cloneUrl.ts",
+      "line": 60,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "cloneUrlProtocol",
+      "file": "packages/shared/src/cloneUrl.ts",
+      "line": 65,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "cloneUrlForProtocol",
+      "file": "packages/shared/src/cloneUrl.ts",
+      "line": 74,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "withoutScpQuery",
+      "file": "packages/shared/src/cloneUrl.ts",
+      "line": 114,
+      "reason": "not used by repository identity"
+    },
+    {
+      "name": "cloneUrlRepositoryPath",
+      "file": "packages/shared/src/cloneUrl.ts",
+      "line": 131,
+      "reason": "not used by repository identity"
+    }
+  ],
+  "end_state": "scaffold"
+}

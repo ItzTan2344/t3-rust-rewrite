@@ -1,0 +1,51 @@
+{
+  "unit": "packages/source-control-github/src/shared/remoteEntry.ts",
+  "files": 5,
+  "fingerprint": "b62332351d365a23",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 386,
+  "cases_hash": "8a545ef48f17b93d",
+  "coverage": {
+    "lines": 317,
+    "reached": 189,
+    "files": [
+      {
+        "file": "packages/source-control-github/src/shared/definition.ts",
+        "lines": 159,
+        "reached": 135,
+        "missed": "40-48, 89-96, 112-116, 137-138"
+      },
+      {
+        "file": "packages/source-control-github/src/shared/gitHubMedia.ts",
+        "lines": 81,
+        "reached": 25,
+        "missed": "24-34, 36-41, 44-47, 51-55, 58-73, 76-89"
+      },
+      {
+        "file": "packages/source-control-github/src/shared/icon.ts",
+        "lines": 11,
+        "reached": 11,
+        "missed": ""
+      },
+      {
+        "file": "packages/source-control-github/src/shared/referenceAutolinks.ts",
+        "lines": 56,
+        "reached": 8,
+        "missed": "11-58"
+      },
+      {
+        "file": "packages/source-control-github/src/shared/remoteEntry.ts",
+        "lines": 10,
+        "reached": 10,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 386,
+  "dropped": 0,
+  "inapplicable": 0
+}

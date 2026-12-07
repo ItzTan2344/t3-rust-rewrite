@@ -1,0 +1,39 @@
+{
+  "unit": "packages/source-control-cursor-origin/src/shared/remoteEntry.ts",
+  "files": 3,
+  "fingerprint": "70255a375edf5538",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 386,
+  "cases_hash": "53fe3e37cce2a594",
+  "coverage": {
+    "lines": 98,
+    "reached": 78,
+    "files": [
+      {
+        "file": "packages/source-control-cursor-origin/src/shared/definition.ts",
+        "lines": 77,
+        "reached": 57,
+        "missed": "22-36, 67-71"
+      },
+      {
+        "file": "packages/source-control-cursor-origin/src/shared/icon.ts",
+        "lines": 11,
+        "reached": 11,
+        "missed": ""
+      },
+      {
+        "file": "packages/source-control-cursor-origin/src/shared/remoteEntry.ts",
+        "lines": 10,
+        "reached": 10,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 386,
+  "dropped": 0,
+  "inapplicable": 0
+}

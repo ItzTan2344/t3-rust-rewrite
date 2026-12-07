@@ -1,0 +1,39 @@
+{
+  "unit": "packages/source-control-tanstack-source/src/shared/remoteEntry.ts",
+  "files": 3,
+  "fingerprint": "1407e3b22ca5e8d9",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 628,
+  "cases_hash": "659272f1c27a2f3a",
+  "coverage": {
+    "lines": 217,
+    "reached": 153,
+    "files": [
+      {
+        "file": "packages/source-control-tanstack-source/src/shared/definition.ts",
+        "lines": 193,
+        "reached": 129,
+        "missed": "41-52, 64-69, 84-105, 137-143, 147-151, 158-161, 179-180, 202-207"
+      },
+      {
+        "file": "packages/source-control-tanstack-source/src/shared/icon.ts",
+        "lines": 11,
+        "reached": 11,
+        "missed": ""
+      },
+      {
+        "file": "packages/source-control-tanstack-source/src/shared/remoteEntry.ts",
+        "lines": 13,
+        "reached": 13,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 628,
+  "dropped": 0,
+  "inapplicable": 0
+}

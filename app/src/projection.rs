@@ -112,6 +112,12 @@ pub fn worktree_thread_ids(home: &Path, payload: &Value) -> Option<Value> {
     })
 }
 
+/// ws.ts getThreadFamily: the live (unarchived) threads sharing the given thread's root.
+pub fn thread_family(home: &Path, payload: &Value) -> Option<Value> {
+    let thread_id = trimmed(payload.get("threadId")?)?;
+    read(home, |db| crate::shell::thread_family(db, thread_id))
+}
+
 /// packages/shared/src/path.ts normalizeProjectPathForComparison.
 fn path_key(value: &str) -> String {
     let normalized = trim_trailing_separators(js_trim(value));

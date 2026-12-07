@@ -309,6 +309,9 @@ fn native_answer(
         "orchestration.getWorktreeThreadIds" if session.may("orchestration:read") => {
             crate::projection::worktree_thread_ids(&session.home, frame.get("payload")?)?
         }
+        "orchestration.getThreadFamily" if session.may("orchestration:read") => {
+            crate::projection::thread_family(&session.home, frame.get("payload")?)?
+        }
         _ => return None,
     };
     Some(vec![json!({

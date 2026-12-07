@@ -2,6 +2,7 @@ mod auth;
 mod original;
 mod projection;
 mod rpc;
+mod shell;
 mod units;
 mod upgrade;
 

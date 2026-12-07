@@ -297,7 +297,7 @@ fn descriptor<'a>(original: &Original, cookie_name: &'a str) -> Descriptor<'a> {
     }
 }
 
-fn state_dir(home: &Path) -> PathBuf {
+pub(crate) fn state_dir(home: &Path) -> PathBuf {
     home.join("userdata")
 }
 
@@ -343,6 +343,52 @@ async fn credential(original: &Original, headers: &HeaderMap) -> Option<Credenti
         .ok()
         .flatten()
         .map(Credential::Session)
+}
+
+/// The session scopes behind a `/ws` upgrade the original has already accepted
+/// (EnvironmentAuth.authenticateWebSocketUpgrade, ticket path). `None`: the socket was not opened
+/// with a ticket Rust reads (cookie, bearer, DPoP, encoded query), so its RPCs stay the original's.
+pub fn ws_ticket_scopes(home: &Path, query: Option<&str>) -> Option<Vec<String>> {
+    // URLSearchParams: the last `wsTicket` wins; encoded values are left to the original.
+    let ticket = query?
+        .split('&')
+        .filter_map(|pair| pair.strip_prefix("wsTicket="))
+        .next_back()?;
+    if ticket.trim().is_empty() || ticket.contains(['%', '+']) {
+        return None;
+    }
+    let (payload, signature) = ticket.split_once('.')?;
+    signer(home)?
+        .chain_update(payload.as_bytes())
+        .verify_slice(&URL_SAFE_NO_PAD.decode(signature).ok()?)
+        .ok()?;
+    let claims: serde_json::Value =
+        serde_json::from_slice(&URL_SAFE_NO_PAD.decode(payload).ok()?).ok()?;
+    if claims["kind"] != "websocket" || claims.get("jkt").is_some() {
+        return None;
+    }
+    let sid = claims["sid"].as_str()?;
+    let db = rusqlite::Connection::open_with_flags(
+        state_dir(home).join("statev2.sqlite"),
+        rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )
+    .ok()?;
+    db.busy_timeout(std::time::Duration::from_secs(5)).ok()?;
+    let (scopes, revoked): (String, Option<String>) = db
+        .query_row(
+            "SELECT scopes, revoked_at FROM auth_sessions WHERE session_id = ?1",
+            [sid],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )
+        .ok()?;
+    if revoked.is_some() {
+        return None;
+    }
+    let scopes: Vec<String> = serde_json::from_str(&scopes).ok()?;
+    scopes
+        .iter()
+        .all(|s| SCOPES.contains(&s.as_str()))
+        .then_some(scopes)
 }
 
 /// SessionStore.verify for a token that verifies and a session that is live; `None` otherwise.
@@ -466,6 +512,27 @@ mod tests {
         assert!(verify(&home, &forged).is_none());
         let bound = claims("live", later).replace(r#""iat""#, r#""jkt":"k","iat""#);
         assert!(verify(&home, &sign(&bound)).is_none()); // DPoP-bound: the original's
+
+        let ws = |sid: &str| {
+            sign(&format!(
+                r#"{{"v":1,"kind":"websocket","sid":"{sid}","iat":1,"exp":2}}"#
+            ))
+        };
+        let query = format!("orchestrationProtocol=2&wsTicket=x&wsTicket={}", ws("live"));
+        assert_eq!(
+            ws_ticket_scopes(&home, Some(&query)).unwrap(),
+            ["orchestration:read", "settings:write"]
+        );
+        assert!(ws_ticket_scopes(&home, Some(&format!("wsTicket={}", ws("gone")))).is_none());
+        assert!(
+            ws_ticket_scopes(
+                &home,
+                Some(&format!("wsTicket={}", sign(&claims("live", later))))
+            )
+            .is_none()
+        ); // a session token is not a ticket
+        assert!(ws_ticket_scopes(&home, Some("wsTicket=")).is_none());
+        assert!(ws_ticket_scopes(&home, None).is_none());
         let _ = std::fs::remove_dir_all(&home);
     }
 }

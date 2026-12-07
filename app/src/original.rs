@@ -437,7 +437,12 @@ pub async fn proxy(State(original): State<Original>, mut req: Request) -> Respon
 }
 
 /// Renames session cookies named `from` or `from_<hash>` to `to` in every `name` header.
-pub(crate) fn rename_cookie(headers: &mut header::HeaderMap, name: header::HeaderName, from: &str, to: &str) {
+pub(crate) fn rename_cookie(
+    headers: &mut header::HeaderMap,
+    name: header::HeaderName,
+    from: &str,
+    to: &str,
+) {
     let values: Vec<_> = headers.get_all(&name).iter().cloned().collect();
     if !values.iter().any(|v| {
         v.as_bytes()

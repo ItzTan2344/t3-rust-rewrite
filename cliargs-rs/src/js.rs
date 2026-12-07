@@ -2,6 +2,11 @@
 
 #![forbid(unsafe_code)]
 
+pub use codec_rs::js::{
+    as_number, encode_utf16 as utf16_string, is_undefined_marker as is_undefined,
+    js_number_string as number_to_string, number, string_units, undefined,
+};
+
 const MARKER_KEYS: [&str; 10] = [
     "$undefined",
     "$utf16",
@@ -269,57 +274,6 @@ pub fn to_plain_json<T: serde::Serialize>(value: &T) -> Result<String, String> {
     Ok(escape_json_markers(&text))
 }
 
-/// JS `undefined` inside a structured value: `{ a: undefined }` is not `{ a: null }`.
-pub fn undefined() -> serde_json::Value {
-    serde_json::json!({ "$undefined": true })
-}
-
-/// Whether a structured value received from JS was `undefined`.
-pub fn is_undefined(value: &serde_json::Value) -> bool {
-    value.as_object().is_some_and(|o| {
-        o.len() == 1 && o.get("$undefined") == Some(&serde_json::Value::Bool(true))
-    })
-}
-
-/// A JS string from UTF-16 code units: a plain string when well-formed, else a marker that
-/// `index.cjs` turns into the exact JS string, lone surrogates included.
-pub fn utf16_string(units: &[u16]) -> serde_json::Value {
-    match String::from_utf16(units) {
-        Ok(s) => serde_json::Value::String(s),
-        Err(_) => serde_json::json!({ "$utf16": units }),
-    }
-}
-
-/// The UTF-16 code units of a string received from JS, plain or marked.
-pub fn string_units(value: &serde_json::Value) -> Option<Vec<u16>> {
-    match value {
-        serde_json::Value::String(s) => Some(s.encode_utf16().collect()),
-        serde_json::Value::Object(o) if o.len() == 1 => o
-            .get("$utf16")?
-            .as_array()?
-            .iter()
-            .map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
-            .collect(),
-        _ => None,
-    }
-}
-
-/// A JS number inside a structured value. JSON has no NaN, Infinity or -0: those cross as
-/// `{"$num": "NaN"}` and friends, which `index.cjs` turns back into numbers.
-pub fn number(n: f64) -> serde_json::Value {
-    if n.is_nan() {
-        serde_json::json!({ "$num": "NaN" })
-    } else if n.is_infinite() {
-        serde_json::json!({ "$num": if n > 0.0 { "Infinity" } else { "-Infinity" } })
-    } else if n == 0.0 && n.is_sign_negative() {
-        serde_json::json!({ "$num": "-0" })
-    } else if n.fract() == 0.0 && n.abs() < 9_007_199_254_740_992.0 {
-        serde_json::Value::from(n as i64)
-    } else {
-        serde_json::Value::from(n)
-    }
-}
-
 /// JS `Array.prototype.sort(compare)`, as V8 runs it.
 ///
 /// With a consistent comparator any stable sort agrees with JS. With one that returns NaN or
@@ -364,80 +318,6 @@ pub fn sort<T>(items: &mut [T], mut compare: impl FnMut(&T, &T) -> f64) {
         }
         items[left..=start].rotate_right(1);
     }
-}
-
-/// A number received from JS inside a structured value, plain or marked.
-pub fn as_number(value: &serde_json::Value) -> Option<f64> {
-    match value {
-        serde_json::Value::Number(n) => n.as_f64(),
-        serde_json::Value::Object(o) if o.len() == 1 => match o.get("$num")?.as_str()? {
-            "NaN" => Some(f64::NAN),
-            "Infinity" => Some(f64::INFINITY),
-            "-Infinity" => Some(f64::NEG_INFINITY),
-            "-0" => Some(-0.0),
-            _ => None,
-        },
-        _ => None,
-    }
-}
-/// JS `Number.prototype.toString()` (what `${n}` and `String(n)` print): `1e+21`, `5e-324`,
-/// `0` for `-0`, `NaN`, `Infinity`, and the shortest digits that read back as the same number
-/// (the closest of them on a tie, as V8 picks). The digits come from serde_json's printer, several
-/// times faster than `format!`.
-#[allow(dead_code)]
-pub fn number_to_string(x: f64) -> String {
-    if x.is_nan() {
-        return "NaN".into();
-    }
-    if x.is_infinite() {
-        return if x > 0.0 { "Infinity" } else { "-Infinity" }.into();
-    }
-    if x == 0.0 {
-        return "0".into();
-    }
-    if x.fract() == 0.0 && x.abs() < 9007199254740992.0 {
-        return (x as i64).to_string();
-    }
-    let json = serde_json::to_string(&x).unwrap_or_default();
-    let (sign, json) = match json.strip_prefix('-') {
-        Some(rest) => ("-", rest),
-        None => ("", json.as_str()),
-    };
-    let (mantissa, exponent) = match json.find(['e', 'E']) {
-        Some(i) => (&json[..i], json[i + 1..].parse::<i64>().unwrap_or(0)),
-        None => (json, 0),
-    };
-    let (int, frac) = mantissa.split_once('.').unwrap_or((mantissa, ""));
-    let all = format!("{int}{frac}");
-    let lead = all.len() - all.trim_start_matches('0').len();
-    let digits = all[lead..].trim_end_matches('0');
-    let k = digits.len() as i64;
-    let n = int.len() as i64 - lead as i64 + exponent;
-    let mut out = String::with_capacity(digits.len() + 8);
-    out.push_str(sign);
-    if k <= n && n <= 21 {
-        out.push_str(digits);
-        out.extend(std::iter::repeat_n('0', (n - k) as usize));
-    } else if 0 < n && n <= 21 {
-        out.push_str(&digits[..n as usize]);
-        out.push('.');
-        out.push_str(&digits[n as usize..]);
-    } else if -6 < n && n <= 0 {
-        out.push_str("0.");
-        out.extend(std::iter::repeat_n('0', (-n) as usize));
-        out.push_str(digits);
-    } else {
-        let e = n - 1;
-        out.push_str(&digits[..1]);
-        if k > 1 {
-            out.push('.');
-            out.push_str(&digits[1..]);
-        }
-        out.push('e');
-        out.push(if e < 0 { '-' } else { '+' });
-        out.push_str(&e.abs().to_string());
-    }
-    out
 }
 
 /// JS `Math.round`: the nearest integer, halves toward positive infinity (`-2.5` gives `-2`,

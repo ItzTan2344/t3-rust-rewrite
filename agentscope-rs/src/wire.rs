@@ -3,6 +3,9 @@
 #![forbid(unsafe_code)]
 #![allow(dead_code)]
 
+use codec_rs::js::{
+    encode_utf16, float_value, marker, number as js_number, undefined, utf16_units, value_float,
+};
 use serde_json::{Map, Value, json};
 
 /// A wire type, for converting `serde_json::Value`s.
@@ -258,32 +261,6 @@ impl Writer {
     }
 }
 
-fn float_value(x: f64) -> Value {
-    if x.is_nan() {
-        json!({"$num": "NaN"})
-    } else if x.is_infinite() {
-        json!({"$num": if x > 0.0 { "Infinity" } else { "-Infinity" }})
-    } else if x == 0.0 && x.is_sign_negative() {
-        json!({"$num": "-0"})
-    } else {
-        json!(x)
-    }
-}
-
-fn value_float(v: &Value) -> Option<f64> {
-    match v {
-        Value::Number(n) => n.as_f64(),
-        Value::Object(o) => match o.get("$num")?.as_str()? {
-            "NaN" => Some(f64::NAN),
-            "Infinity" => Some(f64::INFINITY),
-            "-Infinity" => Some(f64::NEG_INFINITY),
-            "-0" => Some(-0.0),
-            _ => None,
-        },
-        _ => None,
-    }
-}
-
 /// Reads a value of `schema` as JSON: null for nil, `{"$num": ...}` for NaN and infinities.
 pub fn read_value(r: &mut Reader, schema: &Schema) -> Result<Value, String> {
     Ok(match schema {
@@ -335,11 +312,11 @@ pub fn read_value(r: &mut Reader, schema: &Schema) -> Result<Value, String> {
                 .collect::<Result<_, _>>()?,
         ),
         Schema::Num => js_number(r.f64()?),
-        Schema::Str16 => js_string(r.units()?),
+        Schema::Str16 => encode_utf16(&r.units()?),
         Schema::OptJs(inner) => match r.tag()? {
             1 => read_value(r, inner)?,
             2 => Value::Null,
-            _ => json!({"$undefined": true}),
+            _ => undefined(),
         },
         Schema::Obj(fields) => {
             let n = r.tag()?;
@@ -372,27 +349,6 @@ pub fn read_value(r: &mut Reader, schema: &Schema) -> Result<Value, String> {
         }
         Schema::Dyn => read_dyn(r)?,
     })
-}
-
-/// A JS number as JSON, as the JSON bridge reads it: integers as integers, markers for the rest.
-fn js_number(x: f64) -> Value {
-    if x.is_finite()
-        && !(x == 0.0 && x.is_sign_negative())
-        && x.fract() == 0.0
-        && x.abs() < 9_007_199_254_740_992.0
-    {
-        json!(x as i64)
-    } else {
-        float_value(x)
-    }
-}
-
-/// A JS string as JSON: lone surrogates as `{"$utf16": [...]}`.
-fn js_string(units: Vec<u16>) -> Value {
-    match String::from_utf16(&units) {
-        Ok(s) => Value::String(s),
-        Err(_) => json!({"$utf16": units}),
-    }
 }
 
 /// A JS number for a scalar float port: tag 4's bits as they are, so NaN, the infinities and
@@ -437,12 +393,12 @@ pub fn read_dyn(r: &mut Reader) -> Result<Value, String> {
             .collect())
     };
     Ok(match r.tag()? {
-        0 => json!({"$undefined": true}),
+        0 => undefined(),
         1 => Value::Null,
         2 => Value::Bool(false),
         3 => Value::Bool(true),
         4 => js_number(r.f64()?),
-        5 => js_string(units(r)?),
+        5 => encode_utf16(&units(r)?),
         6 => {
             let n = r.count()?;
             let mut out = Vec::with_capacity(n.min(1 << 16));
@@ -464,22 +420,13 @@ pub fn read_dyn(r: &mut Reader) -> Result<Value, String> {
     })
 }
 
-fn marker<'v>(v: &'v Value, key: &str) -> Option<&'v Value> {
-    v.as_object()
-        .filter(|o| o.len() == 1)
-        .and_then(|o| o.get(key))
-}
-
 fn write_units16(w: &mut Writer, v: &Value) -> Option<()> {
     if let Value::String(s) = v {
         w.string16(s);
         return Some(());
     }
-    let units: Vec<u16> = marker(v, "$utf16")?
-        .as_array()?
-        .iter()
-        .map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
-        .collect::<Option<_>>()?;
+    marker(v, "$utf16")?;
+    let units = utf16_units(v)?;
     w.units(&units);
     Some(())
 }

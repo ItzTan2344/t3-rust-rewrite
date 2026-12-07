@@ -25,6 +25,7 @@ Rules: [RULES.md](RULES.md). Measured state: `rust-anything map --write` -> `POR
 | packages/shared/src/changedFileKind.ts | changedfilekind-rs | done 2026-12-07 | pass, 662/662, 100% lines | classify/summarize declared by hand (bridge skipped the contracts type) |
 | apps/server/src/auth (routes, ADR-017) | app/src/auth.rs | claimed 2026-12-07: read path done | replay 38/38 + 298/298; `cargo test` 2 | Rust answers session (no cookie / valid cookie) and websocket-ticket (+ /rpc, /media); errors, bearer, DPoP, Origin fall back. Write routes blocked: they share in-memory state with the original (ADR-018) |
 | packages/shared/src/String.ts | string-rs | done 2026-12-07 | pass, 901/901, 100% lines | Unicode tables generated from V8 (`scripts/gen-tables.mjs`, Unicode 17); regenerate when Node's Unicode changes |
+| Shared JS and Effect Schema codecs (ADR-021) | codec-rs | done 2026-12-07 | pass, 5,887/5,887 across seven dependent gates; 4 codec tests | Rust library with JS bridge helpers and serde adapters for the contracts port |
 
 Everything else in `analyze --whole-app` within ADR-001 scope: open.
 
@@ -43,7 +44,7 @@ Everything else in `analyze --whole-app` within ADR-001 scope: open.
 2. WebSocket RPC: recorder `scripts/ws-record.mjs`, cases in `authed/ws/` (16). Run from the repo root: `node rust/scripts/ws-record.mjs record|replay rust/authed/ws -- <server command>`. It waits for provider checks to settle, Acks stream chunks, interrupts after N, drops chunks in flight after the interrupt, and drops the online-lookup fields `versionAdvisory`/`latestVersionStatus` (ADR-013). Covers what the web client sends on connect (captured from the real UI, 2026-12-07): subscribeServerConfig, orchestration.subscribeShell, subscribeServerLifecycle, subscribeProjectClones, subscribeAuthAccess, server.reportClientActivity, plus subscribeDeviceState and preview.reportProfiles (dropped features, ADR-015: decide what Rust answers). `server.refreshProviders` is left out: it probes live provider accounts. Original 16/16 stable; front door 16/16 with 3 accepted cookie-name differences (`authed/ws/known-diffs.jsonl`, ADR-019). Next: orchestration RPCs (thread/project reads), then port the connect set.
 3. Startup outbound-call cases (ADR-013).
 4. Front door: `--desktop`/`--port` done (ADR-017). Still to pass: `--host`, `--lan`, `--base-dir`, `--bootstrap-fd`.
-5. Shared codec crate for Schema rules (research/effect.md) before `packages/contracts`. Fold in the JS helpers wave 1 repeated per crate: `String()` of a value, JS whitespace, `$num`/`$undefined`/`$utf16` markers, `+=` coercion.
+5. Port `packages/contracts` using the shared Schema adapters in `codec-rs` (ADR-021).
 6. `desktopBootstrapToken.ts`: Effect functions, ported with auth (needed by the Tauri shell, ADR-016).
 
 ## Out of scope

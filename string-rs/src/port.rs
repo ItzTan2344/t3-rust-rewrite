@@ -2,6 +2,8 @@
 
 #![forbid(unsafe_code)]
 
+use codec_rs::js::{is_js_space, is_undefined, num_marker};
+
 #[path = "tables.rs"]
 mod tables;
 
@@ -25,21 +27,6 @@ fn in_table(table: &[(u32, u32)], c: char) -> bool {
 /// `REGEX.test(s)` for the single-character (or empty) strings the original tests.
 fn test(table: &[(u32, u32)], s: Option<char>) -> bool {
     s.is_some_and(|c| in_table(table, c))
-}
-
-/// JS `trim` whitespace.
-fn is_js_space(c: char) -> bool {
-    matches!(
-        c,
-        '\t' | '\n' | '\u{b}' | '\u{c}' | '\r' | ' ' | '\u{a0}' | '\u{1680}' | '\u{2000}'
-            ..='\u{200a}'
-                | '\u{2028}'
-                | '\u{2029}'
-                | '\u{202f}'
-                | '\u{205f}'
-                | '\u{3000}'
-                | '\u{feff}'
-    )
 }
 
 fn hangul_syllable_type(c: Option<char>) -> &'static str {
@@ -142,13 +129,8 @@ fn max_length_number(v: Option<&serde_json::Value>) -> f64 {
                 t.parse().unwrap_or(f64::NAN)
             }
         }
-        Some(Value::Object(o)) if o.contains_key("$undefined") => 50.0,
-        Some(Value::Object(o)) => match o.get("$num").and_then(Value::as_str) {
-            Some("Infinity") => f64::INFINITY, // recorded-literal: the bridge's marker for non-finite numbers
-            Some("-Infinity") => f64::NEG_INFINITY, // recorded-literal: the bridge's marker for non-finite numbers
-            Some("-0") => -0.0,
-            _ => f64::NAN,
-        },
+        Some(value @ Value::Object(_)) if is_undefined(value) => 50.0,
+        Some(value @ Value::Object(_)) => num_marker(value).unwrap_or(f64::NAN),
         Some(Value::Array(_)) => f64::NAN,
     }
 }

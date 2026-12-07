@@ -3,7 +3,11 @@
 
 #![forbid(unsafe_code)]
 
-use serde_json::{Map, Value, json};
+use codec_rs::js::{
+    as_js_string as as_string, is_js_space, is_undefined, js_string, undefined, utf16_string,
+};
+
+use serde_json::{Map, Value};
 
 const AGENT_OOM_SCORE_ADJ: u32 = 300;
 const DEFAULT_SHELL: &str = "/bin/sh";
@@ -28,30 +32,12 @@ fn scoped_launch_script() -> String {
     .join("\n")
 }
 
-fn undefined() -> Value {
-    json!({"$undefined": true})
-}
-
-fn is_undefined(v: &Value) -> bool {
-    v.as_object().is_some_and(|o| o.contains_key("$undefined"))
-}
-
 /// `value.prop` for any JS value the bridge delivers: only plain objects carry named properties here.
 fn prop(value: &Value, key: &str) -> Value {
     match value {
         Value::Object(o) if !is_undefined(value) => o.get(key).cloned().unwrap_or_else(undefined),
         _ => undefined(),
     }
-}
-
-fn utf16_string(v: &Value) -> Option<String> {
-    let units: Vec<u16> = v
-        .get("$utf16")?
-        .as_array()?
-        .iter()
-        .map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
-        .collect::<Option<_>>()?;
-    Some(String::from_utf16_lossy(&units))
 }
 
 /// `[...value]`: arrays spread their items, strings their code points; anything else throws.
@@ -67,71 +53,13 @@ fn spread(value: &Value, what: &str) -> Result<Vec<Value>, String> {
     }
 }
 
-fn as_string(v: &Value) -> Option<String> {
-    match v {
-        Value::String(s) => Some(s.clone()),
-        Value::Object(_) => utf16_string(v),
-        _ => None,
-    }
-}
-
-fn js_number_string(x: f64) -> String {
-    if x == 0.0 {
-        return "0".into(); // String(-0) is "0"
-    }
-    ryu_js::Buffer::new().format(x).to_string()
-}
-
-/// JS `String(value)` / template-literal conversion for a value the bridge delivers.
-fn js_string(v: &Value) -> String {
-    match v {
-        Value::Null => "null".into(),
-        Value::Bool(b) => b.to_string(),
-        Value::Number(n) => js_number_string(n.as_f64().unwrap_or(f64::NAN)),
-        Value::String(s) => s.clone(),
-        Value::Array(items) => items
-            .iter()
-            .map(|x| {
-                if x.is_null() || is_undefined(x) {
-                    String::new()
-                } else {
-                    js_string(x)
-                }
-            })
-            .collect::<Vec<_>>()
-            .join(","),
-        Value::Object(o) => {
-            if is_undefined(v) {
-                "undefined".into()
-            } else if let Some(n) = o.get("$num").and_then(Value::as_str) {
-                if n == "-0" { "0".into() } else { n.into() }
-            } else if let Some(s) = utf16_string(v) {
-                s
-            } else {
-                "[object Object]".into()
-            }
-        }
-    }
-}
-
 fn quote_shell(value: &Value) -> Result<String, String> {
     let s = as_string(value).ok_or("TypeError: value.replaceAll is not a function")?;
     Ok(format!("'{}'", s.replace('\'', "'\\''")))
 }
 
 fn is_js_space_or_nul(c: char) -> bool {
-    c == '\0'
-        || matches!(
-            c,
-            '\t' | '\n' | '\u{b}' | '\u{c}' | '\r' | ' ' | '\u{a0}' | '\u{1680}' | '\u{2000}'
-                ..='\u{200a}'
-                    | '\u{2028}'
-                    | '\u{2029}'
-                    | '\u{202f}'
-                    | '\u{205f}'
-                    | '\u{3000}'
-                    | '\u{feff}'
-        )
+    c == '\0' || is_js_space(c)
 }
 
 /// Port of `agentScopeLauncherScript` (`packages/shared/src/AgentScope.ts:114`).
@@ -214,6 +142,7 @@ pub fn agent_scope_command(input: serde_json::Value) -> Result<serde_json::Value
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
     #[test]
     fn quotes_single_quotes_for_sh() {

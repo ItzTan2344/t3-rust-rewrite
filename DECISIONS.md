@@ -105,3 +105,13 @@ Consequences: Cases record a machine with no provider sign-ins; signed-in provid
 Status: accepted (2026-12-07). Supersedes ADR-012.
 Decision: `rust/` is its own git repository, pushed to https://github.com/ItzTan2344/t3-rust-rewrite and cloned into a T3 Code checkout at `rust/`. Nothing goes upstream. The login fixture (`authed/fixture-home/`, `authed/session-cookie.txt`) stays on each machine and is gitignored. Files are stored byte for byte (`.gitattributes`), since the gate hashes recorded cases.
 Consequences: The T3 Code checkout ignores `rust/` (`.git/info/exclude`). A fresh clone mints its own fixture and re-records the logged-in sets before replaying them.
+
+## ADR-021: Share JS compatibility and Effect Schema codecs
+
+Status: accepted (2026-12-07).
+
+Wave-1 crates share JS coercion, whitespace and bridge markers via `codec-rs::js`. The binary and JSON bridges use the same marker encoders. JS scalar coercion to Rust text replaces unpaired surrogates with U+FFFD, while marker encoding preserves the original UTF-16 units.
+
+The contracts port uses `codec-rs::schema` for field presence, forward compatibility, numbers, text transformations, UTC dates and defects. Use serde field defaults and unknown-key stripping, validated newtypes for branded values, and tagged enums for tagged errors. Keep `IsoDateTime` as a string. The Effect number strings belong to the contracts JSON wire and the `$num` marker belongs to the bridge.
+
+UTC dates encode as ISO strings with millisecond precision and decode ISO, common numeric and named-month formats. V8's other legacy date forms are outside the codec's verified coverage. Contract-specific error text and the RPC envelope still need verification with their callers.

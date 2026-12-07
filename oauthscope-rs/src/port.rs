@@ -2,6 +2,8 @@
 
 #![forbid(unsafe_code)]
 
+use codec_rs::js::is_undefined;
+
 use serde_json::Value;
 
 /// The original's OAUTH_SCOPE_TOKEN regex: printable ASCII (0x21-0x7e) except `"` and backslash, at least one.
@@ -60,10 +62,6 @@ pub fn oauth_scope_set_equals(value: String, expected_scopes: Vec<String>) -> Re
     };
     let distinct_expected = dedup(expected_scopes.iter().map(String::as_str).collect()).len();
     Ok(scopes.len() == distinct_expected && scopes.iter().all(|s| expected_scopes.contains(s)))
-}
-
-fn is_undefined(v: &Value) -> bool {
-    v.as_object().is_some_and(|o| o.contains_key("$undefined"))
 }
 
 /// Port of `parseAllowedOAuthScope` (`packages/shared/src/oauthScope.ts:62`).

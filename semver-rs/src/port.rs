@@ -2,6 +2,8 @@
 
 #![forbid(unsafe_code)]
 
+use codec_rs::js::{as_js_string, is_js_space, js_string, js_trim};
+
 use std::cmp::Ordering;
 use std::sync::LazyLock;
 
@@ -10,25 +12,6 @@ use icu_collator::{Collator, CollatorBorrowed};
 use icu_locale::locale;
 use regex::Regex;
 use serde_json::{Map, Value, json};
-
-/// JS `\s` and `String.prototype.trim` whitespace (differs from `char::is_whitespace`: U+FEFF in, U+0085 out).
-fn is_js_space(c: char) -> bool {
-    matches!(
-        c,
-        '\t' | '\n' | '\u{b}' | '\u{c}' | '\r' | ' ' | '\u{a0}' | '\u{1680}' | '\u{2000}'
-            ..='\u{200a}'
-                | '\u{2028}'
-                | '\u{2029}'
-                | '\u{202f}'
-                | '\u{205f}'
-                | '\u{3000}'
-                | '\u{feff}'
-    )
-}
-
-fn js_trim(s: &str) -> &str {
-    s.trim_matches(is_js_space)
-}
 
 /// JS `/^\d+$/`: ASCII digits only.
 fn is_number_segment(s: &str) -> bool {
@@ -177,61 +160,6 @@ pub fn compare_semver_versions(left: String, right: String) -> Result<f64, Strin
         }
     }
     Ok(0.0)
-}
-
-fn js_number_string(x: f64) -> String {
-    if x == 0.0 {
-        return "0".into(); // String(-0) is "0"
-    }
-    ryu_js::Buffer::new().format(x).to_string()
-}
-
-fn utf16_lossy(v: &Value) -> Option<String> {
-    let units: Vec<u16> = v
-        .as_array()?
-        .iter()
-        .map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
-        .collect::<Option<_>>()?;
-    Some(String::from_utf16_lossy(&units))
-}
-
-/// A JS string argument as the bridge delivers it: plain, or `{"$utf16": [...]}` with lone surrogates.
-fn as_js_string(v: &Value) -> Option<String> {
-    match v {
-        Value::String(s) => Some(s.clone()),
-        Value::Object(o) => o.get("$utf16").and_then(utf16_lossy),
-        _ => None,
-    }
-}
-
-/// JS `String(value)` for a value the bridge delivers.
-fn js_string(v: &Value) -> String {
-    match v {
-        Value::Null => "null".into(),
-        Value::Bool(b) => b.to_string(),
-        Value::Number(n) => js_number_string(n.as_f64().unwrap_or(f64::NAN)),
-        Value::String(s) => s.clone(),
-        Value::Array(items) => items
-            .iter()
-            .map(|x| match x {
-                Value::Null => String::new(),
-                Value::Object(o) if o.contains_key("$undefined") => String::new(),
-                x => js_string(x),
-            })
-            .collect::<Vec<_>>()
-            .join(","),
-        Value::Object(o) => {
-            if o.contains_key("$undefined") {
-                "undefined".into()
-            } else if let Some(n) = o.get("$num").and_then(Value::as_str) {
-                if n == "-0" { "0".into() } else { n.into() }
-            } else if let Some(s) = o.get("$utf16").and_then(utf16_lossy) {
-                s
-            } else {
-                "[object Object]".into()
-            }
-        }
-    }
 }
 
 static VERSION_RE: LazyLock<Regex> = LazyLock::new(|| {

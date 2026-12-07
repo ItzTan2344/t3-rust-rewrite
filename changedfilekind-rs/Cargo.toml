@@ -10,10 +10,10 @@ description = "Rust port of `packages/shared/src/changedFileKind.ts`, generated 
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+codec-rs = { path = "../codec-rs" }
 napi = "3"
 napi-derive = "3"
 regex = "1"
-ryu-js = "1"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "unbounded_depth"] }
 serde = "1"
 

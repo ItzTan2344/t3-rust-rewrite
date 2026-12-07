@@ -2,6 +2,8 @@
 
 #![forbid(unsafe_code)]
 
+use codec_rs::js::{Sum, is_undefined, undefined, utf16_string};
+
 use std::sync::LazyLock;
 
 use regex::Regex;
@@ -121,123 +123,10 @@ pub fn is_test_changed_file(path: String) -> Result<bool, String> {
     Ok(matches!(classify(&path), "tests" | "mocks"))
 }
 
-fn is_undefined(v: &Value) -> bool {
-    v.as_object().is_some_and(|o| o.contains_key("$undefined"))
-}
-
-fn num_marker(v: &Value) -> Option<f64> {
-    match v.get("$num")?.as_str()? {
-        "NaN" => Some(f64::NAN),
-        "Infinity" => Some(f64::INFINITY), // recorded-literal: the bridge's marker for non-finite numbers
-        "-Infinity" => Some(f64::NEG_INFINITY),
-        "-0" => Some(-0.0),
-        _ => None,
-    }
-}
-
-fn utf16_string(v: &Value) -> Option<String> {
-    let units: Vec<u16> = v
-        .get("$utf16")?
-        .as_array()?
-        .iter()
-        .map(|u| u.as_u64().and_then(|u| u16::try_from(u).ok()))
-        .collect::<Option<_>>()?;
-    Some(String::from_utf16_lossy(&units))
-}
-
-fn js_number_string(x: f64) -> String {
-    if x == 0.0 {
-        return "0".into();
-    }
-    ryu_js::Buffer::new().format(x).to_string()
-}
-
-/// JS `String(value)` for a value the bridge delivers.
-fn js_string(v: &Value) -> String {
-    match v {
-        Value::Null => "null".into(),
-        Value::Bool(b) => b.to_string(),
-        Value::Number(n) => js_number_string(n.as_f64().unwrap_or(f64::NAN)),
-        Value::String(s) => s.clone(),
-        Value::Array(items) => items
-            .iter()
-            .map(|x| {
-                if x.is_null() || is_undefined(x) {
-                    String::new()
-                } else {
-                    js_string(x)
-                }
-            })
-            .collect::<Vec<_>>()
-            .join(","),
-        Value::Object(_) => {
-            if is_undefined(v) {
-                "undefined".into()
-            } else if let Some(n) = num_marker(v) {
-                js_number_string(n)
-            } else if let Some(s) = utf16_string(v) {
-                s
-            } else {
-                "[object Object]".into()
-            }
-        }
-    }
-}
-
-/// A running `+=` total: a number until a string operand turns it into a string.
-#[derive(Clone)]
-enum Sum {
-    Num(f64),
-    Str(String),
-}
-
-impl Sum {
-    /// JS `this += value`, after ToPrimitive: objects and arrays become strings.
-    fn add(&mut self, value: &Value) {
-        let operand: Result<f64, String> = match value {
-            Value::Null => Ok(0.0),
-            Value::Bool(b) => Ok(f64::from(u8::from(*b))),
-            Value::Number(n) => Ok(n.as_f64().unwrap_or(f64::NAN)),
-            Value::String(s) => Err(s.clone()),
-            Value::Array(_) => Err(js_string(value)),
-            Value::Object(_) => {
-                if is_undefined(value) {
-                    Ok(f64::NAN)
-                } else if let Some(n) = num_marker(value) {
-                    Ok(n)
-                } else {
-                    Err(js_string(value))
-                }
-            }
-        };
-        *self = match (&*self, operand) {
-            (Sum::Num(a), Ok(b)) => Sum::Num(a + b),
-            (Sum::Num(a), Err(b)) => Sum::Str(js_number_string(*a) + &b),
-            (Sum::Str(a), Ok(b)) => Sum::Str(a.clone() + &js_number_string(b)),
-            (Sum::Str(a), Err(b)) => Sum::Str(a.clone() + &b),
-        };
-    }
-
-    fn to_value(&self) -> Value {
-        match self {
-            Sum::Str(s) => Value::String(s.clone()),
-            Sum::Num(x) if x.is_nan() => json!({"$num": "NaN"}),
-            Sum::Num(x) if x.is_infinite() => {
-                json!({"$num": if *x > 0.0 { "Infinity" } else { "-Infinity" }})
-            }
-            Sum::Num(x) if x.fract() == 0.0 && x.abs() < (1u64 << 53) as f64 => json!(*x as i64),
-            Sum::Num(x) => serde_json::Number::from_f64(*x).map_or(Value::Null, Value::Number),
-        }
-    }
-}
-
 fn prop(value: &Value, key: &str) -> Value {
     match value {
-        Value::Object(o) if !is_undefined(value) => o
-            .get(key)
-            .cloned()
-            .unwrap_or_else(|| json!({"$undefined": true})),
-        _ => json!({"$undefined": true}),
+        Value::Object(o) if !is_undefined(value) => o.get(key).cloned().unwrap_or_else(undefined),
+        _ => undefined(),
     }
 }
 

@@ -1,13 +1,17 @@
 //! Thread shells, as ProjectionStore.readShellSnapshotRows + decodeShellSnapshot build them. The
 //! row SQL is the original's, so the database chooses the same runs and messages.
 //!
-//! shortcut: Rust builds a shell only for a thread without forks, pending requests or cards, run
-//! failures, background work, or pull requests; any of those returns `None` and the original
+//! shortcut: Rust builds a shell only for a thread without forks, pending requests or cards,
+//! background work, or pull requests; any of those returns `None` and the original
 //! answers the whole call. Port those parts as cases come to cover them.
 
 use codec_rs::schema::date_time_utc;
 use rusqlite::{Connection, Row};
-use serde_json::{Map, Value, json};
+use serde_json::{Value, json};
+
+use crate::orchestration_schema::{
+    FailureClass, shell_run_status, shell_thread, turn_item_failure,
+};
 
 // Mirror idleCompactionOf, including JavaScript trim whitespace.
 fn is_idle_compaction_message(alias: &str) -> String {
@@ -171,6 +175,16 @@ fn shell_thread_rows_sql(where_sql: &str) -> String {
     LIMIT 1
   ) AS terminal_failure_payload_json,
   blocked.run_id AS blocking_run_id,
+  blocked.requested_at AS blocking_run_requested_at,
+  json_extract(blocked.payload_json, '$.startedAt') AS blocking_run_started_at,
+  blocked.completed_at AS blocking_run_completed_at,
+  EXISTS (
+    SELECT 1 FROM orchestration_v2_projection_turn_items stop_request
+      INDEXED BY orchestration_v2_projection_turn_items_stop_request_idx
+    WHERE stop_request.thread_id = t.thread_id AND stop_request.run_id = blocked.run_id
+      AND stop_request.type = 'run_interrupt_request' AND stop_request.status <> 'cancelled'
+  ) AS blocking_run_stop_requested,
+  {wake_blocked} AS blocking_run_background_wake,
   (
     SELECT item.payload_json
     FROM orchestration_v2_projection_turn_items item
@@ -276,8 +290,20 @@ LEFT JOIN orchestration_v2_projection_runs blocked ON blocked.run_id = (
 WHERE t.deleted_at IS NULL{where_sql}
 ORDER BY t.updated_at ASC, t.thread_id ASC",
         wake_presented = is_background_wake_shell_run("presented"),
+        wake_blocked = is_background_wake_shell_run("blocked"),
         presented = presented_shell_run_id("t.thread_id"),
     )
+}
+
+#[derive(Default)]
+struct RunColumns {
+    id: Option<String>,
+    requested_at: Option<String>,
+    started_at: Option<String>,
+    completed_at: Option<String>,
+    stop_requested: bool,
+    background_wake: bool,
+    failure_payload: Option<String>,
 }
 
 /// The shell-row columns Rust reads.
@@ -285,19 +311,15 @@ struct ShellRow {
     thread_id: String,
     payload_json: String,
     forked_from_run_source: Option<String>,
-    latest_run_id: Option<String>,
     latest_run_status: Option<String>,
-    latest_run_requested_at: Option<String>,
-    latest_run_started_at: Option<String>,
-    latest_run_completed_at: Option<String>,
-    latest_run_stop_requested: bool,
-    latest_run_background_wake: bool,
+    latest_run: RunColumns,
+    blocking_run: RunColumns,
     active_run_id: Option<String>,
     active_run_status: Option<String>,
     activity_run_status: Option<String>,
     activity_run_started_at: Option<String>,
     last_error: Option<String>,
-    /// A pending request or card, or a run failure: the original builds that shell.
+    /// A pending request or card: the original builds that shell.
     needs_original: bool,
     latest_user_message_at: Option<String>,
     latest_user_authored_message_at: Option<String>,
@@ -310,10 +332,8 @@ fn text(row: &Row<'_>, name: &str) -> rusqlite::Result<Option<String>> {
 }
 
 fn shell_row(row: &Row<'_>) -> rusqlite::Result<ShellRow> {
-    let mut needs_original = text(row, "blocking_run_id")?.is_some()
-        && text(row, "blocking_failure_payload_json")?.is_some();
+    let mut needs_original = false;
     for name in [
-        "terminal_failure_payload_json",
         "pending_request_payload_json",
         "pending_secret_request_payload_json",
         "pending_link_request_payload_json",
@@ -324,13 +344,25 @@ fn shell_row(row: &Row<'_>) -> rusqlite::Result<ShellRow> {
         thread_id: row.get("thread_id")?,
         payload_json: row.get("payload_json")?,
         forked_from_run_source: text(row, "forked_from_run_source_thread_id")?,
-        latest_run_id: text(row, "latest_run_id")?,
         latest_run_status: text(row, "latest_run_status")?,
-        latest_run_requested_at: text(row, "latest_run_requested_at")?,
-        latest_run_started_at: text(row, "latest_run_started_at")?,
-        latest_run_completed_at: text(row, "latest_run_completed_at")?,
-        latest_run_stop_requested: row.get::<_, i64>("latest_run_stop_requested")? == 1,
-        latest_run_background_wake: row.get::<_, i64>("latest_run_background_wake")? == 1,
+        latest_run: RunColumns {
+            id: text(row, "latest_run_id")?,
+            requested_at: text(row, "latest_run_requested_at")?,
+            started_at: text(row, "latest_run_started_at")?,
+            completed_at: text(row, "latest_run_completed_at")?,
+            stop_requested: row.get::<_, i64>("latest_run_stop_requested")? == 1,
+            background_wake: row.get::<_, i64>("latest_run_background_wake")? == 1,
+            failure_payload: text(row, "terminal_failure_payload_json")?,
+        },
+        blocking_run: RunColumns {
+            id: text(row, "blocking_run_id")?,
+            requested_at: text(row, "blocking_run_requested_at")?,
+            started_at: text(row, "blocking_run_started_at")?,
+            completed_at: text(row, "blocking_run_completed_at")?,
+            stop_requested: row.get::<_, i64>("blocking_run_stop_requested")? == 1,
+            background_wake: row.get::<_, i64>("blocking_run_background_wake")? == 1,
+            failure_payload: text(row, "blocking_failure_payload_json")?,
+        },
         active_run_id: text(row, "active_run_id")?,
         active_run_status: text(row, "active_run_status")?,
         activity_run_status: text(row, "activity_run_status")?,
@@ -430,16 +462,6 @@ fn iso_or_null(text: Option<&str>) -> Option<Value> {
     })
 }
 
-/// A thread payload date field: required, nullable or absent (`?? null`) as `field` says.
-fn thread_date(thread: &Map<String, Value>, key: &str, nullable: bool) -> Option<Value> {
-    match thread.get(key) {
-        None if nullable => Some(Value::Null),
-        Some(Value::Null) if nullable => Some(Value::Null),
-        Some(Value::String(text)) => Some(Value::String(iso(text)?)),
-        _ => None,
-    }
-}
-
 struct ProviderThread {
     id: String,
     app_thread_id: Option<String>,
@@ -498,18 +520,6 @@ fn provider_instance_history(thread_id: &str, threads: &[ProviderThread]) -> Opt
     Some(json!(history))
 }
 
-/// shellStatusFromStoredRunStatus.
-fn shell_status(status: Option<&str>) -> &str {
-    match status {
-        None => "idle",
-        Some(
-            s @ ("preparing" | "queued" | "starting" | "running" | "waiting" | "completed"
-            | "interrupted" | "failed" | "cancelled" | "rolled_back"),
-        ) => s,
-        Some(_) => "failed",
-    }
-}
-
 /// shellThreadStateFromRow + shellFromState for a thread Rust can build (see the module note).
 fn shell(
     row: &ShellRow,
@@ -520,110 +530,67 @@ fn shell(
     if row.needs_original || row.forked_from_run_source.is_some() || has_pending_items {
         return None;
     }
-    let payload: Value = serde_json::from_str(&row.payload_json).ok()?;
-    let thread = payload.as_object()?;
-    if !thread.get("forkedFrom")?.is_null() {
-        return None;
-    }
-    // threadPullRequestsOf, without links: those may add pull request watch tasks.
-    let no_links = match thread.get("pullRequests") {
-        Some(Value::Array(links)) => links.is_empty(),
-        None => thread.get("linkedPullRequest").is_none_or(Value::is_null),
-        _ => false,
-    };
-    if !no_links {
-        return None;
-    }
-    let id = thread.get("id")?.as_str()?;
+    let mut shell = shell_thread(&row.payload_json)?;
+    let id = shell.get("id")?.as_str()?;
     if id != row.thread_id {
         return None;
     }
-    let field = |key: &str| thread.get(key).cloned();
-    let or_null = |key: &str| thread.get(key).cloned().unwrap_or(Value::Null);
-    let active_provider_thread_id = field("activeProviderThreadId")?;
-    let guest_messages = match thread.get("guestShare") {
-        None | Some(Value::Null) => 0,
-        Some(share) => share
-            .get("messages")?
-            .as_array()?
-            .iter()
-            .filter(|m| m.get("status").and_then(Value::as_str) == Some("pending"))
-            .count(),
-    };
+    let provider_history = provider_instance_history(id, provider_threads)?;
+    let active_provider_thread_id = shell.get("activeProviderThreadId")?.as_str();
     let activity_run_status = match row.activity_run_status.as_deref() {
         Some(s @ ("preparing" | "starting" | "running" | "waiting")) => json!(s),
         _ => Value::Null,
     };
     let goal = provider_threads
         .iter()
-        .find(|t| active_provider_thread_id.as_str() == Some(t.id.as_str()))
+        .find(|t| active_provider_thread_id == Some(t.id.as_str()))
         .map_or(Value::Null, |t| t.goal.clone());
 
-    let mut shell = Map::new();
+    let mut run = &row.latest_run;
+    let mut status = shell_run_status(row.latest_run_status.as_deref());
+    let mut failure = match run.failure_payload.as_deref() {
+        Some(payload) => Some(turn_item_failure(payload)?),
+        None => None,
+    };
+    if let Some(payload) = row.blocking_run.failure_payload.as_deref() {
+        let blocking_failure = turn_item_failure(payload)?;
+        if blocking_failure.class == FailureClass::UsageLimit
+            && row
+                .last_error
+                .as_ref()
+                .is_none_or(|error| *error == blocking_failure.message)
+        {
+            run = &row.blocking_run;
+            status = "failed";
+            failure = Some(blocking_failure);
+        }
+    }
+    let last_error = row
+        .last_error
+        .as_deref()
+        .or_else(|| failure.as_ref().map(|f| f.message.as_str()));
+    let current_failure = failure
+        .as_ref()
+        .filter(|f| Some(f.message.as_str()) == last_error);
+
     let mut put = |key: &str, value: Value| {
         shell.insert(key.to_string(), value);
     };
-    for key in [
-        "createdBy",
-        "creationSource",
-        "id",
-        "projectId",
-        "title",
-        "providerInstanceId",
-        "modelSelection",
-        "runtimeMode",
-        "interactionMode",
-        "branch",
-        "worktreePath",
-    ] {
-        put(key, field(key)?);
-    }
-    put("pullRequests", json!([]));
-    for key in [
-        "linkedPullRequest",
-        "branchPullRequest",
-        "issues",
-        "activeOrderKey",
-    ] {
-        if let Some(value) = field(key) {
-            put(key, value);
-        }
-    }
-    put("lineage", field("lineage")?);
-    put("forkedFrom", Value::Null);
-    put("activeProviderThreadId", active_provider_thread_id);
-    for key in [
-        "historyOrigin",
-        "linkOrigin",
-        "delegatedFrom",
-        "workflowRun",
-        "handoff",
-    ] {
-        if let Some(value) = field(key) {
-            put(key, value);
-        }
-    }
-    put("latestRunId", json!(row.latest_run_id));
+    put("latestRunId", json!(run.id));
     put(
         "latestRunRequestedAt",
-        iso_or_null(row.latest_run_requested_at.as_deref())?,
+        iso_or_null(run.requested_at.as_deref())?,
     );
     put(
         "latestRunStartedAt",
-        iso_or_null(row.latest_run_started_at.as_deref())?,
+        iso_or_null(run.started_at.as_deref())?,
     );
     put(
         "latestRunCompletedAt",
-        iso_or_null(row.latest_run_completed_at.as_deref())?,
+        iso_or_null(run.completed_at.as_deref())?,
     );
-    put(
-        "latestRunStopRequested",
-        json!(row.latest_run_stop_requested),
-    );
-    put(
-        "latestRunBackgroundWake",
-        json!(row.latest_run_background_wake),
-    );
+    put("latestRunStopRequested", json!(run.stop_requested));
+    put("latestRunBackgroundWake", json!(run.background_wake));
     put("activeRunId", json!(row.active_run_id));
     // deriveBlockedOnThreadWait needs a pending wait item; threads with any go to the original.
     put("blockedOnThreadWait", json!(false));
@@ -632,17 +599,23 @@ fn shell(
         "activityRunStartedAt",
         iso_or_null(row.activity_run_started_at.as_deref())?,
     );
+    put("status", json!(status));
+    put("lastError", json!(last_error));
+    put("lastErrorClass", json!(current_failure.map(|f| &f.class)));
     put(
-        "status",
-        json!(shell_status(row.latest_run_status.as_deref())),
+        "lastErrorCode",
+        json!(current_failure.and_then(|f| f.code())),
     );
-    // threadErrorSummary(null, sessionError): no failure item, so only the session's error.
-    put("lastError", json!(row.last_error));
-    put("lastErrorClass", Value::Null);
-    put("lastErrorCode", Value::Null);
-    put("usageLimitResetAt", Value::Null);
+    put(
+        "usageLimitResetAt",
+        json!(
+            current_failure
+                .filter(|f| f.class == FailureClass::UsageLimit)
+                .and_then(|f| f.reset_at.as_deref())
+        ),
+    );
     put("pendingRuntimeRequest", Value::Null);
-    put("pendingGuestMessageCount", json!(guest_messages));
+    put("pendingGuestMessageCount", json!(0));
     put("latestVisibleMessage", Value::Null);
     put(
         "latestUserMessageAt",
@@ -658,54 +631,11 @@ fn shell(
     );
     // derivePendingBackgroundWork with no provider tasks, pending items or pull request watches.
     put("pendingBackgroundTasks", json!([]));
-    put(
-        "providerInstanceHistory",
-        provider_instance_history(id, provider_threads)?,
-    );
+    put("providerInstanceHistory", provider_history);
     put("goal", goal);
     put("itemCount", json!(item_count));
     // visibleItemCountForShell: a thread that is not a fork shows its own items.
     put("visibleItemCount", json!(item_count));
-    put("createdAt", thread_date(thread, "createdAt", false)?);
-    put("updatedAt", thread_date(thread, "updatedAt", false)?);
-    for key in ["archivedAt", "settledAt"] {
-        put(key, thread_date(thread, key, true)?);
-    }
-    put("settledOverride", or_null("settledOverride"));
-    for key in [
-        "unsettledAt",
-        "snoozedUntil",
-        "snoozedAt",
-        "pinnedAt",
-        "autoSettleDisabledAt",
-    ] {
-        put(key, thread_date(thread, key, true)?);
-    }
-    put("pinOrderKey", or_null("pinOrderKey"));
-    if thread
-        .get("tags")
-        .and_then(Value::as_array)
-        .is_some_and(|tags| !tags.is_empty())
-    {
-        put("tags", field("tags")?);
-    }
-    if let Some(value) = field("toolOverrides") {
-        put("toolOverrides", value);
-    }
-    put("lastVisitedAt", thread_date(thread, "lastVisitedAt", true)?);
-    for key in [
-        "opens",
-        "titleRegeneration",
-        "lastTitleRegeneration",
-        "limitRecovery",
-    ] {
-        put(key, or_null(key));
-    }
-    // deletedAt is required (NullOr) in the payload.
-    if !thread.contains_key("deletedAt") {
-        return None;
-    }
-    put("deletedAt", thread_date(thread, "deletedAt", true)?);
     Some(Value::Object(shell))
 }
 
@@ -815,13 +745,9 @@ mod tests {
             thread_id: "t".into(),
             payload_json: payload.to_string(),
             forked_from_run_source: None,
-            latest_run_id: None,
             latest_run_status: None,
-            latest_run_requested_at: None,
-            latest_run_started_at: None,
-            latest_run_completed_at: None,
-            latest_run_stop_requested: false,
-            latest_run_background_wake: false,
+            latest_run: RunColumns::default(),
+            blocking_run: RunColumns::default(),
             active_run_id: None,
             active_run_status: None,
             activity_run_status: Some("queued".into()),
@@ -837,9 +763,11 @@ mod tests {
     fn thread() -> Value {
         json!({
             "createdBy": "user", "creationSource": "web", "id": "t", "projectId": "p",
-            "title": "T", "providerInstanceId": "codex", "modelSelection": {},
+            "title": "T", "providerInstanceId": "codex",
+            "modelSelection": { "provider": "codex", "model": " model ", "options": null },
             "runtimeMode": "full-access", "interactionMode": "default", "branch": null,
-            "worktreePath": null, "activeProviderThreadId": null, "lineage": {},
+            "worktreePath": null, "activeProviderThreadId": null,
+            "lineage": { "parentThreadId": null, "relationshipToParent": null, "rootThreadId": "t" },
             "forkedFrom": null, "createdAt": "2026-12-07T00:00:00.000Z",
             "updatedAt": "2026-12-07T00:00:00.000Z", "archivedAt": null, "deletedAt": null,
             "tags": [],
@@ -855,7 +783,23 @@ mod tests {
         assert_eq!(shell["latestUserMessageAt"], "2026-12-07T01:02:03.000Z");
         assert_eq!(shell["visibleItemCount"], 4);
         assert_eq!(shell["settledAt"], Value::Null); // decoding default
+        assert_eq!(
+            shell["modelSelection"],
+            json!({"instanceId": "codex", "model": "model"})
+        );
         assert!(shell.get("tags").is_none()); // empty tags are left out
+
+        let mut old = thread();
+        old["tags"] = json!([1]);
+        assert!(
+            super::shell(&row(old), 0, &[], false)
+                .unwrap()
+                .get("tags")
+                .is_none()
+        );
+        let mut missing_date = thread();
+        missing_date.as_object_mut().unwrap().remove("archivedAt");
+        assert!(super::shell(&row(missing_date), 0, &[], false).is_none());
 
         let mut needs = row(thread());
         needs.needs_original = true;
@@ -874,6 +818,56 @@ mod tests {
                 "{key}"
             );
         }
-        assert_eq!(shell_status(Some("weird")), "failed");
+        assert_eq!(shell_run_status(Some("weird")), "failed");
+    }
+
+    #[test]
+    fn a_current_usage_limit_failure_replaces_the_latest_run() {
+        let mut row = row(thread());
+        row.latest_run.id = Some("newer".into());
+        row.latest_run_status = Some("queued".into());
+        row.last_error = None;
+        row.blocking_run = RunColumns {
+            id: Some("blocked".into()),
+            requested_at: Some("2026-12-07T00:01:00Z".into()),
+            stop_requested: true,
+            failure_payload: Some(
+                json!({
+                    "id": "error-1", "threadId": "t", "runId": "blocked", "nodeId": null,
+                    "providerThreadId": null, "providerTurnId": null, "nativeItemRef": null,
+                    "parentItemId": null, "ordinal": 0, "status": "failed", "title": null,
+                    "type": "error", "startedAt": null, "completedAt": null,
+                    "updatedAt": "2026-12-07T00:02:00Z",
+                    "failure": {
+                        "class": "usage_limit", "message": " limited ", "code": " limit ",
+                        "retryable": null, "resetAt": "2026-12-07T01:00:00Z"
+                    },
+                })
+                .to_string(),
+            ),
+            ..RunColumns::default()
+        };
+
+        let blocked = shell(&row, 0, &[], false).unwrap();
+        assert_eq!(blocked["latestRunId"], "blocked");
+        assert_eq!(blocked["latestRunRequestedAt"], "2026-12-07T00:01:00.000Z");
+        assert_eq!(blocked["latestRunStopRequested"], true);
+        assert_eq!(blocked["status"], "failed");
+        assert_eq!(blocked["lastError"], "limited");
+        assert_eq!(blocked["lastErrorClass"], "usage_limit");
+        assert_eq!(blocked["lastErrorCode"], "limit");
+        assert_eq!(blocked["usageLimitResetAt"], "2026-12-07T01:00:00Z");
+
+        row.last_error = Some("new session error".into());
+        let superseded = shell(&row, 0, &[], false).unwrap();
+        assert_eq!(superseded["latestRunId"], "newer");
+        assert_eq!(superseded["lastError"], "new session error");
+        assert_eq!(superseded["lastErrorClass"], Value::Null);
+
+        row.last_error = None;
+        row.latest_run_status = Some("failed".into());
+        row.latest_run = std::mem::take(&mut row.blocking_run);
+        let terminal = shell(&row, 0, &[], false).unwrap();
+        assert_eq!(terminal["lastErrorCode"], "limit");
     }
 }

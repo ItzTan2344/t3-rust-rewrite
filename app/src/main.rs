@@ -1,4 +1,5 @@
 mod auth;
+mod orchestration_schema;
 mod original;
 mod projection;
 mod rpc;

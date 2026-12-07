@@ -2,9 +2,17 @@
 
 use codec_rs::schema::{self, date_time_utc, git_ref_name, optional, required_nullable};
 use serde::{Deserialize, Deserializer, Serialize};
-use serde_json::{Map, Value, json};
+use serde_json::{Map, Value};
 
-#[derive(Deserialize, Serialize)]
+#[path = "background_work.rs"]
+pub mod background_work;
+#[path = "pull_request_schema.rs"]
+mod pull_request_schema;
+
+use background_work::Task;
+use pull_request_schema::{LinkedPullRequest, PullRequest};
+
+#[derive(Clone, Deserialize, Serialize)]
 struct Text(#[serde(with = "schema::trimmed_non_blank")] String);
 
 #[derive(Deserialize, Serialize)]
@@ -13,7 +21,7 @@ struct GitRef(#[serde(with = "git_ref_name")] String);
 #[derive(Deserialize, Serialize)]
 struct UtcDate(#[serde(with = "date_time_utc")] i64);
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(try_from = "Text")]
 struct ProviderId(String);
 
@@ -31,6 +39,10 @@ impl TryFrom<Text> for ProviderId {
             Err("Expected a provider instance ID")
         }
     }
+}
+
+pub fn provider_instance_id(value: &Value) -> Option<String> {
+    Some(ProviderId::deserialize(value).ok()?.0)
 }
 
 #[derive(Deserialize, Serialize)]
@@ -230,7 +242,7 @@ struct ShellThread {
     deleted_at: Option<UtcDate>,
 }
 
-pub fn shell_thread(payload: &str) -> Option<Map<String, Value>> {
+pub fn shell_thread(payload: &str) -> Option<(Map<String, Value>, Vec<Task>)> {
     let data: Value = serde_json::from_str(payload).ok()?;
     let fields = data.as_object()?;
     // shortcut: defer nested thread records until their contracts are ported.
@@ -246,12 +258,29 @@ pub fn shell_thread(payload: &str) -> Option<Map<String, Value>> {
         }
         shell.insert(key.into(), Value::Null);
     }
+    let pull_requests = match fields.get("pullRequests") {
+        Some(value) => Vec::<PullRequest>::deserialize(value).ok()?,
+        // shortcut: an implicit legacy link needs the source-control URL parsers.
+        None if fields
+            .get("linkedPullRequest")
+            .is_some_and(|value| !value.is_null()) =>
+        {
+            return None;
+        }
+        None => Vec::new(),
+    };
+    let watches = pull_requests
+        .iter()
+        .filter_map(PullRequest::watch_task)
+        .collect();
+    shell.insert(
+        "pullRequests".into(),
+        serde_json::to_value(pull_requests).ok()?,
+    );
     for key in ["linkedPullRequest", "branchPullRequest"] {
         if let Some(value) = fields.get(key) {
-            if !value.is_null() {
-                return None;
-            }
-            shell.insert(key.into(), Value::Null);
+            let link = Option::<LinkedPullRequest>::deserialize(value).ok()?;
+            shell.insert(key.into(), serde_json::to_value(link).ok()?);
         }
     }
     for key in [
@@ -265,13 +294,11 @@ pub fn shell_thread(payload: &str) -> Option<Map<String, Value>> {
             return None;
         }
     }
-    for key in ["pullRequests", "issues"] {
-        if let Some(value) = fields.get(key) {
-            if !value.as_array()?.is_empty() {
-                return None;
-            }
-            shell.insert(key.into(), value.clone());
+    if let Some(value) = fields.get("issues") {
+        if !value.as_array()?.is_empty() {
+            return None;
         }
+        shell.insert("issues".into(), value.clone());
     }
     if fields
         .get("guestShare")
@@ -279,10 +306,9 @@ pub fn shell_thread(payload: &str) -> Option<Map<String, Value>> {
     {
         return None;
     }
-    shell.insert("pullRequests".into(), Value::Array(Vec::new()));
     let thread = ShellThread::deserialize(data).ok()?;
     shell.extend(serde_json::to_value(thread).ok()?.as_object()?.clone());
-    Some(shell)
+    Some((shell, watches))
 }
 
 pub fn fork_run_ids(payload: &str) -> Option<std::collections::HashSet<String>> {
@@ -292,7 +318,7 @@ pub fn fork_run_ids(payload: &str) -> Option<std::collections::HashSet<String>> 
 
 #[derive(Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
-enum RuntimeRequestKind {
+pub enum RuntimeRequestKind {
     Command,
     #[serde(rename = "file-read")]
     FileRead,
@@ -334,21 +360,24 @@ struct ProviderRef {
     ordinal: Option<NonNegativeInt>,
 }
 
-#[derive(Deserialize)]
+type NonNegativeInt = BoundedInt<0>;
+type PositiveInt = BoundedInt<1>;
+
+#[derive(Deserialize, Serialize)]
 #[serde(try_from = "SchemaInt")]
-struct NonNegativeInt;
+struct BoundedInt<const MIN: i64>(i64);
 
 #[derive(Deserialize)]
 struct SchemaInt(#[serde(with = "schema::int")] i64);
 
-impl TryFrom<SchemaInt> for NonNegativeInt {
+impl<const MIN: i64> TryFrom<SchemaInt> for BoundedInt<MIN> {
     type Error = &'static str;
 
     fn try_from(SchemaInt(value): SchemaInt) -> Result<Self, Self::Error> {
-        if value < 0 {
-            return Err("Expected a nonnegative integer");
+        if value < MIN {
+            return Err("Integer is below its schema minimum");
         }
-        Ok(Self)
+        Ok(Self(value))
     }
 }
 
@@ -405,14 +434,321 @@ struct PendingRuntimeRequest {
     answers: Option<Map<String, Value>>,
 }
 
-pub fn pending_runtime_request(payload: &str) -> Option<Value> {
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PendingRequestSummary {
+    id: Text,
+    pub kind: RuntimeRequestKind,
+    #[serde(with = "date_time_utc")]
+    pub created_at: i64,
+    blocking: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    user_only: Option<bool>,
+}
+
+pub fn pending_runtime_request(payload: &str) -> Option<PendingRequestSummary> {
     let request: PendingRuntimeRequest = serde_json::from_str(payload).ok()?;
-    Some(json!({
-        "id": request.id,
-        "kind": request.kind,
-        "createdAt": serde_json::to_value(request.created_at).ok()?,
-        "blocking": !matches!(request.response_capability, ResponseCapability::Message),
-    }))
+    Some(PendingRequestSummary {
+        id: request.id,
+        kind: request.kind,
+        created_at: request.created_at.0,
+        blocking: !matches!(request.response_capability, ResponseCapability::Message),
+        user_only: None,
+    })
+}
+
+#[derive(Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+enum TurnItemStatus {
+    Idle,
+    Pending,
+    Running,
+    Waiting,
+    Completed,
+    Failed,
+    Cancelled,
+    Interrupted,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[allow(dead_code)] // Stored fields are validated before summarizing an item.
+struct TurnItemBase {
+    #[serde(default, deserialize_with = "optional")]
+    deferred_work: Option<DeferredWork>,
+    #[serde(default, deserialize_with = "optional")]
+    tool_non_execution_kind: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    tool_surface: Option<ToolSurface>,
+    #[serde(default, deserialize_with = "optional")]
+    tool_icon: Option<ToolIcon>,
+    #[serde(default, deserialize_with = "optional")]
+    tool_source: Option<ToolSource>,
+    id: Text,
+    thread_id: Text,
+    #[serde(deserialize_with = "required_nullable")]
+    run_id: Option<Text>,
+    #[serde(deserialize_with = "required_nullable")]
+    node_id: Option<Text>,
+    #[serde(deserialize_with = "required_nullable")]
+    provider_thread_id: Option<Text>,
+    #[serde(deserialize_with = "required_nullable")]
+    provider_turn_id: Option<Text>,
+    #[serde(deserialize_with = "required_nullable")]
+    native_item_ref: Option<ProviderRef>,
+    #[serde(deserialize_with = "required_nullable")]
+    parent_item_id: Option<Text>,
+    ordinal: NonNegativeInt,
+    status: TurnItemStatus,
+    #[serde(deserialize_with = "required_nullable")]
+    title: Option<String>,
+    #[serde(deserialize_with = "required_nullable")]
+    started_at: Option<UtcDate>,
+    #[serde(deserialize_with = "required_nullable")]
+    completed_at: Option<UtcDate>,
+    updated_at: UtcDate,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[allow(dead_code)]
+struct DeferredWork {
+    cursor: Text,
+    item_count: PositiveInt,
+    last_ordinal: NonNegativeInt,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum ToolSurface {
+    Browser,
+    Computer,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum ToolSourceKind {
+    Browser,
+    Computer,
+    Integration,
+}
+
+#[derive(Deserialize)]
+#[allow(dead_code)]
+struct ToolSource {
+    key: LimitedText<512>,
+    name: LimitedText<160>,
+    kind: ToolSourceKind,
+    #[serde(default, deserialize_with = "optional")]
+    icon: Option<ToolIcon>,
+}
+
+#[derive(Deserialize)]
+#[serde(
+    tag = "_tag",
+    rename_all = "kebab-case",
+    rename_all_fields = "camelCase"
+)]
+#[allow(dead_code)]
+enum ToolIcon {
+    Website {
+        page_url: LimitedText<4096>,
+        #[serde(default, deserialize_with = "optional")]
+        favicon_url: Option<LimitedText<4096>>,
+        #[serde(default, deserialize_with = "optional")]
+        favicon_url_dark: Option<LimitedText<4096>>,
+    },
+    NativeApp {
+        app: ToolApp,
+    },
+    ThemedLogo {
+        logo_url: LimitedText<4096>,
+        #[serde(default, deserialize_with = "optional")]
+        logo_url_dark: Option<LimitedText<4096>>,
+    },
+}
+
+#[derive(Deserialize)]
+#[serde(
+    tag = "_tag",
+    rename_all = "kebab-case",
+    rename_all_fields = "camelCase"
+)]
+#[allow(dead_code)]
+enum ToolApp {
+    AppId { app_id: ToolAppId },
+    DisplayName { display_name: LimitedText<160> },
+}
+
+#[derive(Deserialize)]
+#[serde(try_from = "Text")]
+struct LimitedText<const MAX: usize>;
+
+impl<const MAX: usize> TryFrom<Text> for LimitedText<MAX> {
+    type Error = &'static str;
+
+    fn try_from(Text(value): Text) -> Result<Self, Self::Error> {
+        (value.encode_utf16().count() <= MAX)
+            .then_some(Self)
+            .ok_or("Text exceeds its schema limit")
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(try_from = "Text")]
+struct ToolAppId;
+
+impl TryFrom<Text> for ToolAppId {
+    type Error = &'static str;
+
+    fn try_from(Text(value): Text) -> Result<Self, Self::Error> {
+        (value.len() <= 512
+            && value
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-')))
+        .then_some(Self)
+        .ok_or("Invalid application ID")
+    }
+}
+
+#[derive(Deserialize)]
+pub struct WaitingCard {
+    #[serde(flatten)]
+    item: TurnItemBase,
+    #[serde(flatten)]
+    card: CardFields,
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+#[allow(dead_code)]
+enum CardFields {
+    SecretRequest(SecretRequestFields),
+    LinkRequest(LinkRequestFields),
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[allow(dead_code)]
+struct SecretRequestFields {
+    label: Text,
+    reason: String,
+    #[serde(default, deserialize_with = "optional")]
+    url: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    placeholder: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    delivery: Option<SecretDelivery>,
+    #[serde(default, deserialize_with = "optional")]
+    fields: Option<Vec<SecretField>>,
+    secret_status: SecretStatus,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum SecretDelivery {
+    File,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum SecretStatus {
+    Pending,
+    Saved,
+    Declined,
+    Cancelled,
+}
+
+#[derive(Deserialize)]
+#[allow(dead_code)]
+struct SecretField {
+    name: Text,
+    label: Text,
+    #[serde(default, deserialize_with = "optional")]
+    placeholder: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    secret: Option<bool>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+#[allow(dead_code)]
+struct LinkRequestFields {
+    #[serde(default, deserialize_with = "optional")]
+    url: Option<Text>,
+    reason: String,
+    #[serde(default, deserialize_with = "optional")]
+    environment_id: Option<Text>,
+    #[serde(default, deserialize_with = "optional")]
+    label: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    hint: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    requested_access: Option<McpAccess>,
+    link_status: LinkStatus,
+    #[serde(default, deserialize_with = "optional")]
+    linked_environment_id: Option<Text>,
+    #[serde(default, deserialize_with = "optional")]
+    linked_label: Option<String>,
+    #[serde(default, deserialize_with = "optional")]
+    linked_access: Option<McpAccess>,
+    #[serde(default, deserialize_with = "optional")]
+    failure: Option<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "kebab-case")]
+enum McpAccess {
+    ReadOnly,
+    ApprovalRequired,
+    AutoAcceptEdits,
+    Auto,
+    FullAccess,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum LinkStatus {
+    Pending,
+    Linked,
+    Declined,
+    Cancelled,
+    Failed,
+}
+
+impl WaitingCard {
+    pub fn decode(payload: &str) -> Option<Self> {
+        serde_json::from_str(payload).ok()
+    }
+
+    pub fn updated_at(&self) -> i64 {
+        self.item.updated_at.0
+    }
+
+    fn created_at(&self) -> i64 {
+        self.item
+            .started_at
+            .as_ref()
+            .unwrap_or(&self.item.updated_at)
+            .0
+    }
+
+    pub fn still_asks(&self, last_user_message_at: Option<i64>) -> bool {
+        !matches!(self.card, CardFields::LinkRequest(_))
+            || last_user_message_at.is_none_or(|at| at <= self.created_at())
+    }
+
+    pub fn into_summary(self) -> Option<PendingRequestSummary> {
+        let created_at = self.created_at();
+        self.item.node_id?;
+        Some(PendingRequestSummary {
+            id: self.item.id,
+            kind: RuntimeRequestKind::UserInput,
+            created_at,
+            blocking: true,
+            user_only: Some(true),
+        })
+    }
 }
 
 /// ProjectionStore's stored run status includes a fallback for unrecognized values.
@@ -502,11 +838,9 @@ struct FailedTurnItem {
     failure: ProviderFailure,
 }
 
-pub fn turn_item_failure(payload: &str) -> Option<ProviderFailure> {
-    let value: Value = serde_json::from_str(payload).ok()?;
-    // shortcut: defer failures with extra provider metadata until those contracts are ported.
-    if [
-        "retry",
+// shortcut: defer extra turn-item metadata until those contracts are ported.
+fn has_extra_turn_item_metadata(value: &Value) -> bool {
+    [
         "deferredWork",
         "toolNonExecutionKind",
         "toolSurface",
@@ -515,6 +849,12 @@ pub fn turn_item_failure(payload: &str) -> Option<ProviderFailure> {
     ]
     .iter()
     .any(|key| value.get(key).is_some())
+}
+
+pub fn turn_item_failure(payload: &str) -> Option<ProviderFailure> {
+    let value: Value = serde_json::from_str(payload).ok()?;
+    if has_extra_turn_item_metadata(&value)
+        || value.get("retry").is_some()
         || value.get("failure")?.get("verificationUrl").is_some()
     {
         return None;

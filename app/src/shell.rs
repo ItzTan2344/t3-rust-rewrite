@@ -1,9 +1,7 @@
 //! Thread shells, as ProjectionStore.readShellSnapshotRows + decodeShellSnapshot build them. The
 //! row SQL is the original's, so the database chooses the same runs and messages.
 //!
-//! shortcut: Rust builds a shell only for a thread without pending secret or link cards,
-//! background work, or pull requests; any of those returns `None` and the original
-//! answers the whole call. Port those parts as cases come to cover them.
+//! Unsupported stored payloads return `None` and the original answers the whole call.
 
 use std::collections::{HashMap, HashSet};
 
@@ -11,9 +9,12 @@ use codec_rs::schema::date_time_utc;
 use rusqlite::{Connection, Row};
 use serde_json::{Value, json};
 
+use crate::orchestration_schema::background_work::{
+    Task, WorkItem, blocked_on_thread_wait, pending_tasks, provider_tasks,
+};
 use crate::orchestration_schema::{
-    FailureClass, fork_run_ids, pending_runtime_request, shell_run_status, shell_thread,
-    turn_item_failure,
+    FailureClass, RuntimeRequestKind, WaitingCard, fork_run_ids, pending_runtime_request,
+    provider_instance_id, shell_run_status, shell_thread, turn_item_failure,
 };
 
 // Mirror idleCompactionOf, including JavaScript trim whitespace.
@@ -325,7 +326,7 @@ struct ShellRow {
     activity_run_started_at: Option<String>,
     last_error: Option<String>,
     pending_request_payload: Option<String>,
-    has_waiting_card: bool,
+    waiting_card_payloads: [Option<String>; 2],
     latest_user_message_at: Option<String>,
     latest_user_authored_message_at: Option<String>,
     has_actionable_proposed_plan: bool,
@@ -337,8 +338,6 @@ fn text(row: &Row<'_>, name: &str) -> rusqlite::Result<Option<String>> {
 }
 
 fn shell_row(row: &Row<'_>) -> rusqlite::Result<ShellRow> {
-    let has_waiting_card = text(row, "pending_secret_request_payload_json")?.is_some()
-        | text(row, "pending_link_request_payload_json")?.is_some();
     Ok(ShellRow {
         thread_id: row.get("thread_id")?,
         payload_json: row.get("payload_json")?,
@@ -369,7 +368,10 @@ fn shell_row(row: &Row<'_>) -> rusqlite::Result<ShellRow> {
         activity_run_started_at: text(row, "activity_run_started_at")?,
         last_error: text(row, "last_error")?,
         pending_request_payload: text(row, "pending_request_payload_json")?,
-        has_waiting_card,
+        waiting_card_payloads: [
+            text(row, "pending_secret_request_payload_json")?,
+            text(row, "pending_link_request_payload_json")?,
+        ],
         latest_user_message_at: text(row, "latest_user_message_at")?,
         latest_user_authored_message_at: text(row, "latest_user_authored_message_at")?,
         has_actionable_proposed_plan: row.get::<_, i64>("has_actionable_proposed_plan")? == 1,
@@ -442,10 +444,11 @@ const PROVIDER_THREADS_SQL: &str = r"SELECT thread_id, payload_json
 FROM orchestration_v2_projection_provider_threads
 WHERE thread_id IN (SELECT value FROM json_each(?1))";
 
-/// ProjectionStore selectShellPendingTurnItemRows, thread ids only: Rust only asks whether any exist.
-const PENDING_TURN_ITEMS_SQL: &str = r"SELECT i.thread_id
+/// ProjectionStore selectShellPendingTurnItemRows, including delivery owed by app-owned tasks.
+const PENDING_TURN_ITEMS_SQL: &str = r"SELECT i.thread_id, i.payload_json, p.provider_instance_id
 FROM orchestration_v2_projection_turn_items i
   INDEXED BY orchestration_v2_projection_turn_items_shell_pending_idx
+LEFT JOIN orchestration_v2_projection_provider_threads p ON p.provider_thread_id = i.provider_thread_id
 LEFT JOIN orchestration_v2_projection_runs r
   ON r.run_id = i.run_id
 WHERE i.type IN ('command_execution', 'dynamic_tool', 'subagent')
@@ -453,7 +456,7 @@ WHERE i.type IN ('command_execution', 'dynamic_tool', 'subagent')
   AND (i.run_id IS NULL OR r.status <> 'rolled_back')
   AND i.thread_id IN (SELECT value FROM json_each(?1))
 UNION ALL
-SELECT i.thread_id
+SELECT i.thread_id, json_set(i.payload_json, '$.status', 'waiting'), NULL
 FROM orchestration_v2_projection_subagents task
   INDEXED BY orchestration_v2_projection_subagents_settled_idx
 CROSS JOIN orchestration_v2_projection_runs r ON r.run_id = task.run_id
@@ -469,7 +472,7 @@ WHERE task.status IN ('completed', 'interrupted', 'failed', 'cancelled')
   AND json_extract(r.payload_json, '$.delegatedCompletion.disposition') = 'open'
   AND json_extract(r.payload_json, '$.delegatedCompletion.delivery.messageId') IS NOT NULL
 UNION ALL
-SELECT i.thread_id
+SELECT i.thread_id, i.payload_json, NULL
 FROM orchestration_v2_projection_turn_items i
 WHERE i.run_id IN (SELECT value FROM json_each(?2))
   AND i.type IN ('file_change', 'file_search', 'web_search', 'compaction')
@@ -503,20 +506,13 @@ struct ProviderThread {
     owner_node_id: Option<String>,
     created_at: i64,
     provider_instance_id: String,
+    pending_tasks: Vec<Task>,
     goal: Value,
 }
 
 fn provider_thread(payload: &str) -> Option<ProviderThread> {
     let value: Value = serde_json::from_str(payload).ok()?;
     let thread = value.as_object()?;
-    // Background tasks feed pendingBackgroundTasks, which Rust does not build yet.
-    if thread
-        .get("pendingBackgroundTasks")
-        .and_then(Value::as_array)
-        .is_some_and(|tasks| !tasks.is_empty())
-    {
-        return None;
-    }
     let nullable = |key: &str| match thread.get(key) {
         Some(Value::String(text)) => Some(Some(text.clone())),
         Some(Value::Null) => Some(None),
@@ -527,7 +523,8 @@ fn provider_thread(payload: &str) -> Option<ProviderThread> {
         app_thread_id: nullable("appThreadId")?,
         owner_node_id: nullable("ownerNodeId")?,
         created_at: date_time_utc::deserialize(thread.get("createdAt")?.clone()).ok()?,
-        provider_instance_id: thread.get("providerInstanceId")?.as_str()?.to_string(),
+        provider_instance_id: provider_instance_id(thread.get("providerInstanceId")?)?,
+        pending_tasks: provider_tasks(thread.get("pendingBackgroundTasks"))?,
         goal: thread.get("goal").cloned().unwrap_or(Value::Null),
     })
 }
@@ -560,12 +557,9 @@ fn shell(
     row: &ShellRow,
     item_count: i64,
     provider_threads: &[ProviderThread],
-    has_pending_items: bool,
+    pending_items: &[WorkItem],
 ) -> Option<Value> {
-    if row.has_waiting_card || has_pending_items {
-        return None;
-    }
-    let mut shell = shell_thread(&row.payload_json)?;
+    let (mut shell, watches) = shell_thread(&row.payload_json)?;
     let id = shell.get("id")?.as_str()?;
     if id != row.thread_id {
         return None;
@@ -608,6 +602,21 @@ fn shell(
         .as_ref()
         .filter(|f| Some(f.message.as_str()) == last_error);
 
+    let pending_tasks = pending_tasks(
+        row.active_run_id.is_some(),
+        run.id.as_ref().map(|_| status),
+        provider_threads
+            .iter()
+            .filter(|thread| active_provider_thread_id.is_none_or(|id| id == thread.id))
+            .map(|thread| {
+                (
+                    thread.provider_instance_id.as_str(),
+                    thread.pending_tasks.as_slice(),
+                )
+            }),
+        pending_items,
+        watches,
+    );
     let mut put = |key: &str, value: Value| {
         shell.insert(key.to_string(), value);
     };
@@ -627,8 +636,14 @@ fn shell(
     put("latestRunStopRequested", json!(run.stop_requested));
     put("latestRunBackgroundWake", json!(run.background_wake));
     put("activeRunId", json!(row.active_run_id));
-    // deriveBlockedOnThreadWait needs a pending wait item; threads with any go to the original.
-    put("blockedOnThreadWait", json!(false));
+    let active_running_id = row
+        .active_run_id
+        .as_deref()
+        .filter(|_| row.active_run_status.as_deref() == Some("running"));
+    put(
+        "blockedOnThreadWait",
+        json!(blocked_on_thread_wait(active_running_id, pending_items)),
+    );
     put("activityRunStatus", activity_run_status);
     put(
         "activityRunStartedAt",
@@ -649,13 +664,35 @@ fn shell(
                 .and_then(|f| f.reset_at.as_deref())
         ),
     );
-    put(
-        "pendingRuntimeRequest",
-        match row.pending_request_payload.as_deref() {
-            Some(payload) => pending_runtime_request(payload)?,
-            None => Value::Null,
-        },
-    );
+    let mut pending = match row.pending_request_payload.as_deref() {
+        Some(payload) => Some(pending_runtime_request(payload)?),
+        None => None,
+    };
+    let last_user_message_at = match row.latest_user_authored_message_at.as_ref() {
+        Some(at) => Some(date_time_utc::deserialize(Value::String(at.clone())).ok()?),
+        None => None,
+    };
+    let mut latest_card: Option<WaitingCard> = None;
+    for payload in row.waiting_card_payloads.iter().flatten() {
+        let card = WaitingCard::decode(payload)?;
+        // The original picks the secret card first when both update times match.
+        if card.still_asks(last_user_message_at)
+            && latest_card
+                .as_ref()
+                .is_none_or(|latest| latest.updated_at() < card.updated_at())
+        {
+            latest_card = Some(card);
+        }
+    }
+    if let Some(card) = latest_card.and_then(WaitingCard::into_summary)
+        && pending.as_ref().is_none_or(|request| {
+            matches!(request.kind, RuntimeRequestKind::UserInput)
+                && request.created_at <= card.created_at
+        })
+    {
+        pending = Some(card);
+    }
+    put("pendingRuntimeRequest", serde_json::to_value(pending).ok()?);
     put("pendingGuestMessageCount", json!(0));
     put("latestVisibleMessage", Value::Null);
     put(
@@ -670,8 +707,7 @@ fn shell(
         "hasActionableProposedPlan",
         json!(row.has_actionable_proposed_plan),
     );
-    // derivePendingBackgroundWork with no provider tasks, pending items or pull request watches.
-    put("pendingBackgroundTasks", json!([]));
+    put("pendingBackgroundTasks", pending_tasks);
     put("providerInstanceHistory", provider_history);
     put("goal", goal);
     put("itemCount", json!(item_count));
@@ -810,13 +846,20 @@ fn snapshot(
             .or_default()
             .push(provider_thread(&payload)?);
     }
-    let pending: HashSet<String> = tx
-        .prepare(PENDING_TURN_ITEMS_SQL)
-        .ok()?
-        .query_map([&ids, &running], |r| r.get(0))
-        .ok()?
-        .collect::<Result<_, _>>()
-        .ok()?;
+    let mut pending_items: HashMap<String, Vec<WorkItem>> = HashMap::new();
+    {
+        let mut stmt = tx.prepare(PENDING_TURN_ITEMS_SQL).ok()?;
+        let mut items = stmt.query([&ids, &running]).ok()?;
+        while let Some(item) = items.next().ok()? {
+            pending_items
+                .entry(item.get(0).ok()?)
+                .or_default()
+                .push(WorkItem::decode(
+                    &item.get::<_, String>(1).ok()?,
+                    item.get(2).ok()?,
+                )?);
+        }
+    }
     let source_ids: HashSet<_> = rows
         .iter()
         .filter_map(|r| r.forked_from_run_source.as_deref())
@@ -851,7 +894,7 @@ fn snapshot(
                 provider_threads
                     .get(&row.thread_id)
                     .map_or(&[][..], Vec::as_slice),
-                pending.contains(&row.thread_id),
+                pending_items.get(&row.thread_id).map_or(&[], Vec::as_slice),
             )?;
             let inherited_run_ids = match &row.fork_run_ids_json {
                 Some(ids) => Some(fork_run_ids(ids)?),
@@ -934,7 +977,7 @@ mod tests {
             activity_run_started_at: None,
             last_error: Some("boom".into()),
             pending_request_payload: None,
-            has_waiting_card: false,
+            waiting_card_payloads: [None, None],
             latest_user_message_at: Some("2026-12-07T01:02:03Z".into()),
             latest_user_authored_message_at: None,
             has_actionable_proposed_plan: false,
@@ -957,7 +1000,7 @@ mod tests {
 
     #[test]
     fn builds_plain_threads_and_leaves_the_rest_to_the_original() {
-        let shell = shell(&row(thread()), 4, &[], false).unwrap();
+        let shell = shell(&row(thread()), 4, &[], &[]).unwrap();
         assert_eq!(shell["status"], "idle");
         assert_eq!(shell["activityRunStatus"], Value::Null); // only active statuses show
         assert_eq!(shell["lastError"], "boom");
@@ -973,19 +1016,18 @@ mod tests {
         let mut old = thread();
         old["tags"] = json!([1]);
         assert!(
-            super::shell(&row(old), 0, &[], false)
+            super::shell(&row(old), 0, &[], &[])
                 .unwrap()
                 .get("tags")
                 .is_none()
         );
         let mut missing_date = thread();
         missing_date.as_object_mut().unwrap().remove("archivedAt");
-        assert!(super::shell(&row(missing_date), 0, &[], false).is_none());
+        assert!(super::shell(&row(missing_date), 0, &[], &[]).is_none());
 
         let mut needs = row(thread());
-        needs.has_waiting_card = true;
-        assert!(super::shell(&needs, 0, &[], false).is_none());
-        assert!(super::shell(&row(thread()), 0, &[], true).is_none());
+        needs.waiting_card_payloads[0] = Some("{}".into());
+        assert!(super::shell(&needs, 0, &[], &[]).is_none());
         for (key, value) in [
             ("forkedFrom", json!({ "type": "node" })),
             ("pullRequests", json!([{}])),
@@ -994,10 +1036,7 @@ mod tests {
         ] {
             let mut payload = thread();
             payload[key] = value;
-            assert!(
-                super::shell(&row(payload), 0, &[], false).is_none(),
-                "{key}"
-            );
+            assert!(super::shell(&row(payload), 0, &[], &[]).is_none(), "{key}");
         }
         assert_eq!(shell_run_status(Some("weird")), "failed");
     }
@@ -1011,7 +1050,7 @@ mod tests {
         ] {
             let mut payload = thread();
             payload["forkedFrom"] = source.clone();
-            let shell = shell(&row(payload), 4, &[], false).unwrap();
+            let shell = shell(&row(payload), 4, &[], &[]).unwrap();
             assert_eq!(shell["forkedFrom"], source);
         }
     }
@@ -1040,20 +1079,237 @@ mod tests {
         });
         row.pending_request_payload = Some(request.to_string());
         assert_eq!(
-            shell(&row, 0, &[], false).unwrap()["pendingRuntimeRequest"],
+            shell(&row, 0, &[], &[]).unwrap()["pendingRuntimeRequest"],
             expected
         );
 
         request["kind"] = json!("user_input");
         request["responseCapability"] = json!({"type": "message"});
         row.pending_request_payload = Some(request.to_string());
-        let summary = &shell(&row, 0, &[], false).unwrap()["pendingRuntimeRequest"];
+        let summary = &shell(&row, 0, &[], &[]).unwrap()["pendingRuntimeRequest"];
         assert_eq!(summary["kind"], "user_input");
         assert_eq!(summary["blocking"], false);
 
         request["nativeRequestRef"]["ordinal"] = json!(-1);
         row.pending_request_payload = Some(request.to_string());
-        assert!(shell(&row, 0, &[], false).is_none());
+        assert!(shell(&row, 0, &[], &[]).is_none());
+    }
+
+    #[test]
+    fn waiting_cards_follow_shell_request_precedence() {
+        let mut row = row(thread());
+        let mut secret = json!({
+            "type": "secret_request", "id": "secret", "threadId": "t",
+            "runId": "r", "nodeId": "node", "providerThreadId": null,
+            "providerTurnId": null, "nativeItemRef": null, "parentItemId": null,
+            "ordinal": 0, "status": "waiting", "title": null, "completedAt": null,
+            "startedAt": null, "updatedAt": "2026-12-07T00:03:00Z",
+            "label": "Example", "reason": "Fixture", "secretStatus": "pending",
+            "fields": [{"name": "example", "label": "Example", "secret": true}],
+        });
+        let mut link = secret.clone();
+        link["type"] = json!("link_request");
+        link["id"] = json!("link");
+        link["linkStatus"] = json!("pending");
+        link["requestedAccess"] = json!("read-only");
+        link["startedAt"] = json!("2026-12-07T01:02:00+01:00");
+        let summary =
+            |row: &ShellRow| shell(row, 0, &[], &[]).unwrap()["pendingRuntimeRequest"].take();
+
+        row.waiting_card_payloads = [Some(secret.to_string()), Some(link.to_string())];
+        assert_eq!(summary(&row)["id"], "secret");
+
+        link["updatedAt"] = json!("2026-12-07T00:04:00Z");
+        row.waiting_card_payloads[1] = Some(link.to_string());
+        row.latest_user_authored_message_at = Some("2026-12-07T00:02:00Z".into());
+        assert_eq!(
+            summary(&row),
+            json!({
+                "id": "link", "kind": "user_input", "createdAt": "2026-12-07T00:02:00.000Z",
+                "blocking": true, "userOnly": true,
+            })
+        );
+        row.latest_user_authored_message_at = Some("2026-12-07T00:02:01Z".into());
+        assert_eq!(summary(&row)["id"], "secret");
+
+        let mut request = json!({
+            "id": "provider", "nodeId": "node", "providerTurnId": null, "nativeRequestRef": null,
+            "kind": "user_input", "status": "pending", "responseCapability": {"type": "message"},
+            "createdAt": "2026-12-07T00:03:01Z", "resolvedAt": null,
+        });
+        row.pending_request_payload = Some(request.to_string());
+        assert_eq!(summary(&row)["id"], "provider");
+        request["createdAt"] = json!("2026-12-07T00:03:00Z");
+        row.pending_request_payload = Some(request.to_string());
+        assert_eq!(summary(&row)["id"], "secret");
+        request["kind"] = json!("permission");
+        row.pending_request_payload = Some(request.to_string());
+        assert_eq!(summary(&row)["id"], "provider");
+
+        row.pending_request_payload = None;
+        row.latest_user_authored_message_at = None;
+        link["nodeId"] = Value::Null;
+        row.waiting_card_payloads[1] = Some(link.to_string());
+        assert_eq!(summary(&row), Value::Null);
+        secret["fields"][0]["name"] = json!(" ");
+        row.waiting_card_payloads[0] = Some(secret.to_string());
+        assert!(shell(&row, 0, &[], &[]).is_none());
+    }
+
+    fn work_item(fields: Value, owner: Option<&str>) -> WorkItem {
+        let mut payload = json!({
+            "id": "item", "threadId": "t", "runId": "run", "nodeId": "node",
+            "providerThreadId": null, "providerTurnId": null, "nativeItemRef": null,
+            "parentItemId": null, "ordinal": 1, "status": "running", "title": null,
+            "startedAt": null, "completedAt": null, "updatedAt": "2026-12-07T00:00:00Z",
+        });
+        payload
+            .as_object_mut()
+            .unwrap()
+            .extend(fields.as_object().unwrap().clone());
+        WorkItem::decode(&payload.to_string(), owner.map(str::to_owned)).unwrap()
+    }
+
+    #[test]
+    fn settled_shell_combines_provider_work_turn_items_and_watches() {
+        let mut payload = thread();
+        payload["activeProviderThreadId"] = json!("active");
+        let watch = json!({
+            "startedAt": "t", "headSha": null, "failedChecks": [], "passed": true,
+            "remarksThrough": "t", "remarkIds": [], "conflicting": false, "wakes": 0,
+            "checksPending": false,
+        });
+        let link = json!({
+            "host": "GitHub.COM", "repository": "Owner/Repository", "number": 12, "url": "web",
+            "source": "manual", "linkedAt": "t", "snapshot": null, "stack": null, "watch": watch,
+        });
+        let mut merge_watch = link.clone();
+        merge_watch["number"] = json!(13);
+        merge_watch["watch"]["until"] = json!("merged");
+        let mut dismissed = link.clone();
+        dismissed["number"] = json!(14);
+        dismissed["source"] = json!("stack-dismissed");
+        payload["pullRequests"] = json!([link, merge_watch, dismissed]);
+        let provider = |id, time, tasks| {
+            provider_thread(
+                &json!({
+                    "id": id, "appThreadId": "t", "ownerNodeId": null, "createdAt": time,
+                    "providerInstanceId": "claudeCode", "pendingBackgroundTasks": tasks,
+                })
+                .to_string(),
+            )
+            .unwrap()
+        };
+        let providers = [
+            provider(
+                "old",
+                "2026-12-07T00:00:00Z",
+                json!([{"taskId": "old", "kind": "command"}]),
+            ),
+            provider(
+                "active",
+                "2026-12-07T00:01:00Z",
+                json!([
+                    {"taskId": "native", "kind": "subagent", "description": " child ", "childThreadId": "child"},
+                    {"taskId": "pull-request-watch:github.com/owner/repository#12", "kind": "command"},
+                    {"taskId": "future", "kind": "future", "command": "drop", "parentTaskId": "native"},
+                ]),
+            ),
+        ];
+        let items = [
+            work_item(
+                json!({
+                    "id": "monitor", "type": "command_execution", "input": " example ", "monitor": true,
+                }),
+                None,
+            ),
+            work_item(
+                json!({
+                    "id": "dedup", "type": "subagent", "subagentId": "first-task", "origin": "app_owned",
+                    "driver": "codex", "providerInstanceId": "codex", "childThreadId": "child",
+                    "prompt": "Already captured", "result": null,
+                }),
+                Some("codex"),
+            ),
+            work_item(
+                json!({
+                    "id": "owned", "type": "subagent", "subagentId": "second-task", "origin": "app_owned",
+                    "driver": "codex", "providerInstanceId": "codex", "childThreadId": "other",
+                    "prompt": "Other child", "result": null,
+                }),
+                Some("codex"),
+            ),
+            work_item(
+                json!({
+                    "id": "persistent", "type": "dynamic_tool", "toolName": "tool", "input": {"persistent": true},
+                }),
+                None,
+            ),
+        ];
+        let mut row = row(payload);
+        row.latest_run.id = Some("run".into());
+        row.latest_run_status = Some("completed".into());
+        let family = shell(&row, 0, &providers, &items).unwrap();
+        let watch12 = json!({
+            "taskId": "pull-request-watch:github.com/owner/repository#12",
+            "kind": "monitor", "description": "Watching pull request #12",
+        });
+        let watch13 = json!({
+            "taskId": "pull-request-watch:github.com/owner/repository#13",
+            "kind": "monitor", "description": "Watching pull request #13", "awaited": true,
+        });
+        assert_eq!(
+            family["pendingBackgroundTasks"],
+            json!([
+                {"taskId": "native", "kind": "subagent", "description": "child", "providerInstanceId": "claudeCode", "childThreadId": "child"},
+                watch12,
+                {"taskId": "future", "kind": "background_task", "parentTaskId": "native"},
+                {"taskId": "monitor", "kind": "monitor", "description": "example"},
+                {"taskId": "second-task", "kind": "subagent", "description": "Other child", "nativeItemId": "owned", "providerInstanceId": "codex", "childThreadId": "other"},
+                watch13,
+            ])
+        );
+        assert_eq!(
+            family["pullRequests"][0]["watch"]["passedChecks"],
+            json!([])
+        );
+        row.latest_run_status = Some("rolled_back".into());
+        assert_eq!(
+            shell(&row, 0, &providers, &items).unwrap()["pendingBackgroundTasks"],
+            json!([watch12, watch13])
+        );
+        row.active_run_id = Some("run".into());
+        assert_eq!(
+            shell(&row, 0, &providers, &items).unwrap()["pendingBackgroundTasks"],
+            json!([])
+        );
+    }
+
+    #[test]
+    fn thread_wait_requires_all_running_work_to_be_waits() {
+        let mut row = row(thread());
+        row.active_run_id = Some("run".into());
+        row.active_run_status = Some("running".into());
+        let wait = work_item(
+            json!({
+                "type": "dynamic_tool", "toolName": "mcp__t3-code-direct__delegate_task completed",
+                "input": {"mode": "wait"},
+                "toolSource": {"key": "tool", "name": "Tool", "kind": "integration"},
+            }),
+            None,
+        );
+        let file = work_item(
+            json!({"type": "file_change", "fileName": "example.txt"}),
+            None,
+        );
+        assert_eq!(
+            shell(&row, 0, &[], std::slice::from_ref(&wait)).unwrap()["blockedOnThreadWait"],
+            true
+        );
+        assert_eq!(
+            shell(&row, 0, &[], &[wait, file]).unwrap()["blockedOnThreadWait"],
+            false
+        );
     }
 
     #[test]
@@ -1162,7 +1418,7 @@ mod tests {
             ..RunColumns::default()
         };
 
-        let blocked = shell(&row, 0, &[], false).unwrap();
+        let blocked = shell(&row, 0, &[], &[]).unwrap();
         assert_eq!(blocked["latestRunId"], "blocked");
         assert_eq!(blocked["latestRunRequestedAt"], "2026-12-07T00:01:00.000Z");
         assert_eq!(blocked["latestRunStopRequested"], true);
@@ -1173,7 +1429,7 @@ mod tests {
         assert_eq!(blocked["usageLimitResetAt"], "2026-12-07T01:00:00Z");
 
         row.last_error = Some("new session error".into());
-        let superseded = shell(&row, 0, &[], false).unwrap();
+        let superseded = shell(&row, 0, &[], &[]).unwrap();
         assert_eq!(superseded["latestRunId"], "newer");
         assert_eq!(superseded["lastError"], "new session error");
         assert_eq!(superseded["lastErrorClass"], Value::Null);
@@ -1181,7 +1437,7 @@ mod tests {
         row.last_error = None;
         row.latest_run_status = Some("failed".into());
         row.latest_run = std::mem::take(&mut row.blocking_run);
-        let terminal = shell(&row, 0, &[], false).unwrap();
+        let terminal = shell(&row, 0, &[], &[]).unwrap();
         assert_eq!(terminal["lastErrorCode"], "limit");
     }
 }

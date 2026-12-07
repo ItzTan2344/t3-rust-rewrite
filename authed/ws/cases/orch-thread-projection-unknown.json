@@ -1,0 +1,46 @@
+{
+  "input": {
+    "name": "orch-thread-projection-unknown",
+    "requests": [
+      {
+        "tag": "orchestration.getThreadProjection",
+        "payload": {
+          "threadId": "thread-missing"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Failure",
+            "cause": [
+              {
+                "_tag": "Fail",
+                "error": {
+                  "_tag": "OrchestrationV2GetThreadProjectionError",
+                  "threadId": "thread-missing",
+                  "message": "Failed to load orchestration V2 thread thread-missing",
+                  "cause": {
+                    "name": "OrchestratorProjectionError",
+                    "message": "Failed to load orchestration projection for thread thread-missing.",
+                    "cause": {
+                      "name": "ProjectionStoreThreadNotFoundError",
+                      "message": "No orchestration projection exists for thread thread-missing."
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

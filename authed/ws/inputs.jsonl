@@ -14,3 +14,14 @@
 {"name": "connect-preview-profiles", "requests": [{"tag": "preview.reportProfiles", "payload": {"profiles": [], "defaultProfileId": "default", "recordingFrameRate": 30}}]}
 {"name": "connect-auth-access", "requests": [{"tag": "subscribeAuthAccess"}]}
 {"name": "connect-burst", "requests": [{"tag": "subscribeServerConfig", "payload": {"environmentThemes": true, "usageLimitSources": true, "hostPressure": true, "usageLimitsCommand": true, "workspaceSnapshotsOnDemand": true, "modelCapabilityProfiles": true}}, {"tag": "orchestration.subscribeShell", "payload": {"requestCompletionMarker": true, "omitIdleSubagents": true, "omitOlderSettled": true}}, {"tag": "subscribeServerLifecycle"}, {"tag": "subscribeServerLifecycle"}, {"tag": "subscribeProjectClones"}, {"tag": "subscribeAuthAccess"}]}
+{"name": "orch-create-project", "requests": [{"tag": "projects.mutate", "payload": {"type": "project.create", "commandId": "cmd-ws-project-1", "projectId": "project-ws-1", "title": "WS cases", "workspaceRoot": "{{WORKSPACE}}"}}]}
+{"name": "orch-create-thread", "requests": [{"tag": "orchestration.dispatchCommand", "payload": {"type": "thread.create", "commandId": "cmd-ws-thread-1", "createdBy": "user", "creationSource": "web", "threadId": "thread-ws-1", "projectId": "project-ws-1", "title": "First thread", "modelSelection": {"instanceId": "codex", "model": "gpt-5.5"}, "runtimeMode": "approval-required", "interactionMode": "default", "branch": null, "worktreePath": null}}]}
+{"name": "orch-shell", "requests": [{"tag": "orchestration.subscribeShell", "payload": {"requestCompletionMarker": true, "omitIdleSubagents": true, "omitOlderSettled": true}}]}
+{"name": "orch-thread-projection", "requests": [{"tag": "orchestration.getThreadProjection", "payload": {"threadId": "thread-ws-1"}}]}
+{"name": "orch-thread-projection-unknown", "requests": [{"tag": "orchestration.getThreadProjection", "payload": {"threadId": "thread-missing"}}]}
+{"name": "orch-thread-titles", "requests": [{"tag": "orchestration.getThreadTitles", "payload": {"threadIds": ["thread-ws-1", "thread-missing"]}}]}
+{"name": "orch-thread-family", "requests": [{"tag": "orchestration.getThreadFamily", "payload": {"threadId": "thread-ws-1"}}]}
+{"name": "orch-archived-shell", "requests": [{"tag": "orchestration.getArchivedShellSnapshot"}]}
+{"name": "orch-worktree-thread-ids", "requests": [{"tag": "orchestration.getWorktreeThreadIds", "payload": {"worktreePath": "{{WORKSPACE}}"}}]}
+{"name": "orch-search-threads", "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "First", "titlesOnly": true}}]}
+{"name": "orch-subscribe-thread", "requests": [{"tag": "orchestration.subscribeThread", "payload": {"threadId": "thread-ws-1", "requestCompletionMarker": true}}]}

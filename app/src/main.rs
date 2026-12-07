@@ -1,5 +1,6 @@
 mod auth;
 mod original;
+mod rpc;
 mod units;
 mod upgrade;
 
@@ -33,6 +34,11 @@ async fn main() {
     // Kill switch, as `app wire` writes them: RUST_ANYTHING_UNIT_AUTH=original.
     if std::env::var("RUST_ANYTHING_UNIT_AUTH").as_deref() != Ok("original") {
         routes = auth::router().merge(routes);
+    }
+    if std::env::var("RUST_ANYTHING_UNIT_WS").as_deref() != Ok("original") {
+        routes = axum::Router::new()
+            .route("/ws", axum::routing::any(rpc::socket))
+            .merge(routes);
     }
     let app = routes.with_state(original.clone());
     // shortcut: loopback only, like `t3` without --host/--lan; pass those flags through once the CLI is ported.

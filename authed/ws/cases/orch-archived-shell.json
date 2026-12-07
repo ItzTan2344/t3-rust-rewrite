@@ -1,0 +1,50 @@
+{
+  "input": {
+    "name": "orch-archived-shell",
+    "requests": [
+      {
+        "tag": "orchestration.getArchivedShellSnapshot"
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "schemaVersion": 2,
+              "snapshotSequence": 2,
+              "projects": [
+                {
+                  "id": "project-ws-1",
+                  "title": "WS cases",
+                  "hasCustomTitle": false,
+                  "workspaceRoot": "<workspace>",
+                  "repositoryIdentity": null,
+                  "defaultModelSelection": null,
+                  "defaultThreadEnvMode": null,
+                  "autoPull": false,
+                  "faviconPath": null,
+                  "projectIcon": null,
+                  "scripts": [],
+                  "trackedFolders": [],
+                  "pinnedAt": null,
+                  "archivedAt": null,
+                  "createdAt": "<time>",
+                  "updatedAt": "<time>"
+                }
+              ],
+              "threads": []
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

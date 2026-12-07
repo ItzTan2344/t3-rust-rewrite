@@ -37,7 +37,7 @@ fn resolve(word: &str, port: u16) -> OsString {
     word.into()
 }
 
-fn log() -> Option<std::fs::File> {
+pub(crate) fn log() -> Option<std::fs::File> {
     let path = std::env::var_os(FALLBACK_LOG)?;
     std::fs::OpenOptions::new()
         .create(true)
@@ -54,14 +54,14 @@ pub fn report_fallbacks() {
 /// The original server, started on a free port of its own.
 #[derive(Clone)]
 pub struct Original {
-    base: String,
+    pub(crate) base: String,
     /// The original's state folder (`--base-dir`), which Rust units share (ADR-017).
     pub home: Arc<std::path::PathBuf>,
     pub desktop: bool,
     /// The port clients reach the front door on.
     pub front_port: u16,
     /// (the front door's session cookie prefix, the original's), see `rename_cookie`.
-    cookie: Arc<(String, String)>,
+    pub(crate) cookie: Arc<(String, String)>,
     client: reqwest::Client,
     child: Arc<Running>,
 }
@@ -437,7 +437,7 @@ pub async fn proxy(State(original): State<Original>, mut req: Request) -> Respon
 }
 
 /// Renames session cookies named `from` or `from_<hash>` to `to` in every `name` header.
-fn rename_cookie(headers: &mut header::HeaderMap, name: header::HeaderName, from: &str, to: &str) {
+pub(crate) fn rename_cookie(headers: &mut header::HeaderMap, name: header::HeaderName, from: &str, to: &str) {
     let values: Vec<_> = headers.get_all(&name).iter().cloned().collect();
     if !values.iter().any(|v| {
         v.as_bytes()

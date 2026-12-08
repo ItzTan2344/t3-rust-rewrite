@@ -7,6 +7,7 @@
 pub mod fields;
 pub mod messages;
 pub mod score;
+pub mod snippet;
 mod tables;
 pub mod text;
 pub mod timsort;

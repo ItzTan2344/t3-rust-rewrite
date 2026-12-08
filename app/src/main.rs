@@ -5,10 +5,13 @@ mod project_shell;
 mod projection;
 mod repository_identity;
 mod rpc;
+mod schema;
 mod shell;
+mod thread_projection;
 mod thread_search;
 mod units;
 mod upgrade;
+mod wire_projection;
 
 use std::net::SocketAddr;
 

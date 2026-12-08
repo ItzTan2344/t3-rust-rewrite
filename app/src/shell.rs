@@ -53,7 +53,7 @@ fn is_silent_shell_run(run: &str) -> String {
     )
 }
 
-fn presented_shell_run_id(thread_id: &str) -> String {
+pub(crate) fn presented_shell_run_id(thread_id: &str) -> String {
     format!(
         "(SELECT candidate.run_id
       FROM orchestration_v2_projection_runs candidate

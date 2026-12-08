@@ -77,6 +77,15 @@ pub fn router() -> Router<Original> {
             "/api/auth/clients/revoke",
             any(crate::auth_write::revoke_client),
         )
+        .route(
+            "/api/auth/clients/revoke-others",
+            any(crate::auth_write::revoke_others),
+        )
+        .route(
+            "/api/auth/browser-session",
+            any(crate::auth_write::issue_session),
+        )
+        .route("/oauth/token", any(crate::auth_write::issue_session))
 }
 
 /// What the original would answer for this request's credential, when Rust can tell.

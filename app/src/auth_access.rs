@@ -86,13 +86,20 @@ impl Hub {
         let _ = self.changes.send(Change { trigger, view });
     }
 
-    /// SessionStore.revoke after its write: the session is no longer connected, streams hear of
-    /// it, then its sockets close (and each close publishes again, as markDisconnected does).
-    /// Blocking.
-    pub(crate) fn revoked(&self, home: &Path, sid: &str) {
-        lock(&self.connected).remove(sid);
+    /// SessionStore.revoke / revokeAllExcept after the write: the sessions are no longer
+    /// connected, streams hear of it, then their sockets close (and each close publishes again, as
+    /// markDisconnected does). Blocking.
+    pub(crate) fn revoked(&self, home: &Path, sids: &[String]) {
+        {
+            let mut connected = lock(&self.connected);
+            for sid in sids {
+                connected.remove(sid);
+            }
+        }
         self.publish(home, Trigger::Write);
-        let _ = self.revocations.send(sid.to_string());
+        for sid in sids {
+            let _ = self.revocations.send(sid.clone());
+        }
     }
 
     pub(crate) fn watch_revocations(&self) -> broadcast::Receiver<String> {

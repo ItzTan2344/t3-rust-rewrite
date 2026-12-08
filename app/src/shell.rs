@@ -981,6 +981,51 @@ pub fn older_settled_page(db: &Connection, thread_ids: &[String]) -> Option<(i64
     Some((sequence, shells))
 }
 
+/// Sequence, active thread shells, projects, remote-task parent ids.
+pub type ActiveSnapshot = (i64, Vec<Value>, Vec<Value>, HashSet<String>);
+
+/// What ws.ts subscribeShell's first snapshot reads in one transaction: the sequence, every active
+/// thread shell, the live projects, and the threads that delegated a task to a linked environment
+/// (ProjectionStore.listActiveShellIndex `has_remote_tasks`).
+// shortcut: decodes every active shell, where the original reads only the index's candidates when
+// trimming; same snapshot, slower on very large stores. Read the index first if that shows up.
+pub fn active_snapshot(db: &Connection) -> Option<ActiveSnapshot> {
+    let (sequence, shells, (projects, remote)) = snapshot(
+        db,
+        "t.deleted_at IS NULL AND t.archived_at IS NULL",
+        &[],
+        |tx| {
+            let remote = tx
+                .prepare(
+                    "SELECT subagent.thread_id FROM orchestration_v2_projection_subagents subagent
+                     WHERE subagent.origin = 'app_owned'
+                       AND subagent.child_thread_id IS NULL
+                       AND json_type(subagent.payload_json, '$.remoteChild') = 'object'",
+                )
+                .ok()?
+                .query_map([], |r| r.get::<_, String>(0))
+                .ok()?
+                .collect::<Result<HashSet<_>, _>>()
+                .ok()?;
+            Some((crate::project_shell::list_shells(tx)?, remote))
+        },
+    )?;
+    Some((sequence, shells, projects, remote))
+}
+
+/// ProjectionStore.getThreadShell for each id: the shell of every thread not deleted, archived
+/// or not. Missing ids have no shell.
+pub fn thread_shells(db: &Connection, thread_ids: &[String]) -> Option<Vec<Value>> {
+    let ids = json!(thread_ids).to_string();
+    let (_, shells, ()) = snapshot(
+        db,
+        "t.deleted_at IS NULL AND t.thread_id IN (SELECT value FROM json_each(?1))",
+        &[&ids],
+        |_| Some(()),
+    )?;
+    Some(shells)
+}
+
 /// ws.ts getOrchestrationV2ArchivedShellSnapshot before enrichment: archived thread shells and
 /// every live project, read in one transaction.
 pub fn archived_snapshot(db: &Connection) -> Option<Value> {

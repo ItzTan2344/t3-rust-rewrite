@@ -358,6 +358,7 @@ pub async fn proxy(State(original): State<Original>, mut req: Request) -> Respon
             .into_response();
     };
     let method = parts.method.to_string();
+    let auth_write = crate::auth_access::may_write(&parts.method, parts.uri.path());
     let sent = journal::enabled().then(|| body.clone());
     let mut request = original
         .client
@@ -394,6 +395,14 @@ pub async fn proxy(State(original): State<Original>, mut req: Request) -> Respon
     match request.send().await {
         Ok(answer) => {
             let status = answer.status();
+            // The original answers after its write commits, so Rust's auth streams re-read now.
+            if auth_write {
+                let home = original.home.clone();
+                let _ = tokio::task::spawn_blocking(move || {
+                    crate::auth_access::HUB.publish(&home, crate::auth_access::Trigger::Write);
+                })
+                .await;
+            }
             let mut response = Response::builder().status(status);
             for (name, value) in answer.headers() {
                 if name != header::TRANSFER_ENCODING && name != header::CONNECTION {

@@ -52,3 +52,4 @@
 {"name":"repo-create-project","any_sequence":true,"requests":[{"tag":"projects.mutate","payload":{"type":"project.create","commandId":"cmd-ws-project-repo","projectId":"project-ws-repo","title":"WS repo","workspaceRoot":"{{REPO}}"}}]}
 {"name":"repo-shell","any_sequence":true,"requests":[{"tag":"orchestration.subscribeShell","payload":{"requestCompletionMarker":true,"omitIdleSubagents":true,"omitOlderSettled":true}}]}
 {"name":"repo-archived-shell","any_sequence":true,"wait_ms":3000,"requests":[{"tag":"orchestration.getArchivedShellSnapshot"}]}
+{"name": "auth-access-live", "scenario": "auth-access", "requests": []}

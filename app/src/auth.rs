@@ -32,7 +32,7 @@ const SESSION_METHODS: [&str; 3] = [
     "dpop-access-token",
 ];
 /// contracts/auth.ts AuthEnvironmentScope.
-const SCOPES: [&str; 18] = [
+pub(crate) const SCOPES: [&str; 18] = [
     "orchestration:read",
     "orchestration:operate",
     "settings:write",
@@ -53,7 +53,7 @@ const SCOPES: [&str; 18] = [
     "relay:configure",
 ];
 /// contracts/auth.ts legacyScopes: the `scopes` old clients understand.
-const LEGACY_SCOPES: [&str; 8] = [
+pub(crate) const LEGACY_SCOPES: [&str; 8] = [
     "orchestration:read",
     "orchestration:operate",
     "terminal:operate",
@@ -263,7 +263,7 @@ fn json(body: &impl Serialize, no_store: bool) -> Response {
 }
 
 /// `Date.prototype.toISOString` of an epoch-millisecond time, for years it writes with 4 digits.
-fn iso_millis(ms: i64) -> Option<String> {
+pub(crate) fn iso_millis(ms: i64) -> Option<String> {
     let time = chrono::DateTime::from_timestamp_millis(ms)?;
     (0..=9999)
         .contains(&chrono::Datelike::year(&time))
@@ -271,7 +271,7 @@ fn iso_millis(ms: i64) -> Option<String> {
 }
 
 /// The session cookie name clients see: utils.ts resolveSessionCookieName for a loopback host.
-fn cookie_name(original: &Original) -> String {
+pub(crate) fn cookie_name(original: &Original) -> String {
     let port = original.front_port;
     if original.desktop {
         return format!("t3_session_{port}");
@@ -345,36 +345,17 @@ async fn credential(original: &Original, headers: &HeaderMap) -> Option<Credenti
         .map(Credential::Session)
 }
 
-/// The session scopes behind a `/ws` upgrade the original has already accepted
-/// (EnvironmentAuth.authenticateWebSocketUpgrade, ticket path). `None`: the socket was not opened
-/// with a ticket Rust reads (cookie, bearer, DPoP, encoded query), so its RPCs stay the original's.
-pub fn ws_ticket_scopes(home: &Path, query: Option<&str>) -> Option<Vec<String>> {
-    // URLSearchParams: the last `wsTicket` wins; encoded values are left to the original.
-    let ticket = query?
-        .split('&')
-        .filter_map(|pair| pair.strip_prefix("wsTicket="))
-        .next_back()?;
-    if ticket.trim().is_empty() || ticket.contains(['%', '+']) {
-        return None;
-    }
-    let (payload, signature) = ticket.split_once('.')?;
-    signer(home)?
-        .chain_update(payload.as_bytes())
-        .verify_slice(&URL_SAFE_NO_PAD.decode(signature).ok()?)
-        .ok()?;
-    let claims: serde_json::Value =
-        serde_json::from_slice(&URL_SAFE_NO_PAD.decode(payload).ok()?).ok()?;
+/// The session behind a `/ws` upgrade the original has already accepted
+/// (EnvironmentAuth.authenticateWebSocketUpgrade, ticket path): its id and scopes. `None`: the
+/// socket was not opened with a ticket Rust reads (cookie, bearer, DPoP, encoded query), so its
+/// RPCs stay the original's.
+pub fn ws_ticket_session(home: &Path, query: Option<&str>) -> Option<(String, Vec<String>)> {
+    let claims = signed_claims(home, last_ws_ticket(query?)?)?;
     if claims["kind"] != "websocket" || claims.get("jkt").is_some() {
         return None;
     }
     let sid = claims["sid"].as_str()?;
-    let db = rusqlite::Connection::open_with_flags(
-        state_dir(home).join("statev2.sqlite"),
-        rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
-    )
-    .ok()?;
-    db.busy_timeout(std::time::Duration::from_secs(5)).ok()?;
-    let (scopes, revoked): (String, Option<String>) = db
+    let (scopes, revoked): (String, Option<String>) = read_db(home)?
         .query_row(
             "SELECT scopes, revoked_at FROM auth_sessions WHERE session_id = ?1",
             [sid],
@@ -388,7 +369,74 @@ pub fn ws_ticket_scopes(home: &Path, query: Option<&str>) -> Option<Vec<String>>
     scopes
         .iter()
         .all(|s| SCOPES.contains(&s.as_str()))
-        .then_some(scopes)
+        .then(|| (sid.to_string(), scopes))
+}
+
+/// The session id of a `/ws` socket the original has already accepted, so its checks (expiry,
+/// revocation, DPoP proof, origin) are done: the ticket's, else the token selectRequestCredential
+/// picks (cookie, bearer, DPoP). `None`: a credential Rust does not read (encoded values, the
+/// legacy or dev cookie).
+pub fn socket_session_id(
+    home: &Path,
+    query: Option<&str>,
+    headers: &HeaderMap,
+    cookie: &str,
+) -> Option<String> {
+    if let Some(ticket) = query.and_then(last_ws_ticket) {
+        let claims = signed_claims(home, ticket)?;
+        return (claims["kind"] == "websocket")
+            .then(|| claims["sid"].as_str().map(str::to_string))?;
+    }
+    let from_cookie = headers
+        .get_all(header::COOKIE)
+        .iter()
+        .filter_map(|v| v.to_str().ok())
+        .flat_map(|v| v.split(';'))
+        .filter_map(|pair| pair.trim().split_once('='))
+        .find(|(key, value)| key.trim() == cookie && !value.trim().is_empty())
+        .map(|(_, value)| value.trim());
+    let from_header = || {
+        let value = headers.get(header::AUTHORIZATION)?.to_str().ok()?;
+        let (scheme, token) = value.trim().split_once(' ')?;
+        ["bearer", "dpop"]
+            .contains(&scheme.to_ascii_lowercase().as_str())
+            .then(|| token.trim())
+    };
+    let token = from_cookie.or_else(from_header)?;
+    if token.contains(['%', '"']) {
+        return None;
+    }
+    let claims = signed_claims(home, token)?;
+    (claims["kind"] == "session").then(|| claims["sid"].as_str().map(str::to_string))?
+}
+
+/// URLSearchParams: the last `wsTicket` wins; encoded and blank values are left to the original.
+fn last_ws_ticket(query: &str) -> Option<&str> {
+    let ticket = query
+        .split('&')
+        .filter_map(|pair| pair.strip_prefix("wsTicket="))
+        .next_back()?;
+    (!ticket.trim().is_empty() && !ticket.contains(['%', '+'])).then_some(ticket)
+}
+
+/// The claims of a token this server signed; `None` when the signature does not verify.
+fn signed_claims(home: &Path, token: &str) -> Option<serde_json::Value> {
+    let (payload, signature) = token.split_once('.')?;
+    signer(home)?
+        .chain_update(payload.as_bytes())
+        .verify_slice(&URL_SAFE_NO_PAD.decode(signature).ok()?)
+        .ok()?;
+    serde_json::from_slice(&URL_SAFE_NO_PAD.decode(payload).ok()?).ok()
+}
+
+pub(crate) fn read_db(home: &Path) -> Option<rusqlite::Connection> {
+    let db = rusqlite::Connection::open_with_flags(
+        state_dir(home).join("statev2.sqlite"),
+        rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )
+    .ok()?;
+    db.busy_timeout(std::time::Duration::from_secs(5)).ok()?;
+    Some(db)
 }
 
 /// SessionStore.verify for a token that verifies and a session that is live; `None` otherwise.
@@ -519,20 +567,65 @@ mod tests {
             ))
         };
         let query = format!("orchestrationProtocol=2&wsTicket=x&wsTicket={}", ws("live"));
+        let (sid, scopes) = ws_ticket_session(&home, Some(&query)).unwrap();
         assert_eq!(
-            ws_ticket_scopes(&home, Some(&query)).unwrap(),
-            ["orchestration:read", "settings:write"]
+            (sid.as_str(), &scopes[..]),
+            (
+                "live",
+                &[
+                    "orchestration:read".to_string(),
+                    "settings:write".to_string()
+                ][..]
+            )
         );
-        assert!(ws_ticket_scopes(&home, Some(&format!("wsTicket={}", ws("gone")))).is_none());
+        let none = HeaderMap::new();
+        assert_eq!(
+            socket_session_id(&home, Some(&query), &none, "c").as_deref(),
+            Some("live")
+        );
+        let mut cookie = HeaderMap::new();
+        cookie.insert(
+            header::COOKIE,
+            format!("a=1; c={}", sign(&claims("gone", 1)))
+                .parse()
+                .unwrap(),
+        );
+        // The original accepted the socket, so only the signature is read.
+        assert_eq!(
+            socket_session_id(&home, None, &cookie, "c").as_deref(),
+            Some("gone")
+        );
+        assert!(socket_session_id(&home, None, &cookie, "other").is_none());
+        let mut bearer = HeaderMap::new();
+        bearer.insert(
+            header::AUTHORIZATION,
+            format!("Bearer {}", sign(&claims("live", 1)))
+                .parse()
+                .unwrap(),
+        );
+        assert_eq!(
+            socket_session_id(&home, None, &bearer, "c").as_deref(),
+            Some("live")
+        );
         assert!(
-            ws_ticket_scopes(
+            socket_session_id(
+                &home,
+                Some(&format!("wsTicket={}", sign(&claims("live", 1)))),
+                &none,
+                "c"
+            )
+            .is_none()
+        );
+        assert!(ws_ticket_session(&home, Some(&format!("wsTicket={}", ws("gone")))).is_none());
+        assert!(
+            ws_ticket_session(
                 &home,
                 Some(&format!("wsTicket={}", sign(&claims("live", later))))
             )
             .is_none()
         ); // a session token is not a ticket
-        assert!(ws_ticket_scopes(&home, Some("wsTicket=")).is_none());
-        assert!(ws_ticket_scopes(&home, None).is_none());
+        assert!(ws_ticket_session(&home, Some("wsTicket=")).is_none());
+        assert!(ws_ticket_session(&home, None).is_none());
         let _ = std::fs::remove_dir_all(&home);
     }
 }

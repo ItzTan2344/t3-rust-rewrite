@@ -41,6 +41,8 @@ pub(crate) struct Hub {
     changes: broadcast::Sender<Change>,
     /// Held while a state is read and sent, so streams get changes in the order they were read.
     publishing: Mutex<()>,
+    /// Sessions Rust revoked: their sockets close (SessionStore.awaitInvalidation).
+    revocations: broadcast::Sender<String>,
 }
 
 pub(crate) static HUB: LazyLock<Hub> = LazyLock::new(|| Hub {
@@ -48,6 +50,7 @@ pub(crate) static HUB: LazyLock<Hub> = LazyLock::new(|| Hub {
     blind: AtomicBool::new(false),
     changes: broadcast::channel(1024).0,
     publishing: Mutex::new(()),
+    revocations: broadcast::channel(256).0,
 });
 
 /// One open socket; dropping it marks the session disconnected.
@@ -81,6 +84,19 @@ impl Hub {
         }
         let view = read(home).map(Arc::new);
         let _ = self.changes.send(Change { trigger, view });
+    }
+
+    /// SessionStore.revoke after its write: the session is no longer connected, streams hear of
+    /// it, then its sockets close (and each close publishes again, as markDisconnected does).
+    /// Blocking.
+    pub(crate) fn revoked(&self, home: &Path, sid: &str) {
+        lock(&self.connected).remove(sid);
+        self.publish(home, Trigger::Write);
+        let _ = self.revocations.send(sid.to_string());
+    }
+
+    pub(crate) fn watch_revocations(&self) -> broadcast::Receiver<String> {
+        self.revocations.subscribe()
     }
 
     fn connected_ids(&self) -> Vec<String> {

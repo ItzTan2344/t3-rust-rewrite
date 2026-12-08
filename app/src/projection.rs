@@ -14,7 +14,10 @@ fn trimmed(value: &Value) -> Option<&str> {
 }
 
 // shortcut: a read-only connection per call, as auth.rs does; keep one open once reads are many.
-fn read<T>(home: &Path, f: impl FnOnce(&rusqlite::Connection) -> Option<T>) -> Option<T> {
+pub(crate) fn read<T>(
+    home: &Path,
+    f: impl FnOnce(&rusqlite::Connection) -> Option<T>,
+) -> Option<T> {
     tokio::task::block_in_place(|| {
         let db = rusqlite::Connection::open_with_flags(
             crate::auth::state_dir(home).join("statev2.sqlite"),
@@ -141,7 +144,13 @@ pub fn search_threads(home: &Path, payload: &Value) -> Option<Value> {
 /// (no or an unknown provider, forgejo, cursor-origin) leave the call to the original.
 pub fn archived_shell_snapshot(home: &Path) -> Option<Value> {
     let mut snapshot = read(home, crate::shell::archived_snapshot)?;
-    let projects = snapshot.get_mut("projects")?.as_array_mut()?;
+    enrich(snapshot.get_mut("projects")?.as_array_mut()?)?;
+    Some(snapshot)
+}
+
+/// ws.ts enrichProjectShells with every identity resolved now: sets each project's
+/// `repositoryIdentity`. `None`: an identity Rust cannot answer or a failed resolve (the original's).
+pub fn enrich(projects: &mut [Value]) -> Option<()> {
     let identities = tokio::task::block_in_place(|| {
         std::thread::scope(|scope| {
             let handles: Vec<_> = projects
@@ -168,7 +177,7 @@ pub fn archived_shell_snapshot(home: &Path) -> Option<Value> {
         }
         project["repositoryIdentity"] = identity.unwrap_or(Value::Null);
     }
-    Some(snapshot)
+    Some(())
 }
 
 fn answerable(identity: &Value) -> bool {

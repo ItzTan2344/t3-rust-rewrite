@@ -284,6 +284,43 @@ async function runAuthAccessScenario(input) {
   return normalize({ steps, closes });
 }
 
+// `"scenario": "shell"`: one socket holds orchestration.subscribeShell while each step sends one
+// command on its own socket. The case is each step's answer and the shell items seen after it
+// (`settle_ms` later), flattened across chunks, so batching inside a step does not matter.
+async function runShellScenario(input) {
+  const settle = () => new Promise((r) => setTimeout(r, input.settle_ms ?? 600));
+  const { ticket } = await fetch(`${BASE}/api/auth/websocket-ticket/rpc`, { method: "POST", headers: { cookie } }).then((r) => r.json());
+  const subscriber = new WebSocket(`ws://127.0.0.1:${PORT}/ws?orchestrationProtocol=2&wsTicket=${ticket}`);
+  await new Promise((ok, fail) => ((subscriber.onopen = ok), (subscriber.onerror = fail)));
+  let items = [];
+  subscriber.onmessage = (event) => {
+    for (const line of String(event.data).split("\n").filter(Boolean)) {
+      const frame = JSON.parse(line);
+      if (String(frame.requestId) !== "1") continue;
+      if (frame._tag !== "Chunk") {
+        items.push(frame);
+        continue;
+      }
+      items.push(...frame.values);
+      subscriber.send(JSON.stringify({ _tag: "Ack", requestId: "1" }));
+    }
+  };
+  subscriber.send(JSON.stringify({ _tag: "Request", id: "1", tag: "orchestration.subscribeShell", payload: input.payload, headers: [] }));
+  const steps = [];
+  await settle();
+  steps.push({ step: "subscribe", items });
+  items = [];
+  for (const { name, tag, payload } of input.steps) {
+    const answered = await runCase({ requests: [{ tag, payload }] });
+    await settle();
+    steps.push({ step: name, answered: answered.requests["1"], items });
+    items = [];
+  }
+  subscriber.onmessage = null;
+  subscriber.close();
+  return normalize({ steps }, input.any_sequence);
+}
+
 // Provider checks run in the background after start; cases begin once none is pending, so the
 // answers do not depend on how fast the server came up.
 async function waitForProviderChecks() {
@@ -302,7 +339,12 @@ async function runAll() {
     await waitForProviderChecks();
     const results = {};
     for (const input of inputs)
-      results[input.name] = input.scenario === "auth-access" ? await runAuthAccessScenario(input) : await runCase(input);
+      results[input.name] =
+        input.scenario === "auth-access"
+          ? await runAuthAccessScenario(input)
+          : input.scenario === "shell"
+            ? await runShellScenario(input)
+            : await runCase(input);
     return results;
   });
 }
@@ -330,6 +372,8 @@ if (mode === "record") {
     ? readFileSync(knownFile, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l))
     : [];
   const results = await runAll();
+  // `WS_ACTUAL=<file>`: also write what this run answered, to read a failure in full.
+  if (process.env.WS_ACTUAL) writeFileSync(process.env.WS_ACTUAL, JSON.stringify(results, null, 1));
   let passed = 0, total = 0, accepted = 0;
   for (const input of inputs) {
     const file = join(casesDir, `${input.name}.json`);

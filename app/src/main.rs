@@ -9,6 +9,7 @@ mod repository_identity;
 mod rpc;
 mod schema;
 mod shell;
+mod shell_stream;
 mod thread_projection;
 mod thread_search;
 mod units;

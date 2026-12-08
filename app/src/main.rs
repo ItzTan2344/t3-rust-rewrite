@@ -5,6 +5,9 @@ mod project_shell;
 mod projection;
 mod repository_identity;
 mod rpc;
+// shortcut: unused until the thread projection read lands; drop the allow then.
+#[allow(dead_code)]
+mod schema;
 mod shell;
 mod thread_search;
 mod units;

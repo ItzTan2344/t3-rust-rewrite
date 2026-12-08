@@ -11,6 +11,8 @@ codec-rs = { path = "../codec-rs" }
 icu_collator = "2"
 icu_locale = "2"
 icu_normalizer = "2"
+icu_properties = "2"
+icu_segmenter = "2"
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }

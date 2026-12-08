@@ -1,0 +1,57 @@
+{
+  "unit": "apps/server/src/orchestration-v2/threadSearchEntry.ts",
+  "files": 6,
+  "fingerprint": "1a5ddd8713049d87",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true
+  },
+  "cases": 19109,
+  "cases_hash": "c9191739d364092d",
+  "coverage": {
+    "lines": 2348,
+    "reached": 620,
+    "files": [
+      {
+        "file": "apps/server/src/orchestration-v2/LiveStreamBudget.ts",
+        "lines": 368,
+        "reached": 54,
+        "missed": "29-37, 40-49, 51-63, 65, 67-84, 86-101, 103-134, 136-186, 188-197, 208-240, 245-317, 339-386"
+      },
+      {
+        "file": "apps/server/src/orchestration-v2/ShellStream.ts",
+        "lines": 793,
+        "reached": 172,
+        "missed": "55-79, 87-104, 112-119, 127-142, 146-163, 166-178, 201-237, 239-249, 251-262, 264-298, 307-310, 319-327, 334-348, 354-389, 396-431, 441-464, 469-502, 536-561, 565-577, 580-599, 603-658, 663-701, 704-722, 725-750, 753-759, 767-800, 803-825, 827-833"
+      },
+      {
+        "file": "apps/server/src/orchestration-v2/ThreadSearch.ts",
+        "lines": 907,
+        "reached": 298,
+        "missed": "52-59, 63-66, 77-78, 139-149, 170-179, 187-215, 300-411, 485-492, 497, 499-503, 505-521, 523-534, 536-550, 552-581, 583-600, 602-612, 614-728, 730-731, 733-770, 772-841, 843-900, 902, 914-945"
+      },
+      {
+        "file": "apps/server/src/orchestration-v2/messageSearchIndex.ts",
+        "lines": 266,
+        "reached": 82,
+        "missed": "12-18, 22-33, 46-63, 86-96, 112-119, 135-143, 147-153, 157-238, 244-249, 260-283"
+      },
+      {
+        "file": "apps/server/src/orchestration-v2/threadSearchEntry.ts",
+        "lines": 5,
+        "reached": 5,
+        "missed": ""
+      },
+      {
+        "file": "apps/server/src/scheduledTasks/webhookUrlToken.ts",
+        "lines": 9,
+        "reached": 9,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 19109,
+  "dropped": 0,
+  "inapplicable": 0
+}

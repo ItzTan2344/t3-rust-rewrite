@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "apps/server/src/orchestration-v2/threadSearchEntry.ts",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "threadsearch-rs",
+  "exports": [
+    {
+      "name": "buildSearchSnippet",
+      "file": "apps/server/src/orchestration-v2/threadSearchEntry.ts",
+      "line": 4,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "matchStart",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "messages": true,
+  "end_state": "scaffold"
+}

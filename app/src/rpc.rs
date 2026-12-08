@@ -105,8 +105,8 @@ pub async fn socket(State(original): State<Original>, req: Request) -> Response 
     upgrade
         .max_message_size(64 << 20)
         .on_upgrade(move |client| async move {
-            let _connection = crate::auth_access::HUB.connect(home_for_hub, socket_sid);
-            relay(client, upstream, names, session).await;
+            let _connection = crate::auth_access::HUB.connect(home_for_hub, socket_sid.clone());
+            relay(client, upstream, names, session, socket_sid).await;
         })
 }
 
@@ -135,6 +135,7 @@ async fn relay(
     upstream: Upstream,
     names: Arc<(String, String)>,
     session: Session,
+    socket_sid: Option<String>,
 ) {
     let (mut client_tx, mut client_rx) = client.split();
     let (mut up_tx, mut up_rx) = upstream.split();
@@ -161,6 +162,7 @@ async fn relay(
         let _ = up_tx.close().await;
     });
 
+    let (to_client_closer, to_up_closer) = (to_client.clone(), to_up.clone());
     let from_original = {
         let to_client = to_client.clone();
         async move {
@@ -218,7 +220,36 @@ async fn relay(
         }
         let _ = to_up.send(tungstenite::Message::Close(None));
     };
-    tokio::join!(from_original, from_client);
+    // A session Rust revokes loses its sockets, as the original's awaitInvalidation ends them.
+    let revoked = socket_sid.map(|sid| {
+        let mut revocations = crate::auth_access::HUB.watch_revocations();
+        async move {
+            loop {
+                match revocations.recv().await {
+                    Ok(revoked) if revoked == sid => break,
+                    Err(tokio::sync::broadcast::error::RecvError::Closed) => {
+                        return std::future::pending().await;
+                    }
+                    _ => {}
+                }
+            }
+            let _ = to_client_closer.send(Message::Close(Some(axum::extract::ws::CloseFrame {
+                code: 1000,
+                reason: "".into(),
+            })));
+            let _ = to_up_closer.send(tungstenite::Message::Close(None));
+        }
+    });
+    let revoked = async move {
+        match revoked {
+            Some(revoked) => revoked.await,
+            None => std::future::pending().await,
+        }
+    };
+    tokio::select! {
+        () = async { tokio::join!(from_original, from_client); } => {}
+        () = revoked => {}
+    }
     let _ = tokio::join!(client_writer, up_writer);
 }
 

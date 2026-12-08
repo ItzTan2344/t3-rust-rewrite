@@ -69,18 +69,26 @@ pub fn router() -> Router<Original> {
         .route("/api/auth/session", any(session))
         .route("/api/auth/websocket-ticket", any(ticket))
         .route("/api/auth/websocket-ticket/{use}", any(ticket))
+        .route(
+            "/api/auth/pairing-links/revoke",
+            any(crate::auth_write::revoke_pairing_link),
+        )
+        .route(
+            "/api/auth/clients/revoke",
+            any(crate::auth_write::revoke_client),
+        )
 }
 
 /// What the original would answer for this request's credential, when Rust can tell.
-enum Credential {
+pub(crate) enum Credential {
     None,
     Session(Verified),
 }
 
-struct Verified {
-    sid: String,
+pub(crate) struct Verified {
+    pub(crate) sid: String,
     method: String,
-    scopes: Vec<String>,
+    pub(crate) scopes: Vec<String>,
     exp: i64,
 }
 
@@ -239,7 +247,7 @@ async fn ticket(State(original): State<Original>, req: Request) -> Response {
     )
 }
 
-fn json(body: &impl Serialize, no_store: bool) -> Response {
+pub(crate) fn json(body: &impl Serialize, no_store: bool) -> Response {
     let Ok(body) = serde_json::to_string(body) else {
         return axum::http::StatusCode::INTERNAL_SERVER_ERROR.into_response();
     };
@@ -314,7 +322,7 @@ fn signer(home: &Path) -> Option<Hmac<Sha256>> {
 
 /// EnvironmentAuth.resolveRequestCredential and authenticateToken, for the requests Rust answers
 /// the same way. `None`: let the original answer.
-async fn credential(original: &Original, headers: &HeaderMap) -> Option<Credential> {
+pub(crate) async fn credential(original: &Original, headers: &HeaderMap) -> Option<Credential> {
     if headers.contains_key(header::AUTHORIZATION) || headers.contains_key(header::ORIGIN) {
         return None;
     }

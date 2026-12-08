@@ -1325,6 +1325,7 @@ dependencies = [
  "sha2",
  "tokio",
  "tokio-tungstenite",
+ "url",
  "win32job",
 ]
 

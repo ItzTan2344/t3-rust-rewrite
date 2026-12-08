@@ -1872,7 +1872,7 @@
                     },
                     "enabled": true,
                     "installed": true,
-                    "version": "2.1.337",
+                    "version": "2.1.339",
                     "status": "error",
                     "auth": {
                       "status": "unauthenticated"

@@ -1,0 +1,46 @@
+{
+  "input": {
+    "name": "run-search-threads-older-settled",
+    "any_sequence": true,
+    "requests": [
+      {
+        "tag": "orchestration.searchThreads",
+        "payload": {
+          "query": "replay",
+          "olderSettledBefore": "2030-01-01T00:00:00.000Z"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "matches": [
+                {
+                  "threadId": "thread-ws-3",
+                  "projectId": "project-ws-1",
+                  "source": "assistant",
+                  "snippet": "…| This turn is a replay. It costs nothing, so send it again as often as you need.",
+                  "messageCreatedAt": "<time>",
+                  "quality": 1,
+                  "hits": 1,
+                  "messageId": "message:provider:acpRegistry:native-item:provider-instance%3Areplay-ws%3A<uuid>%3Aturn%3A1%3Aassistant%3A1"
+                }
+              ],
+              "snapshotSequence": "<seq>",
+              "threads": []
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

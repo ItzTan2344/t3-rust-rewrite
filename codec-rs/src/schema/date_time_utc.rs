@@ -151,6 +151,13 @@ fn parse(input: &str) -> Option<i64> {
     date_time(legacy_date(&parts)?, &parts)
 }
 
+/// `Date.parse(input)`: epoch milliseconds, NaN where V8 reads no date.
+pub fn date_parse(input: &str) -> f64 {
+    parse(input)
+        .filter(|millis| (-MAX_MILLIS..=MAX_MILLIS).contains(millis))
+        .map_or(f64::NAN, |millis| millis as f64)
+}
+
 pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<i64, D::Error> {
     parse(&String::deserialize(deserializer)?)
         .filter(|millis| (-MAX_MILLIS..=MAX_MILLIS).contains(millis))

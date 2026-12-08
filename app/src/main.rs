@@ -6,6 +6,7 @@ mod projection;
 mod repository_identity;
 mod rpc;
 mod shell;
+mod thread_search;
 mod units;
 mod upgrade;
 

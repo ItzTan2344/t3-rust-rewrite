@@ -78,6 +78,9 @@ export interface SearchRequest {
   readonly query: string;
   readonly limit?: number;
   readonly projectIds?: ReadonlyArray<string>;
+  readonly olderSettledBefore?: string;
+  readonly environmentLabel?: string;
+  readonly titlesOnly?: boolean;
 }
 
 const providerInstanceId = ProviderInstanceId.make("codex");
@@ -279,16 +282,33 @@ export async function searchAll(
 ): Promise<Array<{ readonly now: number; readonly result?: unknown; readonly error?: string }>> {
   const program = Effect.gen(function* () {
     const search = yield* ThreadSearch.ThreadSearch;
+    const sql = yield* SqlClient.SqlClient;
+    const projections = yield* ProjectionStore.ProjectionStoreV2;
+    // OrchestrationEventStore.latestApplicationSequence.
+    const latestSequence = sql<{ readonly sequence: number | null }>`
+      SELECT MAX(sequence) AS sequence
+      FROM orchestration_events INDEXED BY idx_orchestration_events_application_high_water
+      WHERE aggregate_kind = 'project'
+        OR (application_event_version = 2 AND aggregate_kind = 'thread')
+    `.pipe(Effect.map((rows) => rows[0]?.sequence ?? 0));
     const out: Array<{ now: number; result?: unknown; error?: string }> = [];
     for (const request of requests) {
       const now = Date.now();
+      // As ws.ts answers orchestration.searchThreads.
       const result = yield* Effect.result(
-        search.search({
-          query: request.query,
-          ...(request.limit === undefined ? {} : { limit: request.limit }),
-          ...(request.projectIds === undefined
-            ? {}
-            : { projectIds: request.projectIds.map((id) => ProjectId.make(id)) }),
+        ThreadSearch.searchThreadsWithOlderSettledRows({
+          request: {
+            ...request,
+            ...(request.projectIds === undefined
+              ? {}
+              : { projectIds: request.projectIds.map((id) => ProjectId.make(id)) }),
+          } as never,
+          search: search.search,
+          searchOlderSettled: search.searchOlderSettled,
+          sql,
+          readThreads: (threadIds) =>
+            projections.readShellSnapshot({ location: "active", threadIds }),
+          latestSequence,
         }),
       );
       out.push(

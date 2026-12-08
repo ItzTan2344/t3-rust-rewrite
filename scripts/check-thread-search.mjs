@@ -59,6 +59,52 @@ threads.push(
   { id: "t-runs", projectId: "p-main" },
 );
 
+// Older settled threads (searchOlderSettled): titles, branches, pull requests and picks to rank.
+const prLink = (number, { repository = "acme/rocket", host = "github.com", url, source = "manual", linkedAt = "2026-09-20T00:00:00.000Z", title, updatedAt } = {}) => ({
+  host, repository, number, url: url ?? `https://${host}/${repository}/pull/${number}`, source, linkedAt,
+  snapshot: title === undefined ? null : {
+    state: "open", title, headBranch: "feature/x", baseBranch: "main", isDraft: false,
+    updatedAt: updatedAt ?? null, syncedAt: "2026-09-26T00:00:00.000Z",
+  },
+  stack: null,
+});
+const linked = (number, repository = "acme/rocket", url) =>
+  ({ projectId: "p-main", repository, number, url: url ?? `https://github.com/${repository}/pull/${number}` });
+const oldTitles = [
+  "Rust parser cleanup", "rust sidebar regression", "Fix sidebar collapse", "Café menu polish",
+  "Trusting the compiler", "Sidebar perf on nvme", "Deploy rocket rust build", "Untitled",
+  "Rocket launch checklist", "rust rust rust", "Résumé export", "日本語 rust 検索",
+];
+oldTitles.forEach((title, i) => {
+  const patch = {
+    settledOverride: "settled",
+    settledAt: new Date(Date.UTC(2026, 8, 27, 0, 3 + i * 4)).toISOString(),
+    branch: i % 3 === 0 ? `feature/rust-${i}` : i % 3 === 1 ? null : "fix/sidebar",
+  };
+  if (i % 4 === 0) patch.pullRequests = [
+    prLink(100 + i, { title: `Rust PR ${i}`, updatedAt: "2026-09-25T00:00:00.000Z" }),
+    prLink(200 + i, { title: "Sidebar layout", linkedAt: "2026-09-26T00:00:00.000Z" }),
+    prLink(300 + i, { title: "Hidden stack rust", source: "stack-dismissed" }),
+    prLink(400 + i, { title: "Fourth title rust", updatedAt: "2026-09-01T00:00:00.000Z" }),
+    prLink(500 + i, { repository: "Acme/Rocket", url: `https://github.com/acme/rocket/pull/${500 + i}/files` }),
+  ];
+  if (i % 4 === 0) patch.branchPullRequest = linked(500 + i);
+  // With pullRequests present: an implicit legacy link alone sends the shell to the original.
+  if (i % 4 === 1) Object.assign(patch, { pullRequests: [], linkedPullRequest: linked(600 + i, "other/repo") });
+  if (i % 4 === 2) patch.branchPullRequest = linked(700 + i, "acme/rocket", `https://gitlab.test:8443/acme/rocket/-/merge_requests/${700 + i}`);
+  if (i % 5 === 0) patch.opens = { openedAt: Date.now() - 600_000 * (i + 1), score: i, picks: [{ query: "rust", at: Date.now() - 60_000 * i }] };
+  if (i === 7) patch.pinnedAt = "2026-09-27T00:10:00.000Z";
+  threads.push({ id: `t-old-${i}`, projectId: i % 3 === 2 ? "p-other" : "p-main", title, createdBy: i === 5 ? "agent" : "user", patch });
+});
+threads.push(
+  { id: "t-old-archived", projectId: "p-main", title: "Rust archived old", archived: true, patch: { settledOverride: "settled", settledAt: "2026-09-27T00:02:00.000Z" } },
+  { id: "t-old-gone", projectId: "p-gone", title: "Rust gone project", patch: { settledOverride: "settled", settledAt: "2026-09-27T00:02:00.000Z" } },
+  { id: "t-old-sub", projectId: "p-main", title: "Rust subagent old", subagentOf: "t-0", patch: { settledOverride: "settled", settledAt: "2026-09-27T00:02:00.000Z" } },
+  { id: "t-old-unsettled", projectId: "p-main", title: "Rust settledAt only", patch: { settledAt: "2026-09-27T00:02:00.000Z" } },
+  // Not a ThreadPullRequestLink: the original fails any search whose candidates include it.
+  { id: "t-old-bad", projectId: "p-other", title: "Rust bad link", patch: { settledOverride: "settled", settledAt: "2026-09-27T23:00:00.000Z", pullRequests: [{ number: 0 }] } },
+);
+
 const messages = [];
 let n = 0;
 for (const thread of threads.filter((t) => t.id !== "t-runs")) {
@@ -123,6 +169,24 @@ const requests = queries.flatMap((query) => {
   ];
 });
 requests.push({ query: "rust", projectIds: [] }, { query: "rust", projectIds: ["p-main", "p-other"] });
+const befores = ["2026-09-27T00:20:00.000Z", "2026-09-27T12:00:00.000Z", "2026-09-28T00:00:00.000Z", "2026-01-01T00:00:00.000Z"];
+for (const query of [
+  "rust", "Rust parser", "sidebar", "fix sidebar", "café", "cafe", "trust", "rocket", "#100", "acme/rocket#500",
+  "https://github.com/acme/rocket/pull/500/files", "Fourth title", "Hidden stack", "Rust PR 4", "layout",
+  "feature/rust", "p-main", "p-other", "laptop", "日本語", "zzz nothing", "untitled", "rust rust", "kestrel",
+  "702", "gitlab", "other/repo#609", "resume",
+]) {
+  requests.push({ query, olderSettledBefore: befores[1] });
+  requests.push({ query, olderSettledBefore: pick(befores), ...(rand(2) === 0 ? { limit: 1 + rand(10) } : {}) });
+  if (rand(3) === 0) requests.push({ query, olderSettledBefore: befores[1], titlesOnly: true });
+  if (rand(3) === 0) requests.push({ query, olderSettledBefore: befores[1], projectIds: [pick(["p-main", "p-other", "p-gone"])] });
+  if (rand(4) === 0) requests.push({ query, olderSettledBefore: befores[1], environmentLabel: "Laptop" });
+}
+requests.push(
+  { query: "laptop", olderSettledBefore: befores[1], environmentLabel: "Work Laptop" },
+  { query: "rust", titlesOnly: true },
+  { query: "rust", olderSettledBefore: befores[1], projectIds: [] },
+);
 
 const dir = mkdtempSync(join(tmpdir(), "t3-search-check-"));
 try {

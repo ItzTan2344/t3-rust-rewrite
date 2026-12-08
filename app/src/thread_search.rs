@@ -14,8 +14,8 @@ use icu_properties::props::{GeneralCategory, GeneralCategoryGroup};
 use palette_search::messages::{EXACT_PHRASE_GAP, PHRASE_WORD_ACCENTS};
 use palette_search::text::{INDEX_DROPPED_ACCENTS, Js, code_points, js, locale_compare, non_ascii};
 use palette_search::{
-    MessageHit, MessageMatcher, Opens, Pick, Subject, fold_search_query, message_search_tokens,
-    rank_message_matches,
+    MessageHit, MessageMatcher, Opens, Pick, PullRequest, Subject, fold_search_query,
+    message_search_tokens, rank_message_matches, rank_threads,
 };
 use regex::Regex;
 use rusqlite::types::Value as Sql;
@@ -27,13 +27,15 @@ const MESSAGE_CANDIDATE_LIMIT: f64 = 10_000.0;
 const MESSAGE_SCAN_LIMIT: f64 = 20_000.0;
 const QUERY_MAX_LENGTH: usize = 200;
 
-/// The decoded `OrchestrationV2SearchThreadsInput`, without `olderSettledBefore` (the original's).
+/// The decoded `OrchestrationV2SearchThreadsInput`.
 #[derive(Debug, PartialEq)]
 pub struct Request {
     pub query: String,
     pub limit: usize,
     pub project_ids: Option<Vec<String>>,
     pub titles_only: bool,
+    pub older_settled_before: Option<String>,
+    pub environment_label: Option<String>,
 }
 
 /// A ThreadId, ProjectId or MessageId as it decodes: trimmed, not blank.
@@ -44,12 +46,13 @@ fn entity(value: &str) -> Option<String> {
 
 pub fn decode_request(payload: &Value) -> Option<Request> {
     let fields = payload.as_object()?;
-    const KEYS: [&str; 5] = [
+    const KEYS: [&str; 6] = [
         "query",
         "limit",
         "projectIds",
         "environmentLabel",
         "titlesOnly",
+        "olderSettledBefore",
     ];
     if fields.keys().any(|key| !KEYS.contains(&key.as_str())) {
         return None;
@@ -78,12 +81,12 @@ pub fn decode_request(payload: &Value) -> Option<Request> {
                 .collect::<Option<Vec<_>>>()?,
         ),
     };
-    if fields
-        .get("environmentLabel")
-        .is_some_and(|label| !label.is_string())
-    {
-        return None;
-    }
+    let text = |key: &str| match fields.get(key) {
+        None => Some(None),
+        Some(value) => Some(Some(value.as_str()?.to_owned())),
+    };
+    let environment_label = text("environmentLabel")?;
+    let older_settled_before = text("olderSettledBefore")?;
     let titles_only = match fields.get("titlesOnly") {
         None => false,
         Some(flag) => flag.as_bool()?,
@@ -93,6 +96,8 @@ pub fn decode_request(payload: &Value) -> Option<Request> {
         limit,
         project_ids,
         titles_only,
+        older_settled_before,
+        environment_label,
     })
 }
 
@@ -817,6 +822,357 @@ pub fn search(db: &Connection, request: &Request, now: f64) -> Option<Value> {
     Some(json!({ "matches": Value::Array(matches) }))
 }
 
+// --- searchOlderSettled ---
+
+/// `OLDER_SETTLED_TITLE_ROWS`: the best title matches a client gets rows for.
+const OLDER_SETTLED_TITLE_ROWS: usize = 15;
+/// `SEARCHED_PULL_REQUEST_TITLES` (`packages/shared/src/threadPullRequests.ts`).
+const SEARCHED_PULL_REQUEST_TITLES: usize = 3;
+
+/// `new URL(url).host`, or `None` where the original's `parseUrl(...)?.host` is falsy.
+fn url_host(text: &str) -> Option<String> {
+    let url = url::Url::parse(text).ok()?;
+    let host = url.host_str().filter(|host| !host.is_empty())?;
+    Some(match url.port() {
+        Some(port) => format!("{host}:{port}"),
+        None => host.to_owned(),
+    })
+}
+
+/// `threadSearchPullRequests` over decoded (and encoded again) contract values.
+fn search_pull_requests(
+    links: Option<&Value>,
+    linked: Option<&Value>,
+    branch: Option<&Value>,
+) -> Option<Vec<Option<PullRequest>>> {
+    let entry = |link: &Value, title: Option<&str>| -> Option<PullRequest> {
+        let number = link["number"].as_i64()?;
+        Some(PullRequest {
+            number: js(&number.to_string()),
+            title: title.filter(|t| !t.is_empty()).map(js),
+            references: vec![
+                js(&format!("{}#{number}", link["repository"].as_str()?)),
+                js(link["url"].as_str()?),
+            ],
+        })
+    };
+    let branch_entry = match branch {
+        Some(branch) => vec![Some(entry(branch, None)?)],
+        None => Vec::new(),
+    };
+    let links = match links.and_then(Value::as_array) {
+        Some(links) if !links.is_empty() => links,
+        _ => {
+            let mut result = branch_entry;
+            if let Some(linked) = linked {
+                result.push(Some(entry(linked, None)?));
+            }
+            return Some(result);
+        }
+    };
+    let updated_at = |link: &Value| {
+        let at = link["snapshot"]["updatedAt"]
+            .as_str()
+            .or(link["linkedAt"].as_str())
+            .unwrap_or("");
+        let ms = date_parse(at);
+        if ms.is_nan() { 0.0 } else { ms }
+    };
+    let mut newest_first: Vec<(usize, f64)> = links
+        .iter()
+        .enumerate()
+        .filter(|(_, link)| link["source"] != "stack-dismissed")
+        .map(|(index, link)| (index, updated_at(link)))
+        .collect();
+    // Stable, so equal times keep their index order as the original's tiebreak does.
+    newest_first.sort_by(|left, right| right.1.total_cmp(&left.1));
+    let branch_link = branch.and_then(|branch| {
+        let host = url_host(branch["url"].as_str()?)?;
+        let repository = branch["repository"].as_str()?.to_lowercase();
+        links.iter().position(|link| {
+            link["number"] == branch["number"]
+                && link["repository"].as_str().map(str::to_lowercase) == Some(repository.clone())
+                && link["url"].as_str().and_then(url_host).as_deref() == Some(host.as_str())
+        })
+    });
+    let mut result = if branch_link.is_some() {
+        Vec::new()
+    } else {
+        branch_entry
+    };
+    for (rank, (index, _)) in newest_first.into_iter().enumerate() {
+        let link = &links[index];
+        let title = if rank < SEARCHED_PULL_REQUEST_TITLES {
+            link["snapshot"]["title"].as_str()
+        } else {
+            None
+        };
+        let mut found = entry(link, title)?;
+        if let Some(branch) = branch.filter(|_| branch_link == Some(index))
+            && link["url"] != branch["url"]
+        {
+            found.references.push(js(branch["url"].as_str()?));
+        }
+        result.push(Some(found));
+    }
+    Some(result)
+}
+
+struct OlderSettledRow {
+    id: String,
+    subject: Subject,
+    created_at: String,
+    created_by: Option<String>,
+}
+
+/// `OlderSettledTitleRow` as the original decodes it, with its ranking subject.
+fn older_settled_row(
+    values: [Sql; 11],
+    environment_label: Option<&str>,
+) -> Option<OlderSettledRow> {
+    let [
+        id,
+        title,
+        branch,
+        pull_requests,
+        linked,
+        branch_pull_request,
+        opens,
+        created_at,
+        created_by,
+        pinned_at,
+        project_title,
+    ] = values;
+    let id = entity(&sql_text(id)?)?;
+    let title = sql_text(title)?;
+    let branch = sql_text_or_null(branch)?;
+    let decoded = |value: Sql, decode: fn(&str) -> Option<Value>| -> Option<Option<Value>> {
+        match sql_text_or_null(value)? {
+            None => Some(None),
+            Some(text) => Some(Some(decode(&text)?)),
+        }
+    };
+    let pull_requests = decoded(
+        pull_requests,
+        crate::orchestration_schema::pull_request_links,
+    )?;
+    let linked = decoded(linked, crate::orchestration_schema::linked_pull_request)?;
+    let branch_pull_request = decoded(
+        branch_pull_request,
+        crate::orchestration_schema::linked_pull_request,
+    )?;
+    let opens = decode_opens(sql_text_or_null(opens)?.as_deref());
+    let created_at = sql_text(created_at)?;
+    let created_by = sql_text_or_null(created_by)?;
+    let pinned = sql_text_or_null(pinned_at)?.is_some();
+    let project_title = sql_text(project_title)?;
+    let subject = Subject {
+        id: Some(js(&id)),
+        title: Some(js(&title)),
+        branch: branch.as_deref().map(js),
+        project_title: Some(js(&project_title)),
+        environment_label: environment_label.map(js),
+        pull_requests: search_pull_requests(
+            pull_requests.as_ref(),
+            linked.as_ref(),
+            branch_pull_request.as_ref(),
+        )?,
+        opens,
+        settled: true,
+        pinned,
+        ..Subject::default()
+    };
+    Some(OlderSettledRow {
+        id,
+        subject,
+        created_at,
+        created_by,
+    })
+}
+
+impl OlderSettledRow {
+    /// The subject once the thread's latest user message is known (`rankTitles`' `subjectOf`).
+    fn with_latest(&self, latest: Option<&str>, has_any_user_role_message: f64) -> Subject {
+        let untouched_automated = latest.is_none()
+            && self.subject.opens.is_none()
+            && (self.created_by.as_deref().is_some_and(|by| by != "user")
+                || has_any_user_role_message > 0.0);
+        Subject {
+            activity_at: Some(date_parse(latest.unwrap_or(&self.created_at))),
+            untouched_automated,
+            ..self.subject.clone()
+        }
+    }
+}
+
+/// ThreadSearch.searchOlderSettled: the best older settled title matches, then the message hits'
+/// threads that are older settled, or `None` for a failed read or a row that would not decode.
+pub fn older_settled_thread_ids(
+    db: &Connection,
+    request: &Request,
+    before: &str,
+    message_thread_ids: &[String],
+    now: f64,
+) -> Option<Vec<String>> {
+    let query = fold_search_query(&js(&request.query));
+    let project_ids = request
+        .project_ids
+        .as_ref()
+        .map(|ids| json!(ids).to_string());
+    let older = "json_extract(threads.payload_json, '$.settledOverride') = 'settled'
+        AND json_extract(threads.payload_json, '$.settledAt') < :before
+        AND (:project_ids IS NULL
+          OR threads.project_id IN (SELECT value FROM json_each(:project_ids)))";
+    let searchable = searchable_thread("threads");
+    let tx = db.unchecked_transaction().ok()?;
+    let candidates = query_rows::<11>(
+        &tx,
+        &format!(
+            "SELECT
+        threads.thread_id,
+        json_extract(threads.payload_json, '$.title'),
+        json_extract(threads.payload_json, '$.branch'),
+        json_extract(threads.payload_json, '$.pullRequests'),
+        json_extract(threads.payload_json, '$.linkedPullRequest'),
+        json_extract(threads.payload_json, '$.branchPullRequest'),
+        json_extract(threads.payload_json, '$.opens'),
+        json_extract(threads.payload_json, '$.createdAt'),
+        json_extract(threads.payload_json, '$.createdBy'),
+        json_extract(threads.payload_json, '$.pinnedAt'),
+        projects.title
+      FROM orchestration_v2_projection_threads AS threads
+      INNER JOIN projection_projects AS projects
+        ON projects.project_id = threads.project_id
+      WHERE {searchable}
+        AND projects.deleted_at IS NULL
+        AND {older}"
+        ),
+        named_params! { ":before": before, ":project_ids": project_ids },
+    )?;
+    tx.commit().ok()?;
+    let rows = candidates
+        .into_iter()
+        .map(|values| older_settled_row(values, request.environment_label.as_deref()))
+        .collect::<Option<Vec<_>>>()?;
+    // rankTitles: match first, so the latest user message is read only for matched threads.
+    let subjects: Vec<Subject> = rows.iter().map(|row| row.with_latest(None, 0.0)).collect();
+    let mut ranked: Vec<usize> = rank_threads(&query, &subjects, now, true)
+        .ok()?
+        .into_iter()
+        .map(|(index, _)| index)
+        .collect();
+    if ranked.len() > 1 {
+        let ids: Vec<&str> = ranked.iter().map(|&i| rows[i].id.as_str()).collect();
+        let tx = db.unchecked_transaction().ok()?;
+        let latest = query_rows::<3>(
+            &tx,
+            &format!(
+                "SELECT
+        threads.thread_id,
+        {LATEST_USER_MESSAGE_AT},
+        {HAS_ANY_USER_ROLE_MESSAGE}
+      FROM orchestration_v2_projection_threads AS threads
+      WHERE threads.thread_id IN (SELECT value FROM json_each(:thread_ids))"
+            ),
+            named_params! { ":thread_ids": json!(ids).to_string() },
+        )?;
+        tx.commit().ok()?;
+        let latest = latest
+            .into_iter()
+            .map(|[id, at, has_any]| {
+                let has_any = match has_any {
+                    Sql::Integer(n) => n as f64,
+                    Sql::Real(n) => n,
+                    _ => return None,
+                };
+                Some((entity(&sql_text(id)?)?, (sql_text_or_null(at)?, has_any)))
+            })
+            .collect::<Option<HashMap<_, _>>>()?;
+        let matched: Vec<usize> = ranked;
+        let subjects: Vec<Subject> = matched
+            .iter()
+            .map(|&i| {
+                let row = &rows[i];
+                match latest.get(&row.id) {
+                    Some((at, has_any)) => row.with_latest(at.as_deref(), *has_any),
+                    None => row.with_latest(None, 0.0),
+                }
+            })
+            .collect();
+        ranked = rank_threads(&query, &subjects, now, true)
+            .ok()?
+            .into_iter()
+            .map(|(index, _)| matched[index])
+            .collect();
+    }
+    let title_ids: Vec<&str> = ranked
+        .iter()
+        .take(OLDER_SETTLED_TITLE_ROWS)
+        .map(|&i| rows[i].id.as_str())
+        .collect();
+    let mut seen: std::collections::HashSet<&str> = title_ids.iter().copied().collect();
+    let message_candidates: Vec<&str> = message_thread_ids
+        .iter()
+        .map(String::as_str)
+        .filter(|id| seen.insert(id))
+        .collect();
+    let older_ids: std::collections::HashSet<String> = if message_candidates.is_empty() {
+        Default::default()
+    } else {
+        let tx = db.unchecked_transaction().ok()?;
+        let found = query_rows::<1>(
+            &tx,
+            &format!(
+                "SELECT threads.thread_id
+      FROM orchestration_v2_projection_threads AS threads
+      WHERE threads.thread_id IN (SELECT value FROM json_each(:thread_ids))
+        AND {searchable}
+        AND {older}"
+            ),
+            named_params! {
+                ":thread_ids": json!(message_candidates).to_string(),
+                ":before": before,
+                ":project_ids": project_ids,
+            },
+        )?;
+        tx.commit().ok()?;
+        found
+            .into_iter()
+            .map(|[id]| entity(&sql_text(id)?))
+            .collect::<Option<_>>()?
+    };
+    Some(
+        title_ids
+            .into_iter()
+            .chain(
+                message_candidates
+                    .into_iter()
+                    .filter(|id| older_ids.contains(*id)),
+            )
+            .map(str::to_owned)
+            .collect(),
+    )
+}
+
+/// ThreadSearch.searchThreadsWithOlderSettledRows: the message hits, and with
+/// `olderSettledBefore` the shells of the best older settled matches and their snapshot sequence.
+pub fn search_threads(db: &Connection, request: &Request, now: f64) -> Option<Value> {
+    let mut result = search(db, request, now)?;
+    let Some(before) = &request.older_settled_before else {
+        return Some(result);
+    };
+    let message_thread_ids: Vec<String> = result["matches"]
+        .as_array()?
+        .iter()
+        .map(|m| m["threadId"].as_str().map(str::to_owned))
+        .collect::<Option<_>>()?;
+    let ids = older_settled_thread_ids(db, request, before, &message_thread_ids, now)?;
+    let (sequence, threads) = crate::shell::older_settled_page(db, &ids)?;
+    result["snapshotSequence"] = json!(sequence);
+    result["threads"] = Value::Array(threads);
+    Some(result)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -832,6 +1188,8 @@ mod tests {
                 limit: 3,
                 project_ids: Some(vec!["p".into()]),
                 titles_only: false,
+                older_settled_before: None,
+                environment_label: None,
             })
         );
         for payload in [
@@ -840,7 +1198,7 @@ mod tests {
             json!({ "query": "rust", "limit": 0 }),
             json!({ "query": "rust", "limit": 1.5 }),
             json!({ "query": "rust", "projectIds": ["  "] }),
-            json!({ "query": "rust", "olderSettledBefore": "2026-01-01T00:00:00.000Z" }),
+            json!({ "query": "rust", "olderSettledBefore": 1 }),
             json!({ "query": "rust", "titlesOnly": "yes" }),
         ] {
             assert_eq!(decode_request(&payload), None, "{payload}");
@@ -892,7 +1250,7 @@ mod tests {
             )
             .expect("open");
             let request = decode_request(&case["request"]).expect("request decodes");
-            let actual = search(&db, &request, case["now"].as_f64().expect("now"));
+            let actual = search_threads(&db, &request, case["now"].as_f64().expect("now"));
             let expected = case.get("result").cloned();
             if actual != expected {
                 failures.push(format!(

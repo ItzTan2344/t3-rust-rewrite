@@ -118,12 +118,14 @@ pub fn thread_family(home: &Path, payload: &Value) -> Option<Value> {
     read(home, |db| crate::shell::thread_family(db, thread_id))
 }
 
-/// ws.ts searchThreads without `olderSettledBefore` (its older settled rows are the original's):
-/// ThreadSearch.search, or nothing to search with `titlesOnly`.
+/// ws.ts searchThreads (ThreadSearch.searchThreadsWithOlderSettledRows): message hits, or none
+/// with `olderSettledBefore` the rows of the best older settled matches.
 pub fn search_threads(home: &Path, payload: &Value) -> Option<Value> {
     let request = crate::thread_search::decode_request(payload)?;
     let now = chrono::Utc::now().timestamp_millis() as f64;
-    read(home, |db| crate::thread_search::search(db, &request, now))
+    read(home, |db| {
+        crate::thread_search::search_threads(db, &request, now)
+    })
 }
 
 /// ws.ts getOrchestrationV2ArchivedShellSnapshot: archived thread shells and every live project

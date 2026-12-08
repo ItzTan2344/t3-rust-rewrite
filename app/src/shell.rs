@@ -961,6 +961,26 @@ pub fn thread_family(db: &Connection, thread_id: &str) -> Option<Value> {
     }))
 }
 
+/// ShellStream.loadOlderSettledThreadsPage over the given ids: their active shells in that order
+/// and the snapshot sequence, read in one transaction.
+pub fn older_settled_page(db: &Connection, thread_ids: &[String]) -> Option<(i64, Vec<Value>)> {
+    let ids = json!(thread_ids).to_string();
+    let (sequence, mut shells, ()) = snapshot(
+        db,
+        "t.deleted_at IS NULL AND t.archived_at IS NULL
+            AND t.thread_id IN (SELECT value FROM json_each(?1))",
+        &[&ids],
+        |_| Some(()),
+    )?;
+    let order: HashMap<&str, usize> = thread_ids
+        .iter()
+        .enumerate()
+        .map(|(index, id)| (id.as_str(), index))
+        .collect();
+    shells.sort_by_key(|shell| shell["id"].as_str().and_then(|id| order.get(id).copied()));
+    Some((sequence, shells))
+}
+
 /// ws.ts getOrchestrationV2ArchivedShellSnapshot before enrichment: archived thread shells and
 /// every live project, read in one transaction.
 pub fn archived_snapshot(db: &Connection) -> Option<Value> {

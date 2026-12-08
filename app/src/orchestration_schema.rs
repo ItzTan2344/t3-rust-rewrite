@@ -416,6 +416,16 @@ impl<'de> Deserialize<'de> for Switches {
     }
 }
 
+/// A `ThreadPullRequestLink[]` JSON column as the contracts decode it, encoded again.
+pub fn pull_request_links(text: &str) -> Option<Value> {
+    serde_json::to_value(serde_json::from_str::<Vec<PullRequest>>(text).ok()?).ok()
+}
+
+/// A `ThreadLinkedPullRequest` JSON column as the contracts decode it, encoded again.
+pub fn linked_pull_request(text: &str) -> Option<Value> {
+    serde_json::to_value(serde_json::from_str::<LinkedPullRequest>(text).ok()?).ok()
+}
+
 pub fn shell_thread(payload: &str) -> Option<(Map<String, Value>, Vec<Task>)> {
     let data: Value = serde_json::from_str(payload).ok()?;
     let fields = data.as_object()?;

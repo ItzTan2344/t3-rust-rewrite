@@ -1,4 +1,5 @@
 mod auth;
+mod auth_access;
 mod orchestration_schema;
 mod original;
 mod project_shell;

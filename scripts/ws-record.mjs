@@ -45,7 +45,9 @@ const SCRIPTS = resolve(import.meta.dirname, "../../apps/server/scripts");
 const rawInputs = readFileSync(join(dir, "inputs.jsonl"), "utf8")
   .split("\n")
   .filter((line) => line.trim());
-const inputs = rawInputs.map((line) =>
+// `WS_ONLY=a,b`: run just these cases (others are left as recorded).
+const only = process.env.WS_ONLY?.split(",");
+const inputs = rawInputs.filter((line) => !only || only.includes(JSON.parse(line).name)).map((line) =>
   JSON.parse(
     line
       .replaceAll("{{WORKSPACE}}", jsonInner(WORKSPACE))
@@ -201,6 +203,87 @@ async function runCase(input) {
   });
 }
 
+// `"scenario": "auth-access"`: one socket holds subscribeAuthAccess while each step writes auth
+// state over HTTP or opens and closes other sockets. The case is what each step answered and the
+// stream events seen after it (`settle_ms` later), so event timing inside a step does not matter.
+async function runAuthAccessScenario(input) {
+  const settle = () => new Promise((r) => setTimeout(r, input.settle_ms ?? 600));
+  const post = (path, body, as = cookie) =>
+    fetch(`${BASE}${path}`, {
+      method: "POST",
+      headers: { cookie: as, ...(body === undefined ? {} : { "content-type": "application/json" }) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  const answer = async (response) => ({ status: response.status, body: await response.json().catch(() => null) });
+  const closes = [];
+  const openSocket = async (as) => {
+    const { ticket } = await post("/api/auth/websocket-ticket/rpc", undefined, as).then((r) => r.json());
+    const ws = new WebSocket(`ws://127.0.0.1:${PORT}/ws?orchestrationProtocol=2&wsTicket=${ticket}`);
+    await new Promise((ok, fail) => ((ws.onopen = ok), (ws.onerror = fail)));
+    return ws;
+  };
+  let events = [];
+  const subscriber = await openSocket(cookie);
+  subscriber.onmessage = (event) => {
+    for (const line of String(event.data).split("\n").filter(Boolean)) {
+      const frame = JSON.parse(line);
+      if (frame._tag !== "Chunk" || String(frame.requestId) !== "1") continue;
+      events.push(...frame.values);
+      subscriber.send(JSON.stringify({ _tag: "Ack", requestId: "1" }));
+    }
+  };
+  subscriber.send(JSON.stringify({ _tag: "Request", id: "1", tag: "subscribeAuthAccess", payload: {}, headers: [] }));
+  const steps = [];
+  const step = async (name, run) => {
+    const answered = await run();
+    await settle();
+    // Pairing codes are random: the case keeps that one was answered, not which.
+    const shown = JSON.parse(JSON.stringify(answered ?? null), (key, value) => (key === "credential" ? "<credential>" : value));
+    steps.push({ step: name, answered: shown, events });
+    events = [];
+  };
+  let second, client, clientCookie, link;
+  await step("subscribe", () => undefined);
+  await step("open-second-socket", async () => void (second = await openSocket(cookie)));
+  await step("close-second-socket", () => void second.close());
+  await step("create-pairing-link", async () => {
+    const created = await answer(await post("/api/auth/pairing-token", { label: "Phone" }));
+    link = created.body;
+    return created;
+  });
+  await step("revoke-pairing-link", async () => answer(await post("/api/auth/pairing-links/revoke", { id: link.id })));
+  await step("create-second-pairing-link", async () => {
+    const created = await answer(await post("/api/auth/pairing-token", {}));
+    link = created.body;
+    return created;
+  });
+  await step("sign-in-with-link", async () => {
+    const response = await post("/api/auth/browser-session", { credential: link.credential }, "");
+    clientCookie = (response.headers.get("set-cookie") ?? "").split(";")[0];
+    return answer(response);
+  });
+  await step("open-client-socket", async () => {
+    client = await openSocket(clientCookie);
+    client.onclose = (event) => closes.push({ socket: "client", code: event.code });
+  });
+  await step("revoke-client", async () => {
+    const { sessionId } = await fetch(`${BASE}/api/auth/session`, { headers: { cookie: clientCookie } }).then((r) => r.json());
+    return answer(await post("/api/auth/clients/revoke", { sessionId }));
+  });
+  await step("create-third-pairing-link", async () => {
+    const created = await answer(await post("/api/auth/pairing-token", {}));
+    link = created.body;
+    return created;
+  });
+  await step("sign-in-and-revoke-others", async () => {
+    const response = await post("/api/auth/browser-session", { credential: link?.credential ?? "" }, "");
+    return answer(await post("/api/auth/clients/revoke-others")).then((others) => ({ signIn: response.status, others }));
+  });
+  subscriber.onmessage = null;
+  subscriber.close();
+  return normalize({ steps, closes });
+}
+
 // Provider checks run in the background after start; cases begin once none is pending, so the
 // answers do not depend on how fast the server came up.
 async function waitForProviderChecks() {
@@ -218,7 +301,8 @@ async function runAll() {
   return await withServer(async () => {
     await waitForProviderChecks();
     const results = {};
-    for (const input of inputs) results[input.name] = await runCase(input);
+    for (const input of inputs)
+      results[input.name] = input.scenario === "auth-access" ? await runAuthAccessScenario(input) : await runCase(input);
     return results;
   });
 }
@@ -234,7 +318,8 @@ if (mode === "record") {
       writeFileSync(join(casesDir, `${input.name}.unstable.json`), JSON.stringify([first[input.name], second[input.name]], null, 2));
       continue;
     }
-    writeFileSync(join(casesDir, `${input.name}.json`), JSON.stringify({ input: JSON.parse(rawInputs[inputs.indexOf(input)]), transcript: first[input.name] }, null, 2) + "\n");
+    const raw = rawInputs.find((line) => JSON.parse(line).name === input.name);
+    writeFileSync(join(casesDir, `${input.name}.json`), JSON.stringify({ input: JSON.parse(raw), transcript: first[input.name] }, null, 2) + "\n");
     kept++;
   }
   console.log(`${kept}/${inputs.length} cases recorded`);

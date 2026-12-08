@@ -1,0 +1,611 @@
+{
+  "input": {
+    "name": "auth-access-live",
+    "scenario": "auth-access",
+    "requests": []
+  },
+  "transcript": {
+    "steps": [
+      {
+        "step": "subscribe",
+        "answered": null,
+        "events": [
+          {
+            "version": 1,
+            "revision": 1,
+            "type": "snapshot",
+            "payload": {
+              "pairingLinks": [],
+              "clientSessions": [
+                {
+                  "sessionId": "<uuid>",
+                  "subject": "desktop-bootstrap",
+                  "scopes": [
+                    "orchestration:read",
+                    "orchestration:operate",
+                    "terminal:operate",
+                    "relay:read",
+                    "access:read",
+                    "access:write",
+                    "relay:write"
+                  ],
+                  "permissions": [
+                    "orchestration:read",
+                    "orchestration:operate",
+                    "settings:write",
+                    "providers:manage",
+                    "environment:maintain",
+                    "preview:operate",
+                    "diagnostics:read",
+                    "terminal:read",
+                    "terminal:operate",
+                    "source-control:write",
+                    "filesystem:read",
+                    "filesystem:write",
+                    "relay:read",
+                    "access:read",
+                    "access:write",
+                    "relay:write",
+                    "relay:configure"
+                  ],
+                  "method": "browser-session-cookie",
+                  "client": {
+                    "ipAddress": "127.0.0.1",
+                    "userAgent": "node",
+                    "deviceType": "desktop"
+                  },
+                  "issuedAt": "<time>",
+                  "expiresAt": "<time>",
+                  "lastConnectedAt": "<time>",
+                  "connected": true,
+                  "current": true
+                }
+              ],
+              "connectDevices": []
+            }
+          }
+        ]
+      },
+      {
+        "step": "open-second-socket",
+        "answered": null,
+        "events": [
+          {
+            "version": 1,
+            "revision": 2,
+            "type": "clientUpserted",
+            "payload": {
+              "sessionId": "<uuid>",
+              "subject": "desktop-bootstrap",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write",
+                "relay:configure"
+              ],
+              "method": "browser-session-cookie",
+              "client": {
+                "ipAddress": "127.0.0.1",
+                "userAgent": "node",
+                "deviceType": "desktop"
+              },
+              "issuedAt": "<time>",
+              "expiresAt": "<time>",
+              "lastConnectedAt": "<time>",
+              "connected": true,
+              "current": true
+            }
+          }
+        ]
+      },
+      {
+        "step": "close-second-socket",
+        "answered": null,
+        "events": [
+          {
+            "version": 1,
+            "revision": 3,
+            "type": "clientUpserted",
+            "payload": {
+              "sessionId": "<uuid>",
+              "subject": "desktop-bootstrap",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write",
+                "relay:configure"
+              ],
+              "method": "browser-session-cookie",
+              "client": {
+                "ipAddress": "127.0.0.1",
+                "userAgent": "node",
+                "deviceType": "desktop"
+              },
+              "issuedAt": "<time>",
+              "expiresAt": "<time>",
+              "lastConnectedAt": "<time>",
+              "connected": true,
+              "current": true
+            }
+          }
+        ]
+      },
+      {
+        "step": "create-pairing-link",
+        "answered": {
+          "status": 200,
+          "body": {
+            "id": "<uuid>",
+            "credential": "<credential>",
+            "label": "Phone",
+            "expiresAt": "<time>"
+          }
+        },
+        "events": [
+          {
+            "version": 1,
+            "revision": 4,
+            "type": "pairingLinkUpserted",
+            "payload": {
+              "id": "<uuid>",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "subject": "one-time-token",
+              "label": "Phone",
+              "createdAt": "<time>",
+              "expiresAt": "<time>"
+            }
+          }
+        ]
+      },
+      {
+        "step": "revoke-pairing-link",
+        "answered": {
+          "status": 200,
+          "body": {
+            "revoked": true
+          }
+        },
+        "events": [
+          {
+            "version": 1,
+            "revision": 5,
+            "type": "pairingLinkRemoved",
+            "payload": {
+              "id": "<uuid>"
+            }
+          }
+        ]
+      },
+      {
+        "step": "create-second-pairing-link",
+        "answered": {
+          "status": 200,
+          "body": {
+            "id": "<uuid>",
+            "credential": "<credential>",
+            "expiresAt": "<time>"
+          }
+        },
+        "events": [
+          {
+            "version": 1,
+            "revision": 6,
+            "type": "pairingLinkUpserted",
+            "payload": {
+              "id": "<uuid>",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "subject": "one-time-token",
+              "createdAt": "<time>",
+              "expiresAt": "<time>"
+            }
+          }
+        ]
+      },
+      {
+        "step": "sign-in-with-link",
+        "answered": {
+          "status": 200,
+          "body": {
+            "authenticated": true,
+            "scopes": [
+              "orchestration:read",
+              "orchestration:operate",
+              "terminal:operate",
+              "relay:read",
+              "access:read",
+              "access:write",
+              "relay:write"
+            ],
+            "permissions": [
+              "orchestration:read",
+              "orchestration:operate",
+              "settings:write",
+              "providers:manage",
+              "environment:maintain",
+              "preview:operate",
+              "diagnostics:read",
+              "terminal:read",
+              "terminal:operate",
+              "source-control:write",
+              "filesystem:read",
+              "filesystem:write",
+              "relay:read",
+              "access:read",
+              "access:write",
+              "relay:write"
+            ],
+            "sessionMethod": "browser-session-cookie",
+            "expiresAt": "<time>"
+          }
+        },
+        "events": [
+          {
+            "version": 1,
+            "revision": 7,
+            "type": "pairingLinkRemoved",
+            "payload": {
+              "id": "<uuid>"
+            }
+          },
+          {
+            "version": 1,
+            "revision": 8,
+            "type": "clientUpserted",
+            "payload": {
+              "sessionId": "<uuid>",
+              "subject": "one-time-token",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "method": "browser-session-cookie",
+              "client": {
+                "ipAddress": "127.0.0.1",
+                "userAgent": "node",
+                "deviceType": "desktop"
+              },
+              "issuedAt": "<time>",
+              "expiresAt": "<time>",
+              "lastConnectedAt": null,
+              "connected": false,
+              "current": false
+            }
+          }
+        ]
+      },
+      {
+        "step": "open-client-socket",
+        "answered": null,
+        "events": [
+          {
+            "version": 1,
+            "revision": 9,
+            "type": "clientUpserted",
+            "payload": {
+              "sessionId": "<uuid>",
+              "subject": "one-time-token",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "method": "browser-session-cookie",
+              "client": {
+                "ipAddress": "127.0.0.1",
+                "userAgent": "node",
+                "deviceType": "desktop"
+              },
+              "issuedAt": "<time>",
+              "expiresAt": "<time>",
+              "lastConnectedAt": "<time>",
+              "connected": true,
+              "current": false
+            }
+          }
+        ]
+      },
+      {
+        "step": "revoke-client",
+        "answered": {
+          "status": 200,
+          "body": {
+            "revoked": true
+          }
+        },
+        "events": [
+          {
+            "version": 1,
+            "revision": 10,
+            "type": "clientRemoved",
+            "payload": {
+              "sessionId": "<uuid>"
+            }
+          },
+          {
+            "version": 1,
+            "revision": 11,
+            "type": "clientRemoved",
+            "payload": {
+              "sessionId": "<uuid>"
+            }
+          }
+        ]
+      },
+      {
+        "step": "create-third-pairing-link",
+        "answered": {
+          "status": 200,
+          "body": {
+            "id": "<uuid>",
+            "credential": "<credential>",
+            "expiresAt": "<time>"
+          }
+        },
+        "events": [
+          {
+            "version": 1,
+            "revision": 12,
+            "type": "pairingLinkUpserted",
+            "payload": {
+              "id": "<uuid>",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "subject": "one-time-token",
+              "createdAt": "<time>",
+              "expiresAt": "<time>"
+            }
+          }
+        ]
+      },
+      {
+        "step": "sign-in-and-revoke-others",
+        "answered": {
+          "signIn": 200,
+          "others": {
+            "status": 200,
+            "body": {
+              "revokedCount": 1
+            }
+          }
+        },
+        "events": [
+          {
+            "version": 1,
+            "revision": 13,
+            "type": "pairingLinkRemoved",
+            "payload": {
+              "id": "<uuid>"
+            }
+          },
+          {
+            "version": 1,
+            "revision": 14,
+            "type": "clientUpserted",
+            "payload": {
+              "sessionId": "<uuid>",
+              "subject": "one-time-token",
+              "scopes": [
+                "orchestration:read",
+                "orchestration:operate",
+                "terminal:operate",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "permissions": [
+                "orchestration:read",
+                "orchestration:operate",
+                "settings:write",
+                "providers:manage",
+                "environment:maintain",
+                "preview:operate",
+                "diagnostics:read",
+                "terminal:read",
+                "terminal:operate",
+                "source-control:write",
+                "filesystem:read",
+                "filesystem:write",
+                "relay:read",
+                "access:read",
+                "access:write",
+                "relay:write"
+              ],
+              "method": "browser-session-cookie",
+              "client": {
+                "ipAddress": "127.0.0.1",
+                "userAgent": "node",
+                "deviceType": "desktop"
+              },
+              "issuedAt": "<time>",
+              "expiresAt": "<time>",
+              "lastConnectedAt": null,
+              "connected": false,
+              "current": false
+            }
+          },
+          {
+            "version": 1,
+            "revision": 15,
+            "type": "clientRemoved",
+            "payload": {
+              "sessionId": "<uuid>"
+            }
+          }
+        ]
+      }
+    ],
+    "closes": [
+      {
+        "socket": "client",
+        "code": 1000
+      }
+    ]
+  }
+}

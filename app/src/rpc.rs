@@ -9,7 +9,7 @@ use axum::extract::{FromRequestParts, Request, State};
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use futures_util::{SinkExt, StreamExt};
-use std::collections::HashSet;
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -82,27 +82,40 @@ pub async fn socket(State(original): State<Original>, req: Request) -> Response 
     // The original accepted this handshake, so a ticket in it names the socket's session.
     let home = original.home.clone();
     let query = parts.uri.query().map(str::to_string);
-    let scopes = tokio::task::spawn_blocking({
+    let cookie = crate::auth::cookie_name(&original);
+    let headers = parts.headers.clone();
+    let (ticket, socket_sid) = tokio::task::spawn_blocking({
         let home = home.clone();
-        move || crate::auth::ws_ticket_scopes(&home, query.as_deref())
+        move || {
+            (
+                crate::auth::ws_ticket_session(&home, query.as_deref()),
+                crate::auth::socket_session_id(&home, query.as_deref(), &headers, &cookie),
+            )
+        }
     })
     .await
-    .ok()
-    .flatten();
-    let session = Session { home, scopes };
+    .unwrap_or_default();
+    let (sid, scopes) = ticket.unzip();
+    let home_for_hub = home.clone();
+    let session = Session { home, sid, scopes };
     if let Some(mut file) = original::log() {
         use std::io::Write;
         let _ = writeln!(file, "WS {target}");
     }
     upgrade
         .max_message_size(64 << 20)
-        .on_upgrade(move |client| relay(client, upstream, names, session))
+        .on_upgrade(move |client| async move {
+            let _connection = crate::auth_access::HUB.connect(home_for_hub, socket_sid);
+            relay(client, upstream, names, session).await;
+        })
 }
 
 /// What Rust may read for one socket: the original's state folder, and the scopes of the session
 /// behind it when Rust knows them (`None`: methods that need a scope stay the original's).
 pub(crate) struct Session {
     home: Arc<PathBuf>,
+    /// The ticket's session, known when `scopes` is.
+    sid: Option<String>,
     scopes: Option<Vec<String>>,
 }
 
@@ -177,8 +190,8 @@ async fn relay(
         }
     };
     let from_client = async move {
-        // Streams Rust serves on this socket, by request id.
-        let mut streams = HashSet::new();
+        // Streams Rust serves on this socket, by request id, with where their Acks go.
+        let mut streams = HashMap::new();
         while let Some(Ok(message)) = client_rx.next().await {
             let forward = match message {
                 Message::Text(text) => {
@@ -215,7 +228,7 @@ fn answer_natively(
     text: &str,
     session: &Session,
     to_client: &mpsc::UnboundedSender<Message>,
-    streams: &mut HashSet<String>,
+    streams: &mut Streams,
 ) -> Option<String> {
     let Ok(parsed) = serde_json::from_str::<Value>(text) else {
         return Some(text.to_string());
@@ -228,7 +241,7 @@ fn answer_natively(
     let mut rest = Vec::with_capacity(frames.len());
     let mut answered = false;
     for frame in frames {
-        match native_answer(&frame, session, streams) {
+        match native_answer(&frame, session, streams, to_client) {
             Some(answers) => {
                 answered = true;
                 for answer in answers {
@@ -248,21 +261,29 @@ fn answer_natively(
     }
 }
 
+/// Rust streams on one socket: request id to the stream's Ack channel (`None`: a stream that
+/// sends one chunk and then waits, so its Acks need nothing).
+type Streams = HashMap<String, Option<mpsc::UnboundedSender<()>>>;
+
 /// The frames that answer a frame Rust owns (an `Ack` of a Rust stream gets none); `None`: not Rust's.
 fn native_answer(
     frame: &Value,
     session: &Session,
-    streams: &mut HashSet<String>,
+    streams: &mut Streams,
+    to_client: &mpsc::UnboundedSender<Message>,
 ) -> Option<Vec<Value>> {
     match frame.get("_tag")?.as_str()? {
         "Request" => {}
-        // A Rust stream sends one chunk and then waits, so Acks need no answer.
-        "Ack" => return streams.contains(request_id(frame)?).then(Vec::new),
+        "Ack" => {
+            if let Some(acks) = streams.get(request_id(frame)?)? {
+                let _ = acks.send(());
+            }
+            return Some(Vec::new());
+        }
         "Interrupt" => {
             let id = request_id(frame)?;
-            if !streams.remove(id) {
-                return None;
-            }
+            // Dropping the Ack channel ends the stream's task.
+            streams.remove(id)?;
             return Some(vec![json!({
                 "_tag": "Exit",
                 "requestId": id,
@@ -274,8 +295,20 @@ fn native_answer(
     let id = frame.get("id")?.as_str()?;
     let value = match frame.get("tag")?.as_str()? {
         // Devices are dropped (ADR-015): one empty, disabled snapshot, then nothing until interrupted.
+        "subscribeAuthAccess" if session.may("access:read") => {
+            let (acks, ack_rx) = mpsc::unbounded_channel();
+            let first = crate::auth_access::subscribe(
+                &session.home,
+                id,
+                session.sid.as_deref()?,
+                ack_rx,
+                to_client.clone(),
+            )?;
+            streams.insert(id.to_string(), Some(acks));
+            return Some(vec![first]);
+        }
         "subscribeDeviceState" => {
-            streams.insert(id.to_string());
+            streams.insert(id.to_string(), None);
             return Some(vec![json!({
                 "_tag": "Chunk",
                 "requestId": id,
@@ -363,9 +396,10 @@ mod tests {
     #[test]
     fn native_frames_are_answered_and_the_rest_forwarded() {
         let (tx, mut rx) = mpsc::unbounded_channel();
-        let mut streams = HashSet::new();
+        let mut streams = HashMap::new();
         let none = Session {
             home: Arc::new(PathBuf::new()),
+            sid: None,
             scopes: None,
         };
         let probe = r#"{"_tag":"Request","id":"1","tag":"server.probe","payload":{},"headers":[]}"#;
@@ -443,9 +477,10 @@ mod tests {
     #[test]
     fn scoped_reads_stay_with_the_original_without_the_scope() {
         let (tx, _rx) = mpsc::unbounded_channel();
-        let mut streams = HashSet::new();
+        let mut streams = HashMap::new();
         let writer = Session {
             home: Arc::new(PathBuf::new()),
+            sid: None,
             scopes: Some(vec!["settings:write".into()]),
         };
         let titles = r#"{"_tag":"Request","id":"1","tag":"orchestration.getThreadTitles","payload":{"threadIds":[]},"headers":[]}"#;

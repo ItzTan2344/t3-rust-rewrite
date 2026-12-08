@@ -1,0 +1,16 @@
+[package]
+name = "palette-search"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Rust port of packages/shared/src/paletteSearch.ts (server side)"
+
+[dependencies]
+codec-rs = { path = "../codec-rs" }
+icu_collator = "2"
+icu_locale = "2"
+icu_normalizer = "2"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

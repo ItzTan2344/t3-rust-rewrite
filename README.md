@@ -25,8 +25,8 @@ mklink /J .node26 "%LOCALAPPDATA%\vite-plus\data\js_runtime\node\26.13.1"
 ```
 
 - `app/`: the Rust front door (axum). It answers the routes ported so far and passes the rest to the original.
-- `*-rs/`: ported units, each with its recorded `cases.jsonl`. `remote-url/` and `codec-rs/` are plain libraries the units share.
-- `scaffold/`: entry files placed in the original's packages so registry and forge rules can be recorded (ADR-023).
+- `*-rs/`: ported units, each with its recorded `cases.jsonl`. `remote-url/`, `palette-search/` and `codec-rs/` are plain libraries the units share.
+- `scaffold/`: entry files placed in the original's packages so registry and forge rules (ADR-023) and the palette search calls can be recorded.
 - `app-cases/`, `app-inputs/`: logged-out HTTP cases.
 - `authed/`: logged-in HTTP cases (`rust/app-cases/http/`) and WebSocket RPC cases (`ws/`).
 - `scripts/`: launchers for the original, the fixture minting script, the WebSocket recorder.

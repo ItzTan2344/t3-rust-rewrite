@@ -31,6 +31,8 @@ enum Check {
     NonBlank,
     NonBlankAscii,
     Pattern(Option<Regex>),
+    /// A refinement the description could not name: reached, it needs the original.
+    Opaque,
 }
 
 enum Tr {
@@ -42,6 +44,8 @@ enum Tr {
     ModelSelection,
     LegacyOptions,
     SubagentSource,
+    /// OrchestrationMessageContext.records: each record decoded alone, undecodable ones dropped.
+    ContextRecords(usize),
 }
 
 enum Shape {
@@ -415,6 +419,23 @@ impl Schemas {
                 let _ = from;
                 Value::Object(out)
             }
+            Tr::ContextRecords(element) => {
+                let records = raw.as_array().ok_or(Fail::Invalid)?;
+                // The serialized-length filter (16M UTF-16 units) holds whenever the UTF-8 text does.
+                if Value::Array(records.clone()).to_string().len() > 16_000_000 {
+                    return Err(Fail::Unsupported);
+                }
+                let mut kept = Vec::new();
+                for record in records {
+                    match self.dec(*element, Some(record)) {
+                        Ok(Some(value)) => kept.push(value),
+                        Ok(None) | Err(Fail::Invalid) => {}
+                        Err(Fail::Unsupported) => return Err(Fail::Unsupported),
+                    }
+                }
+                unique_context_ids(&kept)?;
+                Value::Array(kept)
+            }
         })
     }
 
@@ -436,6 +457,20 @@ impl Schemas {
             }
             // Arrays encode through the union's first member; reaching this needs the original.
             Tr::LegacyOptions => return Err(Fail::Unsupported),
+            Tr::ContextRecords(element) => {
+                let records = typed.as_array().ok_or(Fail::Invalid)?;
+                unique_context_ids(records)?;
+                let encoded = records
+                    .iter()
+                    .map(|r| {
+                        self.enc(*element, Some(r))
+                            .ok()
+                            .flatten()
+                            .ok_or(Fail::Unsupported)
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                Value::Array(encoded)
+            }
             Tr::SubagentSource => {
                 let typed = typed.as_object().ok_or(Fail::Invalid)?;
                 let mut out = Map::new();
@@ -450,6 +485,17 @@ impl Schemas {
     }
 }
 
+fn unique_context_ids(records: &[Value]) -> Result<(), Fail> {
+    let mut seen = std::collections::HashSet::new();
+    for record in records {
+        // `Set` of `contextId`s: a record without one counts as `undefined`.
+        if !seen.insert(record.get("contextId").map(Value::to_string)) {
+            return Err(Fail::Invalid);
+        }
+    }
+    Ok(())
+}
+
 fn parse_node(raw: &Value) -> Option<Node> {
     let idx = |key: &str| raw.get(key).and_then(Value::as_u64).map(|n| n as usize);
     let shape = if let Some(tr) = raw.get("tr").and_then(Value::as_str) {
@@ -462,6 +508,7 @@ fn parse_node(raw: &Value) -> Option<Node> {
             "modelSelection" => Tr::ModelSelection,
             "legacyOptions" => Tr::LegacyOptions,
             "subagentSource" => Tr::SubagentSource,
+            "contextRecords" => Tr::ContextRecords(idx("element")?),
             _ => return None,
         };
         Shape::Transform {
@@ -522,6 +569,7 @@ fn parse_node(raw: &Value) -> Option<Node> {
                     "minLen" => Check::MinLen(n()?),
                     "nonBlank" => Check::NonBlank,
                     "nonBlankAscii" => Check::NonBlankAscii,
+                    "opaque" => Check::Opaque,
                     "pattern" => Check::Pattern(pattern(
                         c.get("source")?.as_str()?,
                         c.get("flags").and_then(Value::as_str).unwrap_or(""),

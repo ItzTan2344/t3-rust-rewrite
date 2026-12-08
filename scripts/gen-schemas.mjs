@@ -6,9 +6,11 @@
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  ComposerContextRecord,
   Contracts as C,
   Effect,
   ModelSelection,
+  OrchestrationMessageContext,
   Option,
   ProviderOptionSelections,
   Schema,
@@ -130,7 +132,20 @@ function build(ast, path) {
   return out;
 }
 
+// `records: Array(Unknown).pipe(decodeTo(ForwardCompatibleArray(ComposerContextRecord)))` with a
+// unique-contextId check: app/src/schema.rs decodes each record and drops the ones that fail.
+const CONTEXT_RECORDS = OrchestrationMessageContext.fields.records.ast;
+
 function withType(ast, path) {
+  if (ast === CONTEXT_RECORDS) {
+    const any = pushNode({ t: "any" });
+    return {
+      tr: "contextRecords",
+      element: describe(ComposerContextRecord.ast, path + "<record>"),
+      from: pushNode({ t: "arr", of: any, checks: [{ c: "maxLen", n: 200 }] }),
+      type: pushNode({ t: "arr", of: any }),
+    };
+  }
   const links = ast.encoding ?? [];
   if (links.length > 1) return mark(path, `${links.length} links`);
   if (links.length === 1) {
@@ -172,8 +187,12 @@ function typeOnly(ast, path) {
   const checks = [];
   for (const check of ast.checks ?? []) {
     const c = classifyCheck(check);
-    if (c === null) return mark(path, `check ${JSON.stringify(check.annotations?.expected ?? null)}`);
-    checks.push(c);
+    // Effect runs checks on a value whose structure decoded; only then must Rust give up.
+    if (c === null) {
+      const why = `check ${JSON.stringify(check.annotations?.expected ?? null)}`;
+      if (!opaque.has(why)) opaque.set(why, path);
+      checks.push({ c: "opaque", why });
+    } else checks.push(c);
   }
   const node = shape(ast, path);
   if (node.t === "opaque") return node;

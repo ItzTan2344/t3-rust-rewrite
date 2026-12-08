@@ -315,6 +315,9 @@ fn native_answer(
         "orchestration.searchThreads" if session.may("orchestration:read") => {
             crate::projection::search_threads(&session.home, frame.get("payload")?)?
         }
+        "orchestration.getThreadProjection" if session.may("orchestration:read") => {
+            crate::projection::thread_projection(&session.home, frame.get("payload")?)?
+        }
         "orchestration.getThreadFamily" if session.may("orchestration:read") => {
             crate::projection::thread_family(&session.home, frame.get("payload")?)?
         }

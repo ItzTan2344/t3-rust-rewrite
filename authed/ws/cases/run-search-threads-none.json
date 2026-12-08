@@ -1,0 +1,31 @@
+{
+  "input": {
+    "name": "run-search-threads-none",
+    "requests": [
+      {
+        "tag": "orchestration.searchThreads",
+        "payload": {
+          "query": "zebra quartz"
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "matches": []
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

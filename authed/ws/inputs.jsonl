@@ -34,6 +34,13 @@
 {"name": "run-thread-family", "any_sequence": true, "requests": [{"tag": "orchestration.getThreadFamily", "payload": {"threadId": "thread-ws-3"}}]}
 {"name": "run-shell", "any_sequence": true, "requests": [{"tag": "orchestration.subscribeShell", "payload": {"requestCompletionMarker": true, "omitIdleSubagents": true, "omitOlderSettled": true}}]}
 {"name": "run-search-threads", "any_sequence": true, "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "Replay"}}]}
+{"name": "run-search-threads-limit", "any_sequence": true, "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "replay", "limit": 1}}]}
+{"name": "run-search-threads-project", "any_sequence": true, "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "  costs nothing  ", "projectIds": ["project-ws-1"]}}]}
+{"name": "run-search-threads-other-project", "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "replay", "projectIds": ["project-none"]}}]}
+{"name": "run-search-threads-phrase", "any_sequence": true, "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "\"often as you need\""}}]}
+{"name": "run-search-threads-none", "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "zebra quartz"}}]}
+{"name": "run-search-threads-too-short", "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": " r "}}]}
+{"name": "run-search-threads-older-settled", "any_sequence": true, "requests": [{"tag": "orchestration.searchThreads", "payload": {"query": "replay", "olderSettledBefore": "2030-01-01T00:00:00.000Z"}}]}
 {"name": "run-thread-titles", "requests": [{"tag": "orchestration.getThreadTitles", "payload": {"threadIds": ["thread-ws-1", "thread-ws-2", "thread-ws-3"]}}]}
 {"name": "run-archive-thread", "any_sequence": true, "requests": [{"tag": "orchestration.dispatchCommand", "payload": {"type": "thread.archive", "commandId": "cmd-ws-archive-1", "threadId": "thread-ws-3"}}]}
 {"name": "run-archived-shell", "any_sequence": true, "requests": [{"tag": "orchestration.getArchivedShellSnapshot"}]}

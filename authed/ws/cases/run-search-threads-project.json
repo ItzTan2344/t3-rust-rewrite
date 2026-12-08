@@ -1,0 +1,46 @@
+{
+  "input": {
+    "name": "run-search-threads-project",
+    "any_sequence": true,
+    "requests": [
+      {
+        "tag": "orchestration.searchThreads",
+        "payload": {
+          "query": "  costs nothing  ",
+          "projectIds": [
+            "project-ws-1"
+          ]
+        }
+      }
+    ]
+  },
+  "transcript": {
+    "requests": {
+      "1": [
+        {
+          "_tag": "Exit",
+          "requestId": "1",
+          "exit": {
+            "_tag": "Success",
+            "value": {
+              "matches": [
+                {
+                  "threadId": "thread-ws-3",
+                  "projectId": "project-ws-1",
+                  "source": "assistant",
+                  "snippet": "…turn is a replay. It costs nothing, so send it again as often as you need.",
+                  "messageCreatedAt": "<time>",
+                  "quality": 1.25,
+                  "hits": 1,
+                  "messageId": "message:provider:acpRegistry:native-item:provider-instance%3Areplay-ws%3A<uuid>%3Aturn%3A1%3Aassistant%3A1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "other": [],
+    "end": "all-exited"
+  }
+}

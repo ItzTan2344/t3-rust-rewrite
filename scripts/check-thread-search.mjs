@@ -1,0 +1,148 @@
+// Differential check of the front door's message search (app/src/thread_search.rs) against the
+// original ThreadSearch.search on the same seeded database, with and without the FTS5 index.
+// Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-thread-search.mjs
+// Needs the scaffold file apps/server/src/orchestration-v2/threadSearchOracle.ts (rust/scaffold).
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { searchAll, seed } from "../../apps/server/src/orchestration-v2/threadSearchOracle.ts";
+
+const ATTACHMENT_ONLY =
+  "[User attached one or more files without additional text. Respond using the conversation context and the attached files.]";
+
+// Seeded so every run builds the same corpus.
+let state = 0x7e57;
+const rand = (n) => ((state = (state * 1103515245 + 12345) & 0x7fffffff), state % n);
+const pick = (list) => list[rand(list.length)];
+
+const texts = [
+  "Rust port of the search server", "the rust compiler is fast", "Trust the process", "rustacean notes",
+  "RUST in capitals", "rust-analyzer crashed", "a rust b", "fix the sidebar collapse",
+  "fix sidebar now", "the sidebar needs a fix", "fix   the   sidebar", "sidebar fix",
+  "parser.tsx parses tokens", "index.ts parser", "ThreadSearchService before shipping",
+  "café au lait", "the cafe is open", "Café Tools", "résumé builder", "résumé with marks",
+  "naïve bayes", "naive approach", "fermée", "fermee", "Łódź trip", "lodz", "Việt Nam", "ẹ́ letter",
+  "ОШИБКА сервера", "ошибка клиента", "Ωμέγα ΟΔΟΣ", "日本語の検索", "日本 travel", "中文搜索功能",
+  "한국어 검색", "한국 news", "ภาษาไทยดี", "किताबें पढ़ना", "straße", "STRASSE", "İstanbul ışık",
+  "Julius’s branch", "julius's branch", "don’t stop", "don't stop", "ok go", "a b c", "é è ê",
+  "ß rules", "**bold rust** and `code rust`", "see [the docs](https://example.test/a_(b)) for rust",
+  "open [\\_\\_init\\_\\_.py](/work/p/__init__.py) please", "![diagram](<my image.png>) rust",
+  "Run it with https://relay.test/v1/hooks/0123456789abcdef/scheduled-task:7f3a9c1e/whk_secretvalue",
+  "webhook https://x.test/api/hooks/abc/tok_123 done", ATTACHMENT_ONLY, `Ultrathink:\n${ATTACHMENT_ONLY}`,
+  `ultrathink:  ${ATTACHMENT_ONLY}`, "Ultrathink: rust deeply", 'he said "quoted rust" twice',
+  "glob * star ? and [bracket] rust", "100% sure", "under_score name", "emoji 👨‍👩‍👧‍👦 rust family",
+  "🇫🇷 flag rust", "tab\tseparated\trust", "line\r\nbreak rust", "nvme sidebar perf", "lakebed perf box",
+  `${"word ".repeat(120)}deep rust match ${"tail ".repeat(60)}`,
+  `${"日本語".repeat(90)} rust ${"🇫🇷".repeat(40)}`, "x", "",
+];
+
+const projects = [{ id: "p-main" }, { id: "p-other" }, { id: "p-gone", deleted: true }];
+const threads = [];
+for (let i = 0; i < 24; i++) {
+  threads.push({ id: `t-${i}`, projectId: i % 3 === 2 ? "p-other" : "p-main", title: `Thread ${i}` });
+}
+threads.push(
+  { id: "t-archived", projectId: "p-main", archived: true },
+  { id: "t-deleted", projectId: "p-main", deleted: true },
+  { id: "t-subagent", projectId: "p-main", subagentOf: "t-0" },
+  { id: "t-side", projectId: "p-main", sideChatOf: "t-0" },
+  { id: "t-workflow", projectId: "p-main", workflowStep: true },
+  { id: "t-delegated", projectId: "p-main", delegated: true },
+  { id: "t-departed", projectId: "p-main", departed: true },
+  { id: "t-orphan", projectId: "p-gone" },
+  { id: "t-agent", projectId: "p-main", createdBy: "agent" },
+  { id: "t-settled", projectId: "p-main", patch: { settledOverride: "settled", settledAt: "2026-09-27T00:30:00.000Z" } },
+  { id: "t-pinned", projectId: "p-main", patch: { pinnedAt: "2026-09-27T00:10:00.000Z" } },
+  { id: "t-opened", projectId: "p-main", patch: { opens: { openedAt: Date.now() - 3_600_000, score: 4, picks: [{ query: "rust", at: Date.now() - 7_200_000 }, { query: "sidebar", at: Date.now() - 86_400_000 }] } } },
+  { id: "t-opened-bad", projectId: "p-main", patch: { opens: { openedAt: "soon", score: -1, picks: [] } } },
+  { id: "t-runs", projectId: "p-main" },
+);
+
+const messages = [];
+let n = 0;
+for (const thread of threads.filter((t) => t.id !== "t-runs")) {
+  const count = 3 + rand(14);
+  for (let i = 0; i < count; i++) {
+    const role = pick(["user", "assistant", "assistant", "user", "system"]);
+    const message = {
+      threadId: thread.id,
+      id: rand(25) === 0 ? `async-answer:${n}` : `m-${n}`,
+      role,
+      text: pick(texts),
+      minute: 1 + rand(50),
+    };
+    if (rand(15) === 0) message.streaming = true;
+    if (role === "user" && rand(10) === 0) message.createdBy = "agent";
+    if (role === "user" && rand(12) === 0) message.scheduledTaskId = "task-1";
+    messages.push(message);
+    n++;
+  }
+}
+// Runs: what a rolled-back or cancelled turn hides, and what a cancelled turn still shows.
+const runs = [
+  { id: "run-rolled", threadId: "t-runs", status: "rolled_back" },
+  { id: "run-cancel-empty", threadId: "t-runs", status: "cancelled" },
+  { id: "run-cancel-shown", threadId: "t-runs", status: "cancelled" },
+  { id: "run-cancel-queued", threadId: "t-runs", status: "cancelled" },
+  { id: "run-cancel-started", threadId: "t-runs", status: "cancelled", startedAt: "2026-09-27T00:05:00.000Z" },
+  { id: "run-done", threadId: "t-runs", status: "completed" },
+];
+const turnItems = [
+  { id: "i-shown", threadId: "t-runs", runId: "run-cancel-shown", type: "user_message", messageId: "r-shown" },
+  { id: "i-queued", threadId: "t-runs", runId: "run-cancel-queued", type: "user_message", messageId: "r-queued", inputIntent: "queued_turn" },
+  { id: "i-started", threadId: "t-runs", runId: "run-cancel-started", type: "user_message", messageId: "r-started", inputIntent: "queued_turn" },
+];
+for (const [id, runId] of [
+  ["r-rolled", "run-rolled"], ["r-empty", "run-cancel-empty"], ["r-shown", "run-cancel-shown"],
+  ["r-queued", "run-cancel-queued"], ["r-started", "run-cancel-started"], ["r-done", "run-done"],
+]) {
+  messages.push({ threadId: "t-runs", id, role: "user", text: `kestrel ${id} rust`, minute: 5, runId });
+}
+
+const queries = [
+  "rust", "Rust", "RUST", "rus", "ru", "trust", "rust compiler", '"rust compiler"', '"the rust"',
+  "fix sidebar", '"fix sidebar"', '"fix the sidebar"', "“fix sidebar”", "sidebar fix", "the sidebar",
+  "parser", ".ts", "index.ts", "ThreadSearchService", "threadsearchservice", "café", "cafe", "CAFE",
+  "résumé", "resume", "naïve", "naive", "fermée", "fermee", "Łódź", "lodz", "viet", "Việt", "ẹ",
+  "ОШИБКА", "ошибка", "Ωμέγα", "οδος", "日本語", "日本", "検索", "中文", "한국어", "한국", "ภาษา",
+  "किताबें", "straße", "strasse", "İstanbul", "istanbul", "Julius’s", "julius's", "don't", "don’t",
+  "ok go", "a b", "é è", "ß rules", "bold rust", "code rust", "the docs", "__init__.py", "init",
+  "diagram", "whk_secretvalue", "scheduled-task", "withheld", "tok_123", "attached", "ultrathink",
+  "deeply", "quoted rust", '"quoted rust"', 'said "quoted', "star ?", "[bracket]", "glob *", "100%",
+  "under_score", "family", "flag rust", "separated", "break rust", "nvme s", "lakebed perf",
+  "deep rust match", "tail", "kestrel", "kestrel r-shown", "r-started", "zzz nothing", "  rust  ",
+];
+const requests = queries.flatMap((query) => {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+  return [
+    { query: trimmed },
+    ...(rand(3) === 0 ? [{ query: trimmed, limit: 1 + rand(5) }] : []),
+    ...(rand(4) === 0 ? [{ query: trimmed, projectIds: [pick(["p-main", "p-other", "p-gone"])] }] : []),
+  ];
+});
+requests.push({ query: "rust", projectIds: [] }, { query: "rust", projectIds: ["p-main", "p-other"] });
+
+const dir = mkdtempSync(join(tmpdir(), "t3-search-check-"));
+try {
+  const cases = [];
+  for (const dropIndex of [false, true]) {
+    const db = join(dir, dropIndex ? "scan.sqlite" : "indexed.sqlite");
+    await seed(db, { projects, threads, messages, runs, turnItems, dropIndex });
+    const results = await searchAll(db, requests);
+    results.forEach((answer, i) => cases.push({ db, request: requests[i], ...answer }));
+  }
+  const oracle = join(dir, "oracle.json");
+  writeFileSync(oracle, JSON.stringify({ cases }));
+  const errors = cases.filter((c) => c.error !== undefined).length;
+  console.log(`${cases.length} searches recorded (${errors} errors), ${messages.length} messages`);
+  execFileSync(
+    "cargo",
+    ["test", "--quiet", "--manifest-path", resolve(import.meta.dirname, "../app/Cargo.toml"),
+      "thread_search_matches_original", "--", "--ignored", "--nocapture"],
+    { stdio: "inherit", env: { ...process.env, T3_SEARCH_ORACLE: oracle } },
+  );
+} finally {
+  if (!process.env.T3_SEARCH_KEEP) rmSync(dir, { recursive: true, force: true });
+}

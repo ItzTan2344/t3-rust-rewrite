@@ -312,6 +312,9 @@ fn native_answer(
         "orchestration.getArchivedShellSnapshot" if session.may("orchestration:read") => {
             crate::projection::archived_shell_snapshot(&session.home)?
         }
+        "orchestration.searchThreads" if session.may("orchestration:read") => {
+            crate::projection::search_threads(&session.home, frame.get("payload")?)?
+        }
         "orchestration.getThreadFamily" if session.may("orchestration:read") => {
             crate::projection::thread_family(&session.home, frame.get("payload")?)?
         }

@@ -158,6 +158,15 @@ fn thread_match(m: &ThreadMatch) -> Value {
     Value::Object(out)
 }
 
+/// `name.map(...)` on an argument that should be an array.
+fn list<'a>(value: &'a Value, name: &str) -> Result<&'a Vec<Value>, String> {
+    match value {
+        Value::Array(items) => Ok(items),
+        Value::Null => Err(type_error("Cannot read properties of null (reading 'map')")),
+        _ => Err(type_error(&format!("{name}.map is not a function"))),
+    }
+}
+
 fn type_errors(error: ps::TypeError) -> String {
     type_error(&error.0)
 }
@@ -210,11 +219,11 @@ pub fn score_thread_search(
 /// Port of `rankThreads` (`packages/shared/src/paletteSearchEntry.ts:120`).
 pub fn rank_threads(
     normalized_query: String,
-    threads: Vec<serde_json::Value>,
+    threads: serde_json::Value,
     now: f64,
     picks: bool,
 ) -> Result<Vec<serde_json::Value>, String> {
-    let subjects = threads
+    let subjects = list(&threads, "threads")?
         .iter()
         .map(decode_subject)
         .collect::<Result<Vec<_>, _>>()?;
@@ -229,13 +238,13 @@ pub fn rank_threads(
 
 /// Port of `rankMessageMatches` (`packages/shared/src/paletteSearchEntry.ts:133`).
 pub fn rank_message_matches(
-    matches: Vec<serde_json::Value>,
+    matches: serde_json::Value,
     normalized_query: String,
     now: f64,
     picks: bool,
     without_title_matches: bool,
 ) -> Result<Vec<f64>, String> {
-    let hits = matches
+    let hits = list(&matches, "matches")?
         .iter()
         .map(|hit| {
             let subject = prop(hit, "subject")

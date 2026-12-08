@@ -9,6 +9,7 @@ pub mod messages;
 pub mod score;
 mod tables;
 pub mod text;
+pub mod timsort;
 
 pub use fields::{Range, fold_search_query};
 pub use messages::{MessageMatch, MessageMatcher, MessageTokens, message_search_tokens};

@@ -520,7 +520,8 @@ fn match_exact_phrase(phrase: &[u16], fields: &[Prepared<'_>]) -> Option<FieldsM
 /// `matchSearchFields`. `fields[0]` is the primary field when its value is not empty. A field
 /// with the same value is the same cached field object in the original, so it is primary too.
 // shortcut: the original's field cache evicts past 100,000 fields, after which an equal field may stop
-// being primary; upgrade if a search ever folds that many distinct fields.
+// being primary; upgrade if a search ever folds that many distinct fields (a real install with 646
+// threads folds 460, 2026-12-08).
 pub fn match_search_fields(
     normalized_query: &[u16],
     fields: &[Prepared<'_>],

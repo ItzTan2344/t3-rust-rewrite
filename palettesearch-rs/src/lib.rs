@@ -348,36 +348,7 @@ pub fn score_thread_search_wire() -> napi::Result<f64> {
     })
 }
 
-static S_RANK_THREADS_1: wire::Schema = wire::Schema::List(&wire::Schema::Obj(&[
-    ("id", wire::Schema::OptJs(&wire::Schema::Str16)),
-    ("title", wire::Schema::Str16),
-    ("branch", wire::Schema::OptJs(&wire::Schema::Str16)),
-    ("projectTitle", wire::Schema::OptJs(&wire::Schema::Str16)),
-    (
-        "environmentLabel",
-        wire::Schema::OptJs(&wire::Schema::Str16),
-    ),
-    (
-        "pullRequests",
-        wire::Schema::OptJs(&wire::Schema::List(&wire::Schema::Dyn)),
-    ),
-    ("activityAt", wire::Schema::OptJs(&wire::Schema::Num)),
-    (
-        "opens",
-        wire::Schema::OptJs(&wire::Schema::Obj(&[
-            ("openedAt", wire::Schema::Dyn),
-            ("scoredAt", wire::Schema::Dyn),
-            ("score", wire::Schema::Dyn),
-            ("picks", wire::Schema::Dyn),
-        ])),
-    ),
-    (
-        "untouchedAutomated",
-        wire::Schema::OptJs(&wire::Schema::Bool),
-    ),
-    ("settled", wire::Schema::OptJs(&wire::Schema::Bool)),
-    ("pinned", wire::Schema::OptJs(&wire::Schema::Bool)),
-]));
+static S_RANK_THREADS_1: wire::Schema = wire::Schema::Dyn;
 static S_RANK_THREADS_OUT: wire::Schema = wire::Schema::List(&wire::Schema::Obj(&[
     ("index", wire::Schema::Num),
     (
@@ -401,8 +372,7 @@ static S_RANK_THREADS_OUT: wire::Schema = wire::Schema::List(&wire::Schema::Obj(
 pub fn rank_threads_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
         let normalized_query: String = r.string16()?;
-        let threads: Vec<serde_json::Value> =
-            r.list(|r| wire::read_value(r, S_RANK_THREADS_1.inner()))?;
+        let threads: serde_json::Value = wire::read_value(r, &S_RANK_THREADS_1)?;
         let now: f64 = r.f64()?;
         let picks: bool = r.bool()?;
         let out = &port::rank_threads(normalized_query, threads, now, picks)?;
@@ -415,38 +385,13 @@ pub fn rank_threads_wire() -> napi::Result<f64> {
     })
 }
 
-static S_RANK_MESSAGE_MATCHES_0: wire::Schema = wire::Schema::List(&wire::Schema::Obj(&[
-    (
-        "subject",
-        wire::Schema::OptJs(&wire::Schema::Obj(&[
-            ("id", wire::Schema::Dyn),
-            ("title", wire::Schema::Dyn),
-            ("branch", wire::Schema::Dyn),
-            ("projectTitle", wire::Schema::Dyn),
-            ("environmentLabel", wire::Schema::Dyn),
-            ("pullRequests", wire::Schema::Dyn),
-            ("activityAt", wire::Schema::Dyn),
-            ("opens", wire::Schema::Dyn),
-            ("untouchedAutomated", wire::Schema::Dyn),
-            ("settled", wire::Schema::Dyn),
-            ("pinned", wire::Schema::Dyn),
-        ])),
-    ),
-    ("source", wire::Schema::OptJs(&wire::Schema::Str16)),
-    ("quality", wire::Schema::OptJs(&wire::Schema::Num)),
-    ("hits", wire::Schema::OptJs(&wire::Schema::Num)),
-    (
-        "messageCreatedAt",
-        wire::Schema::OptJs(&wire::Schema::Str16),
-    ),
-]));
+static S_RANK_MESSAGE_MATCHES_0: wire::Schema = wire::Schema::Dyn;
 
 /// `rankMessageMatches` over the binary wire.
 #[napi(js_name = "rankMessageMatchesWire")]
 pub fn rank_message_matches_wire() -> napi::Result<f64> {
     wire_io(|r, w| {
-        let matches: Vec<serde_json::Value> =
-            r.list(|r| wire::read_value(r, S_RANK_MESSAGE_MATCHES_0.inner()))?;
+        let matches: serde_json::Value = wire::read_value(r, &S_RANK_MESSAGE_MATCHES_0)?;
         let normalized_query: String = r.string16()?;
         let now: f64 = r.f64()?;
         let picks: bool = r.bool()?;

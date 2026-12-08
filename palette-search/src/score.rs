@@ -3,6 +3,7 @@
 use crate::fields::*;
 use crate::messages::MESSAGE_PREFIX;
 use crate::text::*;
+use crate::timsort::sort;
 
 const DAY_MS: f64 = 86_400_000.0;
 pub const SEARCH_RECENCY_HALF_LIFE_MS: f64 = 14.0 * DAY_MS;
@@ -584,6 +585,7 @@ pub fn rank_message_matches(
     picks: bool,
     without_title_matches: bool,
 ) -> Result<Vec<usize>, TypeError> {
+    #[derive(Clone)]
     struct Ranked {
         index: usize,
         quality: f64,

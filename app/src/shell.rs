@@ -479,7 +479,7 @@ WHERE i.run_id IN (SELECT value FROM json_each(?2))
   AND i.status IN ('running', 'waiting')";
 
 /// OrchestrationEventStore.latestApplicationSequence: what loadShellSnapshotParts answers with.
-const SEQUENCE_SQL: &str = r"SELECT MAX(sequence) FROM orchestration_events
+pub(crate) const SEQUENCE_SQL: &str = r"SELECT MAX(sequence) FROM orchestration_events
   INDEXED BY idx_orchestration_events_application_high_water
 WHERE aggregate_kind = 'project'
   OR (application_event_version = 2 AND aggregate_kind = 'thread')";

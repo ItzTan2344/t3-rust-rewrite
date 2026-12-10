@@ -1,11 +1,16 @@
 //! `orchestration.subscribeShell` (ws.ts subscribeOrchestrationV2Shell, ShellStream.ts) for a
 //! fresh subscriber: the active shell snapshot, trimmed as asked, then a live tail of shell
 //! deltas. The original learns of new events from an in-memory PubSub; Rust polls
-//! `orchestration_events` instead (ADR-026). Resumes (`afterSequence`) stay the original's.
+//! `orchestration_events` instead (ADR-026). Resumes (`afterSequence`) replay the events after the
+//! client's cursor when the original would, else answer as it does (`snapshot-required` or a
+//! fresh snapshot).
 
 use axum::extract::ws::Message;
+use base64::Engine;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use serde_json::{Map, Value, json};
-use std::collections::{HashMap, HashSet};
+use sha2::{Digest, Sha256};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
@@ -17,6 +22,9 @@ const BATCH: i64 = 512;
 // ShellStream.ts NEWEST_SETTLED_KEPT and UNCHANGED_THREAD_SHELL_RESEND_MS.
 const NEWEST_SETTLED_KEPT: usize = 25;
 const UNCHANGED_RESEND: Duration = Duration::from_secs(5);
+// ShellStream.ts SHELL_RESUME_MAX_GAP and SHELL_REPLAY_PAYLOAD_BUDGET_BYTES.
+const RESUME_MAX_GAP: i64 = 1_000;
+const REPLAY_PAYLOAD_BUDGET: i64 = 8 * 1024 * 1024;
 
 #[derive(Clone, Copy, Default)]
 struct Options {
@@ -25,32 +33,118 @@ struct Options {
     omit_older_settled: bool,
 }
 
-/// The payloads Rust answers: a fresh subscription with only boolean options. Anything else
-/// (resumes, bad types, unknown keys) goes to the original, so its decode errors stay its own.
-fn options(payload: &Value) -> Option<Options> {
-    let mut options = Options::default();
+#[derive(Default)]
+struct Request {
+    options: Options,
+    after: Option<i64>,
+    http_fallback: bool,
+    known_identities: Option<String>,
+}
+
+/// OrchestrationV2SubscribeShellInput, for the payloads it decodes unchanged. Anything else (bad
+/// types, unknown keys) goes to the original, so its decode errors stay its own.
+fn request(payload: &Value) -> Option<Request> {
+    let mut request = Request::default();
     for (key, value) in payload.as_object()? {
-        let value = value.as_bool()?;
         match key.as_str() {
-            "requestCompletionMarker" => options.marker = value,
-            "omitIdleSubagents" => options.omit_idle_subagents = value,
-            "omitOlderSettled" => options.omit_older_settled = value,
+            "requestCompletionMarker" => request.options.marker = value.as_bool()?,
+            "omitIdleSubagents" => request.options.omit_idle_subagents = value.as_bool()?,
+            "omitOlderSettled" => request.options.omit_older_settled = value.as_bool()?,
+            // NonNegativeInt: a safe integer.
+            "afterSequence" => {
+                request.after = Some(value.as_u64().filter(|n| *n < 1 << 53)? as i64)
+            }
+            "httpSnapshotFallback" if value == &Value::Bool(true) => request.http_fallback = true,
+            "knownProjectIdentities" => request.known_identities = Some(value.as_str()?.to_owned()),
             _ => return None,
         }
     }
-    Some(options)
+    Some(request)
 }
 
-/// The first chunk of a Rust shell stream, after starting the task that sends the rest, one chunk
-/// per client `Ack`. `None`: the original's.
+/// The frames to send now (at most the first chunk) after starting the task that sends the rest,
+/// one chunk per client `Ack`. `None`: the original's.
 pub(crate) fn subscribe(
     home: &Path,
     request_id: &str,
     payload: &Value,
+    mut acks: mpsc::UnboundedReceiver<()>,
+    to_client: mpsc::UnboundedSender<Message>,
+) -> Option<Vec<Value>> {
+    let request = request(payload)?;
+    let Some(after) = request.after else {
+        return fresh(home, request_id, request.options, acks, to_client);
+    };
+    let Some((high, subagents, mut projects, events)) =
+        crate::projection::read(home, |db| resume_reads(db, after))?
+    else {
+        if !request.http_fallback {
+            return fresh(home, request_id, request.options, acks, to_client);
+        }
+        // The stream's only item; it ends once the client acknowledges it.
+        let id = request_id.to_string();
+        tokio::spawn(async move {
+            if acks.recv().await.is_some() {
+                let exit = json!({ "_tag": "Exit", "requestId": id, "exit": { "_tag": "Success", "value": null } });
+                let _ = to_client.send(Message::Text(exit.to_string().into()));
+            }
+        });
+        return Some(vec![chunk(
+            request_id,
+            vec![json!({ "kind": "snapshot-required" })],
+        )]);
+    };
+    crate::projection::enrich(&mut projects)?;
+    let roots = resume_identity_roots(
+        &projects,
+        workspace_roots(&projects),
+        request.known_identities.as_deref(),
+    );
+    let mut chunks: VecDeque<Vec<Value>> = VecDeque::new();
+    if !roots.is_empty() {
+        chunks.push_back(vec![marked_snapshot(high, &projects, roots)]);
+    }
+    // ws.ts toShellStream over the replayed events: batches of up to 512, each coalesced.
+    // shortcut: shells are read now, not as each batch is sent; differs only under concurrent writes.
+    let mut skip = SkipUnchanged::default();
+    let now = Instant::now();
+    for batch in events.chunks(BATCH as usize) {
+        let items = shell_items(home, &coalesce(batch.to_vec()))?;
+        let kept: Vec<Value> = items
+            .into_iter()
+            .filter(|(item, acknowledges)| skip.keep(item, *acknowledges, now))
+            .map(|(item, _)| item)
+            .collect();
+        if !kept.is_empty() {
+            chunks.push_back(kept);
+        }
+    }
+    let first = chunks.pop_front().map(|values| chunk(request_id, values));
+    tokio::spawn(live(
+        home.to_path_buf(),
+        request_id.to_string(),
+        Tail {
+            marker: request.options.marker,
+            cursor: high,
+            subagents,
+            replay: chunks,
+            skip,
+            acked: first.is_none(),
+        },
+        acks,
+        to_client,
+    ));
+    Some(first.into_iter().collect())
+}
+
+/// A subscription from the current snapshot (no cursor, or one the original would not replay).
+fn fresh(
+    home: &Path,
+    request_id: &str,
+    options: Options,
     acks: mpsc::UnboundedReceiver<()>,
     to_client: mpsc::UnboundedSender<Message>,
-) -> Option<Value> {
-    let options = options(payload)?;
+) -> Option<Vec<Value>> {
     let (sequence, threads, mut projects, remote) =
         crate::projection::read(home, crate::shell::active_snapshot)?;
     crate::projection::enrich(&mut projects)?;
@@ -61,13 +155,222 @@ pub(crate) fn subscribe(
     tokio::spawn(live(
         home.to_path_buf(),
         request_id.to_string(),
-        options.marker,
-        sequence,
-        subagents,
+        Tail {
+            marker: options.marker,
+            cursor: sequence,
+            subagents,
+            replay: VecDeque::new(),
+            skip: SkipUnchanged::default(),
+            acked: false,
+        },
         acks,
         to_client,
     ));
-    Some(first)
+    Some(vec![first])
+}
+
+/// The resume's reads in one transaction: `None` when ShellStream.canResumeShellFrom refuses the
+/// cursor, else the head, the active subagent ids (as the filter left them after the replayed
+/// events), the project shells and the events after the cursor through the head.
+#[allow(clippy::type_complexity)]
+fn resume_reads(
+    db: &rusqlite::Connection,
+    after: i64,
+) -> Option<Option<(i64, HashSet<String>, Vec<Value>, Vec<Event>)>> {
+    let tx = db.unchecked_transaction().ok()?;
+    let high: Option<i64> = tx
+        .query_row(crate::shell::SEQUENCE_SQL, [], |r| r.get(0))
+        .ok()?;
+    let high = high.unwrap_or(0);
+    if after != high {
+        let gap = high - after;
+        if !(0..=RESUME_MAX_GAP).contains(&gap) {
+            return Some(None);
+        }
+        let pruned: i64 = tx
+            .query_row(
+                "SELECT last_sequence FROM orchestration_v2_projection_metadata
+                 WHERE projection_name = 'event-log-pruned-through'",
+                [],
+                |r| r.get(0),
+            )
+            .or_else(|e| match e {
+                rusqlite::Error::QueryReturnedNoRows => Ok(0),
+                e => Err(e),
+            })
+            .ok()?;
+        if after < pruned {
+            return Some(None);
+        }
+        // OrchestrationEventStore.getReplayStats, with its restored-prompt payload size.
+        let bytes: i64 = tx
+            .query_row(
+                "SELECT COALESCE(SUM(octet_length(CASE
+                    WHEN e.event_type IN ('subagent.updated', 'turn-item.updated')
+                      AND json_type(e.payload_json, '$.promptSequence') = 'integer'
+                    THEN json_set(
+                      json_remove(e.payload_json, '$.promptSequence'),
+                      '$.prompt',
+                      (SELECT json_extract(anchor.payload_json, '$.prompt')
+                       FROM orchestration_events AS anchor
+                       WHERE anchor.sequence = json_extract(e.payload_json, '$.promptSequence')))
+                    ELSE e.payload_json
+                  END)), 0)
+                 FROM orchestration_events AS e INDEXED BY idx_orchestration_events_application_high_water
+                 WHERE e.sequence > ?1 AND e.sequence <= ?2
+                   AND (e.aggregate_kind = 'project'
+                     OR (e.application_event_version = 2 AND e.aggregate_kind = 'thread'))",
+                rusqlite::params![after, high],
+                |r| r.get(0),
+            )
+            .ok()?;
+        if bytes > REPLAY_PAYLOAD_BUDGET {
+            return Some(None);
+        }
+    }
+    // ProjectionStore.listActiveSubagentThreadIds.
+    let mut subagents = HashSet::new();
+    let mut statement = tx
+        .prepare(
+            "SELECT thread_id FROM orchestration_v2_projection_threads
+             WHERE deleted_at IS NULL AND archived_at IS NULL
+               AND json_extract(payload_json, '$.lineage.relationshipToParent') = 'subagent'",
+        )
+        .ok()?;
+    let mut rows = statement.query([]).ok()?;
+    while let Some(row) = rows.next().ok()? {
+        subagents.insert(row.get::<_, String>(0).ok()?);
+    }
+    let mut events = Vec::new();
+    let mut cursor = after;
+    while cursor < high {
+        let (last, batch) = read_events(&tx, cursor, high, &mut subagents)?;
+        if last == cursor {
+            break;
+        }
+        events.extend(batch);
+        cursor = last;
+    }
+    let projects = crate::project_shell::list_shells(&tx)?;
+    Some(Some((high, subagents, projects, events)))
+}
+
+/// Each project's workspace root once, in project order: Rust resolves every identity before
+/// answering (ADR-026), so every root counts as resolved.
+fn workspace_roots(projects: &[Value]) -> Vec<Value> {
+    let mut roots: Vec<Value> = Vec::new();
+    for project in projects {
+        if !roots.contains(&project["workspaceRoot"]) {
+            roots.push(project["workspaceRoot"].clone());
+        }
+    }
+    roots
+}
+
+/// The snapshot that marks `roots` as resolved: their projects, no threads.
+fn marked_snapshot(sequence: i64, projects: &[Value], roots: Vec<Value>) -> Value {
+    let projects: Vec<&Value> = projects
+        .iter()
+        .filter(|p| roots.contains(&p["workspaceRoot"]))
+        .collect();
+    json!({
+        "kind": "snapshot",
+        "snapshot": {
+            "schemaVersion": 2,
+            "snapshotSequence": sequence,
+            "projects": projects,
+            "threads": [],
+            "archivedThreads": [],
+        },
+        "resolvedRepositoryIdentityRoots": roots,
+    })
+}
+
+/// ShellStream.projectIdentitiesDigest: sha256 over `JSON.stringify([id, repositoryIdentity])`
+/// per project, base64url.
+fn project_identities_digest(projects: &[Value]) -> String {
+    let mut hash = Sha256::new();
+    for project in projects {
+        let mut text = String::new();
+        js_stringify(
+            &json!([project["id"], project["repositoryIdentity"]]),
+            &mut text,
+        );
+        hash.update(text.as_bytes());
+    }
+    URL_SAFE_NO_PAD.encode(hash.finalize())
+}
+
+/// The key order the original builds a repository identity in (RepositoryIdentityResolver
+/// buildRepositoryIdentity, with its locator and origin), which is also the schema's.
+const IDENTITY_KEY_ORDER: &[&str] = &[
+    "canonicalKey",
+    "locator",
+    "source",
+    "remoteName",
+    "remoteUrl",
+    "webUrl",
+    "rootPath",
+    "displayName",
+    "provider",
+    "owner",
+    "name",
+    "origin",
+];
+
+/// JSON.stringify of a repository identity, keys in the original's order.
+// shortcut: a key outside IDENTITY_KEY_ORDER goes last, alphabetically; add it there if the
+// identity grows one, or digests stop matching and resumes resend their identities.
+fn js_stringify(value: &Value, out: &mut String) {
+    match value {
+        Value::Array(items) => {
+            out.push('[');
+            for (i, item) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                js_stringify(item, out);
+            }
+            out.push(']');
+        }
+        Value::Object(map) => {
+            let rank = |k: &str| {
+                IDENTITY_KEY_ORDER
+                    .iter()
+                    .position(|o| *o == k)
+                    .unwrap_or(usize::MAX)
+            };
+            let mut keys: Vec<&String> = map.keys().collect();
+            keys.sort_by_key(|k| (rank(k), k.as_str()));
+            out.push('{');
+            for (i, key) in keys.into_iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str(&Value::String(key.clone()).to_string());
+                out.push(':');
+                js_stringify(&map[key], out);
+            }
+            out.push('}');
+        }
+        other => out.push_str(&other.to_string()),
+    }
+}
+
+/// ShellStream.resumeIdentityRoots: a client that names the current identities holds them, but it
+/// keeps a cached identity over an absent one, so roots resolved to no identity still go out.
+fn resume_identity_roots(projects: &[Value], roots: Vec<Value>, known: Option<&str>) -> Vec<Value> {
+    if known != Some(project_identities_digest(projects).as_str()) {
+        return roots;
+    }
+    roots
+        .into_iter()
+        .filter(|root| {
+            projects
+                .iter()
+                .any(|p| &p["workspaceRoot"] == root && p["repositoryIdentity"].is_null())
+        })
+        .collect()
 }
 
 fn chunk(request_id: &str, values: Vec<Value>) -> Value {
@@ -77,12 +380,12 @@ fn chunk(request_id: &str, values: Vec<Value>) -> Value {
 /// ShellStream.shellStreamItemsFromInitialSnapshot. Rust resolves every identity before the first
 /// snapshot (ADR-026), so every project's root is resolved and no enrichment refresh follows.
 fn initial_items(snapshot: Map<String, Value>) -> Vec<Value> {
-    let mut roots: Vec<Value> = Vec::new();
-    for project in snapshot["projects"].as_array().into_iter().flatten() {
-        if !roots.contains(&project["workspaceRoot"]) {
-            roots.push(project["workspaceRoot"].clone());
-        }
-    }
+    let roots = workspace_roots(
+        snapshot["projects"]
+            .as_array()
+            .map(Vec::as_slice)
+            .unwrap_or_default(),
+    );
     let mut items = vec![json!({ "kind": "snapshot", "snapshot": snapshot })];
     if !roots.is_empty() {
         let mut marked = snapshot;
@@ -231,6 +534,7 @@ fn trimmed_snapshot(
 }
 
 /// One application event row, as much of it as the shell stream reads.
+#[derive(Clone)]
 struct Event {
     sequence: i64,
     project: bool,
@@ -261,6 +565,7 @@ const ACKNOWLEDGED: &[&str] = &[
 fn read_events(
     db: &rusqlite::Connection,
     after: i64,
+    through: i64,
     subagents: &mut HashSet<String>,
 ) -> Option<(i64, Vec<Event>)> {
     let mut statement = db
@@ -271,14 +576,16 @@ fn read_events(
                 CASE WHEN event_type = 'turn-item.updated' AND json_valid(payload_json)
                     THEN json_extract(payload_json, '$.type') END
              FROM orchestration_events INDEXED BY idx_orchestration_events_application_high_water
-             WHERE sequence > ?1
+             WHERE sequence > ?1 AND sequence <= ?3
                AND (aggregate_kind = 'project'
                  OR (application_event_version = 2 AND aggregate_kind = 'thread'))
              ORDER BY sequence ASC
              LIMIT ?2",
         )
         .ok()?;
-    let mut rows = statement.query(rusqlite::params![after, BATCH]).ok()?;
+    let mut rows = statement
+        .query(rusqlite::params![after, BATCH, through])
+        .ok()?;
     let mut last = after;
     let mut events = Vec::new();
     while let Some(row) = rows.next().ok()? {
@@ -456,22 +763,36 @@ impl SkipUnchanged {
     }
 }
 
-/// The tail after the first chunk: the completion marker, then live deltas, each chunk sent only
-/// after the client acknowledged the one before (ws.ts composeShellStreamWithEnrichment).
+/// What follows the first frames: replayed chunks, the completion marker, then live deltas from
+/// `cursor`. `acked`: nothing was sent yet, so the next chunk goes without waiting.
+struct Tail {
+    marker: bool,
+    cursor: i64,
+    subagents: HashSet<String>,
+    replay: VecDeque<Vec<Value>>,
+    skip: SkipUnchanged,
+    acked: bool,
+}
+
+/// The tail after the first chunk, each chunk sent only after the client acknowledged the one
+/// before (ws.ts composeShellStreamWithEnrichment).
 async fn live(
     home: PathBuf,
     request_id: String,
-    marker: bool,
-    mut cursor: i64,
-    mut subagents: HashSet<String>,
+    tail: Tail,
     mut acks: mpsc::UnboundedReceiver<()>,
     to_client: mpsc::UnboundedSender<Message>,
 ) {
-    let mut marker_pending = marker;
+    let Tail {
+        marker: mut marker_pending,
+        mut cursor,
+        mut subagents,
+        mut replay,
+        mut skip,
+        mut acked,
+    } = tail;
     // bufferLatestLiveStream: the newest item per key, delivered in sequence order.
     let mut pending: HashMap<String, Value> = HashMap::new();
-    let mut skip = SkipUnchanged::default();
-    let mut acked = false;
     let mut tick = tokio::time::interval(POLL);
     tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
     loop {
@@ -485,7 +806,7 @@ async fn live(
                 let home = home.clone();
                 let mut known = std::mem::take(&mut subagents);
                 let Ok((known, read)) = tokio::task::spawn_blocking(move || {
-                    let read = crate::projection::read(&home, |db| read_events(db, cursor, &mut known))
+                    let read = crate::projection::read(&home, |db| read_events(db, cursor, i64::MAX, &mut known))
                         .map(|(last, events)| {
                             let events = coalesce(events);
                             // shortcut: a batch Rust cannot read is skipped; the original would end
@@ -519,7 +840,9 @@ async fn live(
         if !acked {
             continue;
         }
-        let values = if marker_pending {
+        let values = if let Some(values) = replay.pop_front() {
+            values
+        } else if marker_pending {
             marker_pending = false;
             vec![json!({ "kind": "synchronized" })]
         } else if !pending.is_empty() {
@@ -568,11 +891,46 @@ mod tests {
     };
 
     #[test]
-    fn options_take_only_fresh_boolean_subscriptions() {
-        assert!(options(&json!({ "requestCompletionMarker": true })).is_some());
-        assert!(options(&json!({ "afterSequence": 3 })).is_none());
-        assert!(options(&json!({ "omitIdleSubagents": "yes" })).is_none());
-        assert!(options(&json!(null)).is_none());
+    fn request_decodes_only_what_the_schema_keeps() {
+        assert!(request(&json!({ "requestCompletionMarker": true })).is_some());
+        let resume = request(&json!({ "afterSequence": 3, "httpSnapshotFallback": true, "knownProjectIdentities": "x" })).unwrap();
+        assert_eq!(
+            (
+                resume.after,
+                resume.http_fallback,
+                resume.known_identities.as_deref()
+            ),
+            (Some(3), true, Some("x"))
+        );
+        assert!(request(&json!({ "afterSequence": -1 })).is_none());
+        assert!(request(&json!({ "afterSequence": 1.5 })).is_none());
+        assert!(request(&json!({ "httpSnapshotFallback": false })).is_none());
+        assert!(request(&json!({ "omitIdleSubagents": "yes" })).is_none());
+        assert!(request(&json!(null)).is_none());
+    }
+
+    #[test]
+    fn identities_digest_matches_node() {
+        // Computed in Node with ShellStream.projectIdentitiesDigest's code.
+        let projects = vec![
+            json!({ "id": "p1", "workspaceRoot": "C:/r", "repositoryIdentity": {
+                "name": "t3code", "owner": "pingdotgg", "provider": "github", "displayName": "pingdotgg/t3code",
+                "rootPath": "C:/r", "canonicalKey": "github.com/pingdotgg/t3code",
+                "locator": { "remoteUrl": "https://github.com/pingdotgg/t3code.git", "remoteName": "origin", "source": "git-remote" },
+            } }),
+            json!({ "id": "p2", "workspaceRoot": "C:/w", "repositoryIdentity": null }),
+        ];
+        let digest = project_identities_digest(&projects);
+        assert_eq!(digest, "d4WzGsSJczqwHuo1-8HQnqz9whPMIWRRqReAOd8vt9Y");
+        let roots = workspace_roots(&projects);
+        assert_eq!(
+            resume_identity_roots(&projects, roots.clone(), Some(&digest)),
+            vec![json!("C:/w")]
+        );
+        assert_eq!(
+            resume_identity_roots(&projects, roots.clone(), Some("stale")),
+            roots
+        );
     }
 
     #[test]
@@ -725,7 +1083,7 @@ mod tests {
         )
         .unwrap();
         let mut subagents = HashSet::new();
-        let (last, events) = read_events(&db, 0, &mut subagents).unwrap();
+        let (last, events) = read_events(&db, 0, i64::MAX, &mut subagents).unwrap();
         assert_eq!(last, 6);
         assert_eq!(
             events.iter().map(|e| e.sequence).collect::<Vec<_>>(),

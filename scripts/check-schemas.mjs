@@ -26,6 +26,7 @@ const ROOTS = {
   checkpoint: ["CheckpointJson", "Checkpoint"],
   contextHandoff: ["ContextHandoffJson", "ContextHandoff"],
   contextTransfer: ["ContextTransferJson", "ContextTransfer"],
+  domainEvent: ["DomainEventJson", "DomainEvent"],
 };
 const COUNT = Number(process.env.T3_SCHEMA_COUNT ?? 150);
 

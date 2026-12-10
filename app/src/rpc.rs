@@ -350,6 +350,18 @@ fn native_answer(
             streams.insert(id.to_string(), Some(acks));
             return Some(frames);
         }
+        "orchestration.subscribeThread" if session.may("orchestration:read") => {
+            let (acks, ack_rx) = mpsc::unbounded_channel();
+            let frames = crate::thread_stream::subscribe(
+                &session.home,
+                id,
+                frame.get("payload")?,
+                ack_rx,
+                to_client.clone(),
+            )?;
+            streams.insert(id.to_string(), Some(acks));
+            return Some(frames);
+        }
         "subscribeDeviceState" => {
             streams.insert(id.to_string(), None);
             return Some(vec![json!({

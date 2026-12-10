@@ -367,6 +367,67 @@ async function runShellResumeScenario(input) {
   return normalize({ steps }, input.any_sequence);
 }
 
+// `"scenario": "thread-resume"`: runs `steps` in order. A step with `cursor: "<name>"` (and
+// `thread`) runs nothing: it reads that thread's HTTP bounded snapshot sequence, as the client's
+// cursor, into `{{CURSOR:<name>}}`. A step with `wait_ms` waits that long after it runs. Then each of
+// `resumes` opens orchestration.subscribeThread on its own socket; one with `live` keeps its socket
+// while those steps run. The case is each resume's items and frames, flattened across chunks.
+async function runThreadResumeScenario(input) {
+  const settle = (ms) => new Promise((r) => setTimeout(r, ms ?? input.settle_ms ?? 600));
+  const cursors = {};
+  const steps = [];
+  const runStep = async ({ name, tag, payload, cursor, thread, wait_ms }) => {
+    if (cursor) {
+      const http = await fetch(`${BASE}/api/orchestration/threads/${thread}/bounded`, { headers: { cookie, "x-t3-orchestration-protocol": "2" } });
+      if (!http.ok) throw new Error(`thread snapshot answered ${http.status}`);
+      cursors[cursor] = (await http.json()).snapshotSequence;
+      return;
+    }
+    const answered = await runCase({ requests: [{ tag, payload }] });
+    if (wait_ms) await settle(wait_ms);
+    steps.push({ step: name, answered: answered.requests["1"] });
+  };
+  for (const step of input.steps) await runStep(step);
+  for (const { name, payload, live } of input.resumes) {
+    const filled = JSON.parse(
+      JSON.stringify(payload).replace(/"\{\{CURSOR:([^}]+)\}\}"/g, (_, key) => {
+        if (cursors[key] === undefined) throw new Error(`no cursor ${key}`);
+        return String(cursors[key]);
+      }),
+    );
+    const { ticket } = await fetch(`${BASE}/api/auth/websocket-ticket/rpc`, { method: "POST", headers: { cookie } }).then((r) => r.json());
+    const ws = new WebSocket(`ws://127.0.0.1:${PORT}/ws?orchestrationProtocol=2&wsTicket=${ticket}`);
+    await new Promise((ok, fail) => ((ws.onopen = ok), (ws.onerror = fail)));
+    let items = [];
+    ws.onmessage = (event) => {
+      for (const line of String(event.data).split("\n").filter(Boolean)) {
+        const frame = JSON.parse(line);
+        if (String(frame.requestId) !== "1") continue;
+        if (frame._tag !== "Chunk") {
+          items.push(frame);
+          continue;
+        }
+        // Which chunks of a streamed message get committed is provider timing, even run to run
+        // on the original: streaming updates stay out of the case, settled ones stay in.
+        items.push(...frame.values.filter((value) => value.event?.payload?.streaming !== true));
+        ws.send(JSON.stringify({ _tag: "Ack", requestId: "1" }));
+      }
+    };
+    ws.send(JSON.stringify({ _tag: "Request", id: "1", tag: "orchestration.subscribeThread", payload: filled, headers: [] }));
+    await settle();
+    steps.push({ resume: name, items });
+    for (const step of live ?? []) {
+      items = [];
+      await runStep(step);
+      await settle();
+      steps.push({ live: step.name, items });
+    }
+    ws.onmessage = null;
+    ws.close();
+  }
+  return normalize({ steps }, input.any_sequence);
+}
+
 // Provider checks run in the background after start; cases begin once none is pending, so the
 // answers do not depend on how fast the server came up.
 async function waitForProviderChecks() {
@@ -392,7 +453,9 @@ async function runAll() {
             ? await runShellScenario(input)
             : input.scenario === "shell-resume"
               ? await runShellResumeScenario(input)
-              : await runCase(input);
+              : input.scenario === "thread-resume"
+                ? await runThreadResumeScenario(input)
+                : await runCase(input);
     return results;
   });
 }

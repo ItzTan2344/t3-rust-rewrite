@@ -1892,7 +1892,7 @@
                     },
                     "enabled": true,
                     "installed": true,
-                    "version": "2.1.339",
+                    "version": "2.1.341",
                     "status": "error",
                     "auth": {
                       "status": "unauthenticated"
@@ -3310,13 +3310,7 @@
                   "vscode",
                   "file-manager"
                 ],
-                "remoteOpenTargets": [
-                  {
-                    "kind": "mdns",
-                    "host": "<host>.local",
-                    "username": "<user>"
-                  }
-                ],
+                "remoteOpenTargets": [],
                 "directEndpoints": [],
                 "observability": {
                   "logsDirectoryPath": "<home>\\userdata\\logs",

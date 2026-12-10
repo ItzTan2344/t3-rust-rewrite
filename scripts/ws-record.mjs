@@ -321,6 +321,52 @@ async function runShellScenario(input) {
   return normalize({ steps }, input.any_sequence);
 }
 
+// `"scenario": "shell-resume"`: reads the HTTP shell snapshot (`/api/orchestration/shell`, as a
+// client with `httpSnapshotFallback` does), runs `steps`, then opens each of `resumes` on its own
+// socket with `{{CURSOR}}` (that snapshot's sequence), `{{BEYOND}}` (a cursor past the head) and
+// `{{IDENTITIES}}` (its `projectIdentities`) filled in. The case is each resume's items and frames.
+async function runShellResumeScenario(input) {
+  const settle = () => new Promise((r) => setTimeout(r, input.settle_ms ?? 600));
+  const http = await fetch(`${BASE}/api/orchestration/shell?omitIdleSubagents=1&omitOlderSettled=1`, { headers: { cookie, "x-t3-orchestration-protocol": "2" } });
+  if (!http.ok) throw new Error(`shell snapshot answered ${http.status}`);
+  const { snapshotSequence, projectIdentities } = await http.json();
+  const steps = [];
+  for (const { name, tag, payload } of input.steps) {
+    const answered = await runCase({ requests: [{ tag, payload }] });
+    steps.push({ step: name, answered: answered.requests["1"] });
+  }
+  for (const { name, payload } of input.resumes) {
+    const filled = JSON.parse(
+      JSON.stringify(payload)
+        .replaceAll('"{{CURSOR}}"', String(snapshotSequence))
+        .replaceAll('"{{BEYOND}}"', String(snapshotSequence + 1_000_000))
+        .replaceAll("{{IDENTITIES}}", projectIdentities),
+    );
+    const { ticket } = await fetch(`${BASE}/api/auth/websocket-ticket/rpc`, { method: "POST", headers: { cookie } }).then((r) => r.json());
+    const ws = new WebSocket(`ws://127.0.0.1:${PORT}/ws?orchestrationProtocol=2&wsTicket=${ticket}`);
+    await new Promise((ok, fail) => ((ws.onopen = ok), (ws.onerror = fail)));
+    const items = [];
+    ws.onmessage = (event) => {
+      for (const line of String(event.data).split("\n").filter(Boolean)) {
+        const frame = JSON.parse(line);
+        if (String(frame.requestId) !== "1") continue;
+        if (frame._tag !== "Chunk") {
+          items.push(frame);
+          continue;
+        }
+        items.push(...frame.values);
+        ws.send(JSON.stringify({ _tag: "Ack", requestId: "1" }));
+      }
+    };
+    ws.send(JSON.stringify({ _tag: "Request", id: "1", tag: "orchestration.subscribeShell", payload: filled, headers: [] }));
+    await settle();
+    ws.onmessage = null;
+    ws.close();
+    steps.push({ resume: name, items });
+  }
+  return normalize({ steps }, input.any_sequence);
+}
+
 // Provider checks run in the background after start; cases begin once none is pending, so the
 // answers do not depend on how fast the server came up.
 async function waitForProviderChecks() {
@@ -344,7 +390,9 @@ async function runAll() {
           ? await runAuthAccessScenario(input)
           : input.scenario === "shell"
             ? await runShellScenario(input)
-            : await runCase(input);
+            : input.scenario === "shell-resume"
+              ? await runShellResumeScenario(input)
+              : await runCase(input);
     return results;
   });
 }

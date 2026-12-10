@@ -13,6 +13,7 @@ use rusqlite::{Connection, Statement};
 use serde_json::{Map, Value, json};
 
 use crate::schema::schemas;
+use crate::thread_stream::{Deduper, encode_marked};
 use crate::wire_projection::{
     json_bytes, project_checkpoint, project_context_handoff, project_turn_item,
 };
@@ -26,11 +27,13 @@ const MAX_ENCODED_BYTES: i64 = 1_048_576;
 const SNAPSHOT_ROW_LIMIT: i64 = 77;
 
 #[derive(Clone, Default)]
-struct Window {
-    row_limit: i64,
-    anchor: Option<String>,
-    required_run: Option<String>,
-    fork_run_ids: Option<String>,
+pub(crate) struct Window {
+    pub(crate) row_limit: i64,
+    pub(crate) user_turn_limit: Option<i64>,
+    pub(crate) defer_work: bool,
+    pub(crate) anchor: Option<String>,
+    pub(crate) required_run: Option<String>,
+    pub(crate) fork_run_ids: Option<String>,
     suppress_local: bool,
 }
 
@@ -56,7 +59,7 @@ struct Projection {
 }
 
 /// Binds each named parameter the statement uses from `params`.
-fn bind(statement: &mut Statement, params: &[(&str, Sql)]) -> Option<()> {
+pub(crate) fn bind(statement: &mut Statement, params: &[(&str, Sql)]) -> Option<()> {
     for index in 1..=statement.parameter_count() {
         let name = statement.parameter_name(index)?.trim_start_matches(':');
         let value = params.iter().find(|(n, _)| *n == name)?.1.clone();
@@ -65,7 +68,7 @@ fn bind(statement: &mut Statement, params: &[(&str, Sql)]) -> Option<()> {
     Some(())
 }
 
-fn column<T: rusqlite::types::FromSql>(
+pub(crate) fn column<T: rusqlite::types::FromSql>(
     db: &Connection,
     sql: &str,
     params: &[(&str, Sql)],
@@ -108,97 +111,6 @@ fn cohort(items: &[Value], field: &str) -> Option<String> {
     }
     Some(Value::Array(ids).to_string())
 }
-
-// retainedWindowRows with no user-turn limit and no work deferral: the newest `rowLimit` eligible
-// rows, the interrupt requests their results need, and the thread's latest row.
-const WINDOW_ITEMS_SQL: &str = r"WITH eligible AS NOT MATERIALIZED (
-  SELECT item.rowid AS item_rowid, item.ordinal, item.turn_item_id, item.run_id, item.type
-  FROM orchestration_v2_projection_turn_items AS item
-  LEFT JOIN orchestration_v2_projection_runs AS run
-    ON run.run_id = item.run_id
-  WHERE item.thread_id = :t
-    AND item.ordinal <= COALESCE(
-      (SELECT ordinal FROM orchestration_v2_projection_turn_items
-       WHERE thread_id = :t AND turn_item_id = :anchor LIMIT 1),
-      9223372036854775807
-    )
-    AND (:req IS NOT NULL OR run.status IS NULL OR run.status <> 'rolled_back')
-    AND NOT (
-      item.type = 'user_message'
-      AND (
-        COALESCE(run.status IN ('queued', 'cancelled'), 0)
-        OR (
-          run.status = 'rolled_back'
-          AND EXISTS (
-            SELECT 1 FROM orchestration_v2_projection_run_attempts AS attempt
-            WHERE attempt.run_id = run.run_id AND attempt.status = 'cancelled'
-          )
-        )
-      )
-      AND json_extract(item.payload_json, '$.inputIntent') = 'queued_turn'
-      AND (run.status = 'queued' OR json_extract(run.payload_json, '$.startedAt') IS NULL)
-    )
-    AND (
-      :req IS NULL
-      OR (
-        item.run_id IS NULL
-        AND EXISTS (
-          SELECT 1 FROM orchestration_v2_projection_threads AS source_thread
-          WHERE source_thread.thread_id = item.thread_id
-            AND json_extract(source_thread.payload_json, '$.historyOrigin') = 'v1_import'
-        )
-      )
-      OR (
-        run.ordinal <= (
-          SELECT required_run.ordinal FROM orchestration_v2_projection_runs AS required_run
-          WHERE required_run.thread_id = item.thread_id AND required_run.run_id = :req
-          LIMIT 1
-        )
-        AND run.run_id IN (SELECT value FROM json_each(:forks))
-      )
-    )
-    AND NOT (
-      item.type = 'run_interrupt_result'
-      AND EXISTS (
-        SELECT 1 FROM orchestration_v2_projection_run_attempts AS attempt
-        WHERE attempt.run_id = item.run_id AND attempt.root_node_id = item.node_id
-          AND attempt.status = 'superseded'
-      )
-      AND NOT EXISTS (
-        SELECT 1 FROM orchestration_v2_projection_turn_items AS request
-        WHERE request.thread_id = item.thread_id AND request.run_id = item.run_id
-          AND request.type = 'run_interrupt_request' AND request.status <> 'cancelled'
-      )
-    )
-), selected AS (
-  SELECT item_rowid, ordinal, turn_item_id, run_id, type FROM eligible
-  WHERE ordinal >= 0
-  ORDER BY ordinal DESC, turn_item_id DESC
-  LIMIT :limit
-), retained AS MATERIALIZED (
-  SELECT item_rowid, ordinal, turn_item_id FROM selected
-  UNION
-  SELECT request.rowid AS item_rowid, request.ordinal, request.turn_item_id
-  FROM orchestration_v2_projection_turn_items AS request
-  WHERE request.run_id IN (
-      SELECT run_id FROM selected WHERE type = 'run_interrupt_result' AND run_id IS NOT NULL
-    )
-    AND request.type = 'run_interrupt_request' AND request.status <> 'cancelled'
-  UNION
-  SELECT latest.item_rowid, latest.ordinal, latest.turn_item_id
-  FROM (
-    SELECT rowid AS item_rowid, ordinal, turn_item_id
-    FROM orchestration_v2_projection_turn_items
-    WHERE thread_id = :t AND :anchor IS NULL AND :req IS NULL
-    ORDER BY ordinal DESC, turn_item_id DESC
-    LIMIT 1
-  ) AS latest
-  ORDER BY ordinal ASC, turn_item_id ASC
-)
-SELECT item.payload_json
-FROM retained
-CROSS JOIN orchestration_v2_projection_turn_items AS item ON item.rowid = retained.item_rowid
-ORDER BY retained.ordinal ASC, retained.turn_item_id ASC";
 
 const TODO_OF_SETTLED_RUN: &str = r"(live.kind = 'todo_list' AND live.run_id IS NOT NULL AND NOT EXISTS (
   SELECT 1 FROM orchestration_v2_projection_runs AS todo_run
@@ -323,21 +235,7 @@ fn read_canonical(
     .pop()?;
     let thread = schemas().decode_json("thread", &thread_payload).ok()?;
     let turn_items = if has("turnItems") {
-        decoded(
-            db,
-            "turnItem",
-            WINDOW_ITEMS_SQL,
-            &[
-                t(),
-                ("anchor", text(&window.anchor)),
-                ("req", text(&window.required_run)),
-                (
-                    "forks",
-                    Sql::Text(window.fork_run_ids.clone().unwrap_or_else(|| "[]".into())),
-                ),
-                ("limit", Sql::Integer(window.row_limit)),
-            ],
-        )?
+        crate::thread_window::window_turn_items(db, thread_id, window)?
     } else {
         Vec::new()
     };
@@ -912,6 +810,15 @@ fn read_projection(
         projection.visible = local_visible(&projection);
         return Some(projection);
     };
+    // Page unanchored local segments fully before inherited turns affect the boundary.
+    if window.user_turn_limit.is_some()
+        && local.row_limit > 0
+        && projection.turn_items.len() as i64 >= local.row_limit
+        && !projection.turn_items.iter().any(is_user_turn)
+    {
+        projection.visible = local_visible(&projection);
+        return Some(projection);
+    }
     let inherited = fork_source_run_ids(db, thread_id)?;
     let anchor = column::<String>(
         db,
@@ -924,6 +831,8 @@ fn read_projection(
     .pop();
     let source_window = Window {
         row_limit: window.row_limit,
+        user_turn_limit: window.user_turn_limit,
+        defer_work: window.defer_work,
         required_run: Some(source_run.clone()),
         fork_run_ids: Some(
             Value::Array(inherited.iter().cloned().map(Value::String).collect()).to_string(),
@@ -931,34 +840,70 @@ fn read_projection(
         suppress_local: anchor.is_none(),
         anchor,
     };
+    // Filled local pages need only the inherited count for cursor positions.
+    if let Some(limit) = window.user_turn_limit.filter(|_| seen.is_empty()) {
+        let user_turns = local_visible(&projection)
+            .iter()
+            .filter(|r| is_user_turn(&r["item"]))
+            .count() as i64;
+        if user_turns >= limit.max(MAX_USER_TURNS as i64) {
+            let count_window = Window {
+                row_limit: if source_window.suppress_local {
+                    0
+                } else {
+                    source_window.row_limit
+                },
+                ..source_window.clone()
+            };
+            let counted =
+                crate::thread_window::inherited_row_count(db, &source, &source_run, &count_window)?;
+            if let Some(count) = counted {
+                projection.visible = fork_visible(
+                    &projection,
+                    None,
+                    &source,
+                    &source_run,
+                    &inherited,
+                    usize::try_from(count).ok()?,
+                )?;
+                return Some(projection);
+            }
+        }
+    }
     let mut seen_more = seen.clone();
     seen_more.insert(thread_id.to_owned());
     let source_projection = read_projection(db, &source, &seen_more, &source_window)?;
     projection.visible = fork_visible(
         &projection,
-        &source_projection,
+        Some(&source_projection),
         &source,
         &source_run,
         &inherited,
+        0,
     )?;
     Some(projection)
 }
 
-/// ProjectionStore.buildVisibleTurnItems with a source projection.
+/// ProjectionStore.buildVisibleTurnItems for a run fork: the source's rows through the fork's
+/// run (none when only their count is known), the marker, then the local rows, numbered from
+/// `offset`.
 fn fork_visible(
     p: &Projection,
-    source: &Projection,
+    source: Option<&Projection>,
     source_thread: &str,
     source_run: &str,
     inherited_run_ids: &[String],
+    offset: usize,
 ) -> Option<Vec<Value>> {
     let mut rows: Vec<Value> = Vec::new();
     // visibleTurnItemsThroughRun: nothing when the fork's run is outside the source read.
-    if let Some(run) = source
-        .runs
-        .iter()
-        .find(|r| str_field(r, "id") == Some(source_run))
-    {
+    if let Some((source, run)) = source.and_then(|source| {
+        let run = source
+            .runs
+            .iter()
+            .find(|r| str_field(r, "id") == Some(source_run))?;
+        Some((source, run))
+    }) {
         let fork_ordinal = run["ordinal"].as_f64()?;
         let members: HashSet<&str> = inherited_run_ids.iter().map(String::as_str).collect();
         let run_ordinals: HashMap<&str, f64> = source
@@ -1039,7 +984,7 @@ fn fork_visible(
     }));
     rows.extend(local_visible(p));
     for (position, r) in rows.iter_mut().enumerate() {
-        r["position"] = json!(position);
+        r["position"] = json!(position + offset);
     }
     Some(rows)
 }
@@ -1061,6 +1006,151 @@ WHERE application_event_version = 2
 
 /// ws.ts getThreadProjection for an already decoded thread id.
 pub fn thread_projection(db: &Connection, thread_id: &str) -> Option<Value> {
+    let window = Window {
+        row_limit: SNAPSHOT_ROW_LIMIT,
+        ..Window::default()
+    };
+    let (projection, sequence) = snapshot_window(db, thread_id, &window)?;
+    encode(bounded(for_wire(projection)?, sequence)?.0)
+}
+
+/// What a subscribeThread client accepts in its snapshot (`acceptBoundedSnapshot` is required).
+#[derive(Clone, Copy, Default)]
+pub(crate) struct SnapshotFlags {
+    pub(crate) defer_work: bool,
+    pub(crate) compact_turn_items: bool,
+    pub(crate) dedupe: bool,
+    pub(crate) compact_ids: bool,
+}
+
+/// ws.ts snapshotThenLive's bounded snapshot: its sequence, the encoded stream item, and the
+/// live deduper that has seen it (when bodies are deduped).
+pub(crate) struct ThreadSnapshot {
+    pub(crate) sequence: i64,
+    pub(crate) item: Value,
+    pub(crate) live: Option<Deduper>,
+}
+
+/// getThreadSnapshotWindow with the user-turn limit, then ThreadStream.buildBoundedThreadStreamSnapshot.
+pub(crate) fn thread_snapshot(
+    db: &Connection,
+    thread_id: &str,
+    flags: SnapshotFlags,
+) -> Option<ThreadSnapshot> {
+    let window = Window {
+        row_limit: SNAPSHOT_ROW_LIMIT,
+        user_turn_limit: Some(MAX_USER_TURNS as i64),
+        defer_work: flags.defer_work,
+        ..Window::default()
+    };
+    let (projection, sequence) = snapshot_window(db, thread_id, &window)?;
+    // capProjectionCheckpointFilesForWire changes nothing: for_wire capped every checkpoint and item.
+    let (mut p, bounds) = bounded(for_wire(projection)?, sequence)?;
+    let thread = p.thread["id"].clone();
+    if flags.dedupe {
+        let source = Deduper::of_records(&p.messages, &p.checkpoints, &p.subagents, false);
+        for r in p.visible.iter_mut().filter(|r| is_local_row(&thread, r)) {
+            source.dedupe_turn_item(&mut r["item"]);
+        }
+        for item in &mut p.turn_items {
+            source.dedupe_turn_item(item);
+        }
+    }
+    let live = flags
+        .dedupe
+        .then(|| Deduper::of_records(&p.messages, &p.checkpoints, &p.subagents, true));
+    // omitLocalVisibleTurnItems: wire projection and dedupe keep one object per thread and item
+    // id, so the original's identity check is a check of those ids.
+    let mut omitted = 0;
+    if flags.compact_turn_items {
+        for r in p.visible.iter().filter(|r| is_local_row(&thread, r)) {
+            let same = p.turn_items.get(omitted).is_some_and(|i| {
+                i["threadId"] == r["item"]["threadId"] && i["id"] == r["item"]["id"]
+            });
+            if !same {
+                omitted = 0;
+                break;
+            }
+            omitted += 1;
+        }
+        p.turn_items.drain(..omitted);
+    }
+    let projection = encode(p)?;
+    let mut item = json!({
+        "kind": "snapshot",
+        "snapshotSequence": sequence,
+        "projection": projection,
+        "historyCursor": bounds.history_cursor,
+        "hasMoreHistory": bounds.has_more_history,
+        "latestLocalTurnOrdinal": bounds.latest_local_turn_ordinal,
+    });
+    if omitted > 0 {
+        item["turnItemsOmitLocalVisible"] = json!(true);
+    }
+    if flags.compact_ids {
+        let mut ids = Vec::new();
+        item["projection"] = intern_record_ids(&item["projection"], &mut ids);
+        item["ids"] = Value::Array(ids);
+    }
+    Some(ThreadSnapshot {
+        sequence,
+        item,
+        live,
+    })
+}
+
+/// orchestrationV2IdTable internRecordIds: on each record of `container`, values under `id`,
+/// `*Id` and `*Ids` become positions in `ids`.
+fn intern_record_ids(container: &Value, ids: &mut Vec<Value>) -> Value {
+    fn reference(value: &Value, ids: &mut Vec<Value>) -> Value {
+        if !(value.is_string() || value.is_number()) {
+            return value.clone();
+        }
+        let at = ids.iter().position(|v| v == value).unwrap_or_else(|| {
+            ids.push(value.clone());
+            ids.len() - 1
+        });
+        json!(at)
+    }
+    fn record(r: &Map<String, Value>, ids: &mut Vec<Value>) -> Value {
+        let mut out = Map::new();
+        for (key, value) in r {
+            let v = if key == "id" || key.ends_with("Id") {
+                reference(value, ids)
+            } else if let (true, Some(list)) = (key.ends_with("Ids"), value.as_array()) {
+                Value::Array(list.iter().map(|v| reference(v, ids)).collect())
+            } else if let (true, Some(item)) = (key == "item", value.as_object()) {
+                record(item, ids)
+            } else {
+                value.clone()
+            };
+            out.insert(key.clone(), v);
+        }
+        Value::Object(out)
+    }
+    let Some(container) = container.as_object() else {
+        return container.clone();
+    };
+    let mut out = Map::new();
+    for (key, value) in container {
+        let v = match value {
+            Value::Array(list) => Value::Array(
+                list.iter()
+                    .map(|r| r.as_object().map_or_else(|| r.clone(), |r| record(r, ids)))
+                    .collect(),
+            ),
+            Value::Object(r) => record(r, ids),
+            other => other.clone(),
+        };
+        out.insert(key.clone(), v);
+    }
+    Value::Object(out)
+}
+
+/// ThreadManagement.getThreadSnapshotWindow over `window` in one transaction: the projection
+/// with its pending request cards, and the snapshot sequence. `None` for a pending V1 import or a
+/// deleted thread.
+fn snapshot_window(db: &Connection, thread_id: &str, window: &Window) -> Option<(Projection, i64)> {
     let tx = db.unchecked_transaction().ok()?;
     // ThreadManagement.ensureProjectionTranscript imports a migrated V1 transcript first: a write.
     let pending_import = column::<i64>(
@@ -1072,11 +1162,7 @@ pub fn thread_projection(db: &Connection, thread_id: &str) -> Option<Value> {
     if !pending_import.is_empty() {
         return None;
     }
-    let window = Window {
-        row_limit: SNAPSHOT_ROW_LIMIT,
-        ..Window::default()
-    };
-    let mut projection = read_projection(&tx, thread_id, &HashSet::new(), &window)?;
+    let mut projection = read_projection(&tx, thread_id, &HashSet::new(), window)?;
     // A deleted thread answers "not found", the original's error.
     if !projection
         .thread
@@ -1115,7 +1201,7 @@ pub fn thread_projection(db: &Connection, thread_id: &str) -> Option<Value> {
                 .unwrap_or(std::cmp::Ordering::Equal)
         });
     }
-    let _sequence: Option<i64> = column::<Option<i64>>(
+    let sequence: Option<i64> = column::<Option<i64>>(
         &tx,
         SNAPSHOT_SEQUENCE_SQL,
         &[("t", Sql::Text(thread_id.to_owned()))],
@@ -1123,8 +1209,7 @@ pub fn thread_projection(db: &Connection, thread_id: &str) -> Option<Value> {
     .pop()
     .flatten();
     drop(tx);
-    let projection = for_wire(projection)?;
-    encode(bounded(projection))
+    Some((projection, sequence.unwrap_or(0)))
 }
 
 /// WireProjection.projectThreadProjectionForWire.
@@ -1202,8 +1287,23 @@ fn whole(
 }
 
 /// threadHistoryPaging.buildBoundedThreadProjection with the snapshot page policy.
-fn bounded(mut p: Projection) -> Projection {
+/// buildBoundedThreadProjection's window fields beside the projection.
+pub(crate) struct Bounds {
+    pub(crate) history_cursor: Option<String>,
+    pub(crate) has_more_history: bool,
+    pub(crate) latest_local_turn_ordinal: Value,
+}
+
+fn bounded(mut p: Projection, snapshot_sequence: i64) -> Option<(Projection, Bounds)> {
     let thread_id = p.thread["id"].clone();
+    // computeLatestLocalTurnOrdinal: over every item read, before bounding.
+    let mut latest_local: Option<&Value> = None;
+    for item in &p.turn_items {
+        if latest_local.is_none_or(|l| item["ordinal"].as_f64() > l.as_f64()) {
+            latest_local = Some(&item["ordinal"]);
+        }
+    }
+    let latest_local_turn_ordinal = latest_local.cloned().unwrap_or(Value::Null);
     let run_ordinals: HashMap<&str, f64> = p
         .runs
         .iter()
@@ -1311,6 +1411,31 @@ fn bounded(mut p: Projection) -> Projection {
     if user_turns == 0 {
         selected.truncate(MAX_ITEMS);
     }
+    // selectOlderTimelinePage's cursor: the oldest row kept, found by its source identity.
+    let oldest_index = selected.last().and_then(|oldest| {
+        items.iter().position(|r| {
+            r["sourceThreadId"] == oldest["sourceThreadId"]
+                && r["sourceItemId"] == oldest["sourceItemId"]
+        })
+    });
+    let has_more_history = oldest_index.is_some_and(|i| i > 0);
+    let history_cursor = match selected.last() {
+        Some(oldest) if has_more_history => {
+            let ordinal = match oldest["item"].get("ordinal") {
+                Some(o) if oldest["visibility"] == "local" => Some(o.as_i64()?),
+                _ => None,
+            };
+            Some(crate::thread_window::history_cursor(
+                snapshot_sequence,
+                &js_string_of(&oldest["sourceThreadId"]),
+                &js_string_of(&oldest["sourceItemId"]),
+                oldest["position"].as_i64()?,
+                ordinal,
+                false,
+            ))
+        }
+        _ => None,
+    };
     selected.reverse();
     let visible: Vec<Value> = selected
         .into_iter()
@@ -1398,14 +1523,22 @@ fn bounded(mut p: Projection) -> Projection {
         })
         .collect();
     let messages = bounded_messages(&p, &turn_items);
-    Projection {
-        plans,
-        context_handoffs: handoffs,
-        messages,
-        turn_items,
-        visible,
-        ..p
-    }
+    let bounds = Bounds {
+        history_cursor,
+        has_more_history,
+        latest_local_turn_ordinal,
+    };
+    Some((
+        Projection {
+            plans,
+            context_handoffs: handoffs,
+            messages,
+            turn_items,
+            visible,
+            ..p
+        },
+        bounds,
+    ))
 }
 
 /// threadHistoryPaging.messagesForBoundedProjection.
@@ -1474,7 +1607,7 @@ fn encode(p: Projection) -> Option<Value> {
             out.insert("visibility".into(), r["visibility"].clone());
             out.insert("sourceThreadId".into(), r["sourceThreadId"].clone());
             out.insert("sourceItemId".into(), r["sourceItemId"].clone());
-            out.insert("item".into(), s.encode("turnItem", &r["item"]).ok()?);
+            out.insert("item".into(), encode_marked("turnItem", &r["item"])?);
             Some(Value::Object(out))
         })
         .collect::<Option<Vec<_>>>()?;
@@ -1489,8 +1622,23 @@ fn encode(p: Projection) -> Option<Value> {
         "providerTurns": all("providerTurn", &p.provider_turns)?,
         "runtimeRequests": all("runtimeRequest", &p.runtime_requests)?,
         "messages": all("message", &p.messages)?,
-        "plans": all("plan", &p.plans)?,
-        "turnItems": all("turnItem", &p.turn_items)?,
+        "plans": p
+            .plans
+            .iter()
+            .map(|plan| {
+                let mut encoded = s.encode("plan", plan).ok()?;
+                // A folded todo list's `explanation: undefined` goes out as null.
+                if plan["kind"] == "todo_list" && plan["detailInTurnItem"] == true {
+                    crate::thread_stream::put_after(encoded.as_object_mut()?, "steps", "explanation");
+                }
+                Some(encoded)
+            })
+            .collect::<Option<Vec<_>>>()?,
+        "turnItems": p
+            .turn_items
+            .iter()
+            .map(|i| encode_marked("turnItem", i))
+            .collect::<Option<Vec<_>>>()?,
         "checkpointScopes": all("checkpointScope", &p.checkpoint_scopes)?,
         "checkpoints": all("checkpoint", &p.checkpoints)?,
         "contextHandoffs": all("contextHandoff", &p.context_handoffs)?,
@@ -1520,13 +1668,43 @@ mod tests {
             )
             .expect("open");
             let id = case["threadId"].as_str().expect("id");
-            let Some(actual) = thread_projection(&db, id) else {
+            let actual = match case.get("flags").filter(|f| f.is_object()) {
+                None => thread_projection(&db, id),
+                Some(f) => {
+                    let flag = |k: &str| f[k] == Value::Bool(true);
+                    let flags = SnapshotFlags {
+                        defer_work: flag("deferWork"),
+                        compact_turn_items: flag("compactTurnItems"),
+                        dedupe: flag("dedupeBodies"),
+                        compact_ids: flag("compactIds"),
+                    };
+                    thread_snapshot(&db, id, flags).map(|s| s.item)
+                }
+            };
+            let Some(actual) = actual else {
+                if case.get("result").is_some() {
+                    eprintln!(
+                        "fallback: {id} {}",
+                        case.get("flags").map(Value::to_string).unwrap_or_default()
+                    );
+                }
                 continue;
             };
             answered += 1;
-            if case.get("result") != Some(&actual) {
+            // Byte for byte: key order is part of the wire answer.
+            let same = case.get("result").is_some_and(|r| {
+                serde_json::to_string(r).ok() == serde_json::to_string(&actual).ok()
+            });
+            if !same {
+                eprintln!(
+                    "differs: {id} {}",
+                    case.get("flags").map(Value::to_string).unwrap_or_default()
+                );
                 failures.push((id.to_owned(), case.get("result").cloned(), actual));
             }
+        }
+        if let Ok(only) = std::env::var("T3_PROJECTION_ONLY") {
+            failures.retain(|(id, _, _)| *id == only);
         }
         for (id, expected, actual) in failures.iter().take(5) {
             eprintln!(

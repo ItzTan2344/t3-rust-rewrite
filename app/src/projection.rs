@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use std::path::Path;
 
 /// TrimmedNonEmptyString (ThreadId and friends) in its decoded form: decoding would change nothing.
-fn trimmed(value: &Value) -> Option<&str> {
+pub(crate) fn trimmed(value: &Value) -> Option<&str> {
     let text = value.as_str()?;
     (!text.is_empty() && js_trim(text) == text).then_some(text)
 }

@@ -33,6 +33,7 @@ const ROOTS = {
   checkpoint: "CheckpointJson",
   contextHandoff: "ContextHandoffJson",
   contextTransfer: "ContextTransferJson",
+  domainEvent: "DomainEventJson",
 };
 
 const nodes = [];

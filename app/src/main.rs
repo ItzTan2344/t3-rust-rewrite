@@ -12,6 +12,7 @@ mod shell;
 mod shell_stream;
 mod thread_projection;
 mod thread_search;
+mod thread_stream;
 mod units;
 mod upgrade;
 mod wire_projection;

@@ -90,6 +90,9 @@ const normalize = (value, anySequence = false) => {
         : // `any_sequence`: after a streamed turn, how many events it wrote is timing.
           anySequence && SEQUENCE_KEYS.has(key) && typeof value === "number"
           ? "<seq>"
+        : // A history cursor is base64url JSON that carries the snapshot sequence: kept readable.
+          anySequence && key === "historyCursor" && typeof value === "string"
+          ? `cursor:${JSON.stringify({ ...JSON.parse(Buffer.from(value, "base64url").toString("utf8")), seq: "<seq>" })}`
         : typeof value === "string" && Object.hasOwn(machine, value)
           ? machine[value]
           : value,

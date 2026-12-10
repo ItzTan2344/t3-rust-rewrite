@@ -1,4 +1,5 @@
-// Differential check of the front door's getThreadProjection (app/src/thread_projection.rs) against
+// Differential check of the front door's getThreadProjection and subscribeThread snapshot
+// (app/src/thread_projection.rs) against
 // the original on a snapshot copy of a database (default: the live install, read only).
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-thread-projection.mjs [db] [limit]
 // Needs the scaffold file apps/server/src/orchestration-v2/threadProjectionOracle.ts (rust/scaffold).
@@ -31,7 +32,15 @@ try {
   console.log(`${edit.prepare("SELECT changes() AS n").get().n} requests marked pending`);
   edit.close();
   const cases = [];
-  for (const file of [db, pending]) cases.push(...(await projectAll(file, limit)).map((c) => ({ db: file, ...c })));
+  // getThreadProjection, then subscribeThread's snapshot as the web client asks for it and bare.
+  const variants = [
+    undefined,
+    { deferWork: true, compactTurnItems: true, dedupeBodies: true, compactIds: true },
+    { deferWork: false, compactTurnItems: false, dedupeBodies: false, compactIds: false },
+  ];
+  for (const flags of variants)
+    for (const file of [db, pending])
+      cases.push(...(await projectAll(file, limit, flags)).map((c) => ({ db: file, flags, ...c })));
   const oracle = join(dir, "oracle.json");
   writeFileSync(oracle, JSON.stringify({ cases }));
   console.log(`${cases.length} threads recorded (${cases.filter((c) => c.error).length} errors)`);

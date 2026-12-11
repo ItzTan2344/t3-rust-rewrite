@@ -1,0 +1,17 @@
+[request]
+method = "GET"
+path = "/api/orchestration/threads/thread-http-claude/history?cursor=eyJ2IjoxLCJzZXEiOjMyNywic3QiOiJ0aHJlYWQtaHR0cC1jbGF1ZGUiLCJzaSI6InR1cm4taXRlbTptZXNzYWdlOm1zZy1odHRwLWNsYXVkZS0yIiwicCI6MywibyI6MjAwMDAwMX0&view=work&deferWork=1&compactIds=1"
+
+[request.headers]
+accept = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+x-t3-orchestration-protocol = "2"
+
+[response]
+status = 500
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "application/json"
+vary = "Accept-Encoding"

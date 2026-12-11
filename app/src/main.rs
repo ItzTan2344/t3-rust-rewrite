@@ -72,6 +72,10 @@ async fn main() {
     if std::env::var("RUST_ANYTHING_UNIT_WS").as_deref() != Ok("original") {
         routes = axum::Router::new()
             .route("/ws", axum::routing::any(rpc::socket))
+            .route(
+                "/.well-known/t3/environment",
+                axum::routing::any(lifecycle::descriptor_route),
+            )
             .merge(routes);
     }
     let app = routes.with_state(original.clone());

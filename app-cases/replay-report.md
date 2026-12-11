@@ -1,6 +1,6 @@
 # App replay
 
-Build: `'D:\t3_rust\t3code\rust\app\target\debug\t3.exe'`
+Build: `'D:\t3_rust\t3code\rust\app\target\release\t3.exe'`
 
 Passed: 298/298
 

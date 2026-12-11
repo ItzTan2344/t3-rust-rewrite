@@ -38,6 +38,25 @@ pub fn events() -> Option<&'static Value> {
     EVENTS.get()
 }
 
+/// GET `/.well-known/t3/environment` (http.ts `metadata.descriptor`): ServerEnvironment.getDescriptor
+/// is the startup descriptor with `agentActivityPublishing` read again per request.
+// shortcut: reads the secret files inline, without the original's 1 s timeout falling back to the
+// last value; add one if these reads can stall (network home folders).
+pub async fn descriptor_route(
+    axum::extract::State(original): axum::extract::State<crate::original::Original>,
+    req: axum::extract::Request,
+) -> axum::response::Response {
+    let environment = events().and_then(|e| e.pointer("/0/payload/environment"));
+    let (Some(environment), true) = (environment, req.method() == axum::http::Method::GET) else {
+        return crate::original::proxy(axum::extract::State(original), req).await;
+    };
+    let mut environment = environment.clone();
+    let secrets = crate::auth::state_dir(&original.home).join("secrets");
+    environment["capabilities"]["agentActivityPublishing"] =
+        json!(agent_activity_publishing(&secrets));
+    crate::auth::json(&environment, false)
+}
+
 /// Called once the original answers. `started` is an ISO time taken before it was spawned.
 pub fn capture(home: &Path, cwd: &Path, started: &str) {
     match build(home, cwd, started) {

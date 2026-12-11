@@ -8,3 +8,4 @@ export { UnknownUnionMember } from "./baseSchemas.ts";
 export { ProviderOptionSelections } from "./model.ts";
 export * as Arbitrary from "effect/Arbitrary";
 export { ComposerContextRecord, OrchestrationMessageContext } from "./composerContext.ts";
+export { ServerLifecycleStreamEvent } from "./server.ts";

@@ -362,6 +362,16 @@ fn native_answer(
             streams.insert(id.to_string(), Some(acks));
             return Some(frames);
         }
+        // Payload `Schema.Struct({})`: any object; other values are the original's decode errors.
+        "subscribeServerLifecycle"
+            if session.may("orchestration:read") && frame.get("payload")?.is_object() =>
+        {
+            let events = crate::lifecycle::events()?;
+            streams.insert(id.to_string(), None);
+            return Some(vec![
+                json!({ "_tag": "Chunk", "requestId": id, "values": events }),
+            ]);
+        }
         "subscribeDeviceState" => {
             streams.insert(id.to_string(), None);
             return Some(vec![json!({

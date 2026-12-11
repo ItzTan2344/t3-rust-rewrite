@@ -14,6 +14,7 @@ import {
   Option,
   ProviderOptionSelections,
   Schema,
+  ServerLifecycleStreamEvent,
 } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
 
 const ROOTS = {
@@ -243,6 +244,8 @@ for (const [key, name] of Object.entries(ROOTS)) {
   if (schema === undefined) throw new Error(`missing schema ${name}`);
   roots[key] = describe(schema.ast, name);
 }
+// Wire schemas outside orchestration V2 (app/src/lifecycle.rs).
+roots.serverLifecycleEvent = describe(ServerLifecycleStreamEvent.ast, "ServerLifecycleStreamEvent");
 
 const out = resolve(import.meta.dirname, "../app/schemas/orchestration_v2.json");
 writeFileSync(out, `${JSON.stringify({ roots, nodes })}\n`);

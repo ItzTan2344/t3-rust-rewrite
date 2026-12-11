@@ -1,6 +1,7 @@
 mod auth;
 mod auth_access;
 mod auth_write;
+mod lifecycle;
 mod orchestration_schema;
 mod original;
 mod project_shell;
@@ -43,7 +44,26 @@ async fn main() {
     let port = port_arg
         .or_else(|| std::env::var("PORT").ok()?.parse().ok())
         .unwrap_or(8080);
+    // The original's own lifecycle events have this mode; any flag, env override or
+    // dev server could change them (ADR-029).
+    let lifecycle_ours = desktop.is_some()
+        && rest.is_empty()
+        && [
+            "T3CODE_MODE",
+            "T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD",
+            "VITE_DEV_SERVER_URL",
+        ]
+        .iter()
+        .all(|name| std::env::var_os(name).is_none());
+    let started = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
     let original = original::Original::start(desktop, port, rest).await;
+    if lifecycle_ours {
+        lifecycle::capture(
+            &original.home,
+            std::path::Path::new(original::ROOT),
+            &started,
+        );
+    }
     let mut routes = units::router();
     // Kill switch, as `app wire` writes them: RUST_ANYTHING_UNIT_AUTH=original.
     if std::env::var("RUST_ANYTHING_UNIT_AUTH").as_deref() != Ok("original") {

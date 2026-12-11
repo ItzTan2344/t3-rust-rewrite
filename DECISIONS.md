@@ -179,3 +179,9 @@ Decision: Dropped as in ADR-015 (no port, no proxy):
 - `observability/` beyond plain logging: OTLP export, `/api/traces` and `server.checkOtlpEndpoint`, browser trace collection, heap snapshots, event-loop and defect monitors.
 - `resourceTelemetry/` (host pressure, per-agent resource history, the native monitor binary, the desktop receiver).
 Consequences: Fields of kept responses that describe these (config, settings, capability flags such as `hostPressure`, `otlpEndpointCheck`) stay as the original sends them while the original runs behind the front door (ADR-004); when it stops, they answer as no policy, no endpoint, and capability false. Recorded cases that exercise only these (`traces-unauth`, the `/api/traces` traps) are waived then, not ported.
+
+## ADR-032: Source control is Git and GitHub only
+Status: accepted (2026-12-11). Extends ADR-015.
+Context: The user uses only Git and GitHub. `vcs/` already has only the Git driver; issue trackers (`issue/`, Jira, Linear) were dropped by ADR-015.
+Decision: The forge drivers other than GitHub are dropped as in ADR-015 (no port, no proxy): `source-control-gitlab`, `-azure-devops`, `-forgejo`, `-bitbucket`, `-tanstack-source`, `-gitcafe`, `-cursor-origin` (CLIs, sign-in, pull request providers, issue trackers; about 37,600 lines). `source-control-core`, `source-control-github` and the Git driver stay. The remote recognition already ported for those hosts (`remote-url/src/forge/*`, the `forge-*-rs` units) stays as it is, frozen: it is small, gated, and removing it would only mean re-recording the remote and repository identity gates.
+Consequences: A non-GitHub remote still gets its provider label in repository identity, but no sign-in, pull requests or issue features. Settings and sign-in lists offer GitHub only once the original no longer runs behind the front door.

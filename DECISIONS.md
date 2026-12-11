@@ -72,7 +72,7 @@ Context: The user runs T3 Code locally / self-hosted and does not need every fea
 Decision: The Rust server leaves out, with no port and no proxy to the original:
 - Cloud & remote links: `cloud/`, `relay/`, `peer/`, `guest/` (T3 Connect, tunnels, peer and guest links).
 - Devices & previews: `device/`, `preview/`, `htmlRender/`, `mcpApps/`.
-- Extras: `workflows/`, `speech/` (voice), `scheduledTasks/`, `triage/`, `issue/` (GitHub issues restored by ADR-033), `desktopUpdate/`.
+- Extras: `workflows/`, `speech/` (voice, with its pieces elsewhere: `generateTranscriptionPostProcessing` in `textGeneration/` and the cloud speech secrets in `settingsSecrets.ts`; the user types, 2026-12-11), `scheduledTasks/`, `triage/`, `issue/` (GitHub issues restored by ADR-033), `desktopUpdate/`.
 - Providers other than Claude Code, Codex, OpenCode and Antigravity.
 Kept: everything else, including observability. Telemetry and feedback were cut later (ADR-030).
 Consequences: A dropped route answers as an unknown route does. Recorded cases that exercise dropped features are removed or waived (`obligations waive`), not ported. Wire contracts for kept features stay exact (ADR-004).

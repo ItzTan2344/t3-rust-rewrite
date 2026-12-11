@@ -1840,7 +1840,7 @@
                     },
                     "enabled": true,
                     "installed": true,
-                    "version": "0.174.0",
+                    "version": "0.177.1",
                     "status": "error",
                     "auth": {
                       "status": "unknown"
@@ -3298,7 +3298,7 @@
                   "otlpTracesEnabled": false,
                   "otlpMetricsEnabled": false,
                   "otlpLogsEnabled": false,
-                  "relayTracingAllowed": true
+                  "relayTracingAllowed": false
                 },
                 "settings": {
                   "favorites": null,

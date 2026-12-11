@@ -3,6 +3,7 @@ target/
 *.unstable.json
 # Throwaway login fixture (ADR-014): minted per machine by scripts/mint-auth-fixture.mjs.
 authed/fixture-home/
+authed/fixture-home-http/
 authed/session-cookie.txt
 authed/inputs.jsonl
 # Junction to Vite+'s Node 26 (see README).

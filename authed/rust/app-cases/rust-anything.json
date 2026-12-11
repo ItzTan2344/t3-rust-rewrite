@@ -4,7 +4,7 @@
   "run": [
     "../.node26/node.exe",
     "../scripts/serve-original-desktop.mjs",
-    "fixture-home"
+    "fixture-home-http"
   ],
   "normalize": [
     "uuids",
@@ -51,6 +51,11 @@
     "authed-shell-v2",
     "authed-shell-v2-omit",
     "authed-shell-v2-resume-junk",
+    "authed-thread-real",
+    "authed-thread-real-bounded",
+    "authed-thread-real-bounded-compact",
+    "authed-thread-real-history-bad-cursor",
+    "authed-thread-real-transcript",
     "authed-thread-unknown",
     "authed-thread-unknown-bounded",
     "authed-thread-unknown-history",

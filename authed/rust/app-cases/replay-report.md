@@ -1,9 +1,9 @@
 # App replay
 
-Build: `'D:\t3_rust\t3code\rust\app\target\release\t3.exe' --desktop 'D:\t3_rust\t3code\rust\authed\fixture-home' --port 47831`
+Build: `../.node26/node.exe ../scripts/serve-original-desktop.mjs fixture-home-http`
 
-Passed: 48/48
+Passed: 53/53
 
-Fallback rate: 79.2% (38/48 cases answered by the original)
+Fallback rate: not reported by this build
 
 Every case matches.

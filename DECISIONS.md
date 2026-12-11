@@ -72,7 +72,7 @@ Context: The user runs T3 Code locally / self-hosted and does not need every fea
 Decision: The Rust server leaves out, with no port and no proxy to the original:
 - Cloud & remote links: `cloud/`, `relay/`, `peer/`, `guest/` (T3 Connect, tunnels, peer and guest links).
 - Devices & previews: `device/`, `preview/`, `htmlRender/`, `mcpApps/`.
-- Extras: `workflows/`, `speech/` (voice), `scheduledTasks/`, `triage/`, `issue/`, `desktopUpdate/`.
+- Extras: `workflows/`, `speech/` (voice), `scheduledTasks/`, `triage/`, `issue/` (GitHub issues restored by ADR-033), `desktopUpdate/`.
 - Providers other than Claude Code, Codex, OpenCode and Antigravity.
 Kept: everything else, including observability. Telemetry and feedback were cut later (ADR-030).
 Consequences: A dropped route answers as an unknown route does. Recorded cases that exercise dropped features are removed or waived (`obligations waive`), not ported. Wire contracts for kept features stay exact (ADR-004).
@@ -182,6 +182,12 @@ Consequences: Fields of kept responses that describe these (config, settings, ca
 
 ## ADR-032: Source control is Git and GitHub only
 Status: accepted (2026-12-11). Extends ADR-015.
-Context: The user uses only Git and GitHub. `vcs/` already has only the Git driver; issue trackers (`issue/`, Jira, Linear) were dropped by ADR-015.
+Context: The user uses only Git and GitHub. `vcs/` already has only the Git driver; issue trackers were dropped by ADR-015 (GitHub issues restored by ADR-033).
 Decision: The forge drivers other than GitHub are dropped as in ADR-015 (no port, no proxy): `source-control-gitlab`, `-azure-devops`, `-forgejo`, `-bitbucket`, `-tanstack-source`, `-gitcafe`, `-cursor-origin` (CLIs, sign-in, pull request providers, issue trackers; about 37,600 lines). `source-control-core`, `source-control-github` and the Git driver stay. The remote recognition already ported for those hosts (`remote-url/src/forge/*`, the `forge-*-rs` units) stays as it is, frozen: it is small, gated, and removing it would only mean re-recording the remote and repository identity gates.
 Consequences: A non-GitHub remote still gets its provider label in repository identity, but no sign-in, pull requests or issue features. Settings and sign-in lists offer GitHub only once the original no longer runs behind the front door.
+
+## ADR-033: GitHub issues are kept
+Status: accepted (2026-12-11). Amends ADR-015 and ADR-032.
+Context: The user uses GitHub issues (the issues tab). ADR-015 had dropped all of `issue/`.
+Decision: In scope again: `apps/server/src/issue/` (IssueService, IssueTrackerConnections, IssueTrackerHostLive, IssueTrackerRegistry, linkedThreads, `persistence/IssueTrackerBindings.ts`) with only the GitHub tracker (`source-control-github` `GitHubIssueTracker.ts`, `gitHubIssueJson.ts`, `gitHubIssueTemplates.ts`, `issues.graphql`). Still dropped: `issue-tracker-jira`, `issue-tracker-linear`, and every other forge's issue tracker (ADR-032).
+Consequences: The registry has GitHub as its only tracker. Issue RPCs, issue-linked threads and the `issues`, `issueLinkedThreads` and `issueTrackerAccounts` capabilities are ported like any kept feature.

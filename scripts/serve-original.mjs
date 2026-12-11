@@ -11,6 +11,8 @@ if (!port) throw new Error("PORT is required");
 const baseDir = process.env.T3_PORT_HOME ?? mkdtempSync(join(tmpdir(), "t3-port-record-"));
 const bin = resolve(import.meta.dirname, "../../apps/server/src/bin.ts");
 process.env.T3CODE_HOME = baseDir;
+// No product analytics to ingest.t3.codes from port runs (also turns off relay tracing).
+process.env.DO_NOT_TRACK = "1";
 process.argv = [process.argv[0], bin, "serve", "--port", port, "--host", "127.0.0.1", "--no-browser", "--base-dir", baseDir];
 const { runCliCommand } = await import(pathToFileURL(resolve(import.meta.dirname, "../../apps/server/src/binMain.ts")).href);
 await runCliCommand();

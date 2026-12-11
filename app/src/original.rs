@@ -166,6 +166,8 @@ impl Original {
                 .current_dir(ROOT)
                 .env("PORT", port.to_string())
                 .env("T3_PORT_HOME", &home)
+                // No product analytics from the original behind the front door.
+                .env("DO_NOT_TRACK", "1")
                 .env_remove(FALLBACK_LOG)
                 .env_remove(journal::ENV)
                 .stdin(Stdio::null());

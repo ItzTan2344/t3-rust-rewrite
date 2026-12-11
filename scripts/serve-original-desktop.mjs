@@ -34,6 +34,8 @@ writeFileSync(
 const fd = openSync(bootstrapFile, "r");
 // T3CODE_HOME outranks the bootstrap's t3Home; pin it so an inherited value can't point at ~/.t3.
 process.env.T3CODE_HOME = home;
+// No product analytics to ingest.t3.codes from port runs (also turns off relay tracing).
+process.env.DO_NOT_TRACK = "1";
 // Provider probes read sign-ins under the user's home (~/.claude, ~/.codex): live, personal and
 // different per run. An empty home makes them answer as a machine with no sign-ins.
 const userHome = join(home, "user-home");

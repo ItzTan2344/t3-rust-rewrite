@@ -1,0 +1,8 @@
+{
+  "required": [
+    "CONNECT downloads.claude.ai:443",
+    "CONNECT raw.githubusercontent.com:443",
+    "CONNECT registry.npmjs.org:443"
+  ],
+  "optional": []
+}

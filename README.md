@@ -34,7 +34,7 @@ mklink /J .node26 "%LOCALAPPDATA%\vite-plus\data\js_runtime\node\26.13.1"
 
 ## Logged-in cases need a local fixture
 
-`authed/fixture-home/` and `authed/session-cookie.txt` are not in the repository: they are a throwaway login made on each machine (ADR-014). Make them with `node rust/scripts/mint-auth-fixture.mjs`, then `node rust/scripts/seed-http-fixture.mjs` (the HTTP set's copy, `authed/fixture-home-http/`, with one thread), then record the logged-in sets again.
+`authed/fixture-home/` and `authed/session-cookie.txt` are not in the repository: they are a throwaway login made on each machine (ADR-014). Make them with `node rust/scripts/mint-auth-fixture.mjs`, then `T3_SEED_CLAUDE=1 node rust/scripts/seed-http-fixture.mjs` (the HTTP set's copy, `authed/fixture-home-http/`: one empty thread and one with 11 Claude Code turns on your own sign-in; update the history cursor in `authed/inputs.template.jsonl` afterwards), then record the logged-in sets again.
 
 The recorded cases send that session cookie, but commits hold `{{SESSION_COOKIE}}` in its place. A git filter swaps it in and out; set it up once, from `rust/`:
 

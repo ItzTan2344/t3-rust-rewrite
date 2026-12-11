@@ -166,5 +166,16 @@ Consequences: `ready.at` is a few milliseconds later than the original's. Web-mo
 ## ADR-030: Product analytics and feedback uploads are dropped
 Status: accepted (2026-12-11). Extends ADR-015.
 Context: The user does not want themselves or others tracked; cut a feature unless another feature needs it. The original sends product analytics to `ingest.t3.codes` by default (off only on CI, with `DO_NOT_TRACK`, or `T3CODE_TELEMETRY_ENABLED=false`), and the port's launchers set none of these, so port runs were reporting.
-Decision: Dropped as in ADR-015 (no port, no proxy): `telemetry/` product analytics (AnalyticsService and every event it records), `agent.feedback` and `agentFeedback.*` (FeedbackService, sent to T3), and `provider.uploadFeedback` (Codex feedback to OpenAI). Nothing else reads them. Kept: OTLP tracing and `/api/traces` (only to an endpoint the user configures) and host pressure (`resourceTelemetry.ts`, local). Every launch of the original (`serve-original*.mjs`, the front door's spawn) sets `DO_NOT_TRACK=1`.
+Decision: Dropped as in ADR-015 (no port, no proxy): `telemetry/` product analytics (AnalyticsService and every event it records), `agent.feedback` and `agentFeedback.*` (FeedbackService, sent to T3), and `provider.uploadFeedback` (Codex feedback to OpenAI). Nothing else reads them. OTLP tracing and host pressure were kept here, then dropped by ADR-031. Every launch of the original (`serve-original*.mjs`, the front door's spawn) sets `DO_NOT_TRACK=1`.
 Consequences: Analytics calls in ported code become nothing. The descriptor still reports `agentFeedback: true` while it matches the original (as it does for other ADR-015 features); when the Rust server stops running the original, dropped-feature capabilities go false so clients hide them.
+
+## ADR-031: Managed policy, milestones, MCP gateway, observability and resource telemetry are dropped
+Status: accepted (2026-12-11). Extends ADR-015 and ADR-030.
+Context: Reviewed what is left for one person running T3 locally; the user chose to cut these five, and wants to discuss more cuts.
+Decision: Dropped as in ADR-015 (no port, no proxy):
+- `policy/` managed policy: the Rust server behaves as a machine with no policy file (nothing managed, nothing denied).
+- `milestones/` and its MCP event types: a feed for outside MCP clients and webhooks; the web client does not read it.
+- The MCP gateway (Labs: `McpGateway*`, `/mcp/up/<name>`). The MCP server agents use for T3's own tools stays.
+- `observability/` beyond plain logging: OTLP export, `/api/traces` and `server.checkOtlpEndpoint`, browser trace collection, heap snapshots, event-loop and defect monitors.
+- `resourceTelemetry/` (host pressure, per-agent resource history, the native monitor binary, the desktop receiver).
+Consequences: Fields of kept responses that describe these (config, settings, capability flags such as `hostPressure`, `otlpEndpointCheck`) stay as the original sends them while the original runs behind the front door (ADR-004); when it stops, they answer as no policy, no endpoint, and capability false. Recorded cases that exercise only these (`traces-unauth`, the `/api/traces` traps) are waived then, not ported.

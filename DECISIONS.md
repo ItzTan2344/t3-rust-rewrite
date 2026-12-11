@@ -191,3 +191,9 @@ Status: accepted (2026-12-11). Amends ADR-015 and ADR-032.
 Context: The user uses GitHub issues (the issues tab). ADR-015 had dropped all of `issue/`.
 Decision: In scope again: `apps/server/src/issue/` (IssueService, IssueTrackerConnections, IssueTrackerHostLive, IssueTrackerRegistry, linkedThreads, `persistence/IssueTrackerBindings.ts`) with only the GitHub tracker (`source-control-github` `GitHubIssueTracker.ts`, `gitHubIssueJson.ts`, `gitHubIssueTemplates.ts`, `issues.graphql`). Still dropped: `issue-tracker-jira`, `issue-tracker-linear`, and every other forge's issue tracker (ADR-032).
 Consequences: The registry has GitHub as its only tracker. Issue RPCs, issue-linked threads and the `issues`, `issueLinkedThreads` and `issueTrackerAccounts` capabilities are ported like any kept feature.
+
+## ADR-034: Thread snooze is dropped; auto-settle stays
+Status: accepted (2026-12-11). Extends ADR-015.
+Context: The user does not snooze threads. Auto-settle (threads idle `sidebarAutoSettleAfterDays`, default 7, leave the active sidebar; settle on merge) is on by default; told so, the user kept it.
+Decision: Dropped (no port, no proxy): the snooze and unsnooze commands, the thread MCP toolkit's snooze tool, and usage-limit recovery's `snooze` option (UsageLimitRecoveryWorker). Kept: manual settle, auto-settle and its settings (ThreadSettlementService, settle on merge, keep pull requests, the per-thread opt-out). The read path stays: `snoozed_until`/`snoozed_at` columns, `thread.snoozed`/`thread.unsnoozed` events in stored history, `snoozedUntil` on the wire, and the time-based checks already ported (`shell_stream.rs`), so threads snoozed before the switch reappear when their time passes.
+Consequences: A thread that hits a usage limit stays in place with its limit card instead of hiding until the reset. `threadSnooze` goes false once the original no longer runs behind the front door.

@@ -1,0 +1,15 @@
+[request]
+method = "GET"
+path = "/api/orchestration/threads/no-such-thread/history?cursor=abc&view=nope"
+
+[request.headers]
+accept = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+x-t3-orchestration-protocol = "2"
+
+[response]
+status = 400
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"

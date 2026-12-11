@@ -1,0 +1,17 @@
+[request]
+method = "GET"
+path = "/api/orchestration/threads/no-such-thread/bounded?deferWork=1&dedupeBodies=1"
+
+[request.headers]
+accept = "application/json"
+cookie = "{{SESSION_COOKIE}}"
+x-t3-orchestration-protocol = "2"
+
+[response]
+status = 404
+optional_headers = []
+
+[response.headers]
+access-control-allow-origin = "*"
+content-type = "application/json"
+vary = "Accept-Encoding"

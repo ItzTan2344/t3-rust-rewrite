@@ -29,6 +29,7 @@ tokio-tungstenite = { version = "0.29", default-features = false, features = ["c
 url = "2"
 remote-url = { version = "0.1.0", path = "../remote-url" }
 regex = "1.13.2"
+icu_segmenter = "2"
 icu_normalizer = "2"
 icu_properties = "2"
 palette-search = { path = "../palette-search" }

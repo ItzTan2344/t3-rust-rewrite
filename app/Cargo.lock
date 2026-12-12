@@ -1315,6 +1315,7 @@ dependencies = [
  "hyper-util",
  "icu_normalizer",
  "icu_properties",
+ "icu_segmenter",
  "palette-search",
  "regex",
  "remote-url",

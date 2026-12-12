@@ -199,6 +199,17 @@ pub fn dispatch_project_command(db: &Connection, store: &EventStore, command: &V
     }
 }
 
+/// `encodeProjectCommandRejection`: JSON text with the error class's own field order.
+fn rejection_text(r: &Value) -> String {
+    let order: &[&str] = if r["_tag"] == "ProjectWorkspaceConflictError" { &["workspaceRoot", "conflictingProjectId"] } else if r["_tag"] == "ProjectCommandMissingProjectError" { &["commandType", "projectId"] } else { &["commandType", "detail"] };
+    let mut text = format!("{{\"_tag\":{}", r["_tag"]);
+    for key in order {
+        text.push_str(&format!(",\"{key}\":{}", r[*key]));
+    }
+    text.push('}');
+    text
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -221,15 +232,4 @@ mod tests {
             .collect();
         std::fs::write(out, Value::Array(receipts).to_string()).unwrap();
     }
-}
-
-/// `encodeProjectCommandRejection`: JSON text with the error class's own field order.
-fn rejection_text(r: &Value) -> String {
-    let order: &[&str] = if r["_tag"] == "ProjectWorkspaceConflictError" { &["workspaceRoot", "conflictingProjectId"] } else if r["_tag"] == "ProjectCommandMissingProjectError" { &["commandType", "projectId"] } else { &["commandType", "detail"] };
-    let mut text = format!("{{\"_tag\":{}", r["_tag"]);
-    for key in order {
-        text.push_str(&format!(",\"{key}\":{}", r[*key]));
-    }
-    text.push('}');
-    text
 }

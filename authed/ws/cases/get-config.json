@@ -1862,7 +1862,7 @@
                   },
                   "enabled": true,
                   "installed": true,
-                  "version": "2.1.345",
+                  "version": "2.1.346",
                   "status": "error",
                   "auth": {
                     "status": "unauthenticated"
@@ -3043,6 +3043,43 @@
                       "description": "Show or hide the task progress bar in the status line (project)"
                     },
                     {
+                      "name": "clear",
+                      "description": "Start a new session with empty context; loops carry over, and the old one stays in /resume",
+                      "input": {
+                        "hint": "[name]"
+                      }
+                    },
+                    {
+                      "name": "goal",
+                      "description": "Set a goal — keep working until the condition is met"
+                    },
+                    {
+                      "name": "usage",
+                      "description": "Show session cost, plan usage, and what's contributing to your limits"
+                    },
+                    {
+                      "name": "code-review",
+                      "description": "Review the current diff, or a PR number/branch/path target, for correctness bugs (plus, from medium up on most models, broken CLAUDE.md rules; for cleanups, see /simplify) at the effort level given first, before any target (low|medium|high|xhigh|max: from few high-confidence findings to many, some uncertain); with no level given, it reuses the level you typed last. Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up to n findings, or --max-findings all for every finding. The choice stays until you pass --max-findings default.",
+                      "input": {
+                        "hint": "[low|medium|high|xhigh|max] [--fix] [--comment] [<pr#>|<branch>|<path>] [--max-findings <n>|all]"
+                      }
+                    },
+                    {
+                      "name": "context",
+                      "description": "Show current context usage"
+                    },
+                    {
+                      "name": "loop",
+                      "description": "Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo). Omit the interval to let the model self-pace.",
+                      "input": {
+                        "hint": "[interval] [prompt]"
+                      }
+                    },
+                    {
+                      "name": "reload-skills",
+                      "description": "Pick up skills added or changed on disk during this session"
+                    },
+                    {
                       "name": "deep-research",
                       "description": "Deep research harness — fan-out web searches, fetch sources, adversarially verify claims, synthesize a cited report. (dynamic workflow)"
                     },
@@ -3084,13 +3121,6 @@
                       }
                     },
                     {
-                      "name": "code-review",
-                      "description": "Review the current diff, or a PR number/branch/path target, for correctness bugs (plus, from medium up on most models, broken CLAUDE.md rules; for cleanups, see /simplify) at the effort level given first, before any target (low|medium|high|xhigh|max: from few high-confidence findings to many, some uncertain); with no level given, it reuses the level you typed last. Pass --comment to post findings as inline PR comments, or --fix to apply them to the working tree after the review. Pass --max-findings <n> to report up to n findings, or --max-findings all for every finding. The choice stays until you pass --max-findings default.",
-                      "input": {
-                        "hint": "[low|medium|high|xhigh|max] [--fix] [--comment] [<pr#>|<branch>|<path>] [--max-findings <n>|all]"
-                      }
-                    },
-                    {
                       "name": "simplify",
                       "description": "Review the changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — it does not hunt for bugs; use /code-review for that.",
                       "input": {
@@ -3113,13 +3143,6 @@
                       "description": "Health-check the user's Claude Code setup and fix issues: diagnose installation health — what the `claude doctor` terminal diagnostics cover — from local data (duplicate or leftover installs, PATH, unparseable settings files, broken or colliding agent definitions, skills whose frontmatter fails to parse); find unused skills, MCP servers, and plugins versus their context cost and disable dead weight; deduplicate local CLAUDE.md files against checked-in ones; trim checked-in CLAUDE.md files by cutting content a session could derive from the codebase (directory layouts, tech-stack lists, architecture overviews) while keeping gotchas, rationale, and non-standard conventions; migrate always-loaded CLAUDE.md guidance into lazy skills and nested CLAUDE.md files; flag slow hooks and context-heavy extensions; check the installed version is current; make auto mode the default permission mode; and pre-approve frequently denied read-only commands. Use when the user asks for a doctor run, checkup, audit, tune-up, or cleanup of their Claude Code setup or configuration.",
                       "input": {
                         "hint": "[prompt-audit [<path>]]"
-                      }
-                    },
-                    {
-                      "name": "loop",
-                      "description": "Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo). Omit the interval to let the model self-pace.",
-                      "input": {
-                        "hint": "[interval] [prompt]"
                       }
                     },
                     {
@@ -3161,13 +3184,6 @@
                       }
                     },
                     {
-                      "name": "clear",
-                      "description": "Start a new session with empty context; loops carry over, and the old one stays in /resume",
-                      "input": {
-                        "hint": "[name]"
-                      }
-                    },
-                    {
                       "name": "color",
                       "description": "Set the prompt bar color for this session",
                       "input": {
@@ -3187,10 +3203,6 @@
                       "input": {
                         "hint": "[style]"
                       }
-                    },
-                    {
-                      "name": "context",
-                      "description": "Show current context usage"
                     },
                     {
                       "name": "effort",
@@ -3251,10 +3263,6 @@
                       }
                     },
                     {
-                      "name": "reload-skills",
-                      "description": "Pick up skills added or changed on disk during this session"
-                    },
-                    {
                       "name": "rename",
                       "description": "Rename the current conversation",
                       "input": {
@@ -3266,20 +3274,12 @@
                       "description": "Complete a security review of the pending changes on the current branch"
                     },
                     {
-                      "name": "usage",
-                      "description": "Show session cost, plan usage, and what's contributing to your limits"
-                    },
-                    {
                       "name": "insights",
                       "description": "Generate a report analyzing your Claude Code sessions"
                     },
                     {
                       "name": "recap",
                       "description": "Generate a one-line session recap now"
-                    },
-                    {
-                      "name": "goal",
-                      "description": "Set a goal — keep working until the condition is met"
                     },
                     {
                       "name": "design-consent",

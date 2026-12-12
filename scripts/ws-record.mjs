@@ -78,7 +78,8 @@ const normalize = (value, anySequence = false) => {
   text = text.replace(/(?<=[:\[,])1[789]\d{11}(?=[,\]}])/g, '"<ms>"');
   // ADR-013: a provider's versionAdvisory and latestVersionStatus come from an online lookup that
   // lands whenever it lands; they belong to the startup outbound cases (MAP Next 3), not here.
-  const outbound = new Set(["versionAdvisory", "latestVersionStatus"]);
+  // `updateRequiredModels` is derived from the Codex model catalog the same way (codexModelCatalog.ts).
+  const outbound = new Set(["versionAdvisory", "latestVersionStatus", "updateRequiredModels"]);
   // The machine's user and host names (remoteOpenTargets) stay out of the public cases.
   const machine = { [userInfo().username]: "<user>", [hostname()]: "<host>", [`${hostname()}.local`]: "<host>.local" };
   return JSON.parse(text, (key, value) =>
@@ -470,7 +471,7 @@ if (mode === "record") {
   let kept = 0;
   for (const input of inputs) {
     if (!isDeepStrictEqual(first[input.name], second[input.name])) {
-      console.log(`UNSTABLE ${input.name}: the two runs differ, not saved`);
+      console.log(`UNSTABLE ${input.name}: ${firstDifference(first[input.name], second[input.name])}`);
       writeFileSync(join(casesDir, `${input.name}.unstable.json`), JSON.stringify([first[input.name], second[input.name]], null, 2));
       continue;
     }

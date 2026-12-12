@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { Arbitrary, Contracts as C, Effect, Schema } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
+import { Arbitrary, Contracts as C, Effect, Schema, ServerSettings } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
 
 // Rust root name: [stored JSON schema, wire schema].
 const ROOTS = {
@@ -27,6 +27,8 @@ const ROOTS = {
   contextHandoff: ["ContextHandoffJson", "ContextHandoff"],
   contextTransfer: ["ContextTransferJson", "ContextTransfer"],
   domainEvent: ["DomainEventJson", "DomainEvent"],
+  command: ["Command", "Command"],
+  serverSettings: ["ServerSettings", "ServerSettings"],
 };
 const COUNT = Number(process.env.T3_SCHEMA_COUNT ?? 150);
 
@@ -127,23 +129,61 @@ function legacy(root, stored) {
 const cases = [];
 let skipped = 0;
 for (const [root, [storedName, wireName]] of Object.entries(ROOTS)) {
-  const stored = C[`OrchestrationV2${storedName}`];
-  const wire = C[`OrchestrationV2${wireName}`];
+  const lookup = (name) => (name === "ServerSettings" ? ServerSettings : C[`OrchestrationV2${name}`]);
+  const stored = lookup(storedName);
+  const wire = lookup(wireName);
   const encodeStored = Schema.encodeSync(stored);
   const decode = Schema.decodeUnknownSync(Schema.fromJsonString(stored));
   const encodeWire = Schema.encodeSync(Schema.toCodecJson(wire));
-  const values = Effect.runSync(
-    Arbitrary.sampleEffect(Arbitrary.schema(wire), { count: COUNT, seed: root.length * 7919 }),
-  );
+  // The whole struct is too wide for Arbitrary to sample (every attempt is discarded), so each
+  // field is sampled alone and the i-th samples make the i-th settings.
+  const sample = (schema, seed) =>
+    Effect.runSync(Arbitrary.sampleEffect(Arbitrary.schema(schema), { count: COUNT, seed }));
+  const wellFormed = (v) => JSON.parse(JSON.stringify(v), (_, x) => (typeof x === "string" ? x.toWellFormed() : x));
+  const decodeSettings = Schema.decodeUnknownSync(Schema.fromJsonString(ServerSettings));
+  // Fields whose schema the description cannot read (gen-schemas.mjs "opaque"): left out of every
+  // other row so Rust is compared on the rest.
+  const OPAQUE_SETTINGS = ["worktreesDirectory", "projectSettingsOverrides"];
+  const values =
+    root === "serverSettings"
+      ? ServerSettings.ast.propertySignatures
+          .map((p, k) => {
+            // Arbitrary values that the original cannot decode alone (intervals) are dropped.
+            const usable = sample(Schema.make(p.type), 7919 + k).filter((v) => {
+              try {
+                decodeSettings(JSON.stringify(wellFormed(Schema.encodeSync(ServerSettings)({ [p.name]: v }))));
+                return true;
+              } catch {
+                return false;
+              }
+            });
+            return [p.name, usable];
+          })
+          .reduce(
+            (rows, [name, usable]) =>
+              rows.map((row, i) =>
+                usable.length === 0 || (OPAQUE_SETTINGS.includes(name) && i % 2 === 1)
+                  ? row
+                  : { ...row, [name]: usable[i % usable.length] },
+              ),
+            Array.from({ length: COUNT }, () => ({})),
+          )
+      : sample(wire, root.length * 7919);
   const inputs = [];
   for (const value of values) {
     let encoded;
     try {
       encoded = JSON.parse(JSON.stringify(encodeStored(value)));
+      // A settings object has ~95 string fields, so nearly every sample would carry a lone
+      // surrogate and be skipped below; make this root's strings well-formed instead.
+      if (root === "serverSettings") encoded = JSON.parse(JSON.stringify(encoded), (_, v) => (typeof v === "string" ? v.toWellFormed() : v));
     } catch {
       continue;
     }
     inputs.push(encoded, mutate(encoded), mutate(mutate(encoded)), ...legacy(root, encoded));
+    // One field alone, so a mismatch names the field.
+    if (root === "serverSettings")
+      for (const [k, v] of Object.entries(encoded)) inputs.push({ [k]: v });
   }
   for (const input of inputs) {
     const text = JSON.stringify(input);
@@ -165,6 +205,9 @@ const dir = mkdtempSync(join(tmpdir(), "t3-schema-"));
 try {
   const oracle = join(dir, "oracle.json");
   writeFileSync(oracle, JSON.stringify({ cases }));
+  const perRoot = {};
+  for (const c of cases) (perRoot[c.root] ??= [0, 0])["result" in c ? 0 : 1]++;
+  console.log("accepted/refused per root:", JSON.stringify(perRoot));
   console.log(`${cases.length} payloads recorded (${cases.filter((c) => !("result" in c)).length} refused), ${skipped} with lone surrogates skipped`);
   execFileSync(
     "cargo",

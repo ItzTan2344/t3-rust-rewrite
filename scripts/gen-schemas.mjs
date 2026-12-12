@@ -15,6 +15,7 @@ import {
   ProviderOptionSelections,
   Schema,
   ServerLifecycleStreamEvent,
+  ServerSettings,
 } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
 
 const ROOTS = {
@@ -35,6 +36,7 @@ const ROOTS = {
   contextHandoff: "ContextHandoffJson",
   contextTransfer: "ContextTransferJson",
   domainEvent: "DomainEventJson",
+  command: "Command",
 };
 
 const nodes = [];
@@ -76,6 +78,13 @@ function classifyCheck(check) {
       case "effect/schema/isLessThanOrEqualTo": return { c: "lte", n: rep.payload.maximum };
       case "effect/schema/isGreaterThan": return { c: "gt", n: rep.payload.exclusiveMinimum };
       case "effect/schema/isLessThan": return { c: "lt", n: rep.payload.exclusiveMaximum };
+      case "effect/schema/isBetween": {
+        const { minimum, maximum, exclusiveMinimum, exclusiveMaximum } = rep.payload;
+        return [
+          exclusiveMinimum ? { c: "gt", n: minimum } : { c: "gte", n: minimum },
+          exclusiveMaximum ? { c: "lt", n: maximum } : { c: "lte", n: maximum },
+        ];
+      }
       case "effect/schema/isMaxLength": return { c: "maxLen", n: rep.payload.maxLength };
       case "effect/schema/isMinLength": return { c: "minLen", n: rep.payload.minLength };
       case "effect/schema/isPattern":
@@ -109,6 +118,43 @@ function isLiteralSwap(t, ast, to) {
   try {
     const run = (g, v) => (g._tag === "Transform" ? g.transform(v) : runGetter(g, Option.some(v)).value);
     return run(t.decode, to.literal) === ast.literal && run(t.encode, ast.literal) === to.literal;
+  } catch {
+    return false;
+  }
+}
+
+// Behaviour probes for two bespoke settings transforms (named in app/src/schema.rs).
+const getterOf = (g) => (v) => (g._tag === "Transform" ? g.transform(v) : runGetter(g, Option.some(v)).value);
+function isStringsOnly(t) {
+  if (t._tag !== "Transformation" || !["Transform", "TransformEffect"].includes(t.decode?._tag)) return false;
+  try {
+    const dec = getterOf(t.decode), enc = getterOf(t.encode);
+    const input = [1, "a", null, "b", {}, ""];
+    return JSON.stringify(dec(input)) === '["a","b",""]' && JSON.stringify(enc(["x", "y"])) === '["x","y"]';
+  } catch {
+    return false;
+  }
+}
+// `Schema.DurationFromMillis`: a whole number of milliseconds both ways (Rust leaves the rest, such as
+// fractions, NaN and Infinity, to the original).
+function isDurationMillis(t) {
+  if (t._tag !== "Transformation") return false;
+  try {
+    const dec = getterOf(t.decode), enc = getterOf(t.encode);
+    return enc(dec(5)) === 5 && enc(dec(0)) === 0 && enc(dec(86400000)) === 86400000;
+  } catch {
+    return false;
+  }
+}
+function isLegacyWritingStyle(t) {
+  if (t._tag !== "Transformation") return false;
+  try {
+    const dec = getterOf(t.decode), enc = getterOf(t.encode);
+    return (
+      JSON.stringify(dec("x")) === '{"mode":"custom","customInstructions":"x","followChangeRequestTemplates":true}' &&
+      JSON.stringify(dec("")) === '{"mode":"repo_conventions","customInstructions":"","followChangeRequestTemplates":true}' &&
+      enc({ mode: "custom", customInstructions: "y", followChangeRequestTemplates: false }) === "y"
+    );
   } catch {
     return false;
   }
@@ -149,6 +195,36 @@ function withType(ast, path) {
     };
   }
   const links = ast.encoding ?? [];
+  // An inner transform, then `withDecodingDefault(...)` for a missing key.
+  if (links.length === 2) {
+    const [inner, outer] = links;
+    const t = inner.transformation;
+    const innerVia =
+      t._tag === "Transformation" && ast._tag === "String" && inner.to._tag === "String" && isTrim(t)
+        ? { tr: "trim" }
+        : isStringsOnly(t)
+          ? { tr: "stringsOnly" }
+          : isDurationMillis(t)
+            ? { tr: "durationMillis" }
+            : NAMED.has(t)
+              ? { tr: NAMED.get(t) }
+              : null;
+    const dflt = outer.transformation._tag === "Transformation" && isDefaultGetter(outer.transformation.decode) && outer.transformation.encode?._tag === "Passthrough";
+    // An inner transform it cannot name: only a present key reaches it, a missing key takes the default.
+    if (!innerVia && dflt) {
+      const inside = pushNode(mark(path, `transformation ${t.decode?._tag}/${t.encode?._tag} under a default`));
+      return { tr: "default", value: runGetter(outer.transformation.decode, Option.none()).value, from: describe(outer.to, path + "<"), type: inside };
+    }
+    if (innerVia && dflt) {
+      const type = innerVia.tr === "durationMillis" ? { t: "any" } : typeOnly(ast, path);
+      if (type.t === "opaque") return type;
+      const inside = pushNode({ ...innerVia, from: describe(inner.to, path + "<"), type: pushNode(type) });
+      let value = runGetter(outer.transformation.decode, Option.none()).value;
+      // The default of a duration field is a Duration; the JSON side holds its milliseconds.
+      if (innerVia.tr === "durationMillis") value = value?._tag === "Millis" ? value.millis : value?._tag === "Nanos" ? Number(value.nanos) / 1e6 : value;
+      return { tr: "default", value, from: describe(outer.to, path + "<"), type: inside };
+    }
+  }
   if (links.length > 1) return mark(path, `${links.length} links`);
   if (links.length === 1) {
     const { transformation: t, to } = links[0];
@@ -156,6 +232,9 @@ function withType(ast, path) {
     if (t === DATE_LINK || (isDateTimeUtc(ast) && to._tag === "String" && t.decode === DATE_LINK.decode)) via = { tr: "date" };
     else if (NAMED.has(t)) via = { tr: NAMED.get(t) };
     else if (isLiteralSwap(t, ast, to)) via = { tr: "swap" };
+    else if (isLegacyWritingStyle(t)) via = { tr: "legacyWritingStyle" };
+    else if (isStringsOnly(t)) via = { tr: "stringsOnly" };
+    else if (isDurationMillis(t)) via = { tr: "durationMillis" };
     else if (t._tag === "Transformation" && isDefaultGetter(t.decode) && t.encode?._tag === "Passthrough")
       via = { tr: "default", value: runGetter(t.decode, Option.none()).value };
     else if (t._tag === "Transformation" && ast._tag === "String" && to._tag === "String" && isTrim(t)) via = { tr: "trim" };
@@ -171,9 +250,26 @@ function withType(ast, path) {
       } catch {}
       if (fallback === undefined) return mark(path, "middleware");
       via = { tr: "catch", value: fallback.value };
-    } else return mark(path, `transformation ${t.decode?._tag}/${t.encode?._tag}`);
+    } else {
+      // A transform that turns an absent key into a value (OmittedWhenNull): the absent case is a
+      // default, a present key reaches the original.
+      let absent;
+      try {
+        const out = t._tag === "Transformation" && String(t.decode?._tag).startsWith("TransformOptional") ? runGetter(t.decode, Option.none()) : undefined;
+        if (out !== undefined && Option.isSome(out)) absent = { value: out.value };
+      } catch {}
+      if (absent === undefined) return mark(path, `transformation ${t.decode?._tag}/${t.encode?._tag}`);
+      const inside = pushNode(mark(path, "present key under an absent-key default"));
+      // OmittedWhenNull: a null encodes as an absent key.
+      let omitNull = false;
+      try {
+        omitNull = Option.isNone(runGetter(t.encode, Option.some(null)));
+      } catch {}
+      return { tr: omitNull ? "defaultOmitNull" : "default", value: absent.value, from: describe(to, path + "<"), type: inside };
+    }
     if (via.tr === "date") return { t: "date", from: describe(to, path + "<") };
-    const type = typeOnly(ast, path);
+    // A Duration is a declaration to the generator; its JSON side is a number.
+    const type = via.tr === "durationMillis" ? { t: "any" } : typeOnly(ast, path);
     if (type.t === "opaque") return type;
     return { ...via, from: describe(to, path + "<"), type: pushNode(type) };
   }
@@ -193,8 +289,15 @@ function typeOnly(ast, path) {
     if (c === null) {
       const why = `check ${JSON.stringify(check.annotations?.expected ?? null)}`;
       if (!opaque.has(why)) opaque.set(why, path);
-      checks.push({ c: "opaque", why });
-    } else checks.push(c);
+      // Whether the check accepts the empty array or object, which is all a default or an untouched
+      // setting holds; Rust lets those through and sends every other value to the original.
+      let emptyOk = false;
+      try {
+        const empty = ast._tag === "Arrays" ? [] : ast._tag === "Objects" ? {} : undefined;
+        emptyOk = empty !== undefined && check.run(empty, ast, {}) === undefined;
+      } catch {}
+      checks.push(emptyOk ? { c: "opaque", why, emptyOk } : { c: "opaque", why });
+    } else checks.push(...[c].flat());
   }
   const node = shape(ast, path);
   if (node.t === "opaque") return node;
@@ -246,6 +349,7 @@ for (const [key, name] of Object.entries(ROOTS)) {
 }
 // Wire schemas outside orchestration V2 (app/src/lifecycle.rs).
 roots.serverLifecycleEvent = describe(ServerLifecycleStreamEvent.ast, "ServerLifecycleStreamEvent");
+roots.serverSettings = describe(ServerSettings.ast, "ServerSettings");
 
 const out = resolve(import.meta.dirname, "../app/schemas/orchestration_v2.json");
 writeFileSync(out, `${JSON.stringify({ roots, nodes })}\n`);

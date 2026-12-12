@@ -4,6 +4,8 @@ mod auth_write;
 #[allow(dead_code)] // cut-over groundwork (ADR-043): nothing serves from it yet.
 mod event_store;
 mod lifecycle;
+#[allow(dead_code)] // cut-over groundwork (ADR-045): nothing serves from it yet.
+mod maintenance;
 mod orchestration_schema;
 mod original;
 #[allow(dead_code)] // cut-over groundwork (ADR-042): nothing serves from it yet.

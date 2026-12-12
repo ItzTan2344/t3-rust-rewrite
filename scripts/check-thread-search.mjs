@@ -1,7 +1,7 @@
 // Differential check of the front door's message search (app/src/thread_search.rs) against the
 // original ThreadSearch.search on the same seeded database, with and without the FTS5 index.
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-thread-search.mjs
-// Needs the scaffold file apps/server/src/orchestration-v2/threadSearchOracle.ts (rust/scaffold).
+// Needs the scaffold file apps/server/src/orchestration-v2/threadSearchOracle.ts (rust/scripts/oracle-src).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -14,8 +14,8 @@ cd t3code
 git checkout -b port c0eed7328d   # v0.1.14, the commit every recording was made from
 git clone https://github.com/ItzTan2344/t3-rust-rewrite rust
 vp i                              # T3 Code's dependencies (Node 26)
-cp -r rust/scaffold/packages .    # entry files some units are recorded through (delete at cut-over)
-cp -r rust/scaffold/apps .
+cp -r rust/scripts/oracle-src/packages .    # entry files some units are recorded through (delete at cut-over)
+cp -r rust/scripts/oracle-src/apps .
 ```
 
 The original runs under Vite+'s Node 26, reached through a junction so no user profile path is committed. In `cmd`, from `rust/`:

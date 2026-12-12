@@ -2,7 +2,7 @@
 // interpreter (app/src/schema.rs). Anything this script cannot name exactly becomes `opaque`,
 // and the interpreter sends a payload that reaches it back to the original.
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/gen-schemas.mjs
-// Needs the scaffold file packages/contracts/src/schemaDescriptionEntry.ts (rust/scaffold).
+// Needs the scaffold file packages/contracts/src/schemaDescriptionEntry.ts (rust/scripts/oracle-src).
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {

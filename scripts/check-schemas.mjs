@@ -1,7 +1,7 @@
 // Differential check of app/src/schema.rs against the contracts: each stored payload is decoded
 // with the store's JSON schema and encoded for the wire, by the original and by Rust.
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-schemas.mjs
-// Needs the scaffold file packages/contracts/src/schemaDescriptionEntry.ts (rust/scaffold).
+// Needs the scaffold file packages/contracts/src/schemaDescriptionEntry.ts (rust/scripts/oracle-src).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

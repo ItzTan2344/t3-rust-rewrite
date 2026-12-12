@@ -2,7 +2,7 @@
 // one append the same sampled domain events (some repeated, to exercise the subagent prompt
 // anchors) to fresh databases, and every row of the log must match.
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-event-store.mjs
-// Needs the scaffold file apps/server/src/persistence/eventStoreOracle.ts (rust/scaffold).
+// Needs the scaffold file apps/server/src/persistence/eventStoreOracle.ts (rust/scripts/oracle-src).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

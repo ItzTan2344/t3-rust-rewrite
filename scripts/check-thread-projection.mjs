@@ -2,7 +2,7 @@
 // (app/src/thread_projection.rs) against
 // the original on a snapshot copy of a database (default: the live install, read only).
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-thread-projection.mjs [db] [limit]
-// Needs the scaffold file apps/server/src/orchestration-v2/threadProjectionOracle.ts (rust/scaffold).
+// Needs the scaffold file apps/server/src/orchestration-v2/threadProjectionOracle.ts (rust/scripts/oracle-src).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";

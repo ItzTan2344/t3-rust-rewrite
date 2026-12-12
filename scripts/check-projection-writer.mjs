@@ -1,7 +1,7 @@
 // Differential check of app/src/projection_writer.rs: the original ProjectionStore.apply and the
 // Rust one apply the same sampled domain events to fresh databases, and the tables must match.
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-projection-writer.mjs
-// Needs the scaffold file apps/server/src/orchestration-v2/projectionWriterOracle.ts (rust/scaffold).
+// Needs the scaffold file apps/server/src/orchestration-v2/projectionWriterOracle.ts (rust/scripts/oracle-src).
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

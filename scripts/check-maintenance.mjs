@@ -2,7 +2,7 @@
 // not purgeable) is copied; the original ProjectionMaintenance purges one copy, Rust the other, and
 // every table must match afterwards, as must the purged-row count.
 // Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-maintenance.mjs
-// Needs the scaffold file apps/server/src/orchestration-v2/maintenanceOracle.ts (rust/scaffold).
+// Needs the scaffold file apps/server/src/orchestration-v2/maintenanceOracle.ts (rust/scripts/oracle-src).
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";

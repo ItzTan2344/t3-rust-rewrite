@@ -393,6 +393,66 @@ impl EventStore {
     }
 }
 
+/// A row of `orchestration_command_receipts`, as the original's repository returns it
+/// (`commandId, aggregateKind, aggregateId, commandType, acceptedAt, resultSequence, status, error`).
+/// shortcut: the original validates the receipt with its schema first; callers here pass typed values.
+fn receipt_params(r: &Value) -> [rusqlite::types::Value; 8] {
+    let t = |k: &str| rusqlite::types::Value::Text(r[k].as_str().expect(k).to_owned());
+    [
+        t("commandId"),
+        t("aggregateKind"),
+        t("aggregateId"),
+        t("commandType"),
+        t("acceptedAt"),
+        rusqlite::types::Value::Integer(r["resultSequence"].as_i64().expect("resultSequence")),
+        t("status"),
+        r["error"].as_str().map_or(rusqlite::types::Value::Null, |e| rusqlite::types::Value::Text(e.to_owned())),
+    ]
+}
+
+const RECEIPT_COLUMNS: &str = "command_id, aggregate_kind, aggregate_id, command_type, accepted_at, result_sequence, status, error";
+
+/// `insertIfAbsent`: true when the receipt was new.
+pub fn receipt_insert_if_absent(db: &Connection, receipt: &Value) -> rusqlite::Result<bool> {
+    let n = db.execute(
+        &format!("INSERT INTO orchestration_command_receipts ({RECEIPT_COLUMNS}) VALUES (?1,?2,?3,?4,?5,?6,?7,?8) ON CONFLICT(command_id) DO NOTHING"),
+        rusqlite::params_from_iter(receipt_params(receipt)),
+    )?;
+    Ok(n == 1)
+}
+
+/// `upsert`: replaces every column of an existing receipt.
+pub fn receipt_upsert(db: &Connection, receipt: &Value) -> rusqlite::Result<()> {
+    db.execute(
+        &format!(
+            "INSERT INTO orchestration_command_receipts ({RECEIPT_COLUMNS}) VALUES (?1,?2,?3,?4,?5,?6,?7,?8) \
+             ON CONFLICT (command_id) DO UPDATE SET aggregate_kind = excluded.aggregate_kind, aggregate_id = excluded.aggregate_id, \
+             command_type = excluded.command_type, accepted_at = excluded.accepted_at, result_sequence = excluded.result_sequence, \
+             status = excluded.status, error = excluded.error"
+        ),
+        rusqlite::params_from_iter(receipt_params(receipt)),
+    )?;
+    Ok(())
+}
+
+/// `getByCommandId`: the receipt, or None.
+pub fn receipt_get(db: &Connection, command_id: &str) -> rusqlite::Result<Option<Value>> {
+    use rusqlite::OptionalExtension;
+    db.query_row(
+        &format!("SELECT {RECEIPT_COLUMNS} FROM orchestration_command_receipts WHERE command_id = ?1"),
+        [command_id],
+        |r| {
+            Ok(json!({
+                "commandId": r.get::<_, String>(0)?, "aggregateKind": r.get::<_, String>(1)?,
+                "aggregateId": r.get::<_, String>(2)?, "commandType": r.get::<_, String>(3)?,
+                "acceptedAt": r.get::<_, String>(4)?, "resultSequence": r.get::<_, i64>(5)?,
+                "status": r.get::<_, String>(6)?, "error": r.get::<_, Option<String>>(7)?,
+            }))
+        },
+    )
+    .optional()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -505,6 +565,38 @@ mod tests {
                 .collect();
             store.append_agent_events(&db, batch["commandId"].as_str(), &events).expect("append");
         }
+        let mut receipt_failures = Vec::new();
+        for (op, want) in oracle["receiptOps"].as_array().unwrap().iter().zip(oracle["receiptAnswers"].as_array().unwrap()) {
+            let got = match op["op"].as_str().unwrap() {
+                "insert" => json!(receipt_insert_if_absent(&db, &op["receipt"]).unwrap()),
+                "upsert" => {
+                    receipt_upsert(&db, &op["receipt"]).unwrap();
+                    Value::Null
+                }
+                _ => receipt_get(&db, op["commandId"].as_str().unwrap()).unwrap().unwrap_or(Value::Null),
+            };
+            if !same(&got, want) {
+                receipt_failures.push(format!("receipt op {op}: rust {got} vs original {want}"));
+            }
+        }
+        let mut stmt = db.prepare("SELECT command_id FROM orchestration_command_receipts ORDER BY command_id").unwrap();
+        let ids: Vec<String> = stmt.query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect();
+        let want_ids: Vec<String> = oracle["receiptRows"].as_array().unwrap().iter().map(|r| r["command_id"].as_str().unwrap().to_owned()).collect();
+        if ids != want_ids {
+            receipt_failures.push(format!("receipt rows {ids:?} vs {want_ids:?}"));
+        }
+        for row in oracle["receiptRows"].as_array().unwrap() {
+            let mine = receipt_get(&db, row["command_id"].as_str().unwrap()).unwrap().unwrap();
+            for (k, c) in [("aggregateKind", "aggregate_kind"), ("aggregateId", "aggregate_id"), ("commandType", "command_type"), ("acceptedAt", "accepted_at"), ("resultSequence", "result_sequence"), ("status", "status"), ("error", "error")] {
+                if mine[k] != row[c] {
+                    receipt_failures.push(format!("receipt {} {c}: rust {} vs original {}", row["command_id"], mine[k], row[c]));
+                }
+            }
+        }
+        for f in &receipt_failures {
+            eprintln!("{f}");
+        }
+        assert!(receipt_failures.is_empty());
         if let Some(pruned) = oracle["prunedThrough"].as_i64().filter(|p| *p > 0) {
             db.execute(
                 "INSERT INTO orchestration_v2_projection_metadata (projection_name, schema_version, last_sequence, updated_at) \

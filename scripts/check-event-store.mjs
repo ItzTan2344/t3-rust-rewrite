@@ -91,9 +91,17 @@ try {
     { scalar: "stats", after: 0, through: n }, { scalar: "stats", after: lo, through: hi },
   ];
   const prunedThrough = 3;
-  const original = await appendAll(join(dir, "original.sqlite"), accepted, queries, prunedThrough);
+  // Receipts: new, repeated (insert refused), upserted over, a project one, rejected with an error, and a miss.
+  const receipt = (id, extra = {}) => ({ commandId: id, aggregateKind: "thread", aggregateId: "thread-a", commandType: "thread.create", acceptedAt: "2026-01-02T03:04:05.678Z", resultSequence: 7, status: "accepted", error: null, ...extra });
+  const receiptOps = [
+    { op: "insert", receipt: receipt("r1") }, { op: "insert", receipt: receipt("r1", { resultSequence: 99, status: "rejected", error: "late" }) },
+    { op: "get", commandId: "r1" }, { op: "upsert", receipt: receipt("r1", { resultSequence: 12, status: "rejected", error: "boom", aggregateKind: "project", aggregateId: "project-1", commandType: "project.update", acceptedAt: "2026-02-02T00:00:00.000Z" }) },
+    { op: "get", commandId: "r1" }, { op: "upsert", receipt: receipt("r2") }, { op: "insert", receipt: receipt("r3", { aggregateKind: "project", aggregateId: "project-2", error: "x" }) },
+    { op: "get", commandId: "r3" }, { op: "get", commandId: "missing" },
+  ];
+  const original = await appendAll(join(dir, "original.sqlite"), accepted, queries, prunedThrough, receiptOps);
   console.log(`${n} batches accepted by the original, ${original.rows.length} rows, ${original.rows.filter((r) => String(r.payload_json).includes("promptSequence")).length} prompt anchors, ${original.rows.filter((r) => r.aggregate_kind === "project").length} project events`);
-  writeFileSync(join(dir, "oracle.json"), JSON.stringify({ batches: accepted, rows: original.rows.map((r) => Object.fromEntries(Object.entries(r))), queries, answers: original.answers, prunedThrough }));
+  writeFileSync(join(dir, "oracle.json"), JSON.stringify({ batches: accepted, rows: original.rows.map((r) => Object.fromEntries(Object.entries(r))), queries, answers: original.answers, prunedThrough, receiptOps, receiptAnswers: original.receiptAnswers, receiptRows: original.receiptRows }));
   cargo("event_store_matches_original", { T3_EVENTS_ORACLE: join(dir, "oracle.json") });
 } finally {
   if (!process.env.T3_EVENTS_KEEP) rmSync(dir, { recursive: true, force: true });

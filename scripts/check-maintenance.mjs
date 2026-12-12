@@ -90,12 +90,13 @@ function seed(path) {
   db.close();
 }
 
-const TABLES = ["orchestration_events", "orchestration_v2_projection_threads", "projection_threads", "orchestration_v2_effect_outbox", "orchestration_v2_legacy_imports", "orchestration_v2_projection_turn_items", "orchestration_v2_projection_messages", "orchestration_v2_turn_item_positions", "projection_thread_messages", "orchestration_v2_projection_runs", "orchestration_v2_projection_nodes", "orchestration_v2_projection_plans", "orchestration_v2_projection_runtime_requests", "orchestration_v2_projection_context_handoffs", "mcp_app_model_context", "orchestration_v2_projection_subagents", "orchestration_v2_projection_context_transfers"];
-function dump(path) {
+const PURGE_TABLES = ["orchestration_events", "orchestration_v2_projection_threads", "projection_threads", "orchestration_v2_effect_outbox", "orchestration_v2_legacy_imports", "orchestration_v2_projection_turn_items", "orchestration_v2_projection_messages", "orchestration_v2_turn_item_positions", "projection_thread_messages", "orchestration_v2_projection_runs", "orchestration_v2_projection_nodes", "orchestration_v2_projection_plans", "orchestration_v2_projection_runtime_requests", "orchestration_v2_projection_context_handoffs", "mcp_app_model_context", "orchestration_v2_projection_subagents", "orchestration_v2_projection_context_transfers"];
+function dump(path, TABLES = PURGE_TABLES) {
   const db = new DatabaseSync(path, { readOnly: true });
   const out = {};
   // The purge stamps the import with the time it ran: mask it.
-  for (const t of TABLES) out[t] = db.prepare(`SELECT * FROM ${t} ORDER BY rowid`).all().map((r) => ({ ...r, ...(r.transcript_imported_at && r.transcript_imported_at > "2026" ? { transcript_imported_at: "<now>" } : {}) }));
+  const stamped = (v) => typeof v === "string" && v > "2026-01" && v < "2100";
+  for (const t of TABLES) out[t] = db.prepare(`SELECT * FROM ${t} ORDER BY rowid`).all().map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, (k === "transcript_imported_at" || k === "updated_at") && stamped(v) ? "<now>" : v])));
   db.close();
   return out;
 }
@@ -112,8 +113,8 @@ try {
     cargo({ T3_MAINT_DB: b, T3_MAINT_OP: op, T3_MAINT_OUT: out });
     const rust = Number(readFileSync(out, "utf8"));
     const x = dump(a), y = dump(b);
-    const changed = TABLES.filter((t) => J(dump(base)[t]) !== J(x[t]));
-    const bad = TABLES.filter((t) => J(x[t]) !== J(y[t]));
+    const changed = PURGE_TABLES.filter((t) => J(dump(base)[t]) !== J(x[t]));
+    const bad = PURGE_TABLES.filter((t) => J(x[t]) !== J(y[t]));
     const ok = original === rust && bad.length === 0;
     failed ||= !ok;
     console.log(`${op}: purged ${original} (rust ${rust}); original changed ${changed.length} tables; ${ok ? "match" : `MISMATCH in ${bad.join(", ") || "count"}`}`);
@@ -122,6 +123,90 @@ try {
       console.log(bad[0], "row", i, "\n original", J(x[bad[0]][i]), "\n rust    ", J(y[bad[0]][i]));
     }
   }
+
+// pruneEventStore: the same on a second seeded database, under several states of its metadata.
+function seedPrune(path) {
+  const db = new DatabaseSync(path);
+  const ins = (table, row) => {
+    const keys = Object.keys(row);
+    db.prepare(`INSERT INTO ${table} (${keys.join(",")}) VALUES (${keys.map(() => "?").join(",")})`).run(...Object.values(row));
+  };
+  let ev = 0;
+  const versions = {};
+  const seqOf = [];
+  const event = (stream, kind, type, payload, version = 2) => {
+    versions[stream] = (versions[stream] ?? 0) + 1;
+    ins("orchestration_events", { event_id: `p${++ev}`, aggregate_kind: kind, stream_id: stream, stream_version: versions[stream], event_type: type, occurred_at: T0, actor_kind: "user", payload_json: J(payload), metadata_json: "{}", application_event_version: version });
+    seqOf.push(ev);
+    return ev;
+  };
+  // Early v1 history, below any prune boundary, for an imported and a not-imported thread.
+  for (const id of ["L1", "L2"]) for (let i = 0; i < 3; i++) event(id, "thread", "thread.message-sent", { i }, 1);
+  const streams = [["A", "thread"], ["B", "thread"], ["C", "thread"], ["P", "project"]];
+  for (let i = 0; i < 90; i++) {
+    for (const [id, kind] of streams) {
+      if (kind === "project" && i >= 40) continue;
+      const n = ev + 1;
+      const back = Math.max(1, n - 3 - (i % 5));
+      let type = i === 0 && kind === "thread" ? "thread.created" : "thread.metadata-updated", payload = { i };
+      if (kind === "project") type = "project.meta-updated";
+      else if (i % 17 === 5) { type = "run.updated"; payload = { status: "running" }; }
+      else if (i % 17 === 9) { type = "run.updated"; payload = { status: "done" }; }
+      else if (i % 11 === 4) { type = "subagent.updated"; payload = { promptSequence: back }; }
+      else if (i % 13 === 7) { type = "turn-item.updated"; payload = { promptSequence: back }; }
+      else if (i % 13 === 8) { type = "turn-item.updated"; payload = { promptSequence: "text" }; }
+      event(id, kind, type, payload);
+    }
+    // A stream whose head is early and borrows a prompt: its anchor must survive the prune.
+    if (i === 30) { const anchor = event("A", "thread", "thread.metadata-updated", { anchor: true }); event("E", "thread", "thread.created", {}); event("E", "thread", "subagent.updated", { promptSequence: anchor }); }
+  }
+  // Legacy v1 events: one imported thread, one not, and a deleted thread the purge will mark imported.
+  for (const id of ["L1", "L2", "D"]) for (let i = 0; i < 5; i++) event(id, "thread", "thread.message-sent", { i }, 1);
+  ins("orchestration_v2_projection_threads", { thread_id: "D", project_id: "p", title: "Secret", default_provider: "codex", runtime_mode: "full-access", interaction_mode: "default", created_at: T0, updated_at: T0, deleted_at: T0, payload_json: J({ id: "D", title: "Secret" }) });
+  ins("projection_threads", { thread_id: "D", project_id: "p", title: "Secret", created_at: T0, updated_at: T0 });
+  event("D", "thread", "thread.created", { title: "Secret" }); event("D", "thread", "thread.metadata-updated", { title: "Secret" }); event("D", "thread", "thread.deleted", { title: "Secret" });
+  for (const [id, at] of [["L1", T0], ["L2", null], ["D", null]]) ins("orchestration_v2_legacy_imports", { thread_id: id, source_updated_at: T0, shell_imported_at: T0, transcript_imported_at: at });
+  const receipt = (id, aggregate_id, command_type = "legacy", aggregate_kind = "thread") => ins("orchestration_command_receipts", { command_id: id, aggregate_kind, aggregate_id, accepted_at: T0, result_sequence: 1, status: "accepted", command_type });
+  receipt("r-l1a", "L1"); receipt("r-l2", "L2"); receipt("r-d", "D"); receipt("r-n1", "L1", "thread.create"); receipt("r-p", "L1", "legacy", "project");
+  for (let i = 0; i < 70; i++) receipt(`r-x${i}`, i % 3 === 0 ? "L1" : i % 3 === 1 ? "L2" : "D");
+  db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+  const head = db.prepare("SELECT MAX(sequence) AS m FROM orchestration_events").get().m;
+  db.close();
+  return head;
+}
+const META = (name, last, at) => `INSERT OR REPLACE INTO orchestration_v2_projection_metadata VALUES ('${name}', 2, ${last}, '${at}')`;
+const SCENARIOS = (head) => ({
+  due: [META("thread-projections", head, T0), META("event-log-prune-mark", Math.floor(head * 0.7), T0)],
+  "not due": [META("thread-projections", head, T0), META("event-log-prune-mark", Math.floor(head * 0.7), "2999-01-01T00:00:00.000Z")],
+  "no mark": [META("thread-projections", head, T0)],
+  "mark past projected": [META("thread-projections", Math.floor(head * 0.3), T0), META("event-log-prune-mark", Math.floor(head * 0.8), T0)],
+  "pruned through past mark": [META("thread-projections", head, T0), META("event-log-prune-mark", Math.floor(head * 0.3), T0), META("event-log-pruned-through", Math.floor(head * 0.5), T0)],
+  "legacy receipts bounded": [META("thread-projections", head, T0), META("event-log-prune-mark", Math.floor(head * 0.7), T0), META("legacy-receipts-through", 4, T0)],
+  "garbage mark": [META("thread-projections", head, T0), META("event-log-prune-mark", Math.floor(head * 0.7), "garbage")],
+  "no projection": [META("event-log-prune-mark", Math.floor(head * 0.7), T0)],
+});
+const PRUNE_TABLES = ["orchestration_events", "orchestration_command_receipts", "orchestration_v2_legacy_imports", "orchestration_v2_projection_metadata", "orchestration_v2_projection_threads", "projection_threads"];
+const KEYS = ["deletedEventCount", "deletedReceiptCount", "purgedRowCount", "reclaimableBytes"];
+{
+  const base = join(dir, "prune-base.sqlite");
+  await run(base, "migrate");
+  const head = seedPrune(base);
+  for (const [name, statements] of Object.entries(SCENARIOS(head))) {
+    const a = join(dir, "pa.sqlite"), b = join(dir, "pb.sqlite"), out = join(dir, "p.json");
+    copyFileSync(base, a); copyFileSync(base, b);
+    for (const path of [a, b]) { const db = new DatabaseSync(path); for (const sql of statements) db.exec(sql); db.exec("PRAGMA wal_checkpoint(TRUNCATE)"); db.close(); }
+    const original = await run(a, "@prune");
+    cargo({ T3_MAINT_DB: b, T3_MAINT_OP: "@prune", T3_MAINT_OUT: out });
+    const rust = JSON.parse(readFileSync(out, "utf8"));
+    const x = dump(a, PRUNE_TABLES), y = dump(b, PRUNE_TABLES);
+    const bad = PRUNE_TABLES.filter((t) => J(x[t]) !== J(y[t]));
+    const sameSummary = KEYS.every((k) => original[k] === rust[k]);
+    const ok = sameSummary && bad.length === 0;
+    failed ||= !ok;
+    console.log(`prune (${name}): ${KEYS.map((k) => `${original[k]}`).join("/")} events/receipts/purged/bytes${sameSummary ? "" : ` (rust ${KEYS.map((k) => rust[k]).join("/")})`}; ${ok ? "match" : `MISMATCH in ${bad.join(", ") || "summary"}`}`);
+    if (bad[0]) { const i = x[bad[0]].findIndex((r, k) => J(r) !== J(y[bad[0]][k])); console.log(bad[0], "row", i, "\n original", J(x[bad[0]][i]), "\n rust    ", J(y[bad[0]][i])); }
+  }
+}
 } finally {
   if (!process.env.T3_MAINT_KEEP) rmSync(dir, { recursive: true, force: true });
 }

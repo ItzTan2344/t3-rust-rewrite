@@ -20,6 +20,7 @@ export async function run(dbPath: string, purge?: string) {
   const program = Effect.gen(function* () {
     const maintenance = yield* ProjectionMaintenance.ProjectionMaintenanceV2;
     if (purge === "migrate") return 0;
+    if (purge === "@prune") return yield* maintenance.pruneEventStore();
     if (purge !== undefined) return yield* maintenance.purgeDeletedThread(ThreadId.make(purge));
     return (yield* maintenance.pruneEventStore()).purgedRowCount;
   });

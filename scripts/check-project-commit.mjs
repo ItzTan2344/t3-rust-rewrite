@@ -40,6 +40,11 @@ const steps = [
 // A repeated command id returns the first receipt without a second event.
 const repeat = step({ type: "project.meta.update", projectId: "p2", title: "Again" });
 steps.push(repeat, { ...repeat, eventId: "ev-again", now: repeat.now + 5000 });
+// A project command that reuses a thread command's id is refused, receipt and all.
+steps.push(
+  { threadReceipt: { commandId: "c-thread", threadId: "t1", commandType: "thread.pin" }, now: 1_700_000_900_000 },
+  { ...step({ type: "project.meta.update", projectId: "p2", title: "Stolen id" }), command: { commandId: "c-thread", projectId: "p2", type: "project.meta.update", title: "Stolen id" } },
+);
 const stepsFile = join(dir, "steps.json");
 writeFileSync(stepsFile, JSON.stringify(steps));
 
@@ -75,7 +80,8 @@ const check = (name, a, b) => {
   console.log(`${name}: DIFFER at ${i}\n  original ${J(a[i])}\n  rust     ${J(b[i])}`);
 };
 const [a, b] = [dump(dbA), dump(dbB)];
-check("receipts returned", original.map(sortKeys), rust.map(sortKeys));
+const shape = (r) => sortKeys(r.error && typeof r.error !== "string" ? { error: true } : r.error && !r.commandId ? { error: true } : r);
+check("receipts returned", original.map(shape), rust.map(shape));
 for (const key of Object.keys(a)) check(key, a[key], b[key]);
 console.log(`${a.events.length} events, ${a.receipts.filter((r) => r.status === "rejected").length} rejected receipts`);
 process.exit(bad ? 1 : 0);

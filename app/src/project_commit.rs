@@ -225,10 +225,14 @@ mod tests {
         let store = EventStore::default();
         let receipts: Vec<Value> = steps
             .iter()
-            .map(|s| match dispatch_project_command(&db, &store, &s["command"], s["eventId"].as_str().unwrap(), s["now"].as_i64().unwrap()) {
+            .map(|s| if s.get("threadReceipt").is_some() {
+                let t = &s["threadReceipt"];
+                crate::commit_command::commit_rejected_command(&db, t["commandId"].as_str().unwrap(), t["threadId"].as_str().unwrap(), t["commandType"].as_str().unwrap(), &crate::schema::iso(s["now"].as_i64().unwrap()).unwrap(), "x").unwrap();
+                json!({ "setup": true })
+            } else { match dispatch_project_command(&db, &store, &s["command"], s["eventId"].as_str().unwrap(), s["now"].as_i64().unwrap()) {
                 Ok(r) => json!({ "commandId": r["commandId"], "projectId": r["aggregateId"], "commandType": r["commandType"], "acceptedAt": r["acceptedAt"], "resultSequence": r["resultSequence"], "status": r["status"], "error": r["error"] }),
                 Err(e) => json!({ "error": format!("{e:?}") }),
-            })
+            } })
             .collect();
         std::fs::write(out, Value::Array(receipts).to_string()).unwrap();
     }

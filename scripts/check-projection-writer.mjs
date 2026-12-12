@@ -29,7 +29,7 @@ try {
       continue;
     }
     const isRun = encoded.type.startsWith("run.");
-    const isRow = encoded.type === "node.updated" || encoded.type.startsWith("run-attempt.");
+    const isRow = ["node.updated", "message.updated", "turn-item.updated"].includes(encoded.type) || encoded.type.startsWith("run-attempt.");
     if (!(encoded.type.startsWith("thread.") || isRun || isRow) || lone(encoded)) continue;
     // A few shared threads, so upserts overwrite; the row key is the payload id. A run belongs to
     // the thread with its number, so a later event for it finds the same row.
@@ -37,7 +37,21 @@ try {
     encoded.threadId = id;
     if (isRow && encoded.payload) {
       // A few shared rows per thread, so upserts overwrite; the thread columns agree with the event's.
-      encoded.payload.id = `${encoded.type === "node.updated" ? "node" : "attempt"}-${i % 8}`;
+      encoded.payload.id = `${encoded.type.split(/[.-]/)[0]}-${i % 8}`;
+      if (encoded.type === "message.updated") {
+        // Links whose labels hold escapes read differently; the rest read as stored.
+        const texts = ["see [\\_\\_init\\_\\_.py](src/a.py) now", "![img \\*x\\*](<a b.png> \"t\") and [plain](u)", "[a &#91;b&#93;](x 'title') [c](d)", "no links here", "[open](a (b) c", ""];
+        if (i % 3 !== 1) encoded.payload.text = texts[i % texts.length];
+      }
+      if (encoded.type === "turn-item.updated" && encoded.payload.type === "dynamic_tool") {
+        // The inline-output test: a marker anywhere, a tool name alone, a name that never matches.
+        encoded.payload.toolName = ["other", "plain", "other"][i % 3];
+        encoded.payload.output = i % 2 === 0 ? { note: "has sentMessage in it" } : { note: "nothing" };
+        if (i % 2 === 1 && i % 3 !== 0) encoded.payload.viewedImagePath = "/p.png";
+      } else if (encoded.type === "turn-item.updated" && typeof encoded.payload.text === "string") {
+        // The marker in an item that is not a dynamic tool must not count.
+        encoded.payload.text = "sentMessage htmlRender";
+      }
       // A node row takes its thread from the payload, an attempt row from the event: only the node agrees.
       if (encoded.type === "node.updated") encoded.payload.threadId = id;
     } else if (isRun && encoded.payload) {
@@ -91,7 +105,7 @@ try {
   const accepted = original.accepted.map((i) => candidates[i]);
   const kinds = new Set(accepted.map((e) => e.type));
   console.log([...kinds].filter((k) => k.startsWith("run.")).map((k) => `${k} x${accepted.filter((e) => e.type === k).length}`).join(", "));
-  console.log(`${events.length} events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${original.tables.runs.length} run rows, ${original.tables.nodes.length} node rows, ${original.tables.attempts.length} attempt rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
+  console.log(`${events.length} events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${original.tables.runs.length} run rows, ${original.tables.nodes.length} node rows, ${original.tables.messages.length} message rows, ${original.tables.items.length} item rows (${original.tables.items.filter((r) => r.inline_work_output === 1).length} inline), ${original.tables.attempts.length} attempt rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
   // Replay only what the original accepted, so both sides see the same sequence.
   const replayed = await applyAll(join(dir, "again.sqlite"), accepted);
   writeFileSync(join(dir, "oracle.json"), JSON.stringify({ events: accepted, steps: replayed.steps, tables: replayed.tables }));

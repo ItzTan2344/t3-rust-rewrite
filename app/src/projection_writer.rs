@@ -1,7 +1,7 @@
 //! `ProjectionStore.apply` in Rust (ADR-044): the writes a committed domain event makes to the
 //! `orchestration_v2_projection_*` tables. Nothing serves from it yet (ADR-040);
 //! `scripts/check-projection-writer.mjs` applies the same events with the original and compares
-//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events. Slice 3: run attempts and nodes.
+//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events. Slice 3: run attempts and nodes. Slice 4: messages and turn items.
 
 use rusqlite::Connection;
 use serde_json::Value;
@@ -37,6 +37,8 @@ pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
         "run.background-work-cancelled" | "run.output-submitted" => apply_run_field(db, kind, &encoded)?,
         "run-attempt.created" | "run-attempt.updated" => apply_attempt(db, &encoded)?,
         "node.updated" => apply_node(db, &encoded)?,
+        "message.updated" => apply_message(db, &encoded)?,
+        "turn-item.updated" => apply_turn_item(db, &encoded)?,
         _ if is_thread_upsert(kind) => return apply_thread(db, kind, &encoded),
         _ => return Err(ApplyError::Unsupported(kind.to_owned())),
     }
@@ -206,6 +208,96 @@ fn apply_node(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
     Ok(())
 }
 
+/// JS `\s` (the regex below is JS's, so its whitespace set is too: Rust's differs at U+0085 and U+FEFF).
+const JS_SPACE: &str = r"\t\n\x0B\x0C\r \u{a0}\u{1680}\u{2000}-\u{200a}\u{2028}\u{2029}\u{202f}\u{205f}\u{3000}\u{feff}";
+
+/// `MARKDOWN_LINK` of `messageSearchIndex.ts`, with `\S` and `\s` spelled out.
+static MARKDOWN_LINK: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+    let s = JS_SPACE;
+    regex::Regex::new(&format!(
+        r#"(!?\[)((?:[^\[\]\n]|\[[^\[\]\n]*\])*)(\]\((?:<(?:\\.|[^<>\\\n])*>|(?:\\[^{s}]|[^()\\{s}]|\([^(){s}]*\))*)(?:[{s}]+(?:"[^"\n]*"|'[^'\n]*'|\((?:\\.|[^()\\\n])*\)))?[ \t]*\))"#
+    ))
+    .unwrap()
+});
+static LABEL_ESCAPE: std::sync::LazyLock<regex::Regex> =
+    std::sync::LazyLock::new(|| regex::Regex::new(r"\\([\\*_~&])|&#9(1|3);").unwrap());
+
+/// `readableSearchText`: the message text as it reads (a markdown link whose label has escapes
+/// shows the label), or None when that is the stored text. Text with an assistant-quote citation
+/// needs the citation parser, which is not ported: the caller leaves that event to the original.
+fn readable_search_text(text: &str) -> Result<Option<String>, ApplyError> {
+    if text.contains("t3-citation:") {
+        return Err(ApplyError::Unsupported("message with a citation link".into()));
+    }
+    let readable = MARKDOWN_LINK.replace_all(text, |caps: &regex::Captures| {
+        let label = &caps[2];
+        let decoded = LABEL_ESCAPE.replace_all(label, |m: &regex::Captures| {
+            m.get(1).map_or_else(|| if &m[2] == "1" { "[".to_owned() } else { "]".to_owned() }, |e| e.as_str().to_owned())
+        });
+        if decoded == label { caps[0].to_owned() } else { decoded.into_owned() }
+    });
+    Ok((readable != text).then(|| readable.into_owned()))
+}
+
+fn apply_message(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let payload = &encoded["payload"];
+    let text = |k: &str| payload[k].as_str().map(str::to_owned);
+    let search = readable_search_text(payload["text"].as_str().unwrap_or_default())?;
+    db.execute(
+        "INSERT INTO orchestration_v2_projection_messages (message_id, thread_id, run_id, node_id, role, streaming, \
+         created_at, updated_at, payload_json, search_text) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10) \
+         ON CONFLICT(message_id) DO UPDATE SET thread_id = excluded.thread_id, run_id = excluded.run_id, \
+         node_id = excluded.node_id, role = excluded.role, streaming = excluded.streaming, \
+         created_at = excluded.created_at, updated_at = excluded.updated_at, payload_json = excluded.payload_json, \
+         search_text = excluded.search_text",
+        rusqlite::params![
+            text("id"), text("threadId"), text("runId"), text("nodeId"), text("role"),
+            i64::from(payload["streaming"] == true), text("createdAt"), text("updatedAt"), payload.to_string(), search,
+        ],
+    )?;
+    Ok(())
+}
+
+/// A dynamic tool's output the client renders inline. The original tests the payload text in its
+/// own key order; Rust writes keys sorted, and the part after the first `"toolName":"` can differ
+/// between the two, so a payload where that decides the answer is left to the original.
+fn is_inline_work_output(json: &str) -> Result<bool, ApplyError> {
+    static ANY: std::sync::LazyLock<regex::Regex> =
+        std::sync::LazyLock::new(|| regex::Regex::new(r#"(?i)htmlRender|t3McpApp|"viewedImagePath"|sentMessage"#).unwrap());
+    static TOOL_TAIL: std::sync::LazyLock<regex::Regex> =
+        std::sync::LazyLock::new(|| regex::Regex::new(r#"(?is)(?:delegate.task|send.to.user)""#).unwrap());
+    if ANY.is_match(json) {
+        return Ok(true);
+    }
+    if TOOL_TAIL.is_match(json) && json.to_lowercase().contains(r#""toolname":""#) {
+        return Err(ApplyError::Unsupported("tool name and inline tool in one payload".into()));
+    }
+    Ok(false)
+}
+
+fn apply_turn_item(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let payload = &encoded["payload"];
+    let text = |k: &str| payload[k].as_str().map(str::to_owned);
+    let payload_json = payload.to_string();
+    let inline = payload["type"] == "dynamic_tool" && is_inline_work_output(&payload_json)?;
+    db.execute(
+        "INSERT INTO orchestration_v2_projection_turn_items (turn_item_id, thread_id, run_id, node_id, provider_thread_id, \
+         provider_turn_id, parent_item_id, ordinal, type, status, updated_at, payload_json, inline_work_output) \
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(turn_item_id) DO UPDATE SET \
+         thread_id = excluded.thread_id, run_id = excluded.run_id, node_id = excluded.node_id, \
+         provider_thread_id = excluded.provider_thread_id, provider_turn_id = excluded.provider_turn_id, \
+         parent_item_id = excluded.parent_item_id, ordinal = excluded.ordinal, type = excluded.type, \
+         status = excluded.status, updated_at = excluded.updated_at, payload_json = excluded.payload_json, \
+         inline_work_output = excluded.inline_work_output",
+        rusqlite::params![
+            text("id"), text("threadId"), text("runId"), text("nodeId"), text("providerThreadId"), text("providerTurnId"),
+            text("parentItemId"), payload["ordinal"].as_i64(), text("type"), text("status"), text("updatedAt"),
+            payload_json, i64::from(inline),
+        ],
+    )?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -277,6 +369,8 @@ mod tests {
             ("runs", "SELECT * FROM orchestration_v2_projection_runs ORDER BY run_id"),
             ("attempts", "SELECT * FROM orchestration_v2_projection_run_attempts ORDER BY attempt_id"),
             ("nodes", "SELECT * FROM orchestration_v2_projection_nodes ORDER BY node_id"),
+            ("messages", "SELECT * FROM orchestration_v2_projection_messages ORDER BY message_id"),
+            ("items", "SELECT * FROM orchestration_v2_projection_turn_items ORDER BY turn_item_id"),
         ];
         let mut failures = Vec::new();
         let mut total = 0;

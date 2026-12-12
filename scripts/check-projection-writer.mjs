@@ -1,0 +1,67 @@
+// Differential check of app/src/projection_writer.rs: the original ProjectionStore.apply and the
+// Rust one apply the same sampled domain events to fresh databases, and the tables must match.
+// Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-projection-writer.mjs
+// Needs the scaffold file apps/server/src/orchestration-v2/projectionWriterOracle.ts (rust/scaffold).
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Arbitrary, Contracts as C, Effect, Schema } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
+import { applyAll } from "../../apps/server/src/orchestration-v2/projectionWriterOracle.ts";
+
+const COUNT = Number(process.env.T3_EVENTS_COUNT ?? 3000);
+const manifest = join(import.meta.dirname, "../app/Cargo.toml");
+const cargo = (test, env) =>
+  execFileSync("cargo", ["test", "--release", "--quiet", "--manifest-path", manifest, test, "--", "--ignored", "--nocapture"], { stdio: "inherit", env: { ...process.env, ...env } });
+const dir = mkdtempSync(join(tmpdir(), "t3-projection-writer-check-"));
+try {
+  const encode = Schema.encodeSync(C.OrchestrationV2DomainEventJson);
+  const values = Effect.runSync(Arbitrary.sampleEffect(Arbitrary.schema(C.OrchestrationV2DomainEvent), { count: COUNT, seed: 99 }));
+  const lone = (e) => /\\ud[89a-f][0-9a-f]{2}/i.test(JSON.stringify(e));
+  const threads = ["thread-a", "thread-b", "thread-c", "thread-d"];
+  const events = [];
+  for (const [i, value] of values.entries()) {
+    let encoded;
+    try {
+      encoded = JSON.parse(JSON.stringify(encode(value)));
+    } catch {
+      continue;
+    }
+    if (!encoded.type.startsWith("thread.") || lone(encoded)) continue;
+    // A few shared threads, so upserts overwrite; the row key is the payload id.
+    const id = threads[i % threads.length];
+    encoded.threadId = id;
+    if (encoded.payload && typeof encoded.payload === "object") encoded.payload.id = id;
+    // Reach the settle-script queue and the fork lookup, which arbitrary values rarely do.
+    if (encoded.type === "thread.settled" && encoded.payload) {
+      encoded.payload.settledOverride = "settled";
+      encoded.payload.settledAt ??= "2026-03-04T05:06:07.000Z";
+      encoded.payload.worktreePath ??= "/work/tree";
+      if (i % 8 === 0) encoded.payload.settledAt = "2026-03-04T05:06:07.000Z";
+    }
+    if (encoded.type === "thread.created" && encoded.payload && i % 2 === 0)
+      encoded.payload.forkedFrom = { type: "run", threadId: "thread-b", runId: "run-x" };
+    events.push(encoded);
+    // The row takes another settledAt through a plain update, then that settlement is emitted: the
+    // queue still holds the first one, and the guard must keep it (the row already shows the second).
+    if (encoded.type === "thread.settled" && encoded.payload) {
+      const later = { ...encoded.payload, settledAt: "2027-01-01T00:00:00.000Z" };
+      events.push({ ...encoded, type: "thread.metadata-updated", id: `${encoded.id}-meta`, payload: later });
+      events.push({ ...encoded, id: `${encoded.id}-again`, payload: later });
+    }
+  }
+  writeFileSync(join(dir, "events.json"), JSON.stringify(events));
+  cargo("projection_supported_events", { T3_PROJ_IN: join(dir, "events.json"), T3_PROJ_OUT: join(dir, "keep.json") });
+  const keep = new Set(JSON.parse(readFileSync(join(dir, "keep.json"), "utf8")));
+  const candidates = events.filter((_, i) => keep.has(i));
+  const original = await applyAll(join(dir, "original.sqlite"), candidates);
+  const accepted = original.accepted.map((i) => candidates[i]);
+  const kinds = new Set(accepted.map((e) => e.type));
+  console.log(`${events.length} thread events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
+  // Replay only what the original accepted, so both sides see the same sequence.
+  const replayed = await applyAll(join(dir, "again.sqlite"), accepted);
+  writeFileSync(join(dir, "oracle.json"), JSON.stringify({ events: accepted, steps: replayed.steps, tables: replayed.tables }));
+  cargo("projection_writer_matches_original", { T3_PROJ_ORACLE: join(dir, "oracle.json") });
+} finally {
+  if (!process.env.T3_EVENTS_KEEP) rmSync(dir, { recursive: true, force: true });
+}

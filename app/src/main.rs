@@ -10,6 +10,8 @@ mod original;
 mod persistence;
 mod project_shell;
 mod projection;
+#[allow(dead_code)] // cut-over groundwork (ADR-044): nothing serves from it yet.
+mod projection_writer;
 mod repository_identity;
 mod rpc;
 mod schema;

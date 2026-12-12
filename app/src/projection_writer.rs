@@ -67,7 +67,7 @@ pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
 }
 
 fn apply_thread(db: &Connection, kind: &str, encoded: &Value) -> Result<(), ApplyError> {
-    let tx = db.unchecked_transaction()?;
+    let tx = crate::persistence::Scope::new(db)?;
     let payload = &encoded["payload"];
     let text = |k: &str| payload[k].as_str().map(str::to_owned);
     let payload_json = payload.to_string();

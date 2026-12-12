@@ -32,6 +32,15 @@ pub struct EventStore {
 }
 
 impl EventStore {
+    /// The prompt-anchor hints, to put back when a larger transaction around an append rolls back.
+    pub fn snapshot_hints(&self) -> VecDeque<(String, i64)> {
+        self.hints.clone()
+    }
+
+    pub fn restore_hints(&mut self, hints: VecDeque<(String, i64)>) {
+        self.hints = hints;
+    }
+
     /// Appends `events` (typed domain events, as `schemas().decode("domainEvent", ..)` returns
     /// them) in order inside one transaction; returns their sequences.
     pub fn append_agent_events(
@@ -42,7 +51,7 @@ impl EventStore {
     ) -> Result<Vec<i64>, AppendError> {
         let hints_before = self.hints.clone();
         let result = (|| {
-            let tx = db.unchecked_transaction()?;
+            let tx = crate::persistence::Scope::new(db)?;
             let mut sequences = Vec::with_capacity(events.len());
             for event in events {
                 sequences.push(self.append_one(&tx, command_id, event)?);

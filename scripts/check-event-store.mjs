@@ -65,7 +65,7 @@ try {
   // Interleave the two kinds, deterministically.
   all.sort((a, b) => (JSON.stringify(a.event).length % 7) - (JSON.stringify(b.event).length % 7));
   writeFileSync(join(dir, "events.json"), JSON.stringify(all));
-  cargo("supported_events", { T3_EVENTS_IN: join(dir, "events.json"), T3_EVENTS_OUT: join(dir, "keep.json") });
+  cargo("event_store::tests::supported_events", { T3_EVENTS_IN: join(dir, "events.json"), T3_EVENTS_OUT: join(dir, "keep.json") });
   const keep = new Set(JSON.parse(readFileSync(join(dir, "keep.json"), "utf8")));
   const batches = all
     .filter((_, i) => keep.has(i))

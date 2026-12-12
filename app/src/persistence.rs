@@ -115,6 +115,43 @@ fn apply_head(db: &Connection, head: &Head) -> rusqlite::Result<()> {
     tx.commit()
 }
 
+/// A transaction that nests: `BEGIN` on a connection with none open, else a savepoint, so a writer
+/// that commits on its own can also run inside a commit transaction (`EventSink`'s). Dropped
+/// without `commit`, it rolls back.
+pub struct Scope<'a> {
+    db: &'a Connection,
+    savepoint: bool,
+    done: bool,
+}
+
+impl<'a> Scope<'a> {
+    pub fn new(db: &'a Connection) -> rusqlite::Result<Self> {
+        let savepoint = !db.is_autocommit();
+        db.execute_batch(if savepoint { "SAVEPOINT t3_scope" } else { "BEGIN" })?;
+        Ok(Self { db, savepoint, done: false })
+    }
+
+    pub fn commit(mut self) -> rusqlite::Result<()> {
+        self.done = true;
+        self.db.execute_batch(if self.savepoint { "RELEASE t3_scope" } else { "COMMIT" })
+    }
+}
+
+impl std::ops::Deref for Scope<'_> {
+    type Target = Connection;
+    fn deref(&self) -> &Connection {
+        self.db
+    }
+}
+
+impl Drop for Scope<'_> {
+    fn drop(&mut self) {
+        if !self.done {
+            let _ = self.db.execute_batch(if self.savepoint { "ROLLBACK TO t3_scope; RELEASE t3_scope" } else { "ROLLBACK" });
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

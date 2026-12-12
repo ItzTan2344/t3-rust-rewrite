@@ -148,7 +148,7 @@ fn existing_project_receipt(db: &Connection, command_id: &str) -> Result<Value, 
 
 /// `commitProjectCommand`: `(receipt, committed)`.
 pub fn commit_project_command(db: &Connection, store: &EventStore, command: &Value, event: &Value, accepted_at: &str) -> Result<(Value, bool), CommitError> {
-    let tx = db.unchecked_transaction()?;
+    let tx = crate::persistence::Scope::new(db)?;
     let command_id = command["commandId"].as_str().unwrap_or_default();
     let reserved = json!({
         "commandId": command_id, "aggregateKind": "project", "aggregateId": command["projectId"], "commandType": command["type"],
@@ -173,7 +173,7 @@ pub fn commit_project_command(db: &Connection, store: &EventStore, command: &Val
 
 /// `commitRejectedProjectCommand`: the receipt that stands (an earlier one wins).
 pub fn commit_rejected_project_command(db: &Connection, command: &Value, rejected_at: &str, error: &str) -> Result<Value, CommitError> {
-    let tx = db.unchecked_transaction()?;
+    let tx = crate::persistence::Scope::new(db)?;
     let command_id = command["commandId"].as_str().unwrap_or_default();
     let receipt = json!({
         "commandId": command_id, "aggregateKind": "project", "aggregateId": command["projectId"], "commandType": command["type"],

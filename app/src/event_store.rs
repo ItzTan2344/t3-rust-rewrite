@@ -5,7 +5,7 @@
 use std::collections::VecDeque;
 
 use rusqlite::Connection;
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 
 use crate::schema::{Fail, schemas};
 
@@ -166,14 +166,241 @@ fn plain_string(value: &Value) -> String {
     }
 }
 
+
+/// What `readApplicationRows` selects: the thread events, or every application event.
+#[derive(Default, Clone)]
+pub struct ReadFilter {
+    pub after: i64,
+    pub through: Option<i64>,
+    pub thread: Option<String>,
+    pub command: Option<String>,
+    pub event_type: Option<String>,
+    /// Thread (v2) events only, as `readAgentEvents` asks; otherwise project events too.
+    pub only_agent: bool,
+    pub limit: Option<i64>,
+}
+
+/// `restoredPayloadJson`: a subagent row that points at an anchor gets the anchor's prompt back.
+const RESTORED_PAYLOAD: &str = "CASE \
+    WHEN e.event_type IN ('subagent.updated', 'turn-item.updated') \
+      AND json_type(e.payload_json, '$.promptSequence') = 'integer' \
+    THEN json_set(json_remove(e.payload_json, '$.promptSequence'), '$.prompt', \
+      (SELECT json_extract(anchor.payload_json, '$.prompt') FROM orchestration_events AS anchor \
+       WHERE anchor.sequence = json_extract(e.payload_json, '$.promptSequence'))) \
+    ELSE e.payload_json END";
+
+/// The application events after `filter.after`, as stored-event JSON that decodes through the
+/// `domainEvent` (thread) or `projectEvent` roots: `{sequence, commandId, kind, event}`.
+pub fn read_events(db: &Connection, filter: &ReadFilter) -> rusqlite::Result<Vec<Value>> {
+    let limit = filter.limit.map_or(i64::MAX, |l| l.max(0));
+    if limit == 0 {
+        return Ok(Vec::new());
+    }
+    let scope = if filter.only_agent {
+        "e.application_event_version = 2 AND e.aggregate_kind = 'thread'"
+    } else {
+        "(e.aggregate_kind = 'project' OR (e.application_event_version = 2 AND e.aggregate_kind = 'thread'))"
+    };
+    let sql = format!(
+        "SELECT e.sequence, e.event_id, e.command_id, e.aggregate_kind, e.stream_id, e.event_type, \
+         e.occurred_at, {RESTORED_PAYLOAD}, e.metadata_json, e.causation_event_id, e.correlation_id \
+         FROM orchestration_events AS e \
+         WHERE e.sequence > :after AND e.sequence <= :through AND {scope} \
+         AND (:thread IS NULL OR e.stream_id = :thread) \
+         AND (:command IS NULL OR e.command_id = :command) \
+         AND (:type IS NULL OR e.event_type = :type) \
+         ORDER BY e.sequence ASC LIMIT :limit"
+    );
+    let mut statement = db.prepare(&sql)?;
+    let rows = statement.query_map(
+        rusqlite::named_params! {
+            ":after": filter.after,
+            ":through": filter.through.unwrap_or(9_007_199_254_740_991),
+            ":thread": filter.thread,
+            ":command": filter.command,
+            ":type": filter.event_type,
+            ":limit": limit,
+        },
+        |row| {
+            let text = |i: usize| row.get::<_, Option<String>>(i);
+            Ok((
+                row.get::<_, i64>(0)?,
+                text(1)?.unwrap_or_default(),
+                text(2)?,
+                text(3)?.unwrap_or_default(),
+                text(4)?.unwrap_or_default(),
+                text(5)?.unwrap_or_default(),
+                text(6)?.unwrap_or_default(),
+                text(7)?.unwrap_or_default(),
+                text(8)?.unwrap_or_default(),
+                text(9)?,
+                text(10)?,
+            ))
+        },
+    )?;
+    let mut out = Vec::new();
+    for row in rows {
+        let (sequence, id, command, kind, stream, ty, occurred, payload, metadata, causation, correlation) = row?;
+        let payload: Value = serde_json::from_str(&payload).unwrap_or(Value::Null);
+        let metadata: Value = serde_json::from_str(&metadata).unwrap_or(Value::Null);
+        let event = if kind == "project" {
+            json!({
+                "sequence": sequence, "eventId": id, "type": ty, "aggregateKind": kind,
+                "aggregateId": stream, "occurredAt": occurred, "commandId": command,
+                "causationEventId": causation, "correlationId": correlation,
+                "payload": payload, "metadata": metadata,
+            })
+        } else {
+            let mut event = Map::new();
+            event.insert("id".into(), id.into());
+            event.insert("threadId".into(), stream.into());
+            event.insert("type".into(), ty.into());
+            event.insert("occurredAt".into(), occurred.into());
+            event.insert("payload".into(), payload);
+            if let Value::Object(meta) = metadata {
+                for key in ["runId", "nodeId", "driver", "providerInstanceId", "rawEventId"] {
+                    if let Some(v) = meta.get(key).filter(|v| !v.is_null()) {
+                        event.insert(key.into(), v.clone());
+                    }
+                }
+            }
+            Value::Object(event)
+        };
+        out.push(json!({ "sequence": sequence, "commandId": command, "kind": kind, "event": event }));
+    }
+    Ok(out)
+}
+
+fn max_sequence(db: &Connection, sql: &str, params: impl rusqlite::Params) -> rusqlite::Result<i64> {
+    Ok(db.query_row(sql, params, |r| r.get::<_, Option<i64>>(0))?.unwrap_or(0))
+}
+
+/// `latestAgentSequence`: the newest thread event, of one thread when `thread` is given.
+pub fn latest_agent_sequence(db: &Connection, thread: Option<&str>) -> rusqlite::Result<i64> {
+    max_sequence(
+        db,
+        "SELECT MAX(sequence) FROM orchestration_events WHERE application_event_version = 2 \
+         AND aggregate_kind = 'thread' AND (?1 IS NULL OR stream_id = ?1)",
+        [thread],
+    )
+}
+
+/// `latestApplicationSequence`: the newest project or thread event.
+pub fn latest_application_sequence(db: &Connection) -> rusqlite::Result<i64> {
+    max_sequence(
+        db,
+        "SELECT MAX(sequence) FROM orchestration_events WHERE aggregate_kind = 'project' \
+         OR (application_event_version = 2 AND aggregate_kind = 'thread')",
+        [],
+    )
+}
+
+/// `prunedThroughSequence`: replay from a cursor below this misses pruned events.
+pub fn pruned_through_sequence(db: &Connection) -> rusqlite::Result<i64> {
+    Ok(db
+        .query_row(
+            "SELECT last_sequence FROM orchestration_v2_projection_metadata WHERE projection_name = 'event-log-pruned-through'",
+            [],
+            |r| r.get::<_, i64>(0),
+        )
+        .unwrap_or(0))
+}
+
+/// `getAgentReplayStats`: count, bytes and whether `thread.created` is in the first
+/// `max_events + 1` events of a thread's range.
+pub fn agent_replay_stats(
+    db: &Connection,
+    thread: &str,
+    after: i64,
+    through: i64,
+    max_events: f64,
+) -> rusqlite::Result<(i64, i64, bool)> {
+    let limit = max_events.floor().max(0.0) as i64 + 1;
+    let sql = format!(
+        "SELECT COUNT(*), COALESCE(SUM(octet_length(payload_json)), 0), COALESCE(MAX(event_type = 'thread.created'), 0) \
+         FROM (SELECT {RESTORED_PAYLOAD} AS payload_json, e.event_type AS event_type FROM orchestration_events AS e \
+         WHERE e.aggregate_kind = 'thread' AND e.stream_id = ?1 AND e.application_event_version = 2 \
+         AND e.sequence > ?2 AND e.sequence <= ?3 ORDER BY e.sequence ASC LIMIT ?4)"
+    );
+    db.query_row(&sql, rusqlite::params![thread, after, through, limit], |r| {
+        Ok((r.get(0)?, r.get(1)?, r.get::<_, i64>(2)? != 0))
+    })
+}
+
+/// `getReplayStats`: count and bytes of every application event in a range.
+pub fn replay_stats(db: &Connection, after: i64, through: i64) -> rusqlite::Result<(i64, i64)> {
+    let sql = format!(
+        "SELECT COUNT(*), COALESCE(SUM(octet_length({RESTORED_PAYLOAD})), 0) FROM orchestration_events AS e \
+         WHERE e.sequence > ?1 AND e.sequence <= ?2 \
+         AND (e.aggregate_kind = 'project' OR (e.application_event_version = 2 AND e.aggregate_kind = 'thread'))"
+    );
+    db.query_row(&sql, rusqlite::params![after, through], |r| Ok((r.get(0)?, r.get(1)?)))
+}
+
+impl EventStore {
+    /// `appendProjectEvent`: `event` is a typed project event (`projectEvent` root); its
+    /// `sequence` is ignored. The stored payload is the typed one with `projectIcon` encoded.
+    pub fn append_project_event(&self, db: &Connection, event: &Value) -> Result<i64, AppendError> {
+        let encoded = schemas().encode("projectEvent", event).map_err(AppendError::Encode)?;
+        let text = |value: &Value, key: &str| value.get(key).and_then(Value::as_str).map(str::to_owned);
+        let mut payload = event.get("payload").cloned().unwrap_or(Value::Null);
+        let ty = text(event, "type").unwrap_or_default();
+        if ty != "project.deleted"
+            && let Some(icon) = payload.get("projectIcon").filter(|i| !i.is_null())
+            && icon.as_bool() != Some(false)
+            && let Some(stored) = encoded.get("payload").and_then(|p| p.get("projectIcon"))
+            && let Some(obj) = payload.as_object_mut()
+        {
+            obj.insert("projectIcon".into(), stored.clone());
+        }
+        let command = text(event, "commandId");
+        let metadata = event.get("metadata").cloned().unwrap_or(Value::Null);
+        let actor = if command.as_deref().is_some_and(|c| c.starts_with("provider:")) {
+            "provider"
+        } else if command.as_deref().is_some_and(|c| c.starts_with("server:")) {
+            "server"
+        } else if ["providerTurnId", "providerItemId", "adapterKey"]
+            .iter()
+            .any(|k| metadata.get(k).is_some_and(|v| !v.is_null()))
+        {
+            "provider"
+        } else if command.is_none() {
+            "server"
+        } else {
+            "client"
+        };
+        let sequence = db.query_row(
+            "INSERT INTO orchestration_events (event_id, aggregate_kind, stream_id, stream_version, event_type, \
+             occurred_at, command_id, causation_event_id, correlation_id, actor_kind, payload_json, metadata_json, \
+             application_event_version) VALUES (?1, 'project', ?2, COALESCE((SELECT stream_version + 1 \
+             FROM orchestration_events WHERE aggregate_kind = 'project' AND stream_id = ?2 \
+             ORDER BY stream_version DESC LIMIT 1), 0), ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 2) RETURNING sequence",
+            rusqlite::params![
+                text(event, "eventId"),
+                text(event, "aggregateId"),
+                ty,
+                text(event, "occurredAt"),
+                command,
+                text(event, "causationEventId"),
+                text(event, "correlationId"),
+                actor,
+                payload.to_string(),
+                metadata.to_string(),
+            ],
+            |r| r.get::<_, i64>(0),
+        )?;
+        Ok(sequence)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::Path;
 
-    fn supported(event: &Value) -> Option<Value> {
-        let typed = schemas().decode_json("domainEvent", &event.to_string()).ok()?;
-        schemas().encode("domainEvent", &typed).ok()?;
+    fn supported(kind: &str, event: &Value) -> Option<Value> {
+        let root = if kind == "project" { "projectEvent" } else { "domainEvent" };
+        let typed = schemas().decode_json(root, &event.to_string()).ok()?;
+        schemas().encode(root, &typed).ok()?;
         Some(typed)
     }
 
@@ -185,7 +412,9 @@ mod tests {
             &std::fs::read_to_string(std::env::var("T3_EVENTS_IN").expect("T3_EVENTS_IN")).unwrap(),
         )
         .unwrap();
-        let keep: Vec<usize> = (0..events.len()).filter(|i| supported(&events[*i]).is_some()).collect();
+        let keep: Vec<usize> = (0..events.len())
+            .filter(|i| supported(events[*i]["kind"].as_str().unwrap(), &events[*i]["event"]).is_some())
+            .collect();
         std::fs::write(std::env::var("T3_EVENTS_OUT").expect("T3_EVENTS_OUT"), serde_json::to_string(&keep).unwrap()).unwrap();
     }
 
@@ -200,7 +429,57 @@ mod tests {
         }
     }
 
-    /// Run by `scripts/check-event-store.mjs`: the original's rows for the same batches.
+    /// A read result as the oracle writes the original's: `{kind, sequence, commandId?, event}`
+    /// with the event decoded and encoded back through its root.
+    fn wire(item: &Value) -> Value {
+        let kind = item["kind"].as_str().unwrap();
+        let root = if kind == "project" { "projectEvent" } else { "domainEvent" };
+        let typed = schemas().decode(root, &item["event"]).expect("a stored row decodes");
+        let event = schemas().encode(root, &typed).expect("and encodes");
+        if kind == "project" {
+            json!({ "kind": kind, "sequence": item["sequence"], "event": event })
+        } else {
+            json!({ "kind": kind, "sequence": item["sequence"], "commandId": item["commandId"], "event": event })
+        }
+    }
+
+    fn answer(db: &Connection, q: &Value) -> Value {
+        let int = |k: &str| q[k].as_i64();
+        if let Some(read) = q["read"].as_str() {
+            let filter = ReadFilter {
+                after: int("after").unwrap_or(0),
+                through: int("through"),
+                thread: q["thread"].as_str().map(str::to_owned),
+                command: q["command"].as_str().map(str::to_owned),
+                event_type: q["eventType"].as_str().map(str::to_owned),
+                only_agent: read == "agent",
+                limit: int("limit"),
+            };
+            return Value::Array(read_events(db, &filter).unwrap().iter().map(wire).collect());
+        }
+        match q["scalar"].as_str().unwrap() {
+            "latestAgent" => json!(latest_agent_sequence(db, q["thread"].as_str()).unwrap()),
+            "latestApplication" => json!(latest_application_sequence(db).unwrap()),
+            "pruned" => json!(pruned_through_sequence(db).unwrap()),
+            "agentStats" => {
+                let (count, bytes, create) = agent_replay_stats(
+                    db,
+                    q["thread"].as_str().unwrap(),
+                    int("after").unwrap(),
+                    int("through").unwrap(),
+                    q["maxEvents"].as_f64().unwrap(),
+                )
+                .unwrap();
+                json!({ "eventCount": count, "rawPayloadBytes": bytes, "hasCreateEvent": create })
+            }
+            _ => {
+                let (count, bytes) = replay_stats(db, int("after").unwrap(), int("through").unwrap()).unwrap();
+                json!({ "eventCount": count, "rawPayloadBytes": bytes })
+            }
+        }
+    }
+
+    /// Run by `scripts/check-event-store.mjs`: the original's rows and answers for the same batches.
     #[test]
     #[ignore = "needs T3_EVENTS_ORACLE from scripts/check-event-store.mjs"]
     fn event_store_matches_original() {
@@ -213,15 +492,26 @@ mod tests {
         let db = crate::persistence::open_writer(&dir.join("statev2.sqlite")).unwrap();
         let mut store = EventStore::default();
         for batch in oracle["batches"].as_array().unwrap() {
+            if let Some(project) = batch.get("project") {
+                let typed = supported("project", project).expect("the filter kept only supported events");
+                store.append_project_event(&db, &typed).expect("append project event");
+                continue;
+            }
             let events: Vec<Value> = batch["events"]
                 .as_array()
                 .unwrap()
                 .iter()
-                .map(|e| supported(e).expect("the filter kept only supported events"))
+                .map(|e| supported("thread", e).expect("the filter kept only supported events"))
                 .collect();
-            store
-                .append_agent_events(&db, batch["commandId"].as_str(), &events)
-                .expect("append");
+            store.append_agent_events(&db, batch["commandId"].as_str(), &events).expect("append");
+        }
+        if let Some(pruned) = oracle["prunedThrough"].as_i64().filter(|p| *p > 0) {
+            db.execute(
+                "INSERT INTO orchestration_v2_projection_metadata (projection_name, schema_version, last_sequence, updated_at) \
+                 VALUES ('event-log-pruned-through', 1, ?1, '2026-01-01T00:00:00.000Z')",
+                [pruned],
+            )
+            .unwrap();
         }
         let mut statement = db
             .prepare(
@@ -277,11 +567,27 @@ mod tests {
                 }
             }
         }
+        let queries = oracle["queries"].as_array().unwrap();
+        let answers = oracle["answers"].as_array().unwrap();
+        let mut nonempty = 0;
+        for (q, want) in queries.iter().zip(answers) {
+            let got = answer(&db, q);
+            if got.as_array().is_some_and(|a| !a.is_empty()) {
+                nonempty += 1;
+            }
+            if !same(&got, want) {
+                let clip = |v: &Value| v.to_string().chars().take(300).collect::<String>();
+                failures.push(format!("query {q}: rust {} vs original {}", clip(&got), clip(want)));
+            }
+        }
         for failure in failures.iter().take(15) {
             eprintln!("{failure}");
         }
-        eprintln!("{}/{} rows match", rows.len().saturating_sub(failures.len()), expected.len());
-        let _ = Path::new("");
+        eprintln!(
+            "{} rows and {} queries match ({nonempty} non-empty reads)",
+            rows.len(),
+            queries.len()
+        );
         assert!(failures.is_empty());
         let _ = std::fs::remove_dir_all(dir);
     }

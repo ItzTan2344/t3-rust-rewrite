@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { Arbitrary, Contracts as C, Effect, Schema } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
+import { ApplicationProjectEvent, Arbitrary, Contracts as C, Effect, Schema } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
 import { appendAll } from "../../apps/server/src/persistence/eventStoreOracle.ts";
 
 const COUNT = Number(process.env.T3_EVENTS_COUNT ?? 300);
@@ -45,17 +45,55 @@ try {
     const sub = encoded.type === "subagent.updated" || (encoded.type === "turn-item.updated" && encoded.payload?.type === "subagent");
     if (sub) for (let k = 1; k <= 3; k++) push({ ...encoded, id: `${encoded.id}-again-${k}` });
   }
-  writeFileSync(join(dir, "events.json"), JSON.stringify(events));
+  // Project events: a few shared streams, so their versions climb too.
+  const encodeProject = Schema.encodeSync(ApplicationProjectEvent);
+  const projects = Effect.runSync(Arbitrary.sampleEffect(Arbitrary.schema(ApplicationProjectEvent), { count: Math.ceil(COUNT / 3), seed: 777 }));
+  const projectEvents = [];
+  for (const [i, value] of projects.entries()) {
+    let encoded;
+    try {
+      encoded = JSON.parse(JSON.stringify(encodeProject(value)));
+    } catch {
+      continue;
+    }
+    encoded.aggregateId = `project-${i % 3}`;
+    if (lone(encoded) || seen.has(encoded.eventId)) continue;
+    seen.add(encoded.eventId);
+    projectEvents.push(encoded);
+  }
+  const all = [...events.map((event) => ({ kind: "thread", event })), ...projectEvents.map((event) => ({ kind: "project", event }))];
+  // Interleave the two kinds, deterministically.
+  all.sort((a, b) => (JSON.stringify(a.event).length % 7) - (JSON.stringify(b.event).length % 7));
+  writeFileSync(join(dir, "events.json"), JSON.stringify(all));
   cargo("supported_events", { T3_EVENTS_IN: join(dir, "events.json"), T3_EVENTS_OUT: join(dir, "keep.json") });
   const keep = new Set(JSON.parse(readFileSync(join(dir, "keep.json"), "utf8")));
-  const batches = events.filter((_, i) => keep.has(i)).map((e, i) => ({ ...(i % 2 === 0 ? { commandId: `command-${i}` } : {}), events: [e] }));
-  console.log(`${events.length} events sampled, ${batches.length} supported by Rust, ${events.length - batches.length} left to the original`);
-  const original = await appendAll(join(dir, "original.sqlite"), batches);
-  const accepted = original.accepted.map((i) => batches[i]);
-  console.log(`${accepted.length} batches accepted by the original, ${original.rows.length} rows`);
-  console.log(`${original.rows.filter((r) => String(r.payload_json).includes("promptSequence")).length} rows store a prompt anchor`);
-  const rows = original.rows.map((r) => Object.fromEntries(Object.entries(r)));
-  writeFileSync(join(dir, "oracle.json"), JSON.stringify({ batches: accepted, rows }));
+  const batches = all
+    .filter((_, i) => keep.has(i))
+    .map((e, i) => (e.kind === "project" ? { project: e.event } : { ...(i % 2 === 0 ? { commandId: `command-${i}` } : {}), events: [e.event] }));
+  console.log(`${all.length} events sampled, ${batches.length} supported by Rust, ${all.length - batches.length} left to the original`);
+  // Queries need to know what is in the log: first pass with none, to learn the accepted batches.
+  const first = await appendAll(join(dir, "first.sqlite"), batches);
+  const accepted = first.accepted.map((i) => batches[i]);
+  const n = accepted.length;
+  const lo = Math.floor(n / 3), hi = Math.floor((2 * n) / 3);
+  const someType = accepted.find((b) => b.events)?.events[0].type;
+  const someCommand = accepted.find((b) => b.commandId)?.commandId;
+  const queries = [
+    { read: "agent" }, { read: "agent", after: lo, through: hi }, { read: "agent", thread: "thread-a" },
+    { read: "agent", command: someCommand }, { read: "agent", eventType: someType }, { read: "agent", after: lo, limit: 7 },
+    { read: "agent", limit: 0 }, { read: "agent", thread: "thread-b", after: 2, through: n, limit: 3 },
+    { read: "application" }, { read: "application", after: lo, through: hi }, { read: "application", after: hi },
+    { scalar: "latestAgent" }, { scalar: "latestAgent", thread: "thread-b" }, { scalar: "latestAgent", thread: "nobody" },
+    { scalar: "latestApplication" }, { scalar: "pruned" },
+    { scalar: "agentStats", thread: "thread-a", after: 0, through: n, maxEvents: 5 },
+    { scalar: "agentStats", thread: "thread-a", after: lo, through: hi, maxEvents: 1000 },
+    { scalar: "agentStats", thread: "thread-c", after: 0, through: n, maxEvents: 0.5 },
+    { scalar: "stats", after: 0, through: n }, { scalar: "stats", after: lo, through: hi },
+  ];
+  const prunedThrough = 3;
+  const original = await appendAll(join(dir, "original.sqlite"), accepted, queries, prunedThrough);
+  console.log(`${n} batches accepted by the original, ${original.rows.length} rows, ${original.rows.filter((r) => String(r.payload_json).includes("promptSequence")).length} prompt anchors, ${original.rows.filter((r) => r.aggregate_kind === "project").length} project events`);
+  writeFileSync(join(dir, "oracle.json"), JSON.stringify({ batches: accepted, rows: original.rows.map((r) => Object.fromEntries(Object.entries(r))), queries, answers: original.answers, prunedThrough }));
   cargo("event_store_matches_original", { T3_EVENTS_ORACLE: join(dir, "oracle.json") });
 } finally {
   if (!process.env.T3_EVENTS_KEEP) rmSync(dir, { recursive: true, force: true });

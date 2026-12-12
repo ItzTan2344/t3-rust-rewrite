@@ -16,6 +16,7 @@ import {
   Schema,
   ServerLifecycleStreamEvent,
   ServerSettings,
+  ApplicationProjectEvent,
 } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
 
 const ROOTS = {
@@ -350,6 +351,7 @@ for (const [key, name] of Object.entries(ROOTS)) {
 // Wire schemas outside orchestration V2 (app/src/lifecycle.rs).
 roots.serverLifecycleEvent = describe(ServerLifecycleStreamEvent.ast, "ServerLifecycleStreamEvent");
 roots.serverSettings = describe(ServerSettings.ast, "ServerSettings");
+roots.projectEvent = describe(ApplicationProjectEvent.ast, "ApplicationProjectEvent");
 
 const out = resolve(import.meta.dirname, "../app/schemas/orchestration_v2.json");
 writeFileSync(out, `${JSON.stringify({ roots, nodes })}\n`);

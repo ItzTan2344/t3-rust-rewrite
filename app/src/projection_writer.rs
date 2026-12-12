@@ -1,7 +1,7 @@
 //! `ProjectionStore.apply` in Rust (ADR-044): the writes a committed domain event makes to the
 //! `orchestration_v2_projection_*` tables. Nothing serves from it yet (ADR-040);
 //! `scripts/check-projection-writer.mjs` applies the same events with the original and compares
-//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events.
+//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events. Slice 3: run attempts and nodes.
 
 use rusqlite::Connection;
 use serde_json::Value;
@@ -35,6 +35,8 @@ pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
     match kind {
         "run.created" | "run.updated" => apply_run(db, &encoded)?,
         "run.background-work-cancelled" | "run.output-submitted" => apply_run_field(db, kind, &encoded)?,
+        "run-attempt.created" | "run-attempt.updated" => apply_attempt(db, &encoded)?,
+        "node.updated" => apply_node(db, &encoded)?,
         _ if is_thread_upsert(kind) => return apply_thread(db, kind, &encoded),
         _ => return Err(ApplyError::Unsupported(kind.to_owned())),
     }
@@ -161,6 +163,49 @@ fn apply_run_field(db: &Connection, kind: &str, encoded: &Value) -> Result<(), A
     Ok(())
 }
 
+/// `run-attempt.created` and `.updated`: the attempt row, replaced whole.
+fn apply_attempt(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let payload = &encoded["payload"];
+    let text = |k: &str| payload[k].as_str().map(str::to_owned);
+    db.execute(
+        "INSERT INTO orchestration_v2_projection_run_attempts (attempt_id, thread_id, run_id, attempt_ordinal, \
+         root_node_id, provider, provider_instance_id, provider_thread_id, provider_turn_id, status, payload_json) \
+         VALUES (?1,?2,?3,?4,?5,?6,?6,?7,?8,?9,?10) ON CONFLICT(attempt_id) DO UPDATE SET thread_id = excluded.thread_id, \
+         run_id = excluded.run_id, attempt_ordinal = excluded.attempt_ordinal, root_node_id = excluded.root_node_id, \
+         provider = excluded.provider, provider_instance_id = excluded.provider_instance_id, \
+         provider_thread_id = excluded.provider_thread_id, provider_turn_id = excluded.provider_turn_id, \
+         status = excluded.status, payload_json = excluded.payload_json",
+        rusqlite::params![
+            text("id"), encoded["threadId"].as_str(), text("runId"), payload["attemptOrdinal"].as_i64(),
+            text("rootNodeId"), text("providerInstanceId"), text("providerThreadId"), text("providerTurnId"),
+            text("status"), payload.to_string(),
+        ],
+    )?;
+    Ok(())
+}
+
+/// `node.updated`: the node row, replaced whole. (The original also caches the payload for the
+/// provider batch's later reads; that cache is process state and is not ported.)
+fn apply_node(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let payload = &encoded["payload"];
+    let text = |k: &str| payload[k].as_str().map(str::to_owned);
+    db.execute(
+        "INSERT INTO orchestration_v2_projection_nodes (node_id, thread_id, run_id, parent_node_id, root_node_id, kind, \
+         status, provider_thread_id, provider_turn_id, started_at, completed_at, payload_json) \
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12) ON CONFLICT(node_id) DO UPDATE SET thread_id = excluded.thread_id, \
+         run_id = excluded.run_id, parent_node_id = excluded.parent_node_id, root_node_id = excluded.root_node_id, \
+         kind = excluded.kind, status = excluded.status, provider_thread_id = excluded.provider_thread_id, \
+         provider_turn_id = excluded.provider_turn_id, started_at = excluded.started_at, \
+         completed_at = excluded.completed_at, payload_json = excluded.payload_json",
+        rusqlite::params![
+            text("id"), text("threadId"), text("runId"), text("parentNodeId"), text("rootNodeId"), text("kind"),
+            text("status"), text("providerThreadId"), text("providerTurnId"), text("startedAt"), text("completedAt"),
+            payload.to_string(),
+        ],
+    )?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -210,8 +255,9 @@ mod tests {
                 schemas()
                     .decode_json("domainEvent", &events[*i].to_string())
                     .ok()
-                    // Applied to a scratch database: a failure to write is not support.
-                    .is_some_and(|typed| apply(&db, &typed).is_ok())
+                    // Applied to a scratch database. Only an event Rust cannot handle is left out: a
+                    // write that fails is kept, so that if the original accepts it the check fails.
+                    .is_some_and(|typed| !matches!(apply(&db, &typed), Err(ApplyError::Unsupported(_) | ApplyError::Encode(_))))
             })
             .collect();
         std::fs::write(std::env::var("T3_PROJ_OUT").unwrap(), serde_json::to_string(&keep).unwrap()).unwrap();
@@ -229,6 +275,8 @@ mod tests {
             ("threads", "SELECT * FROM orchestration_v2_projection_threads ORDER BY thread_id"),
             ("settle", "SELECT * FROM pending_settle_scripts ORDER BY thread_id"),
             ("runs", "SELECT * FROM orchestration_v2_projection_runs ORDER BY run_id"),
+            ("attempts", "SELECT * FROM orchestration_v2_projection_run_attempts ORDER BY attempt_id"),
+            ("nodes", "SELECT * FROM orchestration_v2_projection_nodes ORDER BY node_id"),
         ];
         let mut failures = Vec::new();
         let mut total = 0;

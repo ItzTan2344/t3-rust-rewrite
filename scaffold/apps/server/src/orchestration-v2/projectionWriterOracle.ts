@@ -24,6 +24,8 @@ const layer = (dbPath: string) =>
 export const TABLES: Record<string, string> = {
   threads: "SELECT * FROM orchestration_v2_projection_threads ORDER BY thread_id",
   runs: "SELECT * FROM orchestration_v2_projection_runs ORDER BY run_id",
+  attempts: "SELECT * FROM orchestration_v2_projection_run_attempts ORDER BY attempt_id",
+  nodes: "SELECT * FROM orchestration_v2_projection_nodes ORDER BY node_id",
   settle: "SELECT * FROM pending_settle_scripts ORDER BY thread_id",
 };
 

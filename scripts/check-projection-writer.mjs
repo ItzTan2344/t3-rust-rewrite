@@ -29,12 +29,18 @@ try {
       continue;
     }
     const isRun = encoded.type.startsWith("run.");
-    if (!(encoded.type.startsWith("thread.") || isRun) || lone(encoded)) continue;
+    const isRow = encoded.type === "node.updated" || encoded.type.startsWith("run-attempt.");
+    if (!(encoded.type.startsWith("thread.") || isRun || isRow) || lone(encoded)) continue;
     // A few shared threads, so upserts overwrite; the row key is the payload id. A run belongs to
     // the thread with its number, so a later event for it finds the same row.
     const id = threads[i % threads.length];
     encoded.threadId = id;
-    if (isRun && encoded.payload) {
+    if (isRow && encoded.payload) {
+      // A few shared rows per thread, so upserts overwrite; the thread columns agree with the event's.
+      encoded.payload.id = `${encoded.type === "node.updated" ? "node" : "attempt"}-${i % 8}`;
+      // A node row takes its thread from the payload, an attempt row from the event: only the node agrees.
+      if (encoded.type === "node.updated") encoded.payload.threadId = id;
+    } else if (isRun && encoded.payload) {
       const runId = `run-${i % threads.length}`;
       if ("runId" in encoded.payload) encoded.payload.runId = runId;
       else encoded.payload.id = runId;
@@ -85,7 +91,7 @@ try {
   const accepted = original.accepted.map((i) => candidates[i]);
   const kinds = new Set(accepted.map((e) => e.type));
   console.log([...kinds].filter((k) => k.startsWith("run.")).map((k) => `${k} x${accepted.filter((e) => e.type === k).length}`).join(", "));
-  console.log(`${events.length} events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${original.tables.runs.length} run rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
+  console.log(`${events.length} events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${original.tables.runs.length} run rows, ${original.tables.nodes.length} node rows, ${original.tables.attempts.length} attempt rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
   // Replay only what the original accepted, so both sides see the same sequence.
   const replayed = await applyAll(join(dir, "again.sqlite"), accepted);
   writeFileSync(join(dir, "oracle.json"), JSON.stringify({ events: accepted, steps: replayed.steps, tables: replayed.tables }));

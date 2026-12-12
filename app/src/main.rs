@@ -4,6 +4,8 @@ mod auth_write;
 mod lifecycle;
 mod orchestration_schema;
 mod original;
+#[allow(dead_code)] // cut-over groundwork (ADR-042): nothing serves from it yet.
+mod persistence;
 mod project_shell;
 mod projection;
 mod repository_identity;
@@ -36,6 +38,16 @@ async fn main() {
                 desktop = args
                     .next()
                     .map(|d| std::path::absolute(&d).unwrap_or(d.into()).into_os_string())
+            }
+            Some(flag) if flag == "--bootstrap-fd" || flag.starts_with("--bootstrap-fd=") => {
+                // ADR-038: no real secret is read or forwarded before cut-over.
+                eprintln!("t3: --bootstrap-fd is not supported behind the front door (ADR-038): the original gets a throwaway bootstrap from the launcher. Use --desktop <fixture folder> to start in desktop mode.");
+                std::process::exit(2);
+            }
+            Some(flag) if flag == "--base-dir" || flag.starts_with("--base-dir=") => {
+                // ADR-037: the original runs on a fresh temp state folder, never a real one.
+                eprintln!("t3: --base-dir is not supported behind the front door (ADR-037): it runs the original on its own temporary state folder, never a real one. Use --desktop <fixture folder> to start from a copy.");
+                std::process::exit(2);
             }
             Some("--port") => port_arg = args.next().and_then(|p| p.to_str()?.parse().ok()),
             _ => rest.push(arg),

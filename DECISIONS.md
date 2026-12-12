@@ -209,3 +209,39 @@ Status: accepted (2026-12-12).
 Context: The original's `--host` and `--lan` set more than the bind address: `isRemoteReachableHost` picks the environment auth policy (`auth/EnvironmentAuthPolicy.ts`) and `DirectEndpoints.ts` builds the advertised endpoints from the host (`--lan` means `0.0.0.0`). Binding only the front door would leave the original on its loopback policy. Passing the flags to the original would bind a public interface on its internal port and bypass the front door.
 Decision: The original stays unpatched and on loopback behind the front door, so the front door does not take `--host` or `--lan` yet. At cut-over Rust binds the requested host and owns the policy and endpoint rules, and the cases for both are recorded against the original then (a non-loopback start, run by hand, with the policy and descriptor compared).
 Consequences: Until cut-over the front door is loopback only (MAP Next 4). `--base-dir` and `--bootstrap-fd` are not affected by this ADR.
+
+## ADR-037: `--base-dir` is refused behind the front door
+Status: accepted (2026-12-12).
+Context: The front door runs the original on a fresh temporary state folder (ADR-002, ADR-004) shared with Rust units. A real `--base-dir` would put a live database under the original and the shared Rust reads, and replays depend on a reproducible folder.
+Decision: The front door exits with status 2 and an explanatory message on `--base-dir` (either spelling). `--desktop <fixture folder>` starts from a copy instead. Real state folders are used only after cut-over, when Rust owns the database.
+Consequences: MAP Next 4 lists `--base-dir` as refused, not pending.
+
+## ADR-038: `--bootstrap-fd` is refused behind the front door
+Status: accepted (2026-12-12). Same shape as ADR-037.
+Context: A real bootstrap envelope carries the desktop token, `t3Home`, `host` and Tailscale settings. Forwarding it would put a real secret on disk or a pipe, conflict with ADR-002 (temp state folder) and ADR-036 (loopback only), and need Rust auth to use the real token, which still lives in the original (ADR-018). Recordings depend on the launcher's fixed throwaway token.
+Decision: The front door exits with status 2 and a message on `--bootstrap-fd` (either spelling). `--desktop <fixture folder>` stays the way to start in desktop mode. The real envelope is read at cut-over, when Rust owns auth.
+Consequences: MAP Next 4 lists `--bootstrap-fd` as refused. `PairingGrantStore` seeding and `DesktopLocalEnvironmentAuth` (Next 6) still move with auth.
+
+## ADR-039: Project clones and server config stay with the original until command dispatch and providers move
+Status: accepted (2026-12-12).
+Context: `ProjectCloneTracker` is small, but its hooks dispatch `project.create` and `project.update` through `projectService` (event-sourced writes to `statev2.sqlite`), invalidate the original's in-memory `projectEnrichment` cache, and are read by `ThreadLaunchService.rejectCommandsDuringClone`, `ProjectMutation.discard` and the MCP project toolkit. Rust has no command dispatch, so a Rust tracker would diverge from the original's. `subscribeServerConfig` merges the provider registry, usage limits, settings and keybindings watchers, editors and direct endpoints (ADR-036).
+Decision: `subscribeProjectClones`, `projectClone*` and `subscribeServerConfig` stay with the original behind the front door. Clones move after the orchestration command path; config moves after the provider registry and settings services.
+Consequences: Both are cut-over work, not pending slices.
+
+## ADR-040: The original is the only orchestration writer until cut-over
+Status: accepted (2026-12-12). Extends ADR-018 and ADR-039.
+Context: Event sequence numbers come from SQLite inside the commit transaction, so a second writer would not collide on numbering. But after commit `EventSink` publishes to in-memory PubSubs (live events, per-type hubs, run outcomes) behind a publish lane, and the reactors and workers (pull request sync, delegated tasks, provider recovery, effect outbox) run in the original and learn of events only that way. An event committed by Rust would be seen by Rust's polling streams and missed by the original's own subscribers. A lock (as in ADR-025) does not fix missed notifications.
+Decision: No dual writers. Commands, project commands, the auth write routes beyond ADR-025 and clone tracking go to the original. Rust may decode and validate a command with the `command` schema root, but the original executes and commits it. The whole orchestration write path (commands, reactors, workers, provider sessions, checkpoints) moves together at cut-over.
+Consequences: Port work before cut-over is read-side RPCs and services with no shared write state (settings, keybindings; the provider registry once ADR-019's sign-in isolation allows it). MAP no longer lists project commands as a next slice.
+
+## ADR-041: `server.getSettings` waits for the provider registry and the config stream
+Status: accepted (2026-12-12). Extends ADR-039.
+Context: The original rewrites `settings.json` at startup (migrations, normalization, idle compaction), so behind it the file is always canonical. A sound Rust read must still decode the file as `decodeSettingsFile` does (lenient JSON, the persisted schema, MCP snippet and `binaryPath` rewrites, managed-policy defaults, legacy provider, source-control and project-settings migrations that read SQLite and move secrets), then apply `normalizeProviderInstances`, `migrateProviderDisplayNames`, idle compaction, the text-generation provider fallback and client-dependent redaction. That is a large port for one request per client connect, and `subscribeServerConfig` stays with the original regardless.
+Decision: `server.getSettings` stays with the original and is ported with `subscribeServerConfig`, the provider registry and the keybindings service. The `serverSettings` schema root (and the generator and interpreter work behind it) stays as groundwork.
+Consequences: MAP lists the cut-over plan as the next work, since the ports left behind the front door are mostly done (ADR-039, ADR-040, this ADR).
+
+## ADR-042: The Rust database layer starts from the pinned head schema, not the 130 migrations
+Status: accepted (2026-12-12). Phase 1 of the cut-over plan.
+Context: `persistence/Migrations` holds 130 applied migrations (143 files with helpers), many of them one-off repairs of data older builds wrote. A fresh database needs only the head schema, and an existing database at the pinned head needs nothing. Replaying history in Rust would be a second copy of code whose only job is to reach a state a snapshot already names.
+Decision: `scripts/dump-schema.mjs` writes `app/schemas/statev2_head.json` (every schema object, the migration table and its 130 rows) from a database the original created. `app/src/persistence.rs` `open_writer` runs the original's pragmas in its order (`Sqlite.ts`, `research/sqlite.md` section 1), applies the snapshot to an empty file, and refuses (`NotAtHead`) a database whose newest migration is not 130. A database older than the pinned head is opened once by T3 v0.1.14 first. Proof: `scripts/check-persistence.mjs` compares a Rust-built database with two original-made ones (schema text of every object, migration ids and names, `auto_vacuum`, `user_version`, `application_id`) and proves the FTS5 trigram index usable; removing one index from the snapshot fails it.
+Consequences: A migration added to the pinned source means regenerating the snapshot. The legacy `state.sqlite` import (`initializeV2Database`) and the stats cleanup are not ported yet; the stats cleanup is, the import is not.

@@ -91,6 +91,28 @@ try {
       else encoded.payload.id = runId;
       if ("threadId" in encoded.payload) encoded.payload.threadId = id;
     } else if (encoded.payload && typeof encoded.payload === "object") encoded.payload.id = id;
+    // Pull request links: stored threads carry a few, the link update names one of them under another
+    // spelling of the same key (case, escapes, the hosts that rewrite a key) or a different one.
+    const LINK_KEYS = [
+      ["github.com", "Owner/Repo", 1, "https://github.com/owner/repo/pull/1"], ["GitHub.com ", " owner/repo ", 1, "not a url"],
+      ["github.com", "o%2Fx/R%C3%84", 2, "https://github.com/o/x/pull/2"], ["gitlab.com", "g/r", 3, "x"],
+      ["altssh.gitlab.com", "g/r", 3, "x"], ["dev.azure.com", "org/proj/_git/repo", 4, "x"], ["org.visualstudio.com", "defaultcollection/proj/_git/repo", 4, "x"],
+      ["ssh.bitbucket.org", "w/r", 5, "x"], ["bitbucket.org", "w/r", 5, "x"], ["source.tanstack.com", "@tan/stack.private", 6, "x"], ["source.tanstack.com", "tan/stack", 6, "x"],
+      // Spellings of one repository that only the path rules equate, and one repository under another number.
+      ["github.com", "owner/r\u00e4", 8, "x"], ["github.com", "owner/R%C3%84", 8, "x"], ["github.com", "w/a%20(b)", 9, "x"],
+      ["github.com", "w/a (b)", 9, "x"], ["github.com", "w/a%20%28b%29", 9, "x"], ["github.com", "owner/repo", 7, "x"],
+    ];
+    const link = (n, extra = {}) => {
+      const [host, repository, number, url] = LINK_KEYS[n % LINK_KEYS.length];
+      return { host, repository, number, url, source: "manual", linkedAt: "2026-01-01T00:00:00.000Z", snapshot: null, stack: null, ...extra };
+    };
+    if (encoded.type === "thread.pull-request-link-updated" && encoded.payload) {
+      encoded.payload = link(i, { source: "agent", linkedAt: `2026-02-0${1 + (i % 9)}T00:00:00.000Z` });
+    } else if (encoded.type.startsWith("thread.") && encoded.type !== "thread.visit-recorded" && encoded.payload && i % 3 !== 0) {
+      encoded.payload.pullRequests = [link(i), link(i + 1), link(i + 2, { source: "created" }), link(i + 5)];
+      delete encoded.payload.linkedPullRequest;
+    }
+    if (encoded.type === "thread.visit-recorded" && encoded.payload) encoded.payload.opens = i % 2 === 0 ? undefined : encoded.payload.opens;
     // Reach the settle-script queue and the fork lookup, which arbitrary values rarely do.
     if (encoded.type === "thread.settled" && encoded.payload) {
       encoded.payload.settledOverride = "settled";

@@ -23,7 +23,7 @@ impl From<rusqlite::Error> for ApplyError {
 }
 
 /// The `thread.*` types the original writes with one upsert of the thread row (all but the two
-/// link/visit events, which first rewrite the stored thread).
+/// link/visit events, which first rewrite the stored thread: `apply_stored_thread_rewrite`).
 fn is_thread_upsert(kind: &str) -> bool {
     kind.starts_with("thread.") && !matches!(kind, "thread.pull-request-link-updated" | "thread.visit-recorded")
 }
@@ -52,6 +52,7 @@ pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
         | "context-handoff.updated" | "context-transfer.created" | "context-transfer.updated" => apply_plain(db, kind, &encoded)?,
         "message.updated" => apply_message(db, &encoded)?,
         "turn-item.updated" => apply_turn_item(db, &encoded)?,
+        "thread.visit-recorded" | "thread.pull-request-link-updated" => return apply_stored_thread_rewrite(db, kind, &encoded),
         _ if is_thread_upsert(kind) => return apply_thread(db, kind, &encoded),
         _ => return Err(ApplyError::Unsupported(kind.to_owned())),
     }
@@ -420,6 +421,150 @@ fn apply_provider_thread(db: &Connection, encoded: &Value) -> Result<(), ApplyEr
         }
     }
     Ok(())
+}
+
+/// `canonicalPathSegment` of `packages/shared/src/git.ts`: decode, lower, encode (in lower-case hex, so the original's last lowering is already done).
+fn canonical_path_segment(segment: &str) -> String {
+    let decoded = percent_decode(segment);
+    match decoded {
+        Some(text) => {
+            let mut out = String::new();
+            for b in text.to_lowercase().bytes() {
+                // encodeURIComponent leaves these alone.
+                if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) {
+                    out.push(b as char);
+                } else {
+                    out.push_str(&format!("%{b:02x}"));
+                }
+            }
+            out
+        }
+        None => segment.to_lowercase(),
+    }
+}
+
+/// `decodeURIComponent`: None where it throws (a bad escape or invalid UTF-8).
+fn percent_decode(text: &str) -> Option<String> {
+    let bytes = text.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' {
+            let hex = text.get(i + 1..i + 3)?;
+            out.push(u8::from_str_radix(hex, 16).ok().filter(|_| hex.bytes().all(|b| b.is_ascii_hexdigit()))?);
+            i += 3;
+        } else {
+            out.push(bytes[i]);
+            i += 1;
+        }
+    }
+    String::from_utf8(out).ok()
+}
+
+/// `registry.canonicalRepositoryKey` for the four hosts that rewrite a key (Azure DevOps, Bitbucket,
+/// GitLab, TanStack Source), after `canonicalKeyPath`. Others keep the key as it is.
+fn canonical_repository_key(written: &str) -> String {
+    use regex::Regex;
+    use std::sync::LazyLock;
+    static AZURE: LazyLock<[(Regex, &str); 3]> = LazyLock::new(|| {
+        [
+            (Regex::new(r"^(?:ssh\.dev\.azure\.com|vs-ssh\.visualstudio\.com)/v3/([^/]+)/([^/]+)/([^/]+)$").unwrap(), "dev.azure.com/$1/$2/_git/$3"),
+            (Regex::new(r"^([^./]+)\.visualstudio\.com/(?:defaultcollection/)?((?:[^/]+/)?_git/[^/]+)$").unwrap(), "dev.azure.com/$1/$2"),
+            (Regex::new(r"^(dev\.azure\.com/[^/]+)/(?:defaultcollection/)?_git/([^/]+)$").unwrap(), "$1/$2/_git/$2"),
+        ]
+    });
+    static BITBUCKET: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?:alt)?ssh\.bitbucket\.org/([^/]+/[^/]+)$").unwrap());
+    static GITLAB: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^altssh\.gitlab\.com/([^\n\r\u{2028}\u{2029}]+)$").unwrap());
+    static OWNER_MARK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(?:@|%40)").unwrap());
+    static PRIVATE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\.private$").unwrap());
+    let key = match written.split_once('/') {
+        None => written.to_owned(),
+        Some((host, path)) => format!("{host}/{}", path.split('/').map(canonical_path_segment).collect::<Vec<_>>().join("/")),
+    };
+    let mut azure = key.clone();
+    for (re, to) in AZURE.iter() {
+        azure = re.replace(&azure, *to).into_owned();
+    }
+    if azure.starts_with("dev.azure.com/") {
+        return azure;
+    }
+    if let Some(c) = BITBUCKET.captures(&key) {
+        return format!("bitbucket.org/{}", &c[1]);
+    }
+    if let Some(c) = GITLAB.captures(&key) {
+        return format!("gitlab.com/{}", &c[1]);
+    }
+    if let Some(rest) = key.strip_prefix("source.tanstack.com/") {
+        let repo = PRIVATE.replace(&OWNER_MARK.replace(rest, ""), "").into_owned();
+        return format!("source.tanstack.com/{repo}");
+    }
+    key
+}
+
+/// `threadPullRequestKeyOf`, or None when it depends on a host's URL parser: a link whose URL is
+/// an http(s) address other than github.com may be claimed by a host that adds an authority to the
+/// key, and that parser is not ported.
+fn pull_request_key(link: &Value) -> Option<String> {
+    let url = link["url"].as_str().unwrap_or_default();
+    if let Some(rest) = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")) {
+        let host = rest.split(['/', '?', '#']).next().unwrap_or_default().to_lowercase();
+        if host != "github.com" {
+            return None;
+        }
+    }
+    let host = link["host"].as_str()?.trim().to_lowercase();
+    let repository = link["repository"].as_str()?.trim().to_lowercase();
+    let canonical = canonical_repository_key(&format!("{host}/{repository}"));
+    let (host, repository) = canonical.split_once('/')?;
+    Some(format!("{host}/{repository}#{}", link["number"]))
+}
+
+/// `thread.visit-recorded` and `thread.pull-request-link-updated`: read the stored thread, change
+/// one thing on it, and write it as the plain thread event the original rewrites them to.
+fn apply_stored_thread_rewrite(db: &Connection, kind: &str, encoded: &Value) -> Result<(), ApplyError> {
+    let thread_id = encoded["threadId"].as_str().unwrap_or_default();
+    let stored: Option<String> = db
+        .query_row("SELECT payload_json FROM orchestration_v2_projection_threads WHERE thread_id = ?1", [thread_id], |r| r.get(0))
+        .ok();
+    // The original decodes the stored thread (filling the schema's defaults) and encodes it again.
+    let stored: Value = stored
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .ok_or_else(|| ApplyError::Unsupported("thread not stored".into()))?;
+    let mut thread = schemas()
+        .decode("thread", &stored)
+        .and_then(|typed| schemas().encode("thread", &typed))
+        .map_err(|_| ApplyError::Unsupported("stored thread does not round-trip".into()))?;
+    let payload = &encoded["payload"];
+    let next_kind = if kind == "thread.visit-recorded" {
+        thread["lastVisitedAt"] = payload["lastVisitedAt"].clone();
+        // `opens` decodes leniently, so an event without it carries null, and null replaces the stored value.
+        thread["opens"] = payload.get("opens").cloned().unwrap_or(Value::Null);
+        "thread.visited"
+    } else {
+        let links: Vec<Value> = match thread.get("pullRequests") {
+            Some(Value::Array(links)) => links.clone(),
+            // An older payload stored one link; its key needs the legacy host rules.
+            _ if thread.get("linkedPullRequest").is_some_and(|l| !l.is_null()) => {
+                return Err(ApplyError::Unsupported("thread with only a legacy linked pull request".into()));
+            }
+            _ => Vec::new(),
+        };
+        let updated_key = pull_request_key(payload).ok_or_else(|| ApplyError::Unsupported("pull request link of another host".into()))?;
+        let mut replaced = false;
+        let mut next = Vec::with_capacity(links.len());
+        for link in links {
+            let key = pull_request_key(&link).ok_or_else(|| ApplyError::Unsupported("pull request link of another host".into()))?;
+            if key != updated_key {
+                next.push(link);
+            } else if !replaced {
+                replaced = true;
+                next.push(payload.clone());
+            }
+        }
+        thread["pullRequests"] = Value::Array(next);
+        "thread.pull-request-synced"
+    };
+    apply_thread(db, next_kind, &serde_json::json!({ "type": next_kind, "threadId": thread_id, "payload": thread }))
 }
 
 /// `run-attempt.created` and `.updated`: the attempt row, replaced whole.

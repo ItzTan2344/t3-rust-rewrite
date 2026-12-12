@@ -1,7 +1,7 @@
 //! `ProjectionStore.apply` in Rust (ADR-044): the writes a committed domain event makes to the
 //! `orchestration_v2_projection_*` tables. Nothing serves from it yet (ADR-040);
 //! `scripts/check-projection-writer.mjs` applies the same events with the original and compares
-//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events. Slice 3: run attempts and nodes. Slice 4: messages and turn items.
+//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events. Slice 3: run attempts and nodes. Slice 4: messages and turn items. Slice 5: subagents.
 
 use rusqlite::Connection;
 use serde_json::Value;
@@ -37,6 +37,7 @@ pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
         "run.background-work-cancelled" | "run.output-submitted" => apply_run_field(db, kind, &encoded)?,
         "run-attempt.created" | "run-attempt.updated" => apply_attempt(db, &encoded)?,
         "node.updated" => apply_node(db, &encoded)?,
+        "subagent.updated" => apply_subagent(db, &encoded)?,
         "message.updated" => apply_message(db, &encoded)?,
         "turn-item.updated" => apply_turn_item(db, &encoded)?,
         _ if is_thread_upsert(kind) => return apply_thread(db, kind, &encoded),
@@ -161,6 +162,37 @@ fn apply_run_field(db: &Connection, kind: &str, encoded: &Value) -> Result<(), A
              WHERE run_id = ?2 AND thread_id = ?3"
         ),
         rusqlite::params![value.to_string(), payload["runId"].as_str(), encoded["threadId"].as_str()],
+    )?;
+    Ok(())
+}
+
+/// `subagent.updated`: the subagent row. The delivery state is kept when the new write has none,
+/// and so is a recorded `completionDelivery` the new payload lacks (a status update must not
+/// erase what the delivery path recorded).
+fn apply_subagent(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let payload = &encoded["payload"];
+    let text = |k: &str| payload[k].as_str().map(str::to_owned);
+    db.execute(
+        "INSERT INTO orchestration_v2_projection_subagents (subagent_id, thread_id, run_id, parent_node_id, provider, driver, \
+         provider_instance_id, provider_thread_id, child_thread_id, origin, status, started_at, completed_at, updated_at, \
+         completion_delivery_state, payload_json) VALUES (?1,?2,?3,?4,?5,?6,?5,?7,?8,?9,?10,?11,?12,?13,?14,?15) \
+         ON CONFLICT(subagent_id) DO UPDATE SET thread_id = excluded.thread_id, run_id = excluded.run_id, \
+         parent_node_id = excluded.parent_node_id, provider = excluded.provider, driver = excluded.driver, \
+         provider_instance_id = excluded.provider_instance_id, provider_thread_id = excluded.provider_thread_id, \
+         child_thread_id = excluded.child_thread_id, origin = excluded.origin, status = excluded.status, \
+         started_at = excluded.started_at, completed_at = excluded.completed_at, updated_at = excluded.updated_at, \
+         completion_delivery_state = COALESCE(excluded.completion_delivery_state, \
+           orchestration_v2_projection_subagents.completion_delivery_state), \
+         payload_json = CASE WHEN json_type(excluded.payload_json, '$.completionDelivery') IS NULL \
+           AND json_type(orchestration_v2_projection_subagents.payload_json, '$.completionDelivery') IS NOT NULL \
+           THEN json_set(excluded.payload_json, '$.completionDelivery', \
+             json_extract(orchestration_v2_projection_subagents.payload_json, '$.completionDelivery')) \
+           ELSE excluded.payload_json END",
+        rusqlite::params![
+            text("id"), text("threadId"), text("runId"), text("parentNodeId"), text("providerInstanceId"), text("driver"),
+            text("providerThreadId"), text("childThreadId"), text("origin"), text("status"), text("startedAt"),
+            text("completedAt"), text("updatedAt"), payload["completionDelivery"]["state"].as_str(), payload.to_string(),
+        ],
     )?;
     Ok(())
 }
@@ -369,6 +401,7 @@ mod tests {
             ("runs", "SELECT * FROM orchestration_v2_projection_runs ORDER BY run_id"),
             ("attempts", "SELECT * FROM orchestration_v2_projection_run_attempts ORDER BY attempt_id"),
             ("nodes", "SELECT * FROM orchestration_v2_projection_nodes ORDER BY node_id"),
+            ("subagents", "SELECT * FROM orchestration_v2_projection_subagents ORDER BY subagent_id"),
             ("messages", "SELECT * FROM orchestration_v2_projection_messages ORDER BY message_id"),
             ("items", "SELECT * FROM orchestration_v2_projection_turn_items ORDER BY turn_item_id"),
         ];

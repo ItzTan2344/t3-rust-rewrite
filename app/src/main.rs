@@ -14,6 +14,7 @@ mod original;
 mod persistence;
 mod project_commands;
 mod project_commit;
+mod project_service;
 mod project_shell;
 mod projection;
 #[allow(dead_code)] // cut-over groundwork (ADR-044): nothing serves from it yet.

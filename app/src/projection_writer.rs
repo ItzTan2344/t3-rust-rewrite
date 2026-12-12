@@ -1,7 +1,7 @@
 //! `ProjectionStore.apply` in Rust (ADR-044): the writes a committed domain event makes to the
 //! `orchestration_v2_projection_*` tables. Nothing serves from it yet (ADR-040);
 //! `scripts/check-projection-writer.mjs` applies the same events with the original and compares
-//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events. Slice 3: run attempts and nodes. Slice 4: messages and turn items. Slice 5: subagents.
+//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events. Slice 3: run attempts and nodes. Slice 4: messages and turn items. Slice 5: subagents. Slice 6: provider sessions, threads and turns, runtime requests, plans, checkpoints, context handoffs and transfers.
 
 use rusqlite::Connection;
 use serde_json::Value;
@@ -38,6 +38,18 @@ pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
         "run-attempt.created" | "run-attempt.updated" => apply_attempt(db, &encoded)?,
         "node.updated" => apply_node(db, &encoded)?,
         "subagent.updated" => apply_subagent(db, &encoded)?,
+        "provider-thread.updated" => apply_provider_thread(db, &encoded)?,
+        "provider-turn.updated" => apply_provider_turn(db, &encoded)?,
+        "provider-session.attached" | "provider-session.updated" => apply_provider_session(db, kind, &encoded)?,
+        "provider-session.detached" => {
+            db.execute(
+                "DELETE FROM orchestration_v2_projection_provider_session_bindings WHERE provider_session_id = ?1 AND thread_id = ?2",
+                rusqlite::params![encoded["payload"]["providerSessionId"].as_str(), encoded["threadId"].as_str()],
+            )?;
+        }
+        "checkpoint.rollback-requested" => {}
+        "runtime-request.updated" | "plan.updated" | "checkpoint-scope.created" | "checkpoint.captured"
+        | "context-handoff.updated" | "context-transfer.created" | "context-transfer.updated" => apply_plain(db, kind, &encoded)?,
         "message.updated" => apply_message(db, &encoded)?,
         "turn-item.updated" => apply_turn_item(db, &encoded)?,
         _ if is_thread_upsert(kind) => return apply_thread(db, kind, &encoded),
@@ -194,6 +206,219 @@ fn apply_subagent(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
             text("completedAt"), text("updatedAt"), payload["completionDelivery"]["state"].as_str(), payload.to_string(),
         ],
     )?;
+    Ok(())
+}
+
+use rusqlite::types::Value as Sql;
+
+fn sql_text(v: &Value) -> Sql {
+    v.as_str().map_or(Sql::Null, |t| Sql::Text(t.to_owned()))
+}
+
+fn sql_int(v: &Value) -> Sql {
+    v.as_i64().map_or(Sql::Null, Sql::Integer)
+}
+
+/// `INSERT ... ON CONFLICT(pk) DO UPDATE SET <every other column> = excluded.<it>`: the shape of
+/// every whole-row projection write. `cols[0]` is the key.
+fn upsert(db: &Connection, table: &str, cols: Vec<(&str, Sql)>) -> rusqlite::Result<()> {
+    let names: Vec<&str> = cols.iter().map(|(n, _)| *n).collect();
+    let marks: Vec<String> = (1..=cols.len()).map(|i| format!("?{i}")).collect();
+    let sets: Vec<String> = names[1..].iter().map(|n| format!("{n} = excluded.{n}")).collect();
+    db.execute(
+        &format!(
+            "INSERT INTO {table} ({}) VALUES ({}) ON CONFLICT({}) DO UPDATE SET {}",
+            names.join(", "),
+            marks.join(", "),
+            names[0],
+            sets.join(", ")
+        ),
+        rusqlite::params_from_iter(cols.into_iter().map(|(_, v)| v)),
+    )?;
+    Ok(())
+}
+
+/// The families that are one whole-row upsert of the encoded payload.
+fn apply_plain(db: &Connection, kind: &str, encoded: &Value) -> Result<(), ApplyError> {
+    let p = &encoded["payload"];
+    let thread = sql_text(&encoded["threadId"]);
+    let payload = Sql::Text(p.to_string());
+    let flag = |v: &Value| Sql::Integer(i64::from(*v == true));
+    let (table, cols): (&str, Vec<(&str, Sql)>) = match kind {
+        "runtime-request.updated" => (
+            "orchestration_v2_projection_runtime_requests",
+            vec![
+                ("runtime_request_id", sql_text(&p["id"])), ("thread_id", thread), ("node_id", sql_text(&p["nodeId"])),
+                ("provider_turn_id", sql_text(&p["providerTurnId"])), ("kind", sql_text(&p["kind"])),
+                ("status", sql_text(&p["status"])), ("created_at", sql_text(&p["createdAt"])),
+                ("resolved_at", sql_text(&p["resolvedAt"])), ("payload_json", payload),
+            ],
+        ),
+        "plan.updated" => (
+            "orchestration_v2_projection_plans",
+            vec![
+                ("plan_id", sql_text(&p["id"])), ("thread_id", sql_text(&p["threadId"])), ("run_id", sql_text(&p["runId"])),
+                ("node_id", sql_text(&p["nodeId"])), ("kind", sql_text(&p["kind"])), ("status", sql_text(&p["status"])),
+                ("payload_json", payload),
+            ],
+        ),
+        "checkpoint-scope.created" => (
+            "orchestration_v2_projection_checkpoint_scopes",
+            vec![
+                ("scope_id", sql_text(&p["id"])), ("thread_id", sql_text(&p["threadId"])), ("run_id", sql_text(&p["runId"])),
+                ("node_id", sql_text(&p["nodeId"])), ("provider_thread_id", sql_text(&p["providerThreadId"])),
+                ("kind", sql_text(&p["kind"])), ("ordinal_within_parent", sql_int(&p["ordinalWithinParent"])),
+                ("advances_app_run_count", flag(&p["advancesAppRunCount"])), ("created_at", sql_text(&p["createdAt"])),
+                ("payload_json", payload),
+            ],
+        ),
+        "checkpoint.captured" => (
+            "orchestration_v2_projection_checkpoints",
+            vec![
+                ("checkpoint_id", sql_text(&p["id"])), ("thread_id", sql_text(&p["threadId"])), ("scope_id", sql_text(&p["scopeId"])),
+                ("run_id", sql_text(&p["runId"])), ("node_id", sql_text(&p["nodeId"])),
+                ("ordinal_within_scope", sql_int(&p["ordinalWithinScope"])), ("app_run_ordinal", sql_int(&p["appRunOrdinal"])),
+                ("status", sql_text(&p["status"])), ("captured_at", sql_text(&p["capturedAt"])), ("payload_json", payload),
+            ],
+        ),
+        "context-handoff.updated" => (
+            "orchestration_v2_projection_context_handoffs",
+            vec![
+                ("context_handoff_id", sql_text(&p["id"])), ("thread_id", sql_text(&p["threadId"])),
+                ("target_run_id", sql_text(&p["targetRunId"])), ("to_provider_thread_id", sql_text(&p["toProviderThreadId"])),
+                ("strategy", sql_text(&p["strategy"])), ("status", sql_text(&p["status"])),
+                ("updated_at", sql_text(&p["updatedAt"])), ("payload_json", payload),
+            ],
+        ),
+        _ => (
+            "orchestration_v2_projection_context_transfers",
+            vec![
+                ("context_transfer_id", sql_text(&p["id"])), ("source_thread_id", sql_text(&p["sourceThreadId"])),
+                ("target_thread_id", sql_text(&p["targetThreadId"])), ("target_run_id", sql_text(&p["targetRunId"])),
+                ("type", sql_text(&p["type"])), ("status", sql_text(&p["status"])),
+                ("updated_at", sql_text(&p["updatedAt"])), ("payload_json", payload),
+            ],
+        ),
+    };
+    upsert(db, table, cols)?;
+    Ok(())
+}
+
+/// `provider-session.attached` and `.updated` upsert the session; `attached` also binds it to the
+/// thread (kept if already there).
+fn apply_provider_session(db: &Connection, kind: &str, encoded: &Value) -> Result<(), ApplyError> {
+    let p = &encoded["payload"];
+    upsert(
+        db,
+        "orchestration_v2_projection_provider_sessions",
+        vec![
+            ("provider_session_id", sql_text(&p["id"])), ("thread_id", sql_text(&encoded["threadId"])),
+            ("provider", sql_text(&p["providerInstanceId"])), ("driver", sql_text(&p["driver"])),
+            ("provider_instance_id", sql_text(&p["providerInstanceId"])), ("status", sql_text(&p["status"])),
+            ("updated_at", sql_text(&p["updatedAt"])), ("payload_json", Sql::Text(p.to_string())),
+        ],
+    )?;
+    if kind == "provider-session.attached" {
+        db.execute(
+            "INSERT OR IGNORE INTO orchestration_v2_projection_provider_session_bindings (provider_session_id, thread_id) VALUES (?1, ?2)",
+            rusqlite::params![p["id"].as_str(), encoded["threadId"].as_str()],
+        )?;
+    }
+    Ok(())
+}
+
+/// A provider turn keeps the stored token usage when the new write has none.
+fn apply_provider_turn(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let mut p = encoded["payload"].clone();
+    if p.get("tokenUsage").is_none() {
+        let stored: Option<String> = db
+            .query_row(
+                "SELECT payload_json FROM orchestration_v2_projection_provider_turns WHERE provider_turn_id = ?1 LIMIT 1",
+                [p["id"].as_str()],
+                |r| r.get(0),
+            )
+            .ok();
+        if let Some(usage) = stored.and_then(|t| serde_json::from_str::<Value>(&t).ok()).and_then(|v| v.get("tokenUsage").cloned()) {
+            p["tokenUsage"] = usage;
+        }
+    }
+    upsert(
+        db,
+        "orchestration_v2_projection_provider_turns",
+        vec![
+            ("provider_turn_id", sql_text(&p["id"])), ("thread_id", sql_text(&encoded["threadId"])),
+            ("provider_thread_id", sql_text(&p["providerThreadId"])), ("node_id", sql_text(&p["nodeId"])),
+            ("run_attempt_id", sql_text(&p["runAttemptId"])), ("ordinal", sql_int(&p["ordinal"])),
+            ("status", sql_text(&p["status"])), ("started_at", sql_text(&p["startedAt"])),
+            ("completed_at", sql_text(&p["completedAt"])), ("payload_json", Sql::Text(p.to_string())),
+        ],
+    )?;
+    Ok(())
+}
+
+/// A provider thread row, then the app thread's pointer to it. A background task the adapter
+/// resent without a run keeps the run it first appeared under (else the event's run).
+fn apply_provider_thread(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let mut p = encoded["payload"].clone();
+    let lacks_run = |t: &Value| t.get("runId").is_none();
+    if p["pendingBackgroundTasks"].as_array().is_some_and(|tasks| tasks.iter().any(lacks_run)) {
+        let stored: Option<String> = db
+            .query_row(
+                "SELECT payload_json FROM orchestration_v2_projection_provider_threads WHERE provider_thread_id = ?1 LIMIT 1",
+                [p["id"].as_str()],
+                |r| r.get(0),
+            )
+            .ok();
+        let known: std::collections::HashMap<String, Option<String>> = stored
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+            .and_then(|v| v["pendingBackgroundTasks"].as_array().cloned())
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|t| Some((t["taskId"].as_str()?.to_owned(), t["runId"].as_str().map(str::to_owned))))
+            .collect();
+        let event_run = encoded["runId"].as_str().map(str::to_owned);
+        for task in p["pendingBackgroundTasks"].as_array_mut().into_iter().flatten() {
+            if !lacks_run(task) {
+                continue;
+            }
+            let id = task["taskId"].as_str().unwrap_or_default().to_owned();
+            let owner = known.get(&id).cloned().unwrap_or_else(|| event_run.clone());
+            if let Some(owner) = owner {
+                task["runId"] = Value::String(owner);
+            }
+        }
+    }
+    upsert(
+        db,
+        "orchestration_v2_projection_provider_threads",
+        vec![
+            ("provider_thread_id", sql_text(&p["id"])), ("thread_id", sql_text(&p["appThreadId"])),
+            ("owner_node_id", sql_text(&p["ownerNodeId"])), ("provider", sql_text(&p["providerInstanceId"])),
+            ("driver", sql_text(&p["driver"])), ("provider_instance_id", sql_text(&p["providerInstanceId"])),
+            ("provider_session_id", sql_text(&p["providerSessionId"])), ("status", sql_text(&p["status"])),
+            ("first_run_ordinal", sql_int(&p["firstRunOrdinal"])), ("last_run_ordinal", sql_int(&p["lastRunOrdinal"])),
+            ("updated_at", sql_text(&p["updatedAt"])), ("payload_json", Sql::Text(p.to_string())),
+        ],
+    )?;
+    let is_null = |k: &str| p.get(k).is_some_and(Value::is_null);
+    let placeholder = p["status"] == "not_loaded" && is_null("firstRunOrdinal") && is_null("nativeThreadRef") && is_null("providerSessionId");
+    if let Some(app_thread) = p["appThreadId"].as_str().filter(|_| !placeholder) {
+        let stored: Option<String> = db
+            .query_row(
+                "SELECT payload_json FROM orchestration_v2_projection_threads WHERE thread_id = ?1 LIMIT 1",
+                [app_thread],
+                |r| r.get(0),
+            )
+            .ok();
+        if let Some(mut thread) = stored.and_then(|t| serde_json::from_str::<Value>(&t).ok()) {
+            thread["activeProviderThreadId"] = p["id"].clone();
+            thread["updatedAt"] = p["updatedAt"].clone();
+            db.execute(
+                "UPDATE orchestration_v2_projection_threads SET active_provider_thread_id = ?1, updated_at = ?2, payload_json = ?3 WHERE thread_id = ?4",
+                rusqlite::params![p["id"].as_str(), p["updatedAt"].as_str(), thread.to_string(), app_thread],
+            )?;
+        }
+    }
     Ok(())
 }
 
@@ -402,6 +627,16 @@ mod tests {
             ("attempts", "SELECT * FROM orchestration_v2_projection_run_attempts ORDER BY attempt_id"),
             ("nodes", "SELECT * FROM orchestration_v2_projection_nodes ORDER BY node_id"),
             ("subagents", "SELECT * FROM orchestration_v2_projection_subagents ORDER BY subagent_id"),
+            ("provider_sessions", "SELECT * FROM orchestration_v2_projection_provider_sessions ORDER BY provider_session_id"),
+            ("provider_session_bindings", "SELECT * FROM orchestration_v2_projection_provider_session_bindings ORDER BY provider_session_id, thread_id"),
+            ("provider_threads", "SELECT * FROM orchestration_v2_projection_provider_threads ORDER BY provider_thread_id"),
+            ("provider_turns", "SELECT * FROM orchestration_v2_projection_provider_turns ORDER BY provider_turn_id"),
+            ("runtime_requests", "SELECT * FROM orchestration_v2_projection_runtime_requests ORDER BY runtime_request_id"),
+            ("plans", "SELECT * FROM orchestration_v2_projection_plans ORDER BY plan_id"),
+            ("checkpoint_scopes", "SELECT * FROM orchestration_v2_projection_checkpoint_scopes ORDER BY scope_id"),
+            ("checkpoints", "SELECT * FROM orchestration_v2_projection_checkpoints ORDER BY checkpoint_id"),
+            ("context_handoffs", "SELECT * FROM orchestration_v2_projection_context_handoffs ORDER BY context_handoff_id"),
+            ("context_transfers", "SELECT * FROM orchestration_v2_projection_context_transfers ORDER BY context_transfer_id"),
             ("messages", "SELECT * FROM orchestration_v2_projection_messages ORDER BY message_id"),
             ("items", "SELECT * FROM orchestration_v2_projection_turn_items ORDER BY turn_item_id"),
         ];

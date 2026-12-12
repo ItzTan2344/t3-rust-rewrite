@@ -9,6 +9,12 @@ import { join } from "node:path";
 import { Arbitrary, Contracts as C, Effect, Schema } from "../../packages/contracts/src/schemaDescriptionEntry.ts";
 import { applyAll } from "../../apps/server/src/orchestration-v2/projectionWriterOracle.ts";
 
+const ROW_TYPES = [
+  "node.updated", "subagent.updated", "message.updated", "turn-item.updated", "provider-session.attached", "provider-session.updated",
+  "provider-session.detached", "provider-thread.updated", "provider-turn.updated", "runtime-request.updated", "plan.updated",
+  "checkpoint-scope.created", "checkpoint.captured", "checkpoint.rollback-requested", "context-handoff.updated",
+  "context-transfer.created", "context-transfer.updated",
+];
 const COUNT = Number(process.env.T3_EVENTS_COUNT ?? 3000);
 const manifest = join(import.meta.dirname, "../app/Cargo.toml");
 const cargo = (test, env) =>
@@ -29,7 +35,7 @@ try {
       continue;
     }
     const isRun = encoded.type.startsWith("run.");
-    const isRow = ["node.updated", "subagent.updated", "message.updated", "turn-item.updated"].includes(encoded.type) || encoded.type.startsWith("run-attempt.");
+    const isRow = ROW_TYPES.includes(encoded.type) || encoded.type.startsWith("run-attempt.");
     if (!(encoded.type.startsWith("thread.") || isRun || isRow) || lone(encoded)) continue;
     // A few shared threads, so upserts overwrite; the row key is the payload id. A run belongs to
     // the thread with its number, so a later event for it finds the same row.
@@ -38,6 +44,25 @@ try {
     if (isRow && encoded.payload) {
       // A few shared rows per thread, so upserts overwrite; the thread columns agree with the event's.
       encoded.payload.id = `${encoded.type.split(/[.-]/)[0]}-${i % 8}`;
+      // Half the detaches name a session bound to another thread, which must stay bound.
+      if (encoded.type === "provider-session.detached") encoded.payload.providerSessionId = `provider-${(i + (i % 3 === 0 ? 1 : 0)) % 8}`;
+      if (encoded.type === "provider-turn.updated") {
+        // Token usage on some writes of a row and not on others: the row keeps what it had.
+        if ((i >> 3) % 2 === 0) encoded.payload.tokenUsage = { usedTokens: i, updatedAt: "2026-05-06T07:08:09.000Z" };
+        else delete encoded.payload.tokenUsage;
+      }
+      if (encoded.type === "provider-thread.updated") {
+        // Half point at a real app thread (so its row is rewritten); tasks with and without a run,
+        // some already known from an earlier write of the same row.
+        encoded.payload.appThreadId = i % 4 === 3 ? null : id;
+        if (i % 8 < 4) encoded.payload.status = "idle";
+        // A queued placeholder (not loaded, no first run, no native ref, no session) must not become the active thread.
+        if (i % 8 === 5) Object.assign(encoded.payload, { status: "not_loaded", firstRunOrdinal: null, nativeThreadRef: null, providerSessionId: null });
+        const task = (n, run) => ({ kind: "command", taskId: `task-${n}`, ...(run === undefined ? {} : { runId: run }) });
+        encoded.payload.pendingBackgroundTasks = [task(i % 3, undefined), task(3 + (i >> 3) % 2, (i >> 3) % 3 === 0 ? "run-9" : undefined), task(7, "run-5")];
+        if ((i >> 3) % 2 === 0) encoded.runId = `run-${i % 4}`;
+        else delete encoded.runId;
+      }
       if (encoded.type === "subagent.updated") {
         // Delivery recorded on some writes, absent on others: the row keeps what it had.
         // A row is rewritten every eighth sample, so the choice follows the row's turn, not the parity of i.
@@ -110,6 +135,7 @@ try {
   const original = await applyAll(join(dir, "original.sqlite"), candidates);
   const accepted = original.accepted.map((i) => candidates[i]);
   const kinds = new Set(accepted.map((e) => e.type));
+  if (process.env.T3_KINDS) console.log(`turns with usage ${accepted.filter((e) => e.type === "provider-turn.updated" && e.payload.tokenUsage).length}, placeholder threads ${accepted.filter((e) => e.type === "provider-thread.updated" && e.payload.status === "not_loaded").length}`, [...kinds].map((k) => `${k}:${accepted.filter((e) => e.type === k).length}`).join(" "));
   console.log([...kinds].filter((k) => k.startsWith("run.")).map((k) => `${k} x${accepted.filter((e) => e.type === k).length}`).join(", "));
   console.log(`${events.length} events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${original.tables.runs.length} run rows, ${original.tables.nodes.length} node rows, ${original.tables.subagents.length} subagent rows, ${original.tables.messages.length} message rows, ${original.tables.items.length} item rows (${original.tables.items.filter((r) => r.inline_work_output === 1).length} inline), ${original.tables.attempts.length} attempt rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
   // Replay only what the original accepted, so both sides see the same sequence.

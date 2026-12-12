@@ -1,7 +1,7 @@
 //! `ProjectionStore.apply` in Rust (ADR-044): the writes a committed domain event makes to the
 //! `orchestration_v2_projection_*` tables. Nothing serves from it yet (ADR-040);
 //! `scripts/check-projection-writer.mjs` applies the same events with the original and compares
-//! the tables. Slice 1: the `thread.*` events that upsert the thread row.
+//! the tables. Slice 1: the `thread.*` events that upsert the thread row. Slice 2: the four `run.*` events.
 
 use rusqlite::Connection;
 use serde_json::Value;
@@ -32,9 +32,23 @@ fn is_thread_upsert(kind: &str) -> bool {
 pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
     let encoded = schemas().encode("domainEvent", event).map_err(ApplyError::Encode)?;
     let kind = encoded["type"].as_str().unwrap_or_default();
-    if !is_thread_upsert(kind) {
-        return Err(ApplyError::Unsupported(kind.to_owned()));
+    match kind {
+        "run.created" | "run.updated" => apply_run(db, &encoded)?,
+        "run.background-work-cancelled" | "run.output-submitted" => apply_run_field(db, kind, &encoded)?,
+        _ if is_thread_upsert(kind) => return apply_thread(db, kind, &encoded),
+        _ => return Err(ApplyError::Unsupported(kind.to_owned())),
     }
+    // Any other event than a thread one bumps the thread's `updated_at` to when it occurred.
+    let at = encoded["occurredAt"].as_str();
+    db.execute(
+        "UPDATE orchestration_v2_projection_threads SET updated_at = ?1, \
+         payload_json = json_set(payload_json, '$.updatedAt', ?1) WHERE thread_id = ?2",
+        rusqlite::params![at, encoded["threadId"].as_str()],
+    )?;
+    Ok(())
+}
+
+fn apply_thread(db: &Connection, kind: &str, encoded: &Value) -> Result<(), ApplyError> {
     let tx = db.unchecked_transaction()?;
     let payload = &encoded["payload"];
     let text = |k: &str| payload[k].as_str().map(str::to_owned);
@@ -81,6 +95,69 @@ pub fn apply(db: &Connection, event: &Value) -> Result<(), ApplyError> {
         )?;
     }
     tx.commit()?;
+    Ok(())
+}
+
+/// A run row keeps what only another event sets: the recorded `output`, and the three fields a
+/// lifecycle write may carry as absent (`delegatedCompletion`, `restartCancelledBackgroundWork`,
+/// `explicitQueue`). Built inside out, as the original nests its fragments.
+fn run_payload_expression() -> String {
+    let mut expr = "excluded.payload_json".to_owned();
+    for path in ["$.delegatedCompletion", "$.restartCancelledBackgroundWork", "$.explicitQueue"] {
+        expr = format!(
+            "CASE WHEN json_type(excluded.payload_json, '{path}') IS NULL \
+             AND json_type(orchestration_v2_projection_runs.payload_json, '{path}') IS NOT NULL \
+             THEN json_set({expr}, '{path}', orchestration_v2_projection_runs.payload_json -> '{path}') ELSE {expr} END"
+        );
+    }
+    format!(
+        "CASE WHEN json_type(orchestration_v2_projection_runs.payload_json, '$.output') IS NOT NULL \
+         THEN json_set({expr}, '$.output', json_extract(orchestration_v2_projection_runs.payload_json, '$.output')) \
+         ELSE {expr} END"
+    )
+}
+
+fn apply_run(db: &Connection, encoded: &Value) -> Result<(), ApplyError> {
+    let payload = &encoded["payload"];
+    let text = |k: &str| payload[k].as_str().map(str::to_owned);
+    let sql = format!(
+        "INSERT INTO orchestration_v2_projection_runs (run_id, thread_id, ordinal, provider, provider_instance_id, \
+         provider_thread_id, status, requested_at, completed_at, payload_json) VALUES (?1,?2,?3,?4,?4,?5,?6,?7,?8,?9) \
+         ON CONFLICT(run_id) DO UPDATE SET thread_id = excluded.thread_id, ordinal = excluded.ordinal, \
+         provider = excluded.provider, provider_instance_id = excluded.provider_instance_id, \
+         provider_thread_id = excluded.provider_thread_id, status = excluded.status, \
+         requested_at = excluded.requested_at, completed_at = excluded.completed_at, payload_json = {}",
+        run_payload_expression()
+    );
+    db.execute(
+        &sql,
+        rusqlite::params![
+            text("id"), text("threadId"), payload["ordinal"].as_i64(), text("providerInstanceId"),
+            text("providerThreadId"), text("status"), text("requestedAt"), text("completedAt"), payload.to_string(),
+        ],
+    )?;
+    Ok(())
+}
+
+/// The two events that change one field of a stored run, so a concurrent lifecycle write is not
+/// regressed. The original fails the event when the field does not encode (absent).
+fn apply_run_field(db: &Connection, kind: &str, encoded: &Value) -> Result<(), ApplyError> {
+    let payload = &encoded["payload"];
+    let (field, path) = if kind == "run.output-submitted" {
+        ("output", "$.output")
+    } else {
+        ("restartCancelledBackgroundWork", "$.restartCancelledBackgroundWork")
+    };
+    let Some(value) = payload.get(field) else {
+        return Err(ApplyError::Unsupported(format!("{kind} without {field}")));
+    };
+    db.execute(
+        &format!(
+            "UPDATE orchestration_v2_projection_runs SET payload_json = json_set(payload_json, '{path}', json(?1)) \
+             WHERE run_id = ?2 AND thread_id = ?3"
+        ),
+        rusqlite::params![value.to_string(), payload["runId"].as_str(), encoded["threadId"].as_str()],
+    )?;
     Ok(())
 }
 
@@ -133,10 +210,8 @@ mod tests {
                 schemas()
                     .decode_json("domainEvent", &events[*i].to_string())
                     .ok()
-                    .is_some_and(|typed| schemas().encode("domainEvent", &typed).is_ok() && is_thread_upsert(events[*i]["type"].as_str().unwrap_or_default()) && {
-                        // Probe against a scratch table state: a failure to write is not support.
-                        apply(&db, &typed).is_ok()
-                    })
+                    // Applied to a scratch database: a failure to write is not support.
+                    .is_some_and(|typed| apply(&db, &typed).is_ok())
             })
             .collect();
         std::fs::write(std::env::var("T3_PROJ_OUT").unwrap(), serde_json::to_string(&keep).unwrap()).unwrap();
@@ -153,6 +228,7 @@ mod tests {
         let queries = [
             ("threads", "SELECT * FROM orchestration_v2_projection_threads ORDER BY thread_id"),
             ("settle", "SELECT * FROM pending_settle_scripts ORDER BY thread_id"),
+            ("runs", "SELECT * FROM orchestration_v2_projection_runs ORDER BY run_id"),
         ];
         let mut failures = Vec::new();
         let mut total = 0;

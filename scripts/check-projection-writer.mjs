@@ -20,6 +20,7 @@ try {
   const lone = (e) => /\\ud[89a-f][0-9a-f]{2}/i.test(JSON.stringify(e));
   const threads = ["thread-a", "thread-b", "thread-c", "thread-d"];
   const events = [];
+  let lastField;
   for (const [i, value] of values.entries()) {
     let encoded;
     try {
@@ -27,11 +28,18 @@ try {
     } catch {
       continue;
     }
-    if (!encoded.type.startsWith("thread.") || lone(encoded)) continue;
-    // A few shared threads, so upserts overwrite; the row key is the payload id.
+    const isRun = encoded.type.startsWith("run.");
+    if (!(encoded.type.startsWith("thread.") || isRun) || lone(encoded)) continue;
+    // A few shared threads, so upserts overwrite; the row key is the payload id. A run belongs to
+    // the thread with its number, so a later event for it finds the same row.
     const id = threads[i % threads.length];
     encoded.threadId = id;
-    if (encoded.payload && typeof encoded.payload === "object") encoded.payload.id = id;
+    if (isRun && encoded.payload) {
+      const runId = `run-${i % threads.length}`;
+      if ("runId" in encoded.payload) encoded.payload.runId = runId;
+      else encoded.payload.id = runId;
+      if ("threadId" in encoded.payload) encoded.payload.threadId = id;
+    } else if (encoded.payload && typeof encoded.payload === "object") encoded.payload.id = id;
     // Reach the settle-script queue and the fork lookup, which arbitrary values rarely do.
     if (encoded.type === "thread.settled" && encoded.payload) {
       encoded.payload.settledOverride = "settled";
@@ -42,6 +50,25 @@ try {
     if (encoded.type === "thread.created" && encoded.payload && i % 2 === 0)
       encoded.payload.forkedFrom = { type: "run", threadId: "thread-b", runId: "run-x" };
     events.push(encoded);
+    if (isRun && encoded.payload && encoded.type.startsWith("run.") && "ordinal" in encoded.payload && i % 2 === 0) {
+      // Fields arbitrary values rarely carry, so the keep-what-was-recorded paths run.
+      encoded.payload.explicitQueue = true;
+      encoded.payload.restartCancelledBackgroundWork = [];
+      encoded.payload.delegatedCompletion = { disposition: "open", nextGeneration: 1, delivery: null };
+    }
+    if (isRun && encoded.payload) {
+      // A lifecycle write that leaves out what another event recorded must not erase it.
+      const kept = ["delegatedCompletion", "restartCancelledBackgroundWork", "explicitQueue", "output"];
+      if (encoded.type.startsWith("run.updated") && kept.some((k) => k in encoded.payload)) {
+        const bare = { ...encoded.payload };
+        for (const k of kept) delete bare[k];
+        events.push({ ...encoded, id: `${encoded.id}-bare`, payload: bare });
+      }
+      // The same field write aimed at another thread's run id must change nothing.
+      if ("runId" in encoded.payload && lastField !== undefined)
+        events.push({ ...encoded, id: `${encoded.id}-wrong`, threadId: threads[(i + 1) % threads.length], payload: { ...lastField, runId: encoded.payload.runId } });
+      if ("runId" in encoded.payload) lastField = encoded.payload;
+    }
     // The row takes another settledAt through a plain update, then that settlement is emitted: the
     // queue still holds the first one, and the guard must keep it (the row already shows the second).
     if (encoded.type === "thread.settled" && encoded.payload) {
@@ -57,7 +84,8 @@ try {
   const original = await applyAll(join(dir, "original.sqlite"), candidates);
   const accepted = original.accepted.map((i) => candidates[i]);
   const kinds = new Set(accepted.map((e) => e.type));
-  console.log(`${events.length} thread events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
+  console.log([...kinds].filter((k) => k.startsWith("run.")).map((k) => `${k} x${accepted.filter((e) => e.type === k).length}`).join(", "));
+  console.log(`${events.length} events sampled, ${candidates.length} supported by Rust, ${accepted.length} accepted by the original (${kinds.size} types), ${original.tables.threads.length} thread rows, ${original.tables.settle.length} settle rows, ${original.tables.runs.length} run rows, ${accepted.filter((e) => e.type === "thread.settled").length} settled events`);
   // Replay only what the original accepted, so both sides see the same sequence.
   const replayed = await applyAll(join(dir, "again.sqlite"), accepted);
   writeFileSync(join(dir, "oracle.json"), JSON.stringify({ events: accepted, steps: replayed.steps, tables: replayed.tables }));

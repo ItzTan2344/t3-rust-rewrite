@@ -220,6 +220,19 @@ pub fn commit_command(db: &Connection, store: &mut EventStore, c: &CommandCommit
     result
 }
 
+/// `commitRejectedCommand`: the receipt that stands for a command refused before it committed
+/// (an earlier receipt of the same id wins).
+pub fn commit_rejected_command(db: &Connection, command_id: &str, thread_id: &str, command_type: &str, rejected_at: &str, error: &str) -> Result<Value, CommitError> {
+    let tx = Scope::new(db)?;
+    let receipt = json!({
+        "commandId": command_id, "aggregateKind": "thread", "aggregateId": thread_id, "commandType": command_type,
+        "acceptedAt": rejected_at, "resultSequence": latest_agent_sequence(&tx, Some(thread_id))?, "status": "rejected", "error": error,
+    });
+    let out = if receipt_insert_if_absent(&tx, &receipt)? { receipt } else { receipt_get(&tx, command_id)?.unwrap_or(receipt) };
+    tx.commit()?;
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

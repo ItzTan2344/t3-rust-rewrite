@@ -1,0 +1,104 @@
+// Differential check of app/src/dispatch.rs: thread flag commands run through the original
+// Orchestrator.dispatch (the replay harness over a database file) and through Rust on a copy of the
+// database the original had built. Rust replays the original's clock and event ids, taken from its
+// receipts and events; answers, events, receipts, projections and the marker must match.
+// Usage, from the repo root, with Node 26: rust/.node26/node.exe rust/scripts/check-dispatch.mjs
+import { execFileSync } from "node:child_process";
+import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { run, modelSelection } from "../../apps/server/src/orchestration-v2/dispatchOracle.ts";
+
+const dir = mkdtempSync(join(tmpdir(), "t3-dispatch-"));
+const [dbA, dbB] = [join(dir, "orig.sqlite"), join(dir, "rust.sqlite")];
+let n = 0;
+const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threadId, ...extra });
+const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
+
+// Setup, original only: threads in the states the checks need.
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2"];
+const setup = [
+  ...threads.map(create),
+  cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
+  cmd("thread.settle", "t-settled"), cmd("thread.settle", "t-settled-2"),
+  cmd("thread.archive", "t-archived"),
+  cmd("thread.delete", "t-deleted"),
+  cmd("thread.tag.set", "t-tagged", { tag: "bug", tagged: true }),
+];
+const setupResults = await run(dbA, setup);
+const failed = setupResults.filter((r) => r.err);
+if (failed.length) console.log("setup refusals:", JSON.stringify(failed));
+copyFileSync(dbA, dbB);
+
+const live = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged"];
+const checks = [cmd("thread.active.reorder", "t-settled-2", { orderKey: "s1" }), cmd("thread.pin.reorder", "t-settled-2", { orderKey: "s2" })];
+for (const t of live) {
+  checks.push(
+    cmd("thread.pin", t), cmd("thread.pin", t, { orderKey: "k1" }), cmd("thread.pin", t, { orderKey: "k2" }),
+    cmd("thread.pin.reorder", t, { orderKey: "k3" }), cmd("thread.pin.reorder", t, { orderKey: "k3" }),
+    cmd("thread.active.reorder", t, { orderKey: "z1" }),
+    cmd("thread.unpin", t), cmd("thread.unpin", t), cmd("thread.pin.reorder", t, { orderKey: "k4" }),
+    cmd("thread.active.reorder", t, { orderKey: "z2" }),
+    cmd("thread.tag.set", t, { tag: "bug", tagged: true }), cmd("thread.tag.set", t, { tag: "ux", tagged: true }), cmd("thread.tag.set", t, { tag: "bug", tagged: false }), cmd("thread.tag.set", t, { tag: "none", tagged: false }),
+    cmd("thread.auto-settle.set", t, { enabled: false }), cmd("thread.auto-settle.set", t, { enabled: false }), cmd("thread.auto-settle.set", t, { enabled: true }),
+    cmd("thread.interaction-mode.set", t, { interactionMode: "plan" }), cmd("thread.interaction-mode.set", t, { interactionMode: "default" }),
+    cmd("thread.unsettle", t), cmd("thread.unsettle", t, { restoreUnsettledAt: "2026-01-02T03:04:05.000Z" }), cmd("thread.unsettle", t, { restoreUnsettledAt: null }), cmd("thread.unsettle", t, { restoreUnsettledAt: "not a time" }),
+    cmd("thread.unarchive", t), cmd("thread.unarchive", t),
+  );
+}
+// A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
+const first = cmd("thread.pin", "t-plain");
+checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
+const rejected = cmd("thread.unarchive", "t-plain");
+checks.push(rejected, { ...rejected });
+const original = await run(dbA, checks);
+
+// What the original did: its clock and event ids per command.
+const read = new DatabaseSync(dbA, { readOnly: true });
+const receipt = (id) => read.prepare("SELECT accepted_at FROM orchestration_command_receipts WHERE command_id = ?").get(id);
+const eventOf = (id) => read.prepare("SELECT event_id FROM orchestration_events WHERE command_id = ? ORDER BY sequence LIMIT 1").get(id);
+const steps = checks.map((command) => ({
+  command,
+  eventId: eventOf(command.commandId)?.event_id ?? "unused",
+  now: Date.parse(receipt(command.commandId)?.accepted_at ?? "2026-01-01T00:00:00.000Z"),
+}));
+read.close();
+writeFileSync(join(dir, "steps.json"), JSON.stringify(steps));
+const out = join(dir, "rust.json");
+execFileSync("cargo", ["test", "--release", "--quiet", "--manifest-path", join(import.meta.dirname, "../app/Cargo.toml"), "dispatch_steps", "--", "--ignored", "--nocapture"], {
+  stdio: "inherit",
+  env: { ...process.env, T3_DISPATCH_DB: dbB, T3_DISPATCH_STEPS: join(dir, "steps.json"), T3_DISPATCH_OUT: out },
+});
+const rust = JSON.parse(readFileSync(out, "utf8"));
+
+const J = JSON.stringify;
+const sortKeys = (v) => (Array.isArray(v) ? v.map(sortKeys) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v);
+const norm = (v) => { if (typeof v !== "string" || !/^[[{]/.test(v)) return v; try { return sortKeys(JSON.parse(v)); } catch { return v; } };
+const dump = (path) => {
+  const db = new DatabaseSync(path, { readOnly: true });
+  const result = {};
+  for (const { name } of db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts%' AND name NOT LIKE '%migrations%' ORDER BY name").all()) {
+    const q = db.prepare(`SELECT * FROM ${name}`);
+    q.setReadBigInts(true);
+    const rows = q.all().map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !(name === "orchestration_v2_projection_metadata" && k === "updated_at")).map(([k, v]) => [k, typeof v === "bigint" ? String(v) : norm(v)])));
+    rows.sort((a, b) => (J(a) < J(b) ? -1 : 1));
+    if (rows.length) result[name] = rows;
+  }
+  return result;
+};
+let bad = 0;
+const declined = rust.map((r, i) => (r.declined ? i : -1)).filter((i) => i >= 0);
+const drift = checks.map((c, i) => [c, original[i], rust[i]]).filter(([, o, r]) => J(sortKeys(o)) !== J(sortKeys(r)));
+if (drift.length) { bad++; const [c, o, r] = drift[0]; console.log(`answers DIFFER in ${drift.length} of ${checks.length}; first ${J(c)}\n  original ${J(o)}\n  rust     ${J(r)}`); }
+else console.log(`answers: ${checks.length} match (${original.filter((o) => o.ok).length} ok, ${original.filter((o) => o.ok?.replayed).length} replayed, ${original.filter((o) => o.err).length} refused)`);
+const [a, b] = [dump(dbA), dump(dbB)];
+for (const t of new Set([...Object.keys(a), ...Object.keys(b)])) {
+  if (J(a[t]) === J(b[t])) continue;
+  bad++;
+  const x = a[t] ?? [], y = b[t] ?? [];
+  const k = Math.max(0, x.findIndex((r, i) => J(r) !== J(y[i])));
+  console.log(`${t}: DIFFER (original ${x.length} rows, rust ${y.length}) at ${k}\n  original ${J(x[k] ?? null).slice(0, 600)}\n  rust     ${J(y[k] ?? null).slice(0, 600)}`);
+}
+console.log(`${checks.length} commands, ${declined.length} declined by Rust, tables with rows ${Object.keys(a).length}, events ${a.orchestration_events?.length}`);
+process.exit(bad ? 1 : 0);

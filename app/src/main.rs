@@ -2,6 +2,7 @@ mod auth;
 mod auth_access;
 mod auth_write;
 mod commit_command;
+mod dispatch;
 #[allow(dead_code)] // cut-over groundwork (ADR-043): nothing serves from it yet.
 mod event_store;
 mod lifecycle;

@@ -727,7 +727,7 @@ mod tests {
     #[test]
     fn description_loads() {
         let s = schemas();
-        assert_eq!(s.roots.len(), 20);
+        assert_eq!(s.roots.len(), 21);
         let run = s.decode("plan", &serde_json::json!({})).unwrap_err();
         assert_eq!(run, Fail::Invalid);
     }

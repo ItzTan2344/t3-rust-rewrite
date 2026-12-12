@@ -22,6 +22,7 @@ mod shell;
 mod shell_stream;
 mod thread_projection;
 mod thread_search;
+mod thread_updates;
 mod thread_stream;
 mod thread_window;
 mod units;

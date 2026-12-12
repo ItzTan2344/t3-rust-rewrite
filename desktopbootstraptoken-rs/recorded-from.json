@@ -1,0 +1,33 @@
+{
+  "unit": "packages/shared/src/desktopBootstrapTokenEntry.ts",
+  "files": 2,
+  "fingerprint": "99ab83112d6d8e16",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true
+  },
+  "cases": 1147,
+  "cases_hash": "d4cf185ed85ea392",
+  "coverage": {
+    "lines": 47,
+    "reached": 47,
+    "files": [
+      {
+        "file": "packages/shared/src/desktopBootstrapToken.ts",
+        "lines": 30,
+        "reached": 30,
+        "missed": ""
+      },
+      {
+        "file": "packages/shared/src/desktopBootstrapTokenEntry.ts",
+        "lines": 17,
+        "reached": 17,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 1147,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,1147 @@
+{"fn":"desktopBootstrapTokenWindowMs","args":[],"ok":43200000,"post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",{"$num":"NaN"}],"ok":"212eb868cf91bf593124d0e73198166ded09226ab7450b2abc4c2b492fb4e9ef","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",0],"ok":"5e76facff13d4f861a112ee6663c1119999df33516b5454c5b9e925e3dff6df5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",0],"ok":"68b35ca664ade82ffdf48f1063f5d619bf52632aeb17c9a2eee7a74bf791c6a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",{"$num":"-0"}],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",9007199254740992],"ok":"c1c91b67bb278de5452bcdac3296fdb91772cef997dc74f06ad5c44805cedc33","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} itemsab",1000000],"ok":"b9af158626f4344ab1f71850c65a7fbbac8dba847f9485c1bf28e4368f093856","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab./x/**/*.json",2147483648],"ok":"ccbe3bf37531f1494259746d9e6a0e74d549980505e8287804f9145b2861a94d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",1],"ok":"dc539ce72948fe4cde07dbc548e0e663ed350be7f197754e546fc4d078bcc4bf","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc日本語のテキスト",42],"ok":"174d1a21e230dab37716241e5616ec14d2be68eef514d931ab33d47a1ba4235d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",-2.5],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",100],"ok":"58520b099ac1b7444f46bcfad0ab7c75a3883bcd19a5c78344964543b258edb2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",1],"ok":"52aa64b9054fcd44fd73704e4b88e6c0dd30fc4591f365b91889e06d3d87f37f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",100],"ok":"52aa64b9054fcd44fd73704e4b88e6c0dd30fc4591f365b91889e06d3d87f37f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.a.b.c",{"$num":"NaN"}],"ok":"ec19a49d88cf7a7ea433267555a03d9db7cacc52852708a502ce62e5bce65f8c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abİstanbul",{"$num":"-Infinity"}],"ok":"1c08ec9a7be726a54ef9efc0b98f4354ea5783ca6dc9dc28015e58bd71e5c5e9","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",0],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",0],"ok":"58520b099ac1b7444f46bcfad0ab7c75a3883bcd19a5c78344964543b258edb2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json",-2.5],"ok":"0df54cb269a2025f9aa3f3b0bdf25646a926b65446a7f23e7af7a7c268d3cd56","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",9007199254740992],"ok":"77ca48f1935cb415875421f22e267208c49117ff7b1b6fdc403f764f8964c533","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",2],"ok":"645519876400954a4f59ed058760953e2c56fbab9afb7f23275493731bdfd278","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",1000000],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",1000000],"ok":"58520b099ac1b7444f46bcfad0ab7c75a3883bcd19a5c78344964543b258edb2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json",{"$num":"Infinity"}],"ok":"95f17d84f41ee1b9836c7aad38104b04b2be6551837450dcf31bf50841f7431d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a﻿bom",-2.5],"ok":"ef208b9bfdac32fa29ad9ebedf825e42d5459c52450ef75c234df7569d5e4e3b","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",2147483648],"ok":"aadf65e3a1fea77273d8ea945eb7271feff1ea94fce6a35223e4c8940f98595a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",1000000],"ok":"68b35ca664ade82ffdf48f1063f5d619bf52632aeb17c9a2eee7a74bf791c6a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",1],"ok":"a2e28630bbbf227dae4a5c1ade6611d553081f4a990201c3ce982d6e2bc06eee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",1],"ok":"68b35ca664ade82ffdf48f1063f5d619bf52632aeb17c9a2eee7a74bf791c6a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",3],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",{"$num":"NaN"}],"ok":"8e104cf4fafdd022c365ae6e12d69c3ca42b65415d1d94d0b5c9b85ec51e67a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödétab\tseparated",-2.5],"ok":"c46ce41faeb07a2b4104ed3ad4bc07f8e8444958bb1d4ef5316623000d50c7fe","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b",10],"ok":"969af9a6fd8da530c19a5820016f5fb59c026f00a46d18b6329fdf1300de449c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",-1],"ok":"e2a16177215948a2a74fb004b0e29b14ea0a7bae4a95401abb6790b1b18edaa3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",-1],"ok":"5082ad59eb7015914a06fda635ca95b6977a42f6c0e96b50ab9ee02522ad22ef","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",9007199254740992],"ok":"9b8a9d1d923c0f452ea193f48a52eba051ce3404d5dadfd67e4cb2ebba80879f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["helloİstanbul",1000000],"ok":"6400b620bb61d065c6ce17d5a4cdf11b65f766e59ce8573e525b78e17c8e6c3c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",2147483648],"ok":"72ef3d3400c746d5c1a996211bf89e5b4f4ea431874a4fb2a8c8866cfda11000","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c{name} has {count} items",9007199254740992],"ok":"1ed7ee3f6e4a8161c648fe73d3d0416b121a4672b78dd34c2e0450a28bcfb14e","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",{"$num":"-0"}],"ok":"9b46db3e796683c86a16cfe62c98f02d9d8e6aaba5cb861074358918225cea8f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b",0.5],"ok":"969af9a6fd8da530c19a5820016f5fb59c026f00a46d18b6329fdf1300de449c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",{"$num":"Infinity"}],"ok":"30068029d1bd932dd4ab8ca1e58b4088172618a7ef8cea7e4fa5dab9a5f42788","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",9007199254740992],"ok":"4cdec9583abe6e3ac144163a292a16fe7f1715abe31e437eef368c9d29373db8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",100],"ok":"15fa3e09c4b13e64a559615543e438cdc6aecb2ef79f23500b213d0da171fb0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",3],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.",0.5],"ok":"73a94cddab6e6621aeac34b3ee6c4e872dbf2d545dc244673b355315dd151b6c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",1000],"ok":"52aa64b9054fcd44fd73704e4b88e6c0dd30fc4591f365b91889e06d3d87f37f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",-2.5],"ok":"1c09c859381e2d3377b354aa855f323b5b0475b23776721c357f6c73424bbec8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",1000],"ok":"15fa3e09c4b13e64a559615543e438cdc6aecb2ef79f23500b213d0da171fb0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ  padded  ",1000000],"ok":"c08cd044298c0b7488850e4c0f6cbecd92d0d4672b9806027b1b0cee9e36db7d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",100],"ok":"05a4cb42d4a7bda66eceda3239193f27254c17050ecb2a96b38a6cc1219cd875","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c日本語のテキスト",2147483648],"ok":"764c3505ed01f93bbb878725782c4037733f4aaf449e2fda304947d819abd80f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",1],"ok":"a04f9f762469c731cfbec778d3aad55e46613311e413af6bd07dc869aebf2984","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",{"$num":"-0"}],"ok":"290dc6f7a0320bc356cf685147d3d35f01e78690366131f23c3866dcf1870f74","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é.leading",{"$num":"-Infinity"}],"ok":"a2a19897ace3ed5de461180dc043d979b9b03716d66195802986ecbf279b6588","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",1000000],"ok":"4c8e8a683fae81afe8b7d886280efb43af1e9b1438b8601ae88837dfa601d006","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom",2147483648],"ok":"60e4e5b6f91395ed5ab15deb7619c6ed219b834abd9dfb135476bdc152d4e62e","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",42],"ok":"0295bce90895c6fd0405efc15de359e8d58ab5332660d6022fafc4c6444ccba8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",42],"ok":"3adacfd46be9f70c6843be09fc7248248a8d45d16ef175c8986be268763a60d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leadingHello World",3],"ok":"1bf85d71b96a88b44d968f86c1f2d00fd509c8438051d276b054c411cd01e89a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ünïcödé",2],"ok":"6267ea3baa2aca7dc3ad998b970852f059b8c8b71608ada0d69fc1351267b03a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",42],"ok":"4c8e8a683fae81afe8b7d886280efb43af1e9b1438b8601ae88837dfa601d006","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",3],"ok":"9ed6cf18306e4c4be0af7735ffc73f7e9ad17fa3916715ef894c4dd1fb048cf6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello worldİstanbul",{"$num":"NaN"}],"ok":"91e5fcd481ba3bb72c0ef512f8fe2b30a7598408f110bf89838eb3cc49b6633a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",0],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",2147483648],"ok":"32b1d075fc7546dea0f55fedb69cc99752a3e337e8e87f9e19ddd13e3acf3208","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",1000],"ok":"a04f9f762469c731cfbec778d3aad55e46613311e413af6bd07dc869aebf2984","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLOΣΊΣΥΦΟΣ",{"$num":"-Infinity"}],"ok":"9eb8bb57ac9510369495345774c38c0bca0cce5126d52effd2354daa74419bf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",{"$num":"NaN"}],"ok":"318892ce3abd298a3ce61315d2237cce03a4bdd9e7456fa436dca90ef631bcd8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",{"$num":"Infinity"}],"ok":"4b9ff178d963b334bedb58696a00182d34d3997b247596074cb84f1eea9fb19f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2",1000],"ok":"8d73d37edbe9976099f0f6ba9ac6d07afc3db093175a1c3c9195a04be9c6a9f7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",1000000],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",-1],"ok":"eef57982e87f07a183866a48683a4cb9f8807f3e07b81d462da88a719a77d229","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",{"$num":"NaN"}],"ok":"e98cc302a07edcf283e76dfd24668900edbfd13f7780da10a5e1596a71834f28","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",-1],"ok":"d264ba4ea477cde320b6081fb0ea1bfd0d41fe7679a52c45fffd7cbfb0e0202d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",42],"ok":"645519876400954a4f59ed058760953e2c56fbab9afb7f23275493731bdfd278","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",1000],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",{"$num":"-Infinity"}],"ok":"8785c22dc765de565edc8d0a46ac6390b7f5874e6eae21a1ca196bc4a5d25063","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:cé",10],"ok":"d9ccb94a9145940b4720c36121dd60a8ab3c601f2369b66370d4930030e325ba","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b",1000],"ok":"969af9a6fd8da530c19a5820016f5fb59c026f00a46d18b6329fdf1300de449c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",{"$num":"NaN"}],"ok":"c7ae1ecb237203c982e15b8ed2de97469882c841a7dd3272cbf46c44d0afd363","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",0.5],"ok":"ec377b2a8766961c0ea59a41b7ab560c230605878f591b2d42140e7a91c7676f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",3],"ok":"68b35ca664ade82ffdf48f1063f5d619bf52632aeb17c9a2eee7a74bf791c6a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀cHELLO",1],"ok":"366a01f2527318d50ee13df66bab9bfdbb241adee760145b11ef3cbf29df96b5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",10],"ok":"a2e28630bbbf227dae4a5c1ade6611d553081f4a990201c3ce982d6e2bc06eee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1ünïcödé",{"$num":"-0"}],"ok":"efb457fed22127581d65b7f131cdbd3471ab40b7f2c062419b46a67550f54551","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1a.b.c",42],"ok":"3e1842f0e84ad0b80b6d5487b28f16f1ade98268d7f38f02a2c7a08b5c971b7b","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",3],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",2147483648],"ok":"db0ce2777e6aad0e7470b5fee1a69f3f23cf85868ba1edd57be426c5e1b9d0a7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",3],"ok":"15fa3e09c4b13e64a559615543e438cdc6aecb2ef79f23500b213d0da171fb0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLOhello world",{"$num":"Infinity"}],"ok":"1ea1d71e5dd99eaab431bad695efbfaafc6d525dd0cef05c4082c44eb3867187","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",9007199254740992],"ok":"9e8ba49ff28d48b1abe63305b1f7a2548d0e7910b3151bb50785774fcc1a7419","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",100],"ok":"5e76facff13d4f861a112ee6663c1119999df33516b5454c5b9e925e3dff6df5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",3],"ok":"a04f9f762469c731cfbec778d3aad55e46613311e413af6bd07dc869aebf2984","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2",2147483648],"ok":"a5f85feb01e75f73c8095f9240251a0c9e2fb80912dc06b3e10e1cbcbc961886","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",1000000],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json",{"$num":"NaN"}],"ok":"a7174974068c62ba067eaf81553f640eb2ea856231157301b44ca44dfc13d2e8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",0],"ok":"15fa3e09c4b13e64a559615543e438cdc6aecb2ef79f23500b213d0da171fb0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",-1],"ok":"1aad023bdd9c3178094056cbbac9c07e1a62cebc53e8e601e15fa5f95bfeebf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",{"$num":"Infinity"}],"ok":"d9791819e0ac7917a93e16037b0dec7eea2c9c5d95246a94a7b280fcb3bd2fb3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",3],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",2],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",3],"ok":"3adacfd46be9f70c6843be09fc7248248a8d45d16ef175c8986be268763a60d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀abc",{"$num":"NaN"}],"ok":"884aa6adedc909e5af2d5805cf55470f3f4c61dc79642fe769a5c3fb7ea746bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.",10],"ok":"73a94cddab6e6621aeac34b3ee6c4e872dbf2d545dc244673b355315dd151b6c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",10],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",1],"ok":"15fa3e09c4b13e64a559615543e438cdc6aecb2ef79f23500b213d0da171fb0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀line1\nline2",2],"ok":"995439bcb63cd5f08511220bfe3a4e71ffcbd2b760428240ffc26a9ba8b5c1ee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",1000000],"ok":"645519876400954a4f59ed058760953e2c56fbab9afb7f23275493731bdfd278","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["éa:b:c",1000000],"ok":"06c39d593477bbdf98e7ac585b62e98fe7e4723985c788cc5bb838f32eb57bd3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",2],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",0],"ok":"05a4cb42d4a7bda66eceda3239193f27254c17050ecb2a96b38a6cc1219cd875","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",{"$num":"-0"}],"ok":"dc539ce72948fe4cde07dbc548e0e663ed350be7f197754e546fc4d078bcc4bf","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b😀",3],"ok":"7be18e2473d828576baae000844176fcf34227e77156eaecb70239cb342c75cc","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:ca:b:c",-2.5],"ok":"eb71179ffa95655ee2cf6067b20448b01ac9a2809b1a12146b5cca7609113301","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",1000000],"ok":"b318db4affb3a59e0dff54ebef831e1a1f2539ef4420aac0cd90bb7a543281d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",2147483648],"ok":"c7f2f39c321f395898b7615105e6181c851417aa78c0cc759c34dd48dc202985","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.hello",9007199254740992],"ok":"7e1e6ed7ac5234638fc721bc8debc2b4fd9f4a59f12cf4f174b7f14c665c0355","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",-1],"ok":"c40969b76a56464e5ecbad09ad47a6a65c562a96eb0ed562fea506c9fbb3ee6c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",1],"ok":"645519876400954a4f59ed058760953e2c56fbab9afb7f23275493731bdfd278","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",-2.5],"ok":"c616d7c57bfaa1b9359393cfe84aaa7e1478a0e50be0aa8509f239b6a154d1cc","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.tshello",-2.5],"ok":"ce8f3cb40e868ac766648c8824fb693d5b2e66da89713bdc0b55ea45661434fd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bomtrailing.",{"$num":"-0"}],"ok":"f1ca9c00834c3c8eab275a5c19b5c371f54934b1d342d32969a2f03a541e1e1a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",-2.5],"ok":"5f10eaba3479a66d5293735d39dc17e7b203f2059834412014b747c8f5b298b6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",10],"ok":"b318db4affb3a59e0dff54ebef831e1a1f2539ef4420aac0cd90bb7a543281d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated./x/**/*.json",-2.5],"ok":"747e18af32ed6d114e2395f80a3d88899854d6e8b21c7060c7c261fb50dc2ce2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",9007199254740992],"ok":"4819160ffc9c98b5d42fe2f2ad75ba5cab43d31dd86eb00d10e20d8a87dfb582","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",-1],"ok":"02e5e38c05e7c4cbea83a7876ef53e8079c0de9d78da7df6200fba5e49e55232","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",10],"ok":"195004d1c4fa8534f24994d2b0c2f54d18481f3eaef56e4beaed8d97a1d1caf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",{"$num":"NaN"}],"ok":"d53882e8470bfce917c72d07bfde5f1acd2e47465344e761311c9a62d7bebbd0","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",100],"ok":"b318db4affb3a59e0dff54ebef831e1a1f2539ef4420aac0cd90bb7a543281d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2",1],"ok":"8d73d37edbe9976099f0f6ba9ac6d07afc3db093175a1c3c9195a04be9c6a9f7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",100],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abcabc",-1],"ok":"195693f377858327a3608ce7ff49df216af48385ca2ba07572c4e6491a3e68b3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",{"$num":"Infinity"}],"ok":"53c48b0aaeff6e09d4f9b76377855566e0fbc397b93d268e2ee4349d7183d60e","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom",42],"ok":"f399b5f0ffd1595536bd92919dfa9bfa36d81b0a67fb01f0c7f6a8fa50f171e8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",2],"ok":"15fa3e09c4b13e64a559615543e438cdc6aecb2ef79f23500b213d0da171fb0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",2],"ok":"dc539ce72948fe4cde07dbc548e0e663ed350be7f197754e546fc4d078bcc4bf","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",9007199254740992],"ok":"9640128a2c43dfa6e924873e4907e0b3ea0dacc93669b3b15bbf323ff46f070a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",0],"ok":"9ed6cf18306e4c4be0af7735ffc73f7e9ad17fa3916715ef894c4dd1fb048cf6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2",2],"ok":"8d73d37edbe9976099f0f6ba9ac6d07afc3db093175a1c3c9195a04be9c6a9f7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul日本語のテキスト",2147483648],"ok":"38408b71ebf85a1dc82e97f601b89388d8c622dd1abfdd9a22ac47746fab0472","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json",{"$num":"-Infinity"}],"ok":"ce9ebb0285a16d7aa50522c10c2d5b29edbdfeedc6171515a2715d0149908d47","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",1000],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",10],"ok":"58520b099ac1b7444f46bcfad0ab7c75a3883bcd19a5c78344964543b258edb2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated日本語のテキスト",-2.5],"ok":"342222935d788d159e7ac07e7340b66149d2d32311f0eb88d5cadf662eded49e","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀{name} has {count} items",{"$num":"NaN"}],"ok":"48df3d97013746027c2fb0912bf545fc991443e3f3f2dbb2dc167149053a9bdd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",0],"ok":"a2e28630bbbf227dae4a5c1ade6611d553081f4a990201c3ce982d6e2bc06eee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",10],"ok":"5e76facff13d4f861a112ee6663c1119999df33516b5454c5b9e925e3dff6df5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",1000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",1000000],"ok":"9ed6cf18306e4c4be0af7735ffc73f7e9ad17fa3916715ef894c4dd1fb048cf6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json",2147483648],"ok":"b985c715b730ad016004416195a4a92df4330ff668afad5c6a14e5d264d32fd7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",{"$num":"Infinity"}],"ok":"58b426aa0868e890afb1933c31e87336d7033b178b8279d4fe1f631623386107","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.",9007199254740992],"ok":"534451ee2d00abc536a2f7a1a25a2cc0cd7abb2c451ea388437812907b2a9387","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",1000000],"ok":"3adacfd46be9f70c6843be09fc7248248a8d45d16ef175c8986be268763a60d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",2147483648],"ok":"74f4f50aeef455204f48cbe7e000b379508ee962a04b414a05fcfa5cee0ca1b9","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",{"$num":"NaN"}],"ok":"41e7d9a8e40ad7f1f693b27ad4efccb9625e05dfa2f564f043da858a2474f891","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path./x/**/*.json",-1],"ok":"67c763f9eefc53930b1f44ac5437cab109d7ac4f39d69b5619df4fdc29a29739","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",2147483648],"ok":"05d232a77cd586fb070759816a19a356699f82be2ba127338eb4d813bf4b1588","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b:",{"$num":"-Infinity"}],"ok":"e5b804b34b14d9dd0ee2c36bf1d1e9db91bab7de3919be28defa53852a19a33d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",3],"ok":"9f2d6ac9f13c2a82902e0dc95a3034360b6ac8267b20a016b5dd08861589005a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",1000],"ok":"fba095561e091ce353ccfe192f0e87021e2bf45239c269faea3a8be01b6222d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",2],"ok":"ec377b2a8766961c0ea59a41b7ab560c230605878f591b2d42140e7a91c7676f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",0.5],"ok":"05a4cb42d4a7bda66eceda3239193f27254c17050ecb2a96b38a6cc1219cd875","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["éemoji 👍🏽 mix",9007199254740992],"ok":"1bcdf77a243a93dd7f3607e28c983cfeb5a03ebf18549cde6260ae0ba3f7c659","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",2147483648],"ok":"3127f9c48c8ef01236813dea47fe932370b062f3addf8e143a12baaab8afaea3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",2],"ok":"195004d1c4fa8534f24994d2b0c2f54d18481f3eaef56e4beaed8d97a1d1caf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ΣΊΣΥΦΟΣ",{"$num":"NaN"}],"ok":"ca8ff1bb687ca6f61598b506cbf3139646c7a6113b4638fec6e00b99c4bd9426","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.jsonkey_name-1",{"$num":"-0"}],"ok":"d0bed357d87b64eee9536c6b181581d4c7d405c96326e3539977f3f1f0850f34","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",{"$num":"-0"}],"ok":"0295bce90895c6fd0405efc15de359e8d58ab5332660d6022fafc4c6444ccba8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.",{"$num":"Infinity"}],"ok":"692d8f0203bee73ddff88d0c2ea4c941bc6318bcf829d06c00af49ddf74b0f75","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c😀",-1],"ok":"e7978730ea4920c83bb689895f7c44e7106015eca0b1b9b10df988fb38024e58","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",10],"ok":"4c8e8a683fae81afe8b7d886280efb43af1e9b1438b8601ae88837dfa601d006","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",1],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",100],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["aHello World",1000],"ok":"db1d7e590bceb4fea1c8dac5c89f4910aab44c3b8409de9ceb8ddd29263aab0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",1],"ok":"05a4cb42d4a7bda66eceda3239193f27254c17050ecb2a96b38a6cc1219cd875","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom",{"$num":"-0"}],"ok":"f399b5f0ffd1595536bd92919dfa9bfa36d81b0a67fb01f0c7f6a8fa50f171e8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["helloİstanbul",-2.5],"ok":"0732e00682fb5a8c71526840f314e09a45352cfba228ca1bb9a2328b1d30dc7e","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World./x/**/*.json",10],"ok":"1c42303ebb87beeee368ed648d0bfd6a7e7fbe31d3a0dda887ae4bb8a3087c04","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.pathé",{"$num":"-Infinity"}],"ok":"ffbe68867b35c70377a7c73c24fa376472c8991ea1d9f2fb268d6250e13cb007","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",-1],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",0],"ok":"b318db4affb3a59e0dff54ebef831e1a1f2539ef4420aac0cd90bb7a543281d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",0.5],"ok":"9f2d6ac9f13c2a82902e0dc95a3034360b6ac8267b20a016b5dd08861589005a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀é",-1],"ok":"eee0519bba91c2f0ed2fceb39b41d61d546c5162c5444dbc150b514c5acd7ab5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",9007199254740992],"ok":"1c5dc4ffdc78b8d2cbc78b552cb700db801a69230ff057141dfd66abb544559d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",9007199254740992],"ok":"cef1ac4f30e9980207f45b725b23a2f4b1d0ea9b46d318061260984171a3127c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leadingkey_name-1",1000],"ok":"e466688e1ed89747d07bf206ab9493e6b7b3f70c903fb13ab8f620417721a5d6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",1000],"ok":"b318db4affb3a59e0dff54ebef831e1a1f2539ef4420aac0cd90bb7a543281d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",{"$num":"NaN"}],"ok":"9a5bf9cf5b742f392129b756018f65797488f24b7e89b3e1a1ef0d58c40a620b","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",42],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",{"$num":"Infinity"}],"ok":"4e13a9472d322ecbbb654023753fb8ff1bec7b580f645c9570fe6e6dc7c00838","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom",{"$num":"NaN"}],"ok":"0fbf2ffb64960d1057306ce6b62681e5f63a5508305a8abf84593d8527d6be46","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom",{"$num":"-Infinity"}],"ok":"ffd83d3e0e972a6b0df99d0614f166964c88fc712c6b6a6f5e1635b322bcb34a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",{"$num":"-Infinity"}],"ok":"ef431f1666b60d4406291c563601ae72a22516330b6127d268302e75f5ab307c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",{"$num":"-Infinity"}],"ok":"5d2ef4a1e397df69a56330468d18ceaf900a41775124482a25b0681a707ea5e5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",{"$num":"Infinity"}],"ok":"22c9338b2552c7d64359cc725a58cac175c6e7fe9010edbc2fa622678165fe13","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",-2.5],"ok":"e39c5b1917c0feea077fd0b95ff716f4d114b253560400038e1b5018a571b5c5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",-2.5],"ok":"1aad023bdd9c3178094056cbbac9c07e1a62cebc53e8e601e15fa5f95bfeebf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",{"$num":"Infinity"}],"ok":"f7f5bcad535d7a83adaaa1570968f5077c57a3a541547846e9eb396bfd8e0b4a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödétab\tseparated",1000000],"ok":"0bd5a0aef172a51dfae9bb157c0afe0771c2cf708e644279017043bfbb8b3f29","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2",3],"ok":"8d73d37edbe9976099f0f6ba9ac6d07afc3db093175a1c3c9195a04be9c6a9f7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",{"$num":"Infinity"}],"ok":"d6c9ac6cf4920691e6baf00170d01a89965c42b0eed790abe01232f5cd647173","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2ünïcödé",{"$num":"-Infinity"}],"ok":"5040811e8a73e7d868181208a067b2430be1f359267634532761178f5b197e8d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",10],"ok":"423e178129440364afa01b66c4d41aeb14f7eafe14d3f2816bd094e48d194fad","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.",3],"ok":"73a94cddab6e6621aeac34b3ee6c4e872dbf2d545dc244673b355315dd151b6c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",{"$num":"Infinity"}],"ok":"7159c913e80cbbb4ed8ac98aacb432f326b8ce166c9b36eeecd86a647b79cb94","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.pathhello",10],"ok":"ce2f543cbe2462e9d7c991ddf765382c9a60e2d3e21ea041068c0f3ee4af2a6b","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",42],"ok":"195004d1c4fa8534f24994d2b0c2f54d18481f3eaef56e4beaed8d97a1d1caf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",-1],"ok":"e10e0f321a7950cdf431cee78af01ef0473dac30b32e6df68300ae63e1735735","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b",2147483648],"ok":"32634b9c9094e76b4fb88831e82fb811cbc171bf3aa0f4c7da75a7db222f0572","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",1000000],"ok":"423e178129440364afa01b66c4d41aeb14f7eafe14d3f2816bd094e48d194fad","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",10],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",1],"ok":"9f2d6ac9f13c2a82902e0dc95a3034360b6ac8267b20a016b5dd08861589005a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",{"$num":"Infinity"}],"ok":"dffcdcb1c8a2bf040c0cae829bf9b4d5db102e537f94fb2169c17d95c1eefde9","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",2147483648],"ok":"c79ccac679275ac9b46d4027a1ef3370d543e53d5d69bac845690acaa65f78ea","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀cünïcödé",9007199254740992],"ok":"5e2238b9f6b04404e80a41a25595ffc181d07131642ba448a45e2fa4e89e4a3d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",0.5],"ok":"645519876400954a4f59ed058760953e2c56fbab9afb7f23275493731bdfd278","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",10],"ok":"9b46db3e796683c86a16cfe62c98f02d9d8e6aaba5cb861074358918225cea8f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",{"$num":"-Infinity"}],"ok":"9968229d8415361c809de6e6dac5f918e72ea7910a4566dd1350678fea5fdaa5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",3],"ok":"195004d1c4fa8534f24994d2b0c2f54d18481f3eaef56e4beaed8d97a1d1caf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO.leading",10],"ok":"3251f852d8690861a53b9b60d4a3d2c81b62349409f970e4dbe7fa4fa1afff2c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",{"$num":"-0"}],"ok":"a2e28630bbbf227dae4a5c1ade6611d553081f4a990201c3ce982d6e2bc06eee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",-2.5],"ok":"3c835ff3c4cd9cc94109bca681fb34a9f64eaa165e3c19897ddeef80d8a18651","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",{"$num":"-0"}],"ok":"ec377b2a8766961c0ea59a41b7ab560c230605878f591b2d42140e7a91c7676f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  straße",{"$num":"-Infinity"}],"ok":"90ea082c2f3cfec7d38e468972e0e14cea2765be1bc09d8d872cd944fc891cd7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",9007199254740992],"ok":"3808b79f9720f3086d85feeece3056215f3c9bb3e90487bcc25020e3de1aa26f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",{"$num":"-Infinity"}],"ok":"61e58783a875e58eb62b157379917198738b50b193b12e44c6203f4228a15d06","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",{"$num":"-0"}],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.ctrailing.",1],"ok":"ba93da1ad5c6b072cfc377cc311cab5ae756b9373a5b276104cae1fbdaacb91a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",{"$num":"-Infinity"}],"ok":"e3cc0f692806af8cd1716482c4f0c1ebd83e846b4a2c0c69b34adf492be2d6c0","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  emoji 👍🏽 mix",0],"ok":"08156231cd9d4fd0593ea199392b1a9628f6437c0fc6a70180d318e6dc7fb871","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",2147483648],"ok":"caee6ae1175e8589b5994c104b400495ec3a91e5b3910d4ca948450ad1777024","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",3],"ok":"a2e28630bbbf227dae4a5c1ade6611d553081f4a990201c3ce982d6e2bc06eee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparatedab",2147483648],"ok":"5b6bcff34e8fa296907818634f27a568447ed2cd7f95786aa60e654a33c1dc47","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",0],"ok":"dc539ce72948fe4cde07dbc548e0e663ed350be7f197754e546fc4d078bcc4bf","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.cab",1000000],"ok":"88011c1ded680dd68ff149155bd74084c2ab34f10aaf277dfd8eb2a9bcc6ea86","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",-2.5],"ok":"3d7229409e5ce7857905666fe7a8cedbcb4f80a5e9a058f9d50cd295816874ec","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",-2.5],"ok":"63fa4636b2b01ef170725df3bf4bea2b232fb60c79be2aa882b3b15953c4c14b","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:ckey_name-1",{"$num":"-0"}],"ok":"af22dd894ce3db6f1fa30b666b5ab427fc60d7e67f595ba12123787a279d70ec","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",10],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2ab",2147483648],"ok":"ca4910ff6f6c00676a1fe7c5fc43fdda1d615e2f9dc1a1c335b325b2057fd9f2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",1000],"ok":"0295bce90895c6fd0405efc15de359e8d58ab5332660d6022fafc4c6444ccba8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé  padded  ",1000000],"ok":"9e9134dff13953cb7e7617d36414288bbc546aaef200a07f03a4515d6f1a5ff5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",{"$num":"Infinity"}],"ok":"ff60315d7b2a78c7e84a47bbf27a12477163f8dcd1b7f8b3d34b5843d3be2ae9","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",100],"ok":"a2e28630bbbf227dae4a5c1ade6611d553081f4a990201c3ce982d6e2bc06eee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",0],"ok":"0295bce90895c6fd0405efc15de359e8d58ab5332660d6022fafc4c6444ccba8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",2],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",10],"ok":"68b35ca664ade82ffdf48f1063f5d619bf52632aeb17c9a2eee7a74bf791c6a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",1000],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",-1],"ok":"e39c5b1917c0feea077fd0b95ff716f4d114b253560400038e1b5018a571b5c5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello worldhello world",2],"ok":"9c4c2dbfc91d5600925b7894b804a1de401dfe50034522055cfb6722b38449eb","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",42],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",{"$num":"-0"}],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",1000],"ok":"645519876400954a4f59ed058760953e2c56fbab9afb7f23275493731bdfd278","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",{"$num":"NaN"}],"ok":"5be84d2a3ff141d612fee74a0a9d2aaf009e42467bfbea3f95c763e4de35eb87","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",3],"ok":"fba095561e091ce353ccfe192f0e87021e2bf45239c269faea3a8be01b6222d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",0],"ok":"423e178129440364afa01b66c4d41aeb14f7eafe14d3f2816bd094e48d194fad","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO",10],"ok":"84a38656dac1dc2e14a3070b9b693ec419e7ac8b7f7232f480a67b0181c3b98c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",9007199254740992],"ok":"759ab3ba22319be5d7dde875fd8df41372cb31a57bcab99ced95946e92533dcc","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße日本語のテキスト",3],"ok":"ac32603cf92275b469235d2d538b6beae84f62ff4fe8b639e9b49e4da87af371","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",1000000],"ok":"a04f9f762469c731cfbec778d3aad55e46613311e413af6bd07dc869aebf2984","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",2],"ok":"9ed6cf18306e4c4be0af7735ffc73f7e9ad17fa3916715ef894c4dd1fb048cf6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",1],"ok":"9b46db3e796683c86a16cfe62c98f02d9d8e6aaba5cb861074358918225cea8f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..bline1\nline2",1000],"ok":"6d37e53ee4b44dacc66ea0c2e800228b295e8b37e06cd30ec9791b5e76952266","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀line1\nline2",1000],"ok":"995439bcb63cd5f08511220bfe3a4e71ffcbd2b760428240ffc26a9ba8b5c1ee","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",2],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",3],"ok":"58520b099ac1b7444f46bcfad0ab7c75a3883bcd19a5c78344964543b258edb2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",0.5],"ok":"fba095561e091ce353ccfe192f0e87021e2bf45239c269faea3a8be01b6222d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1",0.5],"ok":"bf2c44836d43df522f582c2272f1017e7fd5747dea51469793fc85a378b61623","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straßeline1\nline2",42],"ok":"7801b158fb0ba24ce3b8b1bbf050e91f3d7796d81a562e8b678784fd28fde5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json./x/**/*.json",{"$num":"NaN"}],"ok":"44d1d678ab983f37bda05daca7912a8c728026b8687da91fec56966e42f56fec","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab﻿bom",3],"ok":"d5f695f83fd1612f1d9878ac2a41ed4d99719db299107c33575ef6916c3caa5c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",-2.5],"ok":"7cfb2bd90923f0de99438ebd057c75aeb2c10d732aa7024dbbabdba7ba3d3635","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul﻿bom",2147483648],"ok":"50249b9aba627cb034a3298317442aeb7e6d78208f3285c665b31ee7d9061181","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",9007199254740992],"ok":"0ef4113f559f56e4936bcb6ab1ce9a0e76df2aa21b73cf6ae7298e8775201328","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",10],"ok":"290dc6f7a0320bc356cf685147d3d35f01e78690366131f23c3866dcf1870f74","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["emoji 👍🏽 mix",{"$num":"Infinity"}],"ok":"64cb17a0ce60ac92ba7fc540d5018deff69635565abe0cb7d85ca04b2825f0a5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",42],"ok":"52aa64b9054fcd44fd73704e4b88e6c0dd30fc4591f365b91889e06d3d87f37f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",{"$num":"Infinity"}],"ok":"db62f7a5d3e579db1c103809949e1b6a4bedba4ec960c2d6e38cd8dd9753e2d3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",{"$num":"-Infinity"}],"ok":"fead89f51b3a2cfcc6198ab36f178751e2b467c781fae892536ace827b7463b3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":trailing.",0],"ok":"b058eb8f184556b2a6d0fff25d41321eb8496416faf51b3fcf5981b9a4e114ea","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.tsa..b",0.5],"ok":"f160103e18bc740ae820fe29517026f4357a53c8f8100730416f602fa579dd07","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ",{"$num":"NaN"}],"ok":"b3fa76c7b43e99ae91f0b8ef68a8255363590aabfbc743b867f76b28f0320b2e","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",0],"ok":"9f2d6ac9f13c2a82902e0dc95a3034360b6ac8267b20a016b5dd08861589005a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:cHELLO",{"$num":"-Infinity"}],"ok":"2b72c6362a933de9a230ef4c14a98d2aca0d247432f2c25ea77a8208ea420410","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json",3],"ok":"a87870377c0f0739a3fb1ceeec277cede425ae716ede83e9f7832a80061688df","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",1000000],"ok":"9b46db3e796683c86a16cfe62c98f02d9d8e6aaba5cb861074358918225cea8f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",2147483648],"ok":"34058a94a38e5a8c7222753393b57352dab9670f62ff42feb20774a4c5bddc2a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",42],"ok":"9f2d6ac9f13c2a82902e0dc95a3034360b6ac8267b20a016b5dd08861589005a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",2147483648],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",1000],"ok":"9b46db3e796683c86a16cfe62c98f02d9d8e6aaba5cb861074358918225cea8f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",2147483648],"ok":"36f8daf8f1ac78553866a2d419b52265a5c535f856d357b8f632be71a9eb0d9b","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["trailing.",0],"ok":"73a94cddab6e6621aeac34b3ee6c4e872dbf2d545dc244673b355315dd151b6c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello world",42],"ok":"95822468f074936816b3013b23262f5071a545ea53d6137cdecb9da4a665d5bd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",1000],"ok":"68b35ca664ade82ffdf48f1063f5d619bf52632aeb17c9a2eee7a74bf791c6a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2😀",-1],"ok":"74c8393875cd4a67abd36a3e1dd138954e0587d6ad2c45b275744293ea04e247","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",2147483648],"ok":"cb9af15ea75a4105e5ec7fc67dc3848584befa6742b97b4f4a2e946c8e936cd6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",1000000],"ok":"dc539ce72948fe4cde07dbc548e0e663ed350be7f197754e546fc4d078bcc4bf","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab",{"$num":"-Infinity"}],"ok":"a8fdc88e8e9521478e59589291260308b558ab0fcf2ae62c727e9240c321ff18","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀a..b",0.5],"ok":"c62733c1027b5c50fe45b386432b384e8a38658c1b97629048f2db2338d580fe","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",0],"ok":"fba095561e091ce353ccfe192f0e87021e2bf45239c269faea3a8be01b6222d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",0],"ok":"ec377b2a8766961c0ea59a41b7ab560c230605878f591b2d42140e7a91c7676f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",{"$num":"NaN"}],"ok":"bd991112647c09d71dba8c35a956416e2e6aaa5d4373bc96a66916fa05d6f200","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",2],"ok":"5e76facff13d4f861a112ee6663c1119999df33516b5454c5b9e925e3dff6df5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts﻿bom",10],"ok":"8a0c38e4ef8d5fcd62812e65f1428c9e8b50e6f2deac9ec4976e3cbc96a6b115","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキストİstanbul",{"$num":"NaN"}],"ok":"da2ab7241292a1d211b07b4548c1e562e1eb3cf6dca3eacdd1969159f0529f08","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts:",42],"ok":"025fbc75f6db96f61ae0433b0792796dda0fc01641024cc04bfc7d443aab8703","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",1],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom",0.5],"ok":"f399b5f0ffd1595536bd92919dfa9bfa36d81b0a67fb01f0c7f6a8fa50f171e8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparateda.b.c",0.5],"ok":"09a69ba3a61ba8011f23644ea5d62b828dae7ee2f8ffc856710c1fcd232a8ddd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",0.5],"ok":"9b46db3e796683c86a16cfe62c98f02d9d8e6aaba5cb861074358918225cea8f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",0.5],"ok":"3adacfd46be9f70c6843be09fc7248248a8d45d16ef175c8986be268763a60d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",1000000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.json",1000],"ok":"a87870377c0f0739a3fb1ceeec277cede425ae716ede83e9f7832a80061688df","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2",100],"ok":"8d73d37edbe9976099f0f6ba9ac6d07afc3db093175a1c3c9195a04be9c6a9f7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",10],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödékey_name-1",1],"ok":"aa137ae7db6314fb5c976ebff582068c65a3605b66576c6057ad974ccb8bb483","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",1],"ok":"423e178129440364afa01b66c4d41aeb14f7eafe14d3f2816bd094e48d194fad","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom",{"$num":"Infinity"}],"ok":"2273e27ecc9c21c84e213fcce78a0013830d133aeddabe21af20bee4fbc32ea5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",10],"ok":"9ed6cf18306e4c4be0af7735ffc73f7e9ad17fa3916715ef894c4dd1fb048cf6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO:",2147483648],"ok":"1ae0a5644b209184cd27c4de886b4ece67ece68ba6ad9557fa6fb123f542764c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",{"$num":"-Infinity"}],"ok":"7df3491e5549f2f6a99ace776551b88b5281886ac98b3c4de1d8ede5d22a42c5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",1000000],"ok":"05a4cb42d4a7bda66eceda3239193f27254c17050ecb2a96b38a6cc1219cd875","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b",1],"ok":"969af9a6fd8da530c19a5820016f5fb59c026f00a46d18b6329fdf1300de449c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",9007199254740992],"ok":"4882ab2e89e00fa28f79535cf1ac5bb73a9b00adacb7bbca2d88132a7622c6d7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",{"$num":"Infinity"}],"ok":"4e25632e0e8bbc0cdae7cb5d2f943e21362e576d617316ad098e3170fa7665b7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",42],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",{"$num":"-Infinity"}],"ok":"318acc202a09952acca73502b2580d02c1e4dbcefd1558e86805cb6e97147e49","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",42],"ok":"15fa3e09c4b13e64a559615543e438cdc6aecb2ef79f23500b213d0da171fb0c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",3],"ok":"423e178129440364afa01b66c4d41aeb14f7eafe14d3f2816bd094e48d194fad","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀ca😀b😀c",0.5],"ok":"df8c1fcde1e80adf5b5b74c5f05b12ed44d731589bdcd043801695da215c8d59","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading{name} has {count} items",1],"ok":"54f2aed5b3bccf4c8c4e96a6605c4a4c189ab5c63bc9dcb18427ac9ae2505160","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b",1000000],"ok":"969af9a6fd8da530c19a5820016f5fb59c026f00a46d18b6329fdf1300de449c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",{"$num":"Infinity"}],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ünïcödé",{"$num":"NaN"}],"ok":"4ceca0801ad46a15c86aefd9a46adbc66556b95c243c75a3dd4852f89d39a101","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["aabc",0.5],"ok":"a6ebbd04dbf6bea669b807d09d7c0b98a732e4b6792fde85cdf2911d42975a78","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bomünïcödé",-1],"ok":"f7ad460365346fc5245f91123311c80fa05c5e3187e429aa6a10632539e3c004","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",2],"ok":"fba095561e091ce353ccfe192f0e87021e2bf45239c269faea3a8be01b6222d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",9007199254740992],"ok":"c1fd321b7fb642401b17920fa3ad3a6f62b793ab8a02e4ab1e578adcdf17a898","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",3],"ok":"645519876400954a4f59ed058760953e2c56fbab9afb7f23275493731bdfd278","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["key_name-1{name} has {count} items",0],"ok":"740408133d6bed856cf8c2d4943c978ab2d0f717b069384ec878b312bcc16df0","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",{"$num":"NaN"}],"ok":"e5ef98762b58a92fba222bb49d2bca5b85c5f88a628295cebfac84d834bee223","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",1],"ok":"195004d1c4fa8534f24994d2b0c2f54d18481f3eaef56e4beaed8d97a1d1caf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.tstrailing.",0],"ok":"2edd59c55ca24022962dd02b35474390b924941443fa968f1aadf882a8de43eb","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ab./x/**/*.json",2],"ok":"059a9da506dd78537716341b6ede95beff5b837bd8a4dd7220fba50c889a5954","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",9007199254740992],"ok":"18b713bf9ac007567d0b939b95687169d33ab95d6e240885a08fb48211dc0aaa","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",{"$num":"-Infinity"}],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀",1000000],"ok":"195004d1c4fa8534f24994d2b0c2f54d18481f3eaef56e4beaed8d97a1d1caf3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",0.5],"ok":"5e76facff13d4f861a112ee6663c1119999df33516b5454c5b9e925e3dff6df5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",1000],"ok":"290dc6f7a0320bc356cf685147d3d35f01e78690366131f23c3866dcf1870f74","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",{"$num":"-0"}],"ok":"4c8e8a683fae81afe8b7d886280efb43af1e9b1438b8601ae88837dfa601d006","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿boma.b.c",2147483648],"ok":"8cc38591315954608434f108f47ab71ba0d6758e2803c1ea9e2f75f87a5c8dbe","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",0.5],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":日本語のテキスト",{"$num":"-0"}],"ok":"d66fbf170cd6aad039c23ffacb4e0b6dccdc2965325bae5b091b91149367a11a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..b",{"$num":"NaN"}],"ok":"590e3b622d6bac7e8f5fa93416b6c02a62115da77843c4a4237101b16ca8d2a5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello Worlda..b",-2.5],"ok":"5c8b547fac21b0de847740a5c92022ad22d95af1e08eab0ef90d8e81d5969959","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} itemshello",100],"ok":"9bd10c6739b641724673c18ecea740df41ab5e25e54f4c805d54b4e646deb7f9","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["straße",9007199254740992],"ok":"ba262816ad6aaeb8ce4100e4f0e2588a4c9d7767d86d6c60ce8f8c69946817e6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",{"$num":"NaN"}],"ok":"7a78cafd1d22b206a7e24018e3b18467213777b60c7e9ef27be614e75a908ce2","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abab",9007199254740992],"ok":"37e27998b065ba5fd0b025934d47182f79df2a1540058828bc3fc24dd22e73b5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀ca:b:c",-1],"ok":"72323d990e169403f5b1d807cd9b365c0426697a5474610b9cc1cd8f878f647d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["./x/**/*.jsonemoji 👍🏽 mix",-2.5],"ok":"0320e294f9ca3f745eda499e1750216290b471765d8ede5c4f6f005218334068","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ababc",3],"ok":"74a8d0fcbcc9b1360964a99e80a3f1dfb9ddf6452faf1d73cf2b4cfb6623e900","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["abc",{"$num":"-0"}],"ok":"9ed6cf18306e4c4be0af7735ffc73f7e9ad17fa3916715ef894c4dd1fb048cf6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["hello",0.5],"ok":"dc539ce72948fe4cde07dbc548e0e663ed350be7f197754e546fc4d078bcc4bf","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",3],"ok":"52aa64b9054fcd44fd73704e4b88e6c0dd30fc4591f365b91889e06d3d87f37f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",1000],"ok":"4c8e8a683fae81afe8b7d886280efb43af1e9b1438b8601ae88837dfa601d006","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[".leading",2],"ok":"b318db4affb3a59e0dff54ebef831e1a1f2539ef4420aac0cd90bb7a543281d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  .leading",1000000],"ok":"78dd6ed3a0c848aa53ee8db189e68e75b63826982786bf665709d44171a0e2ec","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",2147483648],"ok":"8859b03370a28178304b38e896def6a2b97c82a8c572509dce5c05ff7c72a6c3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["  padded  ./x/**/*.json",0.5],"ok":"f7d7bf1402895e24014487cfa19d8565b4e8d5404eaff35d9c8b6320b106dd01","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",2],"ok":"a04f9f762469c731cfbec778d3aad55e46613311e413af6bd07dc869aebf2984","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b😀c",9007199254740992],"ok":"2afd81eb2c271c6c337133a5aebc40db3f9eb1e1a962d87e6f7f176dfc2dbdc9","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",10],"ok":"3adacfd46be9f70c6843be09fc7248248a8d45d16ef175c8986be268763a60d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",0],"ok":"3adacfd46be9f70c6843be09fc7248248a8d45d16ef175c8986be268763a60d1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["﻿bom./x/**/*.json",42],"ok":"eca3e7f8b683a2c213244e7c350c82588587da8da21850a66b21a5f2b029cae0","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["line1\nline2",0],"ok":"8d73d37edbe9976099f0f6ba9ac6d07afc3db093175a1c3c9195a04be9c6a9f7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":日本語のテキスト",{"$num":"Infinity"}],"ok":"f3fcbaa6333f0614c004bbde6506c5b3d20149f00982183e0e49187128b0246f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",42],"ok":"fba095561e091ce353ccfe192f0e87021e2bf45239c269faea3a8be01b6222d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ns:key.path",3],"ok":"5e76facff13d4f861a112ee6663c1119999df33516b5454c5b9e925e3dff6df5","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",{"$num":"NaN"}],"ok":"fcc4da688aa52f71ace7f6d66f878e70a466ef7a1f7529765e226e4e29c037c1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["😀ünïcödé",2147483648],"ok":"9ee36d3efee247a786baeabf837015d67a9dbfbd97fc72cabd24c67a12a1a1f1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["src/a/b.ts",{"$num":"Infinity"}],"ok":"c2ca11ac4ae9e8bed18618b98048e48f582c39a76eea11c0afc48a79a34487e8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["tab\tseparated",9007199254740992],"ok":"60bde081dd37ea8f91566cc70dfcdb4bc99f8b28030455edd22db24280c96d14","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",2147483648],"ok":"dfdc21958d4f1644c5109d0c6f56408836b826ec82bf0bdc22e89ad33917bc7a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",2],"ok":"05a4cb42d4a7bda66eceda3239193f27254c17050ecb2a96b38a6cc1219cd875","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a.b.c",1],"ok":"fba095561e091ce353ccfe192f0e87021e2bf45239c269faea3a8be01b6222d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",10],"ok":"52aa64b9054fcd44fd73704e4b88e6c0dd30fc4591f365b91889e06d3d87f37f","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} items",{"$num":"Infinity"}],"ok":"5fd732410cdaec9cb27091ab7cbc380a7fa2a58ced30c1880dfc192a624e70a3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:cab",100],"ok":"67146b793546a1fb1c8538f9f0b7717714d39351141263d2d7d50e9348a0a7d6","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ékey_name-1",1000000],"ok":"99785a7ba872e1d4dca3bbf7a2d51fe9620fae5ec4a3b806f3262ea755294770","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["HELLO.leading",-1],"ok":"af62b36b26ad9c9e834c3d3d8895ed290bc6fed2351da385874fb6712a21f3d8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["{name} has {count} itemshello world",0],"ok":"4da5cf55064de42834a2ce70e91c36e03e1e151db9fc4e6e4b59faef0473eade","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a:b:c",0],"ok":"4c8e8a683fae81afe8b7d886280efb43af1e9b1438b8601ae88837dfa601d006","post":true}
+{"fn":"currentDesktopBootstrapToken","args":[":",-2.5],"ok":"4fa48369985eff7dd6fdc8aaebcca5537a847848a7d8b7d28fbd35f6d201b252","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a..ba..b",{"$num":"NaN"}],"ok":"efeb9790347981d97133fbe1f862df685fd27c830e009c06fae158159bdc8ad7","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a",{"$num":"-Infinity"}],"ok":"2e26b86b5077da1b0d301e83622cc29156353c15519cced35000aeda397e1d67","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語のテキスト",100],"ok":"68b35ca664ade82ffdf48f1063f5d619bf52632aeb17c9a2eee7a74bf791c6a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",0],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ahello world",10],"ok":"fb0064a0b5fccd5756f971e14ca77026b763db969a4caeb8f382869139a9e857","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["héllo wörld",{"$num":"NaN"}],"ok":"cab4b2bf73ad4b94a56994c6db15ca846e13d313a69c4e4bfa27d9124487dbc1","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["👍🏽 thumbs",{"$num":"NaN"}],"ok":"b5795589dd169ec8c9ff03312224a0c95e9a4404011019d428b12c713eda9325","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["日本語",{"$num":"NaN"}],"ok":"cb49f082051e3f403500e4207776503e6a4bb357291e42c7c5d92d117b8721aa","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",{"$num":"NaN"}],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é",{"$num":"NaN"}],"ok":"9144c9c77e52be7fe3d78ced509984d61c07d1c07d8136d5d01523b446cc8d56","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["İstanbul",{"$num":"NaN"}],"ok":"5c686b69df21580331e9294ec4de8fffab3d0a253d6982486f444fd3ed2de46a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ılık ırmak",{"$num":"NaN"}],"ok":"61873d4e7820d3f9b3f6889d63f6b9c2a8c8a7b25610fa1902322a82bc2bb127","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["👨‍👩‍👧 family",{"$num":"NaN"}],"ok":"d1bb19f4f7dd28917bd0d42fb77aff7ea0b64e229b0bbc922d6b07bbdeb7de91","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a b",{"$num":"NaN"}],"ok":"158b2d55f948327cf9833d068d243cc15a0970c6b5e7a7708a3e5b1af04247fb","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",{"$num":"NaN"}],"ok":"a99d5c838a804119ee9d73780a52c4287fa949b94bebc02b5ea2fe85c56e4562","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a😀b",{"$num":"NaN"}],"ok":"5dcca540fdf3279bfe5426f26a095682680c5aefba1b626d8d5426e172e6a56a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a²b x½ y①",{"$num":"NaN"}],"ok":"0711bbd0d9ae03b1df729187cd025df1122814843e21eee9c37948a82a010b5a","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["aⅠb Ⅻ",{"$num":"NaN"}],"ok":"95071804f0c7de7862c922468d46dccb11419345989cc9f3f6aa3fd3e0a1cc23","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["a𐐀b 𝐀bc",{"$num":"NaN"}],"ok":"572cfa884f53a25938a41f6ec506dbffbe191276e6e2cd0c8cd6b1ae661d18a8","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["कि ٣٤",{"$num":"NaN"}],"ok":"5e49437b204047c99b7c5f49d4056a27b122c4eeb051a53b52f804d8f213df72","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",-7.5],"ok":"a0f6b213c559d97c762abb252d9546f45f6087d032e0da72b6a09abadba0f69d","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",0.1],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",0.30000000000000004],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",1e+21],"ok":"e527fe66d02c088e32556263a70768f4695b1140611375456b9348278367285c","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",1e-7],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",5e-324],"ok":"43aabdce1d77fbe7dcbc50317e43355494fd17c76ed838aaa70485875002b474","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",1.7976931348623157e+308],"ok":"2a0d2bf301a0e9c743fe8b334eecd6e8509e28cedb8ca272cd6528ff7828ca09","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["Hello World",9007199254740992],"ok":"35a444fac21fc4e41ebbc4dfb3a9b13b3f88ec93604e6e807649ffc2f03a6bf3","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","u",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","./x/**/*.json",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello world","RLD",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","abc",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","{name} has {count} itemsa.b.c",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","ünïcödé",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",":",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a:b:c","HELLO",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b","hello",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello world😀","r",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  abc","./x/**/*.json",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":key.pa","ns:key.path",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","ÏCÖ",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab","abc",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abc","HELLO./x/**/*.json",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":","a",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["H","trailing.HELLO",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["cödé","ünïcödé",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":","ünïcödé",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","line1\nline2",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","  padded  ",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","ünïcödé",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","key_name-1",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  a.b.c","trailing.",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","/*.j",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","trailing.",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ","trailing../x/**/*.json",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["om","﻿bom",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abc",".leadingtrailing.",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1emoji 👍🏽 mix","﻿boma..b",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","a",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","a😀b😀c",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["l","hello",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bomemoji 👍🏽 mix","helloabc",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello World","a😀b😀c",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab",".leading",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2Hello World","😀é",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":","emoji 👍🏽 mix",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","﻿bom",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","﻿bom",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","./x/**/*.jsonline1\nline2",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","/X/**/*.",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","{name} has {count} items",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello World","hello",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":",":a.b.c",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","Hello World",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.key_name-1","EY_NAM",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["E","tab\tseparated",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","a:b:c",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abstraße","aß",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","HELLOa.b.c",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","HELLO",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","straße",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","é",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","Hello World",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é","  padded  ",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","key_name-1",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","HELLO",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","ス",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated","a.b.c",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  İstanbul","İstanbul",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mixstraße","xs",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2﻿bom","HELLO",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a:b:c","hello worlda",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","HELLO",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abc","a😀b😀c",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b","..",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","./x/**/*.json.leading",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","e2",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀a",":",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abc","ΣΊΣΥΦΟΣ",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","﻿bom",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","ΣΊΣΥΦΟΣ",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abchello world","ns:key.path",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom",":",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","İstanbulkey_name-1",-2.5],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","line1\nline2",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b","straße",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","tab\tseparated",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":hello world","😀",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",".leadingtrailing.",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","a:b:chello world",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".","abca..b",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","a.b.c",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a.b.c","tab\tseparated",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","😀",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","﻿bomİstanbul",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello World","ünïcödé",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello World","key_name-1:",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","{name} has {count} items",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","line1\nline2😀",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","hello",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["c","a😀b😀c",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","abemoji 👍🏽 mix",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödéa.b.c","hello",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello world","trailing.",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","a",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","t",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","trailing.",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀trailing.","İstanbul",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["om","  padded  ﻿bom",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","é",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straßea.b.c","a:b:cİstanbul",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","a:b:c",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b日本語のテキスト","key_name-1",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b","helloab",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b","日本語のテキスト",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello wor","a😀b😀chello world",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":","key_name-1",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab","abc",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é","日本語のテキスト",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".leading","a.b.c",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Σ","ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödésrc/a/b.ts","  padded  ",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","Σ",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","ns:key.path",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":",":",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a.b.c","a..b",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","**/*.j",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello World","Hello World",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["e","straße",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","hello world",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","a..b",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","./x/**/*.json",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","emoji 👍🏽 mixa:b:c",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated","HELLO",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","key_name-1Hello World",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c",":",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","ine2",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","ünïcödé{name} has {count} items",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["1","key_name-1",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hellotab\tseparated","a.b.c",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".leading",":",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["キス","日本語のテキスト",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","a😀b😀c",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","ab",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["sta","éİstanbul",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","a..b",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","a..b",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","line1\nline2",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","öd",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abc","hello world",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab",":",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","LLO",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ日本語のテキスト","",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["}","{name} has {count} items",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","a",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1😀","Hello Worldtrailing.",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","ΣΊΣΥΦΟΣ",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["éline1\nline2","😀",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","line1\nline2",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","l",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["t","{name} has {count} items",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","emoji 👍🏽 mix",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","key_name-1",-2.5],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["l","line1\nline2straße",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","ünïcödé",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","Hello World",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","trailing.",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["EL","HELLO",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1hello world","a..b",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["LLO","日本語のテキストHELLO",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","ab",42],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..","a..b",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","hello world",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","ns:key.path",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト",":",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","😀",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","straße",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","a..b",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","  padded  ",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["aab","﻿bom",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","é",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","Hello World",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["e","straße",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1","HELLOHELLO",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","ns:key.path",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","abc",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".","a.b.c",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","ΣΊΣΥΦΟΣa😀b😀c",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","日本語のテキスト",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","😀",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["d",":ünïcödé",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["g","ab.leading",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","{name} has {count} items",3],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","A",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","HELLO",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","abc",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","Hello Worlda:b:c",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","İstanbul",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix{name} has {count} items","src/a/b.ts",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","src/a/b.ts",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello Worlda😀b😀c","Hello World",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".leading","{name} has {count} items",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","Hello World",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","ns:key.path",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["étrailing.","İstanbul",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀",".leading",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello World","日本語のテキスト",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello  padded  ","",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","key_name-1",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","helloΣΊΣΥΦΟΣ",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","straße",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bomtrailing.","日本語のテキストa.b.c",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  "," ",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀ctab\tseparated","hello",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..bsrc/a/b.ts","abctrailing.",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","ΣΊΣΥΦΟΣ",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a:b:cabc","abcsrc/a/b.ts",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é","́",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straßeemoji 👍🏽 mix","trailing.",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","Hello World",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","İstanbul",10],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.jsoné","js",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} itemstrailing.","ling",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["helloé","el",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a.b.c","",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","emoji 👍🏽 mix",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a:b:c","",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","é",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","A",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":","  padded  ",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","./x/**/*.json",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated","a..b",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße./x/**/*.json","key_name-1",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".","src/a/b.ts",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","tab\tseparated",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","ount}",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ",".leading",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","ns:key.path",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","a😀b😀cHELLO",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparatedΣΊΣΥΦΟΣ","emoji 👍🏽 mix",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab./x/**/*.json","HELLOHello World",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","İstanbulünïcödé",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","line1\nline2",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["y_name","ékey_name-1",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a:b:c","İstanbul",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","日本語のテキスト",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","ns:key.path",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","a",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated","\tSEPARAT",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","a.b.ckey_name-1",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","l",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","emoji 👍🏽 mix",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","straße",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","HELLOa.b.c",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["c","abc",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated","trailing.emoji 👍🏽 mix",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","Hello World",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mixtrailing.","line1\nline2",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a:b:c","./x/**/*.json",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json",":",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","cödé",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["*/*","./x/**/*.json",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","./x/**/*.json",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","ünïcödéline1\nline2",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated﻿bom","😀{name} has {count} items",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","﻿bom",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","﻿bom",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","a😀b😀c",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1","a",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab😀","😀",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a.b.c","ns:key.path",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","g.",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","a",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abcstraße","ünïcödé",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","tab\tseparated",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","key_name-1src/a/b.ts",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","ab",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é","HELLO",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":",":",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","ünïcödé",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b","{name} has {count} itemsHELLO",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","a😀b😀c  padded  ",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ded","  padded  ",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","./x/**/*.json",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","{name} has {count} items",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","﻿bom",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","a😀b😀c",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello world","ab",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é","a",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","Hello World",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","A",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["abc","Hello World😀",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","{name} has {count} items日本語のテキスト",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","key_name-1",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","hello world",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","emoji 👍🏽 mix",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","ns:key.path",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO","﻿bom",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","﻿bom",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","日本語のテキスト",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","a..b",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["line1\nline2","İstanbulΣΊΣΥΦΟΣ",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["Hello World","ünïcödé",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","line1\nline2{name} has {count} items",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","a",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":",":",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","日本語のテキスト",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","hello",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","trailing.",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello","a:b:c",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","{name} has {count} items",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","key_name-1",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","a..b",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a.b.c","😀",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".c","a.b.c",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.jsonhello world","a..b",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straßetrailing.",".leading",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ello ","Hello World",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..","a..b",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab","ns:key.path",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing.","src/a/b.ts",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","é😀",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["NE1\nLINE","line1\nline2",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".leading","HELLO",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab","b",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","﻿bom",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","HELLO",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ab","﻿bom",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..bstraße","a..bs",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","hello worldabc",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße",".leading",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":",":",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a😀b😀ca",{"$num":"-0"}],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é","a.b.c",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ日本語のテキスト","テキス",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a","ab",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","a😀b😀c",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","a:b:c",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","bo",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated","b",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1",".leadinghello world",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","line1\nline2",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","é",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","key_name-1",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1","ΣΊΣΥΦΟΣ",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","😀",100],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["astraße","tab\tseparated",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["key_name-1","straße",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..bHello World","straße",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["のテキスト","日本語のテキスト",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["B","abc",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","a:b:c",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","a😀b😀c",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".leading","src/a/b.ts",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","has {co",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","😀",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a.b.c",".",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","a.b.cns:key.path",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","Hello World",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated","HELLO",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語のテキスト","a:b:c",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".leading","日本語のテキストhello world",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","a..bHello World",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a..b","日本語のテキスト",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","line1\nline2﻿bom",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["😀","a..b",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣkey_name-1",".leading./x/**/*.json",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[".leading","ns:key.path",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.pathsrc/a/b.ts","rc/a/",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLO日本語のテキスト","LO日本語のテキ",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["tab\tseparated  padded  ","a",-2.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","a..b",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["raße","straße",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","😀",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ba:b:","a..ba:b:c",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ns:key.path","ünïcödé",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts","/a",0.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["AD","  padded  ",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b😀c","ns:key.path",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json",".leading",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ünïcödé","ünïcödé",3],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":","straßea..b",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ日本語のテキスト","ΥΦΟΣ日本語のテキス",{"$num":"Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello world","日本語のテキスト",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","a😀b😀c",2147483648],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["trailing../x/**/*.json","/*",1000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOa:b:c","hello world",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","a😀b😀c",42],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","mix",1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["  padded  ","é日本語のテキスト",{"$num":"-Infinity"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","emoji 👍🏽 mix",2],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["emoji 👍🏽 mix","İstanbul",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","straße",100],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["./x/**/*.json","",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":[":",":",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["n","trailing.",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["hello world","rl",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","./x/**/*.json",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["src/a/b.ts",":",10],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["{name} has {count} items","src/a/b.ts",1000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a.b.c","a",{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["héllo wörld","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["👍🏽 thumbs","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["日本語","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","-1",0],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["İstanbul","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["straße","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ılık ırmak","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["👨‍👩‍👧 family","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a b","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["ΣΊΣΥΦΟΣ","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a😀b","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["﻿bom","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a²b x½ y①","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["aⅠb Ⅻ","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["a𐐀b 𝐀bc","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["कि ٣٤","-1",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","héllo wörld",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","👍🏽 thumbs",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","日本語",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","é",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","İstanbul",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","straße",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","ılık ırmak",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","👨‍👩‍👧 family",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","a b",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","ΣΊΣΥΦΟΣ",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","a😀b",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","﻿bom",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","a²b x½ y①",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","aⅠb Ⅻ",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","a𐐀b 𝐀bc",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","कि ٣٤",0],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",-7.5],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",0.1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",0.30000000000000004],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",1e+21],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",1e-7],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",5e-324],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",1.7976931348623157e+308],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",9007199254740992],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["HELLOkey_name-1","-1",{"$num":"-0"}],"ok":false,"post":true}
+{"fn":"currentDesktopBootstrapToken","args":["desktop-secret",432000001],"ok":"5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["",0],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["s",-1],"ok":"daa64d60b62b29afbf8033bda5aa402eb613836f89c0dfb9592e669b22756db3","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["s",1e+30],"ok":"49773df65640c14100139bf4e4f62358ca223812b9bb6999dced921ef003fc2c","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","",432000001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-216000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-215999999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-172800001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-172800000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-172799999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-129600001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-129600000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-129599999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-86400001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-86400000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-86399999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-43200001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-43200000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-43199999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","a7526ca6086cc29caabfb6bf4daae44d6324a4b7024e63f61f9779c057d4d65e",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",-86400000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",-86399999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",-43200001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",-43200000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",-43199999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",-1],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",0],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",1],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",43199999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",43200000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",43200001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",86399999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",86400000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",86400001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","fb9cfe0ed2e9d750898052df8eebebed54cf1fcc0b96952a1f77409d6d014979",129599999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",345600000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",345600001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",388799999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",388800000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",388800001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",431999999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",432000000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",432000001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",475199999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",475200000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",475200001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",518399999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",518400000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",518400001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","5d78c2ca298011b8e4d1864d152fadd3bc83a0d5432d55cc7e97767a14fa6b02",561599999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.319999999999992e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.319999999999992e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.319999999999996e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.319999999999996e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.319999999999996e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.32e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.32e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.32e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.320000000000004e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.320000000000004e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.320000000000004e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.320000000000008e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.320000000000008e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.320000000000008e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","0af8a1d3f3c9e8a4937def80b4b4b2e97b560809a0ceab76f85439083c86e204",4.320000000000013e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","6914bc02e4d4abc592aeeb7626645d0b3e8fb641683a57e7b9bf7d911321fb57",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["desktop-secret","38f9f3faf61f48c2322188a2c7717a13c4df30fb76373b6daa3d7251c1fdde85",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-216000000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-215999999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-172800001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-172800000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-172799999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-129600001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-129600000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-129599999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-86400001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-86400000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-86399999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-43200001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-43200000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-43199999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","cb64285b22b751b2a347be02d22d7105486b44c1df9497f9bceb9937fe014651",-1],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",-86400000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",-86399999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",-43200001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",-43200000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",-43199999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",-1],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",0],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",1],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",43199999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",43200000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",43200001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",86399999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",86400000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",86400001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","c381162779a25b38f429701aa6a5085d96e0942e2036723d79d73761c2bc0913",129599999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",345600000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",345600001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",388799999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",388800000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",388800001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",431999999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",432000000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",432000001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",475199999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",475200000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",475200001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",518399999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",518400000],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",518400001],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a384ee5fd50800962c8e482fbf068dfd00a29107b5eb537c613fc4381c09d7d3",561599999],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.319999999999992e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.319999999999992e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.319999999999996e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.319999999999996e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.319999999999996e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.32e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.32e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.32e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.320000000000004e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.320000000000004e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.320000000000004e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.320000000000008e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.320000000000008e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.320000000000008e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","fd17522cd49b6c51a56888ed05435404cbf09179ed9d33d0332a5b7589a59839",4.320000000000013e+22],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","a7cfa6140493f14c3547d771987b5f6930516e71f04e8560fb92920adab890eb",4.32e+28],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["","56a1e5592ba8a9e7d52b41103f7812a1f78111000b02e4663fd5bcb1262da22e",4.32e+29],"error":"Mac.key: An HMAC key cannot be empty","error_type":"CryptoError","post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-216000000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-215999999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-172800001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-172800000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-172799999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-129600001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-129600000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-129599999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-86400001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-86400000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-86399999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-43200001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-43200000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-43199999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","7d100f63c1ff91a18e3ad0c49f636c3ff273c9201f12f6b3e6fa31b4fbfa990b",-1],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",-86400000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",-86399999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",-43200001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",-43200000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",-43199999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",-1],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",0],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",1],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",43199999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",43200000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",43200001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",86399999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",86400000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",86400001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd",129599999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",345600000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",345600001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",388799999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",388800000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",388800001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",431999999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",432000000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",432000001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",475199999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",475200000],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",475200001],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",518399999],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",518400000],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",518400001],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993",561599999],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.319999999999992e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.319999999999992e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.319999999999996e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.319999999999996e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.319999999999996e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.32e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.32e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.32e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.320000000000004e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.320000000000004e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.320000000000004e+22],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.320000000000008e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.320000000000008e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.320000000000008e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","e4b89b893862ab5d9e2d018b3045ac1f18da9d3460e2b3abfd5b3ec7764432cb",4.320000000000013e+22],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","0ce660bfd061ec1b2fa2eef02fa46409e26fb71d3b1bb06cbd4e744e0373f94c",4.32e+28],"ok":false,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"isValidDesktopBootstrapToken","args":["é😀","d2a435bb21166270bd21773e1c7b23cad6ea1759c069d5e60a8e735df8185393",4.32e+29],"ok":true,"post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é😀",0],"ok":"3e3339c61a1c8b4df68b1162a919b5dc1e3f533a5f694f88d14f0c5b76d8c3fd","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é😀",432000001],"ok":"4c3c64c603612896d189b43d149fae39e2f3c3be6f432393ef4bb3c9df317993","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é😀",-1],"ok":"172a280e3e1565b6ba665307c7b328d9dc7658287a1a5e7e74a755176c7a6342","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é😀",-43200000],"ok":"172a280e3e1565b6ba665307c7b328d9dc7658287a1a5e7e74a755176c7a6342","post":true}
+{"fn":"currentDesktopBootstrapToken","args":["é😀",1e+300],"ok":"0f962f9e03148cace63c23d620bf6dd3bf0251796383b7f8a18082642d770bd7","post":true}

@@ -19,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -144,10 +144,23 @@ seed.push({ commandId: "seed-cohort2", threadId: "t-cohort2", commandType: "run.
   task("t-cohort2", "sa-d4", "run-d4", "2026-01-05T00:00:00.000Z", { completionDelivery: { state: "delivered", observedByRunId: "run-d4" } }),
   { ...task("t-cohort2", "sa-d1d", "run-d1", "2026-01-06T00:00:00.000Z", { completionDelivery: { state: "disposed", observedByRunId: null } }), payload: { ...task("t-cohort2", "sa-d1d", "run-d1", "2026-01-06T00:00:00.000Z", { completionDelivery: { state: "disposed", observedByRunId: null } }).payload, status: "running" } },
 ] });
-// Background work settle still leaves to the original.
-seed.push({ commandId: "seed-bg", threadId: "t-bg", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
-  item("t-bg", "item-bg", null, 1, { type: "command_execution", status: "running", input: "npm run dev" }),
-] });
+// Settle's background-work rule: subagents, other tools and awaited work hold; plain commands,
+// app-owned tasks, persistent tools, rolled-back runs' items and a thread without runs do not.
+const subagentItem = (threadId, id, runId, ordinal, origin) => item(threadId, id, runId, ordinal, { type: "subagent", status: "running", subagentId: `node-${id}`, origin, driver: "codex", providerInstanceId: modelSelection.instanceId, childThreadId: null, prompt: "p", result: null });
+const providerThread = (threadId, id, tasks) => ({ id: `ev-${id}`, type: "provider-thread.updated", threadId, driver: "codex", providerInstanceId: modelSelection.instanceId, occurredAt: T,
+  payload: { id, driver: "codex", providerInstanceId: modelSelection.instanceId, providerSessionId: null, appThreadId: threadId, ownerNodeId: null, nativeThreadRef: null, nativeConversationHeadRef: null, status: "idle", firstRunOrdinal: 1, lastRunOrdinal: 1, handoffIds: [], forkedFrom: null, pendingBackgroundTasks: tasks, createdAt: T, updatedAt: T } });
+const bg = (threadId, events) => seed.push({ commandId: `seed-${threadId}`, threadId, commandType: "run.start", acceptedAt: T, now: T, effects: [], events });
+bg("t-bg", [item("t-bg", "item-bg", null, 1, { type: "command_execution", status: "running", input: "npm run dev" }), subagentItem("t-bg", "item-bg2", null, 2, "provider_native")]);
+bg("t-bg-sub", [runEvent("t-bg-sub", "run-bs", 1, T), subagentItem("t-bg-sub", "item-bs", "run-bs", 1, "provider_native")]);
+bg("t-bg-tool", [runEvent("t-bg-tool", "run-bt", 1, T), item("t-bg-tool", "item-bt", "run-bt", 1, { type: "dynamic_tool", status: "running", toolName: "build", input: {} })]);
+bg("t-bg-aw", [runEvent("t-bg-aw", "run-ba", 1, T), providerThread("t-bg-aw", "pt-ba", [{ taskId: "task-free", kind: "command" }, { taskId: "task-aw", kind: "command", awaited: true }])]);
+bg("t-bg-free", [runEvent("t-bg-free", "run-bf", 1, T), providerThread("t-bg-free", "pt-bf", [{ taskId: "task-dev", kind: "monitor" }]),
+  item("t-bg-free", "item-bf1", "run-bf", 1, { type: "command_execution", status: "running", input: "npm run dev" }),
+  subagentItem("t-bg-free", "item-bf2", "run-bf", 2, "app_owned"),
+  item("t-bg-free", "item-bf3", "run-bf", 3, { type: "dynamic_tool", status: "running", toolName: "watch", input: { persistent: true } })]);
+const rolledBack = runEvent("t-bg-rb", "run-br1", 1, T);
+rolledBack.payload.status = "rolled_back";
+bg("t-bg-rb", [rolledBack, subagentItem("t-bg-rb", "item-br", "run-br1", 1, "provider_native"), runEvent("t-bg-rb", "run-br2", 2, T)]);
 const committed = await commit(dbA, seed);
 if (committed.some((r) => r.error)) console.log("run seeding failed:", JSON.stringify(committed.filter((r) => r.error)));
 copyFileSync(dbA, dbB);
@@ -177,7 +190,8 @@ checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }),
   cmd("thread.settle", "t-block"), cmd("thread.settle", "t-tool"), cmd("thread.settle", "t-typed"), cmd("thread.settle", "t-queued"), cmd("thread.settle", "t-ask"), cmd("thread.settle", "t-ask"), cmd("thread.unsettle", "t-ask"), cmd("thread.settle", "t-ask"),
   cmd("thread.archive", "t-parent"), cmd("thread.unarchive", "t-parent"), cmd("thread.archive", "t-parent"), cmd("thread.unarchive", "sc-1"), cmd("thread.unarchive", "t-parent"),
   cmd("thread.archive", "sc-1"), cmd("thread.unarchive", "sc-1"),
-  cmd("thread.archive", "t-cohort"), cmd("thread.archive", "t-cohort2"), cmd("thread.settle", "t-wake"));
+  cmd("thread.archive", "t-cohort"), cmd("thread.archive", "t-cohort2"), cmd("thread.settle", "t-wake"),
+  ...["t-bg", "t-bg-sub", "t-bg-tool", "t-bg-aw", "t-bg-free", "t-bg-rb"].map((t) => cmd("thread.settle", t)));
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
 const first = cmd("thread.pin", "t-plain");
 checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
@@ -242,7 +256,7 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 // Cases left to the original: Rust must decline them and write nothing.
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
-const probes = [cmd("thread.settle", "t-bg")];
+const probes = [cmd("thread.settle", "t-missing")];
 const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], eventTimes: [], receiptTime: Date.parse(T) })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }

@@ -6,7 +6,7 @@
 //! archive and unarchive of the live side chats, the delegated-completion cohort disposal of
 //! archive and of a settled wake, `commit_command` for the commit). Anything else, an unknown
 //! thread, a configured mode limit, and the archive and settle cases still left to the original
-//! (background work, a guest share or guest send, a side chat the original would refuse) are
+//! (a guest share or guest send, a side chat the original would refuse) are
 //! declined (ADR-040, ADR-046). Locks, the publish after commit and the queue follow-ups of other
 //! command types wait for the live dispatch loop. Proof: `scripts/check-dispatch.mjs`.
 #![allow(dead_code)] // no caller until the dispatch loop exists (ADR-046)
@@ -15,6 +15,7 @@ use rusqlite::{Connection, OptionalExtension};
 use serde_json::{Value, json};
 
 use crate::commit_command::{CommandCommit, CommitError, commit_command, commit_rejected_command};
+use crate::orchestration_schema::background_work::{WorkItem, pending_tasks, provider_tasks};
 use crate::event_store::{EventStore, ReadFilter, read_events, receipt_get};
 use crate::schema::{iso, schemas};
 use crate::thread_updates::{Context, plan_thread_update};
@@ -214,12 +215,10 @@ fn mutate<'a>(
         if typed_queued {
             return refuse(format!("Thread {thread_id} has a queued message. Send it or remove it from the queue before settling."));
         }
-        // shortcut: any session work that might hold settlement goes to the original instead of
-        // porting derivePendingBackgroundWork's settle variant; port it when settle runs in Rust.
-        let work = exists(db, "SELECT 1 FROM orchestration_v2_projection_turn_items WHERE thread_id = ?1 AND type IN ('command_execution', 'dynamic_tool', 'subagent') AND status IN ('pending', 'running', 'waiting')", thread_id)?
-            || exists(db, "SELECT 1 FROM orchestration_v2_projection_provider_threads WHERE thread_id = ?1 AND json_array_length(payload_json, '$.pendingBackgroundTasks') > 0", thread_id)?;
-        if work {
-            return Err(DispatchError::Declined("background work"));
+        if awaited_session_work(db, thread_id, thread["activeProviderThreadId"].as_str())? {
+            return refuse(format!(
+                "Thread {thread_id} is still running background agents or commands, and settling would end them. Wait for them to finish, or press Stop, then settle."
+            ));
         }
         let Some(automatic) = automatic.into_iter().collect::<Option<Vec<_>>>() else {
             return Err(DispatchError::Declined("guest send"));
@@ -297,6 +296,37 @@ fn mutate<'a>(
         effects.push(json!({ "id": id, "commandId": command_id, "threadId": thread_id, "request": { "type": "terminal.cleanup" } }));
     }
     Ok(())
+}
+
+/// Settle's `backgroundWorkHoldsCompletion(derivePendingBackgroundWork(...))`, read once no run is
+/// active: the work detaching the session would end. Delegated tasks run in their own thread.
+fn awaited_session_work(db: &Connection, thread_id: &str, active_provider_thread: Option<&str>) -> Result<bool, DispatchError> {
+    let latest: Option<String> = db
+        .query_row("SELECT status FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status <> 'queued' ORDER BY ordinal DESC LIMIT 1", [thread_id], |r| r.get(0))
+        .optional()
+        .map_err(sql_failure)?;
+    let threads = payloads(db, "SELECT payload_json FROM orchestration_v2_projection_provider_threads
+WHERE thread_id = ?1
+  OR owner_node_id IN (SELECT node_id FROM orchestration_v2_projection_nodes WHERE thread_id = ?1)
+  OR provider_thread_id IN (SELECT provider_thread_id FROM orchestration_v2_projection_subagents WHERE thread_id = ?1 AND provider_thread_id IS NOT NULL)
+ORDER BY COALESCE(first_run_ordinal, 0), provider_thread_id ASC", [thread_id])?;
+    let mut providers = Vec::new();
+    for t in threads.iter().filter(|t| active_provider_thread.is_none_or(|id| t["id"] == id)) {
+        let tasks = provider_tasks(t.get("pendingBackgroundTasks")).ok_or(DispatchError::Declined("provider thread"))?;
+        providers.push((t["providerInstanceId"].as_str().unwrap_or_default(), tasks));
+    }
+    let items = payloads(db, "SELECT i.payload_json FROM orchestration_v2_projection_turn_items i
+LEFT JOIN orchestration_v2_projection_runs r ON r.run_id = i.run_id
+WHERE i.thread_id = ?1 AND i.type IN ('command_execution', 'dynamic_tool', 'subagent') AND i.status IN ('pending', 'running', 'waiting')
+  AND (i.run_id IS NULL OR r.status IS NOT 'rolled_back')
+ORDER BY i.ordinal ASC, i.turn_item_id ASC", [thread_id])?
+    .into_iter()
+    .filter(|i| !(i["type"] == "subagent" && i["origin"] == "app_owned"))
+    .map(|i| WorkItem::decode(&i.to_string(), None).ok_or(DispatchError::Declined("turn item")))
+    .collect::<Result<Vec<_>, _>>()?;
+    let tasks = pending_tasks(false, latest.as_deref(), providers.iter().map(|(id, t)| (*id, t.as_slice())), &items, Vec::new());
+    // Commands and monitors hold only when awaited: they are as often a dev server as a wait.
+    Ok(tasks.as_array().is_some_and(|ts| ts.iter().any(|t| t["awaited"] == true || t["kind"] == "subagent" || t["kind"] == "background_task")))
 }
 
 /// The thread's stored payload, deleted or not.

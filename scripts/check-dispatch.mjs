@@ -234,7 +234,15 @@ checks.push(meta("t-settled-2", { title: "Renamed" }), meta("t-settled-2", { tit
     ["t-plain", "2026-02-01T00:00:00.000Z", true, "fix bug"], ["t-plain", "2026-04-01T00:00:00.000Z", true, "other"], ["t-plain", "2026-04-01T00:00:00.000Z", true, ""], ["t-plain", "2026-04-01T00:00:00.000Z", false],
     ["t-settled", "2026-01-01T00:00:00.000Z", true, "fix bug"], ["t-pinned", "2026-01-01T00:00:00.000Z", true], ["t-tagged", "2026-05-01T00:00:00.000Z", true, "x".repeat(40)],
     ["t-archived", "2026-05-01T00:00:00.000Z"], ["t-deleted", "2026-05-01T00:00:00.000Z"], ["t-acp", "2026-02-30T00:00:00.000Z"], ["t-acp", "2026-05-01T00:00:00+07:00", true, "🎉".repeat(20)]]
-    .map(([t, visitedAt, opened, searchQuery]) => cmd("thread.visit", t, { visitedAt, ...(opened === undefined ? {} : { opened }), ...(searchQuery === undefined ? {} : { searchQuery }) })), meta("t-archived", { title: "Archived rename" }), meta("t-acp", {}));
+    .map(([t, visitedAt, opened, searchQuery]) => cmd("thread.visit", t, { visitedAt, ...(opened === undefined ? {} : { opened }), ...(searchQuery === undefined ? {} : { searchQuery }) })),
+  // Issue links: the key compares host and scope case-blind, the issue key exactly; a second link
+  // and an unknown unlink leave the thread as it was.
+  ...[["link", "t-settled-2", "github", "GitHub.com", "Owner/Repo", "12"], ["link", "t-settled-2", "github", "github.com", "owner/repo", "12"], ["link", "t-settled-2", "github", "github.com", "owner/repo", "13"],
+    ["link", "t-settled-2", "linear", "linear.app", "team", "ENG-1"], ["link", "t-settled-2", "github", "github.com", "Owner/Repo", "12a"], ["unlink", "t-settled-2", "github", "GITHUB.COM", "owner/REPO", "12"],
+    ["unlink", "t-settled-2", "github", "github.com", "owner/repo", "12"], ["unlink", "t-settled-2", "linear", "linear.app", "team", "eng-1"], ["link", "t-archived", "github", "github.com", "o/r", "1"],
+    ["unlink", "t-plain", "github", "github.com", "o/r", "1"], ["link", "t-deleted", "github", "github.com", "o/r", "1"]]
+    .map(([op, t, tracker, host, scope, key]) => cmd(`thread.issue.${op}`, t, { tracker, host, scope, key,
+      ...(op === "link" ? { projectId: "project-1", url: `https://${host}/${scope}/issues/${key}`, displayKey: `#${key}`, title: `Issue ${key}`, source: key === "13" ? "agent" : "manual" } : {}) })), meta("t-archived", { title: "Archived rename" }), meta("t-acp", {}));
 // A caller's mode limit (MCP tools) is rechecked against the thread's modes after the receipt check;
 // its refusal records no receipt, so the same command passes once the limit allows it.
 const limited = (t, runtimeMode, interactionMode, id) => ({ ...cmd("thread.tag.set", t, { tag: "limit", tagged: true }), ...(id ? { commandId: id } : {}), limit: { runtimeMode, interactionMode } });

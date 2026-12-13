@@ -7,6 +7,7 @@
 //! workspace move, title regeneration, and every command that needs projection reads first.
 #![allow(dead_code)] // no caller until the dispatch loop exists (ADR-046)
 
+use codec_rs::js::js_trim;
 use codec_rs::schema::date_time_utc::date_parse;
 use serde_json::{Map, Value, json};
 
@@ -130,6 +131,12 @@ pub fn record_thread_open(previous: Option<&Value>, at: f64, query: &str) -> Val
     out.insert("score".into(), js_number(score));
     out.insert("picks".into(), Value::Array(picks));
     Value::Object(out)
+}
+
+/// `threadIssueKeyOf`.
+fn issue_key(key: &Value) -> Option<String> {
+    let part = |k: &str| key[k].as_str().map(js_trim);
+    Some(format!("{}\0{}\0{}\0{}", key["tracker"].as_str()?, part("host")?.to_lowercase(), part("scope")?.to_lowercase(), part("key")?))
 }
 
 /// `None`: not a command this port handles. `Some((eventType, updatedThread))` otherwise.
@@ -303,6 +310,27 @@ pub fn plan_thread_update(command: &Value, thread: &Value, now_millis: i64, ctx:
             }
             t.insert("updatedAt".into(), now);
             "thread.metadata-updated"
+        }
+        kind @ ("thread.issue.link" | "thread.issue.unlink") => {
+            let mut links = t.get("issues").and_then(Value::as_array).cloned().unwrap_or_default();
+            let target = issue_key(command)?;
+            let existing = links.iter().position(|link| issue_key(link).as_deref() == Some(target.as_str()));
+            let field = |key: &str| js_trim(command[key].as_str().unwrap_or_default()).to_owned();
+            match (kind, existing) {
+                ("thread.issue.unlink", Some(index)) => {
+                    links.remove(index);
+                }
+                ("thread.issue.link", None) => links.push(json!({
+                    "tracker": command["tracker"], "host": field("host").to_lowercase(), "scope": field("scope"), "key": field("key"),
+                    "projectId": command["projectId"], "url": command["url"], "displayKey": command["displayKey"], "title": command["title"],
+                    "source": command["source"], "linkedAt": now,
+                })),
+                // Already linked, or not linked: the thread as it was.
+                _ => return Some(("thread.issue-synced", Value::Object(t))),
+            }
+            t.insert("issues".into(), Value::Array(links));
+            t.insert("updatedAt".into(), now);
+            "thread.issue-synced"
         }
         kind @ ("thread.model-selection.set" | "provider.switch") => {
             let selection = command.get("modelSelection")?.clone();

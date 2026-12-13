@@ -50,10 +50,10 @@ pub struct Dispatched {
     pub replayed: bool,
 }
 
-pub const FLAG_COMMANDS: [&str; 16] = [
+pub const FLAG_COMMANDS: [&str; 18] = [
     "thread.archive", "thread.settle", "thread.unarchive", "thread.unsettle", "thread.auto-settle.set", "thread.pin", "thread.unpin", "thread.pin.reorder",
     "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread", "thread.runtime-mode.set", "thread.tool-overrides.set",
-    "thread.metadata.update", "thread.visit",
+    "thread.metadata.update", "thread.visit", "thread.issue.link", "thread.issue.unlink",
 ];
 
 /// A caller's `DispatchModeLimit` (MCP tools). The administrator's ceiling is not ported (ADR-031).
@@ -246,10 +246,18 @@ pub fn dispatch_thread_command(
         None => {}
     }
     // Rechecked under the lock: the user may have raised the thread's modes since the caller's preflight.
+    // `getThreadShell(...)` modes: the live thread row's; a deleted or missing thread has no shell.
     if let Some(limit) = limit
-        && let Some(shell) = crate::shell::thread_shells(db, &[thread_id.to_owned()]).ok_or(DispatchError::Declined("thread shell"))?.first()
+        && let Some((runtime_mode, interaction_mode)) = db
+            .query_row(
+                "SELECT runtime_mode, interaction_mode FROM orchestration_v2_projection_threads WHERE thread_id = ?1 AND deleted_at IS NULL",
+                [thread_id],
+                |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
+            )
+            .optional()
+            .map_err(sql_failure)?
     {
-        let (runtime_mode, interaction_mode) = (shell["runtimeMode"].as_str().unwrap_or_default(), shell["interactionMode"].as_str().unwrap_or_default());
+        let (runtime_mode, interaction_mode) = (runtime_mode.as_str(), interaction_mode.as_str());
         if let Some(mode) = exceeded(limit, runtime_mode, interaction_mode) {
             return Err(DispatchError::AboveModeLimit { mode, runtime_mode: runtime_mode.to_owned(), interaction_mode: interaction_mode.to_owned() });
         }

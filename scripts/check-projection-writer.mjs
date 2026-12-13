@@ -112,7 +112,8 @@ try {
       encoded.payload.pullRequests = [link(i), link(i + 1), link(i + 2, { source: "created" }), link(i + 5)];
       delete encoded.payload.linkedPullRequest;
     }
-    if (encoded.type === "thread.visit-recorded" && encoded.payload) encoded.payload.opens = i % 2 === 0 ? undefined : encoded.payload.opens;
+    // Absent, as stored events and the original's visits carry it (an own `undefined` key decodes to null).
+    if (encoded.type === "thread.visit-recorded" && encoded.payload && i % 2 === 0) delete encoded.payload.opens;
     // Reach the settle-script queue and the fork lookup, which arbitrary values rarely do.
     if (encoded.type === "thread.settled" && encoded.payload) {
       encoded.payload.settledOverride = "settled";

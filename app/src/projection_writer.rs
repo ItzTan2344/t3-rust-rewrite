@@ -537,8 +537,10 @@ fn apply_stored_thread_rewrite(db: &Connection, kind: &str, encoded: &Value) -> 
     let payload = &encoded["payload"];
     let next_kind = if kind == "thread.visit-recorded" {
         thread["lastVisitedAt"] = payload["lastVisitedAt"].clone();
-        // `opens` decodes leniently, so an event without it carries null, and null replaces the stored value.
-        thread["opens"] = payload.get("opens").cloned().unwrap_or(Value::Null);
+        // applyOrchestrationV2ThreadVisit: a visit without `opens` keeps the stored ones.
+        if let Some(opens) = payload.get("opens") {
+            thread["opens"] = opens.clone();
+        }
         "thread.visited"
     } else {
         let links: Vec<Value> = match thread.get("pullRequests") {

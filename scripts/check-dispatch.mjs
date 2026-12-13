@@ -9,6 +9,7 @@ import { DatabaseSync } from "node:sqlite";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run, modelSelection } from "../../apps/server/src/orchestration-v2/dispatchOracle.ts";
+import { run as commit } from "../../apps/server/src/orchestration-v2/commitCommandOracle.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "t3-dispatch-"));
 const [dbA, dbB] = [join(dir, "orig.sqlite"), join(dir, "rust.sqlite")];
@@ -29,6 +30,16 @@ const setup = [
 const setupResults = await run(dbA, setup);
 const failed = setupResults.filter((r) => r.err);
 if (failed.length) console.log("setup refusals:", JSON.stringify(failed));
+// Runs for mark-unread, committed through the real EventSink: completed runs, and on t-pinned a later
+// run still going, so the shell's presented run has no completion time.
+const runEvent = (threadId, id, ordinal, completedAt) => ({
+  id: `ev-${id}`, type: "run.created", threadId, occurredAt: "2026-02-01T00:00:00.000Z",
+  payload: { id, threadId, ordinal, providerInstanceId: modelSelection.instanceId, modelSelection, providerThreadId: null, userMessageId: `msg-${id}`, rootNodeId: null, activeAttemptId: null,
+    status: completedAt ? "completed" : "running", requestedAt: "2026-02-01T00:00:00.000Z", startedAt: "2026-02-01T00:00:01.000Z", completedAt, checkpointId: null, contextHandoffId: null },
+});
+const runs = [["t-plain", "run-p1", 1, "2026-02-01T00:05:00.123Z"], ["t-settled", "run-s1", 1, "2026-02-01T00:06:00.000Z"], ["t-pinned", "run-k1", 1, "2026-02-01T00:07:00.000Z"], ["t-pinned", "run-k2", 2, null], ["t-tagged", "run-g1", 1, "2026-02-01T00:08:00.001Z"]];
+const committed = await commit(dbA, runs.map(([t, id, o, at]) => ({ commandId: `seed-${id}`, threadId: t, commandType: "run.start", acceptedAt: "2026-02-01T00:00:00.000Z", events: [runEvent(t, id, o, at)], effects: [], now: "2026-02-01T00:00:00.000Z" })));
+if (committed.some((r) => r.error)) console.log("run seeding failed:", JSON.stringify(committed.filter((r) => r.error)));
 copyFileSync(dbA, dbB);
 
 const live = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged"];
@@ -45,6 +56,7 @@ for (const t of live) {
     cmd("thread.interaction-mode.set", t, { interactionMode: "plan" }), cmd("thread.interaction-mode.set", t, { interactionMode: "default" }),
     cmd("thread.unsettle", t), cmd("thread.unsettle", t, { restoreUnsettledAt: "2026-01-02T03:04:05.000Z" }), cmd("thread.unsettle", t, { restoreUnsettledAt: null }), cmd("thread.unsettle", t, { restoreUnsettledAt: "not a time" }),
     cmd("thread.unarchive", t), cmd("thread.unarchive", t),
+    cmd("thread.mark-unread", t), cmd("thread.mark-unread", t),
   );
 }
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.

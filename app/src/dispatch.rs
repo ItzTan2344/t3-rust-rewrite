@@ -1,6 +1,6 @@
 //! `Orchestrator.dispatchCommandWithReceipt` for the thread commands that only rewrite the thread
 //! row and need no provider state: unarchive, unsettle, auto-settle, pin, unpin, both reorders,
-//! tags and interaction mode (`dispatchThreadMutation`'s checks, `thread_updates` for the change,
+//! tags, interaction mode and mark-unread (`dispatchThreadMutation`'s checks, `thread_updates` for the change,
 //! `commit_command` for the commit). Anything else, an unknown thread, or a configured mode limit is
 //! declined (ADR-040, ADR-046). Locks, the publish after commit and the queue follow-ups of other
 //! command types wait for the live dispatch loop. Proof: `scripts/check-dispatch.mjs`.
@@ -34,9 +34,9 @@ pub struct Dispatched {
     pub replayed: bool,
 }
 
-pub const FLAG_COMMANDS: [&str; 9] = [
+pub const FLAG_COMMANDS: [&str; 10] = [
     "thread.unarchive", "thread.unsettle", "thread.auto-settle.set", "thread.pin", "thread.unpin", "thread.pin.reorder",
-    "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set",
+    "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread",
 ];
 
 fn commit_failure(e: CommitError) -> DispatchError {
@@ -121,6 +121,15 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
                 None => return refuse(format!("Thread {thread_id} unsettle anchor {text} is not a valid time.")),
             },
         });
+    }
+    if kind == "thread.mark-unread" {
+        // `getThreadShell(...).latestRunCompletedAt`: the shell's presented run, not the newest run.
+        let shells = crate::shell::thread_shells(db, &[thread_id.to_owned()]).ok_or(DispatchError::Declined("thread shell"))?;
+        let completed = shells.first().and_then(|s| s["latestRunCompletedAt"].as_str());
+        let Some(completed) = completed else {
+            return refuse(format!("Thread {thread_id} has no completed run to mark unread."));
+        };
+        ctx.mark_unread_visited_at = Some(crate::thread_updates::minus_one_millisecond(completed).ok_or(DispatchError::Declined("clock"))?);
     }
     let (event_type, updated) = plan_thread_update(command, &thread, now_millis, &ctx).ok_or(DispatchError::Declined("reducer"))?;
     let event = json!({

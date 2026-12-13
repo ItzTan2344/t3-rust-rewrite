@@ -133,6 +133,40 @@ pub fn record_thread_open(previous: Option<&Value>, at: f64, query: &str) -> Val
     Value::Object(out)
 }
 
+/// `foldDuplicatesInto`: links naming the existing one's pull request fold into one, in its place:
+/// a visible one if any is, keeping a watch any of them holds. Returns the survivor's index too.
+fn fold_duplicates_into(existing: usize, links: &[Value]) -> (usize, Vec<Value>) {
+    use crate::projection_writer::pull_request_key;
+    let key = pull_request_key(&links[existing]);
+    let duplicates: Vec<usize> = (0..links.len()).filter(|&i| i != existing && pull_request_key(&links[i]) == key).collect();
+    if duplicates.is_empty() {
+        return (existing, links.to_vec());
+    }
+    let group: Vec<&Value> = std::iter::once(existing).chain(duplicates.iter().copied()).map(|i| &links[i]).collect();
+    let kept = group.iter().find(|l| l["source"] != "stack-dismissed").copied().unwrap_or(&links[existing]);
+    let watch = kept.get("watch").or_else(|| group.iter().find_map(|l| l.get("watch")));
+    let survivor = match watch {
+        Some(watch) if kept.get("watch") != Some(watch) => {
+            let mut rest = kept.as_object().cloned().unwrap_or_default();
+            rest.remove("endedWatch");
+            rest.insert("watch".into(), watch.clone());
+            Value::Object(rest)
+        }
+        _ => kept.clone(),
+    };
+    let mut out = Vec::new();
+    let mut at = existing;
+    for (i, link) in links.iter().enumerate() {
+        if i == existing {
+            at = out.len();
+            out.push(survivor.clone());
+        } else if !duplicates.contains(&i) {
+            out.push(link.clone());
+        }
+    }
+    (at, out)
+}
+
 /// `threadIssueKeyOf`.
 fn issue_key(key: &Value) -> Option<String> {
     let part = |k: &str| key[k].as_str().map(js_trim);
@@ -310,6 +344,70 @@ pub fn plan_thread_update(command: &Value, thread: &Value, now_millis: i64, ctx:
             }
             t.insert("updatedAt".into(), now);
             "thread.metadata-updated"
+        }
+        // Dispatch declines legacy single links, branch pull requests and other hosts' URLs first.
+        kind @ ("thread.pull-request.link" | "thread.pull-request.unlink") => {
+            use crate::projection_writer::{pull_request_key, pull_request_repository};
+            let links = t.get("pullRequests").and_then(Value::as_array).cloned().unwrap_or_default();
+            let (host, repository) = pull_request_repository(command)?;
+            let key = pull_request_key(command)?;
+            let same = |link: &Value| pull_request_key(link).as_deref() == Some(key.as_str());
+            let existing = links.iter().position(same);
+            let unchanged = Some(("thread.pull-request-synced", Value::Object(t.clone())));
+            let pull_requests = if kind == "thread.pull-request.link" {
+                let source = &command["source"];
+                let undismisses = existing.is_some_and(|i| links[i]["source"] == "stack-dismissed") && source != "stack" && source != "stack-dismissed";
+                let url = &command["url"];
+                if existing.is_some() && !undismisses || existing.is_none() && links.iter().any(|l| l["source"] != "stack-dismissed" && l["url"] == *url) {
+                    return unchanged;
+                }
+                let mut link = match existing {
+                    Some(i) => links[i].as_object().cloned().unwrap_or_default(),
+                    None => json!({ "host": host, "repository": repository, "number": command["number"] }).as_object().cloned().unwrap_or_default(),
+                };
+                link.insert("url".into(), url.clone());
+                if let Some(web) = command.get("repositoryWebUrl") {
+                    link.insert("repositoryWebUrl".into(), web.clone());
+                }
+                link.insert("source".into(), source.clone());
+                if existing.is_none() {
+                    for (k, v) in [("linkedAt", now.clone()), ("snapshot", Value::Null), ("stack", Value::Null)] {
+                        link.insert(k.into(), v);
+                    }
+                }
+                let mut next: Vec<Value> = links.iter().filter(|l| !same(l)).cloned().collect();
+                next.push(Value::Object(link));
+                next
+            } else {
+                let Some(index) = existing else { return unchanged };
+                let found = &links[index];
+                let number = command["number"].as_f64();
+                let keeps_tombstone = found["source"] == "stack"
+                    || !found["stack"].is_null()
+                    || links.iter().any(|l| l["source"] == "stack-dismissed" && same(l))
+                    || links.iter().any(|l| {
+                        pull_request_repository(l).is_some_and(|(h, r)| h == host && r == repository)
+                            && l["stack"]["layers"].as_array().is_some_and(|layers| layers.iter().any(|layer| layer["number"].as_f64() == number))
+                    });
+                let (survivor, folded) = fold_duplicates_into(index, &links);
+                folded
+                    .into_iter()
+                    .enumerate()
+                    .filter_map(|(i, link)| match i == survivor {
+                        false => Some(link),
+                        true if keeps_tombstone => {
+                            let mut tomb = without_watch(&link);
+                            tomb["source"] = json!("stack-dismissed");
+                            Some(tomb)
+                        }
+                        true => None,
+                    })
+                    .collect()
+            };
+            t.insert("pullRequests".into(), Value::Array(pull_requests));
+            t.insert("linkedPullRequest".into(), Value::Null);
+            t.insert("updatedAt".into(), now);
+            "thread.pull-request-synced"
         }
         kind @ ("thread.issue.link" | "thread.issue.unlink") => {
             let mut links = t.get("issues").and_then(Value::as_array).cloned().unwrap_or_default();

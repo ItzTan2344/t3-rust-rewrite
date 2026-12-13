@@ -19,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool", "t-att", "t-cohort3", "t-acp", "t-req", "t-msg"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool", "t-att", "t-cohort3", "t-acp", "t-req", "t-msg", "t-pr", "t-legacy"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -27,6 +27,7 @@ const setup = [
   cmd("thread.archive", "t-archived"),
   cmd("thread.delete", "t-deleted"),
   cmd("thread.tag.set", "t-tagged", { tag: "bug", tagged: true }),
+  cmd("thread.metadata.update", "t-legacy", { linkedPullRequest: { projectId: "project-1", repository: "o/legacy", number: 3, url: "https://github.com/o/legacy/pull/3" } }),
 ];
 // Side chats of t-parent: one live, one archived before the parent, one deleted, one with a running
 // delegated task.
@@ -181,6 +182,24 @@ bg("t-msg", [message("t-msg", "msg-only", "run-none", {})]);
 const rolledBack = runEvent("t-bg-rb", "run-br1", 1, T);
 rolledBack.payload.status = "rolled_back";
 bg("t-bg-rb", [rolledBack, subagentItem("t-bg-rb", "item-br", "run-br1", 1, "provider_native"), runEvent("t-bg-rb", "run-br2", 2, T)]);
+// Pull request links commands cannot make: spellings of one key (folded on unlink, a watch kept),
+// stack members and layers (unlink leaves a tombstone), a tombstone to link again.
+{
+  const db = new DatabaseSync(dbA, { readOnly: true });
+  const stored = JSON.parse(db.prepare("SELECT payload_json FROM orchestration_v2_projection_threads WHERE thread_id = 't-pr'").get().payload_json);
+  db.close();
+  const W = (head) => ({ startedAt: T, headSha: head, failedChecks: [], passed: false, passedChecks: [], remarksThrough: T, remarkIds: [], conflicting: false, wakes: 0 });
+  const pr = (host, repository, number, source, extra = {}) => ({ host, repository, number, url: `https://github.com/${repository.toLowerCase()}/pull/${number}`, source, linkedAt: T, snapshot: null, stack: null, ...extra });
+  const layers = { kind: "native", id: "stack-1", number: 3, url: "https://github.com/owner/c/pull/3", base: "main", layers: [{ number: 3, headBranch: "c1", state: "open" }, { number: 4, headBranch: "c2", state: "open" }] };
+  const pullRequests = [
+    pr("github.com", "owner/x", 1, "stack-dismissed", { endedWatch: W("e1") }), pr("GitHub.com", "Owner/X", 1, "manual", { endedWatch: W("e2") }), pr("github.com", "OWNER/x", 1, "stack-dismissed", { watch: W("w") }),
+    pr("github.com", "owner/b", 2, "stack"), pr("github.com", "owner/c", 3, "manual", { stack: layers }), pr("github.com", "owner/c", 4, "manual", { watch: W("w4") }),
+    pr("github.com", "owner/e", 5, "agent", { watch: W("w5"), repositoryWebUrl: "https://github.com/owner/e" }), pr("github.com", "owner/f", 6, "stack-dismissed", { url: "https://github.com/owner/f/pull/6?from=stack" }),
+    pr("github.com", "owner/s", 8, "manual", { stack: { ...layers, id: "stack-2", number: 20, layers: [{ number: 20, headBranch: "s1", state: "open" }] } }), pr("github.com", "owner/y", 7, "manual"), pr("github.com", "owner/y", 7, "created"),
+  ];
+  seed.push({ commandId: "seed-pr", threadId: "t-pr", commandType: "thread.pull-request.link", acceptedAt: T, now: T, effects: [],
+    events: [{ id: "ev-seed-pr", type: "thread.pull-request-synced", threadId: "t-pr", providerInstanceId: modelSelection.instanceId, occurredAt: T, payload: { ...stored, pullRequests } }] });
+}
 const committed = await commit(dbA, seed);
 if (committed.some((r) => r.error)) console.log("run seeding failed:", JSON.stringify(committed.filter((r) => r.error)));
 copyFileSync(dbA, dbB);
@@ -235,6 +254,17 @@ checks.push(meta("t-settled-2", { title: "Renamed" }), meta("t-settled-2", { tit
     ["t-settled", "2026-01-01T00:00:00.000Z", true, "fix bug"], ["t-pinned", "2026-01-01T00:00:00.000Z", true], ["t-tagged", "2026-05-01T00:00:00.000Z", true, "x".repeat(40)],
     ["t-archived", "2026-05-01T00:00:00.000Z"], ["t-deleted", "2026-05-01T00:00:00.000Z"], ["t-acp", "2026-02-30T00:00:00.000Z"], ["t-acp", "2026-05-01T00:00:00+07:00", true, "🎉".repeat(20)]]
     .map(([t, visitedAt, opened, searchQuery]) => cmd("thread.visit", t, { visitedAt, ...(opened === undefined ? {} : { opened }), ...(searchQuery === undefined ? {} : { searchQuery }) })),
+  // Pull request links: a new link and the same one again, an equal key in another spelling, a URL
+  // already linked under another key, link sources against a tombstone, unlinks with and without a tombstone.
+  ...[["link", "t-settled-2", "github.com", "o/new", 9, "manual", { repositoryWebUrl: "https://github.com/o/new" }], ["link", "t-settled-2", "github.com", "o/new", 9, "agent"], ["link", "t-settled-2", "GitHub.com", "O/New", 9, "manual"],
+    ["link", "t-settled-2", "github.com", "o/other", 10, "manual", { url: "https://github.com/o/new/pull/9" }], ["link", "t-settled-2", "github.com", "o/new", 11, "created", { url: "not a url" }],
+    ["unlink", "t-settled-2", "github.com", "o/new", 9], ["unlink", "t-settled-2", "github.com", "o/new", 9], ["link", "t-settled-2", "github.com", "o/new", 9, "stack"], ["unlink", "t-settled-2", "github.com", "o/new", 9],
+    ["link", "t-settled-2", "github.com", "o/new", 9, "stack-dismissed"], ["link", "t-settled-2", "github.com", "o/new", 9, "agent", { repositoryWebUrl: "https://github.com/o/new2" }],
+    ["unlink", "t-pr", "github.com", "owner/x", 1], ["unlink", "t-pr", "github.com", "owner/b", 2], ["unlink", "t-pr", "github.com", "owner/c", 4], ["unlink", "t-pr", "github.com", "owner/c", 3], ["unlink", "t-pr", "github.com", "owner/e", 5],
+    ["link", "t-pr", "github.com", "owner/f", 6, "stack"], ["link", "t-pr", "github.com", "owner/f", 6, "manual"], ["link", "t-pr", "github.com", "owner/b", 2, "created"], ["unlink", "t-pr", "github.com", "owner/y", 7], ["unlink", "t-pr", "github.com", "owner/s", 8],
+    ["link", "t-deleted", "github.com", "o/r", 1, "manual"], ["unlink", "t-archived", "github.com", "o/r", 1]]
+    .map(([op, t, host, repository, number, source, extra = {}]) => cmd(`thread.pull-request.${op}`, t, { host, repository, number,
+      ...(op === "link" ? { url: `https://github.com/${repository.toLowerCase()}/pull/${number}`, source, ...extra } : {}) })),
   // Issue links: the key compares host and scope case-blind, the issue key exactly; a second link
   // and an unknown unlink leave the thread as it was.
   ...[["link", "t-settled-2", "github", "GitHub.com", "Owner/Repo", "12"], ["link", "t-settled-2", "github", "github.com", "owner/repo", "12"], ["link", "t-settled-2", "github", "github.com", "owner/repo", "13"],
@@ -323,7 +353,8 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 // Cases left to the original: Rust must decline them and write nothing.
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
-const probes = [meta("t-settled-2", { continuation: { messageId: "m-c", text: "go" } }), meta("t-settled-2", { limitRecovery: null }), meta("t-settled-2", { linkedPullRequest: null }), meta("t-acp", { worktreePath: "/moved" }), mode("t-acp", "auto"), tools("t-acp", { skills: { review: false } }), cmd("thread.settle", "t-missing"), cmd("thread.delete", "t-att"), { ...create("t-new3"), initialMessage: { messageId: "m-1", text: "hi", attachments: [] } }];
+const probes = [cmd("thread.pull-request.link", "t-settled-2", { host: "gitlab.com", repository: "g/r", number: 1, url: "https://gitlab.com/g/r/-/merge_requests/1", source: "manual" }),
+  cmd("thread.pull-request.unlink", "t-legacy", { host: "github.com", repository: "o/legacy", number: 3 }), meta("t-settled-2", { continuation: { messageId: "m-c", text: "go" } }), meta("t-settled-2", { limitRecovery: null }), meta("t-settled-2", { linkedPullRequest: null }), meta("t-acp", { worktreePath: "/moved" }), mode("t-acp", "auto"), tools("t-acp", { skills: { review: false } }), cmd("thread.settle", "t-missing"), cmd("thread.delete", "t-att"), { ...create("t-new3"), initialMessage: { messageId: "m-1", text: "hi", attachments: [] } }];
 const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], eventTimes: [], receiptTime: Date.parse(T) })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }

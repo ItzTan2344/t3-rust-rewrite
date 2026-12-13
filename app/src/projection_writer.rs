@@ -504,7 +504,13 @@ fn canonical_repository_key(written: &str) -> String {
 /// `threadPullRequestKeyOf`, or None when it depends on a host's URL parser: a link whose URL is
 /// an http(s) address other than github.com may be claimed by a host that adds an authority to the
 /// key, and that parser is not ported.
-fn pull_request_key(link: &Value) -> Option<String> {
+pub(crate) fn pull_request_key(link: &Value) -> Option<String> {
+    let (host, repository) = pull_request_repository(link)?;
+    Some(format!("{host}/{repository}#{}", link["number"]))
+}
+
+/// The host and repository of `normalizeThreadPullRequestKey`, under `pull_request_key`'s limits.
+pub(crate) fn pull_request_repository(link: &Value) -> Option<(String, String)> {
     let url = link["url"].as_str().unwrap_or_default();
     if let Some(rest) = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")) {
         let host = rest.split(['/', '?', '#']).next().unwrap_or_default().to_lowercase();
@@ -516,7 +522,7 @@ fn pull_request_key(link: &Value) -> Option<String> {
     let repository = link["repository"].as_str()?.trim().to_lowercase();
     let canonical = canonical_repository_key(&format!("{host}/{repository}"));
     let (host, repository) = canonical.split_once('/')?;
-    Some(format!("{host}/{repository}#{}", link["number"]))
+    Some((host.to_owned(), repository.to_owned()))
 }
 
 /// `thread.visit-recorded` and `thread.pull-request-link-updated`: read the stored thread, change

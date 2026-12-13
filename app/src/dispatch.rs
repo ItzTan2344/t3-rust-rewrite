@@ -50,10 +50,10 @@ pub struct Dispatched {
     pub replayed: bool,
 }
 
-pub const FLAG_COMMANDS: [&str; 18] = [
+pub const FLAG_COMMANDS: [&str; 20] = [
     "thread.archive", "thread.settle", "thread.unarchive", "thread.unsettle", "thread.auto-settle.set", "thread.pin", "thread.unpin", "thread.pin.reorder",
     "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread", "thread.runtime-mode.set", "thread.tool-overrides.set",
-    "thread.metadata.update", "thread.visit", "thread.issue.link", "thread.issue.unlink",
+    "thread.metadata.update", "thread.visit", "thread.issue.link", "thread.issue.unlink", "thread.pull-request.link", "thread.pull-request.unlink",
 ];
 
 /// A caller's `DispatchModeLimit` (MCP tools). The administrator's ceiling is not ported (ADR-031).
@@ -600,6 +600,17 @@ fn mutate<'a>(
         // runtime, which Rust does not run yet; port with the providers (cut-over phase 3).
         if command.get("worktreePath").is_some_and(|path| *path != thread["worktreePath"]) && !live_sessions(db, thread_id)?.is_empty() {
             return Err(DispatchError::Declined("session detach"));
+        }
+    }
+    if kind == "thread.pull-request.link" || kind == "thread.pull-request.unlink" {
+        // shortcut: pull request identity reads URLs through every host's parser; only GitHub's
+        // (and URL-less keys) is ported, and legacy single links read the legacy key rules. Port
+        // the rest with the source-control hosts (cut-over phase 4).
+        let set = |key: &str| thread.get(key).is_some_and(|v| !v.is_null());
+        let other_host = |l: &Value| crate::projection_writer::pull_request_key(l).is_none();
+        let links = thread.get("pullRequests").map(|l| l.as_array().ok_or(DispatchError::Declined("pull requests")).map(|a| a.iter().any(other_host))).transpose()?;
+        if set("linkedPullRequest") || set("branchPullRequest") || links.unwrap_or(false) || other_host(command) {
+            return Err(DispatchError::Declined("pull request host"));
         }
     }
     if kind == "thread.runtime-mode.set" || kind == "thread.tool-overrides.set" {

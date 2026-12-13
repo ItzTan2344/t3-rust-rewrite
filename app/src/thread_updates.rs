@@ -56,6 +56,82 @@ fn unwatch_pull_requests(thread: &mut Map<String, Value>) {
     set(thread, "pullRequests", mapped.map(Value::Array));
 }
 
+/// A JavaScript number as `JSON.stringify` writes it: integers without a fraction.
+fn js_number(n: f64) -> Value {
+    if n.fract() == 0.0 && n.abs() < 9_007_199_254_740_992.0 { Value::from(n as i64) } else { Value::from(n) }
+}
+
+/// `LenientThreadOpens`: the stored open stats as the thread schema decodes them (unknown keys
+/// dropped), or `None` where a value it cannot read becomes null.
+pub fn decoded_opens(stored: Option<&Value>) -> Option<Value> {
+    let o = stored?.as_object()?;
+    let finite = |v: Option<&Value>| v.and_then(Value::as_f64).filter(|n| n.is_finite());
+    let opened_at = finite(o.get("openedAt"))?;
+    let scored_at = match o.get("scoredAt") {
+        None => None,
+        Some(v) => Some(finite(Some(v))?),
+    };
+    let score = finite(o.get("score")).filter(|s| *s >= 0.0)?;
+    let picks = o.get("picks")?.as_array().filter(|p| p.len() <= 3)?;
+    let picks = picks
+        .iter()
+        .map(|p| {
+            let query = p.get("query")?.as_str().filter(|q| q.encode_utf16().count() <= 32)?;
+            Some(json!({ "query": query, "at": js_number(finite(p.get("at"))?) }))
+        })
+        .collect::<Option<Vec<_>>>()?;
+    let mut out = Map::new();
+    out.insert("openedAt".into(), js_number(opened_at));
+    if let Some(at) = scored_at {
+        out.insert("scoredAt".into(), js_number(at));
+    }
+    out.insert("score".into(), js_number(score));
+    out.insert("picks".into(), Value::Array(picks));
+    Some(Value::Object(out))
+}
+
+/// `recordThreadOpen`: the open stats after an open at `at`, picked by `query` when opened from search.
+#[allow(clippy::float_cmp)] // the original compares with !==
+pub fn record_thread_open(previous: Option<&Value>, at: f64, query: &str) -> Value {
+    use palette_search::score::{PICK_WINDOW_MS, THREAD_OPEN_DEDUPE_MS, THREAD_SEARCH_PICK_LIMIT, decay, picked_query};
+    let pick = palette_search::text::string(&picked_query(&palette_search::text::js(query)));
+    let num = |v: &Value, key: &str| v.get(key).and_then(Value::as_f64);
+    let earlier: Vec<Value> = previous.and_then(|p| p["picks"].as_array()).into_iter().flatten().filter(|e| at - num(e, "at").unwrap_or(f64::NAN) <= PICK_WINDOW_MS).cloned().collect();
+    let picks = if pick.is_empty() {
+        earlier
+    } else {
+        let mut picks = vec![json!({ "query": pick, "at": js_number(at) })];
+        picks.extend(earlier.into_iter().filter(|e| e["query"] != pick.as_str()));
+        picks.truncate(THREAD_SEARCH_PICK_LIMIT);
+        picks
+    };
+    let opened_at = previous.and_then(|p| num(p, "openedAt")).map_or(at, |o| o.max(at));
+    let last_scored_at = previous.and_then(|p| num(p, "scoredAt").or_else(|| num(p, "openedAt")));
+    if let (Some(previous), Some(last)) = (previous, last_scored_at)
+        && at - last < THREAD_OPEN_DEDUPE_MS
+    {
+        let mut out = previous.as_object().cloned().unwrap_or_default();
+        out.insert("openedAt".into(), js_number(opened_at));
+        if last != opened_at {
+            out.insert("scoredAt".into(), js_number(last));
+        }
+        out.insert("picks".into(), Value::Array(picks));
+        return Value::Object(out);
+    }
+    let score = match (previous, last_scored_at) {
+        (Some(previous), Some(last)) => num(previous, "score").unwrap_or(f64::NAN) * decay(at - last) + 1.0,
+        _ => 1.0,
+    };
+    let mut out = Map::new();
+    out.insert("openedAt".into(), js_number(opened_at));
+    if at != opened_at {
+        out.insert("scoredAt".into(), js_number(at));
+    }
+    out.insert("score".into(), js_number(score));
+    out.insert("picks".into(), Value::Array(picks));
+    Value::Object(out)
+}
+
 /// `None`: not a command this port handles. `Some((eventType, updatedThread))` otherwise.
 pub fn plan_thread_update(command: &Value, thread: &Value, now_millis: i64, ctx: &Context) -> Option<(&'static str, Value)> {
     let now = Value::String(crate::schema::iso(now_millis)?);

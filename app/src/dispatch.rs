@@ -50,10 +50,10 @@ pub struct Dispatched {
     pub replayed: bool,
 }
 
-pub const FLAG_COMMANDS: [&str; 15] = [
+pub const FLAG_COMMANDS: [&str; 16] = [
     "thread.archive", "thread.settle", "thread.unarchive", "thread.unsettle", "thread.auto-settle.set", "thread.pin", "thread.unpin", "thread.pin.reorder",
     "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread", "thread.runtime-mode.set", "thread.tool-overrides.set",
-    "thread.metadata.update",
+    "thread.metadata.update", "thread.visit",
 ];
 
 /// A caller's `DispatchModeLimit` (MCP tools). The administrator's ceiling is not ported (ADR-031).
@@ -275,6 +275,7 @@ pub fn dispatch_thread_command(
             cancel_unsettled = Some((DELETE_CANCELS.as_slice(), "Thread deleted."));
             plan_deletions(db, command, &mut events, &mut effects, &mut next_id, clock)
         }
+        "thread.visit" => plan_visit(db, command, &mut events, &mut next_id, clock),
         _ => mutate(db, command, &mut events, &mut effects, &mut next_id, clock),
     };
     if let Err(e) = planned {
@@ -285,6 +286,9 @@ pub fn dispatch_thread_command(
         let at = iso(clock(0)).ok_or(DispatchError::Declined("clock"))?;
         commit_rejected_command(db, command_id, thread_id, kind, &at, &cause).map_err(commit_failure)?;
         return Err(e);
+    }
+    if kind == "thread.visit" && events.is_empty() {
+        return receipt_only(db, command, clock);
     }
     // Archive takes the live side chats; unarchive restores those this parent's archive took.
     for side in side_chats {
@@ -520,6 +524,44 @@ fn may_hold_attachments(db: &Connection, thread_id: &str) -> Result<bool, Dispat
              SELECT 1 FROM source JOIN orchestration_v2_projection_threads AS thread USING (thread_id) WHERE thread.deleted_at IS NOT NULL", thread_id)?
         || exists(db, "SELECT 1 FROM orchestration_v2_projection_threads AS thread, json_each(thread.payload_json, '$.guestShare.messages') AS message, json_each(message.value, '$.attachments')
              WHERE thread.thread_id = ?1 AND json_extract(message.value, '$.status') = 'pending'", thread_id)?)
+}
+
+/// `dispatchThreadVisit`: read state only, so no thread copy, no `updatedAt` and no transcript read.
+/// A visit that neither moves the watermark forward nor opens the thread plans nothing.
+fn plan_visit<'a>(
+    db: &Connection, command: &Value, events: &mut Vec<Value>, next_id: &mut impl FnMut() -> Result<&'a str, DispatchError>, clock: &mut dyn FnMut(usize) -> i64,
+) -> Result<(), DispatchError> {
+    let thread_id = command["threadId"].as_str().unwrap_or_default();
+    let Some(thread) = stored_thread(db, thread_id)? else {
+        return Err(DispatchError::Declined("thread not in the projection"));
+    };
+    if thread.get("deletedAt").is_some_and(|v| !v.is_null()) {
+        return Err(DispatchError::Refused(format!("Thread {thread_id} is deleted.")));
+    }
+    let text = command["visitedAt"].as_str().unwrap_or_default();
+    let Some(visited_at) = iso_of(text) else {
+        return Err(DispatchError::Refused(format!("Thread {thread_id} visit time {text} is not a valid timestamp.")));
+    };
+    let last = thread["lastVisitedAt"].as_str();
+    let moves_forward = last.is_none_or(|last| millis_of(&visited_at) > millis_of(last));
+    let now_millis = clock(events.len());
+    // Opens are timed by the server clock so devices with skewed clocks agree.
+    let opens = (command["opened"] == true).then(|| {
+        let previous = crate::thread_updates::decoded_opens(thread.get("opens"));
+        crate::thread_updates::record_thread_open(previous.as_ref(), now_millis as f64, command["searchQuery"].as_str().unwrap_or_default())
+    });
+    if !moves_forward && opens.is_none() {
+        return Ok(());
+    }
+    let mut payload = json!({ "lastVisitedAt": if moves_forward { json!(visited_at) } else { thread["lastVisitedAt"].clone() } });
+    if let Some(opens) = opens {
+        payload["opens"] = opens;
+    }
+    events.push(json!({
+        "id": next_id()?, "type": "thread.visit-recorded", "threadId": thread_id, "providerInstanceId": thread["providerInstanceId"],
+        "occurredAt": iso(now_millis).ok_or(DispatchError::Declined("clock"))?, "payload": payload,
+    }));
+    Ok(())
 }
 
 /// `dispatchThreadMutation` for one thread: its checks, then its events and effects appended to

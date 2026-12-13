@@ -170,6 +170,12 @@ seed.push({ commandId: "seed-t-cohort3", threadId: "t-cohort3", commandType: "ru
   effects: [{ id: "fx-turn", commandId: "seed-t-cohort3", threadId: "t-cohort3", request: { type: "provider-turn.start", runId: "run-e1" } }, { id: "fx-term", commandId: "seed-t-cohort3", threadId: "t-cohort3", request: { type: "terminal.cleanup" } }] });
 // A message attachment: deletion's attachment cleanup stays with the original.
 bg("t-att", [runEvent("t-att", "run-at", 1, T), message("t-att", "msg-run-at", "run-at", { attachments: [{ type: "image", id: "att-1", name: "a.png", mimeType: "image/png", sizeBytes: 10 }] })]);
+// Stored open stats: an old open (its score decays), one with a key the schema drops, one it cannot read.
+const visited = (t, opens) => seed.push({ commandId: `seed-visit-${t}`, threadId: t, commandType: "thread.visit", acceptedAt: T, now: T, effects: [],
+  events: [{ id: `ev-visit-${t}`, type: "thread.visit-recorded", threadId: t, providerInstanceId: modelSelection.instanceId, occurredAt: T, payload: { lastVisitedAt: "2026-02-01T00:00:00.000Z", opens } }] });
+visited("t-settled", { openedAt: Date.parse(T), scoredAt: Date.parse(T) - 5000, score: 3.25, picks: [{ query: "old pick", at: Date.parse(T) }, { query: "fix bug", at: Date.parse(T) }] });
+visited("t-pinned", { openedAt: Date.parse(T), score: 1, picks: [], extra: true });
+visited("t-tagged", { openedAt: Date.parse(T), score: -1, picks: [] });
 // A message with no run of its own: the thread is no longer empty.
 bg("t-msg", [message("t-msg", "msg-only", "run-none", {})]);
 const rolledBack = runEvent("t-bg-rb", "run-br1", 1, T);
@@ -223,7 +229,12 @@ checks.push(meta("t-settled-2", { title: "Renamed" }), meta("t-settled-2", { tit
   meta("t-settled-2", { expectedWorktreePath: "/w2", expectedBranch: "feat/x", worktreePath: null, branch: null }), meta("t-settled-2", { expectedBranch: "feat/x", title: "No" }),
   meta("t-queued", { expectedWorktreePath: null, expectedBranch: null, title: "Q" }), meta("t-plain", { worktreePath: null }), meta("t-plain", { expectedEmpty: true, title: "No" }),
   meta("t-req", { expectedEmpty: true, title: "No" }), meta("t-msg", { expectedEmpty: true, title: "No" }), meta("t-acp", { expectedEmpty: true, title: "Still empty" }), meta("t-acp", { expectedEmpty: false, branch: "b" }),
-  meta("t-deleted", { title: "Gone" }), meta("t-archived", { title: "Archived rename" }), meta("t-acp", {}));
+  meta("t-deleted", { title: "Gone" }),
+  ...[["t-plain", "2026-03-01T00:00:00Z"], ["t-plain", "2026-02-01T00:00:00.000Z"], ["t-plain", "2026-03-01T00:00:00.000Z"], ["t-plain", "2026-02-01T00:00:00.000Z", true, "Fix  Bug"],
+    ["t-plain", "2026-02-01T00:00:00.000Z", true, "fix bug"], ["t-plain", "2026-04-01T00:00:00.000Z", true, "other"], ["t-plain", "2026-04-01T00:00:00.000Z", true, ""], ["t-plain", "2026-04-01T00:00:00.000Z", false],
+    ["t-settled", "2026-01-01T00:00:00.000Z", true, "fix bug"], ["t-pinned", "2026-01-01T00:00:00.000Z", true], ["t-tagged", "2026-05-01T00:00:00.000Z", true, "x".repeat(40)],
+    ["t-archived", "2026-05-01T00:00:00.000Z"], ["t-deleted", "2026-05-01T00:00:00.000Z"], ["t-acp", "2026-02-30T00:00:00.000Z"], ["t-acp", "2026-05-01T00:00:00+07:00", true, "🎉".repeat(20)]]
+    .map(([t, visitedAt, opened, searchQuery]) => cmd("thread.visit", t, { visitedAt, ...(opened === undefined ? {} : { opened }), ...(searchQuery === undefined ? {} : { searchQuery }) })), meta("t-archived", { title: "Archived rename" }), meta("t-acp", {}));
 // A caller's mode limit (MCP tools) is rechecked against the thread's modes after the receipt check;
 // its refusal records no receipt, so the same command passes once the limit allows it.
 const limited = (t, runtimeMode, interactionMode, id) => ({ ...cmd("thread.tag.set", t, { tag: "limit", tagged: true }), ...(id ? { commandId: id } : {}), limit: { runtimeMode, interactionMode } });

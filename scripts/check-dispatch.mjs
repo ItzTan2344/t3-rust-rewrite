@@ -19,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -81,6 +81,43 @@ seed.push({ commandId: "seed-link", threadId: "t-link", commandType: "run.start"
   item("t-link", "item-l2", null, 2, link("waiting", "pending")), item("t-link", "item-l1", null, 1, link("waiting", "pending")),
   item("t-link", "item-l3", null, 3, link("waiting", "linked")), item("t-link", "item-l4", null, 4, link("completed", "pending")),
 ] });
+// Settle's cascade: questions answered by message are cancelled (one with its node and card, one
+// whose node is gone), automatic queued runs are cancelled (an agent's, with a root node and attempt,
+// and a scheduled one without); a live approval or a typed queued message refuses; a delegated wake
+// stays with the original.
+const T2 = "2026-02-01T00:03:00.000Z";
+const ask = (threadId, id, nodeId, capability, createdAt) => ({ id: `ev-${id}`, type: "runtime-request.updated", threadId, occurredAt: T,
+  payload: { id, nodeId, providerTurnId: null, nativeRequestRef: null, kind: "user_input", status: "pending", responseCapability: capability, createdAt, resolvedAt: null } });
+const plainNode = (threadId, id, runId, kind, status) => ({ id: `ev-${id}`, type: "node.updated", threadId, ...(runId ? { runId } : {}), occurredAt: T,
+  payload: { id, threadId, runId, parentNodeId: null, rootNodeId: id, kind, status, countsForRun: true, providerThreadId: null, providerTurnId: null, nativeItemRef: null, runtimeRequestId: null, checkpointScopeId: null, startedAt: T, completedAt: null } });
+const message = (threadId, id, runId, extra) => ({ id: `ev-${id}`, type: "message.updated", threadId, runId, occurredAt: T,
+  payload: { id, threadId, runId, nodeId: null, role: "user", text: "next", attachments: [], streaming: false, createdBy: "user", creationSource: "server", createdAt: T, updatedAt: T, ...extra } });
+const queuedRun = (threadId, id, ordinal, extra = {}) => { const e = runEvent(threadId, id, ordinal, null); Object.assign(e.payload, { status: "queued", startedAt: null, ...extra }); return e; };
+seed.push({ commandId: "seed-ask", threadId: "t-ask", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
+  runEvent("t-ask", "run-a1", 1, "2026-02-01T00:02:00.000Z"),
+  plainNode("t-ask", "node-a1", "run-a1", "user_input_request", "waiting"),
+  ask("t-ask", "rq-a1", "node-a1", { type: "message" }, T), ask("t-ask", "rq-a0", "node-gone", { type: "message" }, T2),
+  { ...item("t-ask", "item-a1", "run-a1", 5, {}), payload: { ...item("t-ask", "item-a1", "run-a1", 5, {}).payload, nodeId: "node-a1", type: "user_input_request", status: "waiting", requestId: "rq-a1", questions: [], responseMode: "message" } },
+  queuedRun("t-ask", "run-a2", 2, { rootNodeId: "node-a2", activeAttemptId: "att-a2" }),
+  plainNode("t-ask", "node-a2", "run-a2", "root_turn", "pending"),
+  { id: "ev-att-a2", type: "run-attempt.created", threadId: "t-ask", runId: "run-a2", occurredAt: T, payload: { id: "att-a2", runId: "run-a2", attemptOrdinal: 1, rootNodeId: "node-a2", providerInstanceId: modelSelection.instanceId, providerThreadId: "pt-a2", providerTurnId: null, reason: "initial", status: "pending", startedAt: null, completedAt: null } },
+  message("t-ask", "msg-run-a2", "run-a2", { createdBy: "agent" }),
+  queuedRun("t-ask", "run-a3", 3), message("t-ask", "msg-run-a3", "run-a3", { scheduledTaskId: "task-1" }),
+] });
+seed.push({ commandId: "seed-block", threadId: "t-block", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
+  plainNode("t-block", "node-b1", null, "user_input_request", "waiting"), ask("t-block", "rq-b1", "node-b1", { type: "live", providerSessionId: "ps-6" }, T),
+  queuedRun("t-block", "run-b9", 1), message("t-block", "msg-run-b9", "run-b9", {}),
+] });
+seed.push({ commandId: "seed-tool", threadId: "t-tool", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
+  { ...ask("t-tool", "rq-t1", "node-t1", { type: "message" }, T), payload: { ...ask("t-tool", "rq-t1", "node-t1", { type: "message" }, T).payload, kind: "dynamic_tool_call" } },
+] });
+seed.push({ commandId: "seed-typed", threadId: "t-typed", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
+  queuedRun("t-typed", "run-t1", 1), message("t-typed", "msg-run-t1", "run-t1", { createdBy: "agent" }),
+  queuedRun("t-typed", "run-t2", 2), message("t-typed", "msg-run-t2", "run-t2", {}),
+] });
+seed.push({ commandId: "seed-wake", threadId: "t-wake", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
+  queuedRun("t-wake", "run-w1", 1), message("t-wake", "msg-run-w1", "run-w1", { createdBy: "system", delegatedCompletion: { parentRunId: "run-w0", generation: 1, taskIds: [] } }),
+] });
 const committed = await commit(dbA, seed);
 if (committed.some((r) => r.error)) console.log("run seeding failed:", JSON.stringify(committed.filter((r) => r.error)));
 copyFileSync(dbA, dbB);
@@ -106,7 +143,8 @@ for (const t of live) {
   );
 }
 checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }), cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k1" }), cmd("thread.settle", "t-plain", { expectedLatestRunId: "run-p1" }), cmd("thread.archive", "t-busy"), cmd("thread.settle", "t-busy"), cmd("thread.archive", "t-settled-2"),
-  cmd("thread.settle", "t-link"), cmd("thread.archive", "t-link"), cmd("thread.archive", "t-prep"), cmd("thread.archive", "t-queue2"), cmd("thread.unarchive", "t-prep"), cmd("thread.archive", "t-prep"));
+  cmd("thread.settle", "t-link"), cmd("thread.archive", "t-link"), cmd("thread.archive", "t-prep"), cmd("thread.archive", "t-queue2"), cmd("thread.unarchive", "t-prep"), cmd("thread.archive", "t-prep"),
+  cmd("thread.settle", "t-block"), cmd("thread.settle", "t-tool"), cmd("thread.settle", "t-typed"), cmd("thread.settle", "t-queued"), cmd("thread.settle", "t-ask"), cmd("thread.settle", "t-ask"), cmd("thread.unsettle", "t-ask"), cmd("thread.settle", "t-ask"));
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
 const first = cmd("thread.pin", "t-plain");
 checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
@@ -118,10 +156,21 @@ const original = await run(dbA, checks);
 const read = new DatabaseSync(dbA, { readOnly: true });
 const receipt = (id) => read.prepare("SELECT accepted_at FROM orchestration_command_receipts WHERE command_id = ?").get(id);
 const eventsOf = (id) => read.prepare("SELECT event_id FROM orchestration_events WHERE command_id = ? ORDER BY sequence").all(id).map((r) => r.event_id);
+// The command's clock reading, then the later readings of its cascade: the times of the events
+// before the thread's own event, each listed once.
+const clockOf = (id) => {
+  const readings = [Date.parse(receipt(id)?.accepted_at ?? "2026-01-01T00:00:00.000Z")];
+  for (const { event_type, occurred_at } of read.prepare("SELECT event_type, occurred_at FROM orchestration_events WHERE command_id = ? ORDER BY sequence").all(id)) {
+    if (event_type.startsWith("thread.")) break;
+    const at = Date.parse(occurred_at);
+    if (at !== readings.at(-1)) readings.push(at);
+  }
+  return readings;
+};
 const steps = checks.map((command) => ({
   command,
   eventIds: [...eventsOf(command.commandId), "unused"],
-  now: Date.parse(receipt(command.commandId)?.accepted_at ?? "2026-01-01T00:00:00.000Z"),
+  clock: clockOf(command.commandId),
 }));
 read.close();
 const rustRun = (db, name, list) => {
@@ -167,8 +216,8 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 // Cases left to the original: Rust must decline them and write nothing.
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
-const probes = [cmd("thread.settle", "t-queued"), cmd("thread.archive", "t-cohort")];
-const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], now: Date.parse(T) })));
+const probes = [cmd("thread.settle", "t-wake"), cmd("thread.archive", "t-cohort")];
+const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], clock: [Date.parse(T)] })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }
 else console.log(`probes: ${probes.length} declined (${probed.map((r) => r.declined).join("; ")}), database unchanged`);

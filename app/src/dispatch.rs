@@ -1,11 +1,11 @@
 //! `Orchestrator.dispatchCommandWithReceipt` for the thread flag commands: archive, unarchive, settle,
 //! unsettle, auto-settle, pin, unpin, both reorders, tags, interaction mode and mark-unread
 //! (`dispatchThreadMutation`'s checks, `thread_updates` for the change, the provider-session detach
-//! of archive and settle, archive's queued and preparing run cancellation, the pending link request
-//! closing, `commit_command` for the commit). Anything else, an unknown thread, a configured mode
-//! limit, and the archive and settle cases that still cascade (side chats, delegated-completion
-//! cohorts, pending requests, settle's queued runs, background work, a guest share) are declined
-//! (ADR-040, ADR-046). Locks, the publish after commit and the queue follow-ups of other
+//! of archive and settle, archive's queued and preparing run cancellation, settle's cancels of
+//! questions answered by message and of automatic queued runs, the pending link request closing,
+//! `commit_command` for the commit). Anything else, an unknown thread, a configured mode limit, and
+//! the archive and settle cases that still cascade (side chats, delegated-completion cohorts and
+//! wakes, background work, a guest share or guest send) are declined (ADR-040, ADR-046). Locks, the publish after commit and the queue follow-ups of other
 //! command types wait for the live dispatch loop. Proof: `scripts/check-dispatch.mjs`.
 #![allow(dead_code)] // no caller until the dispatch loop exists (ADR-046)
 
@@ -93,8 +93,10 @@ fn replay(db: &Connection, command: &Value, receipt: &Value) -> Result<Dispatche
 }
 
 /// Dispatches one flag command. `event_ids` are the ids the allocator hands the events, in order,
-/// and `now_millis` the clock; both are the caller's so a check can replay what the original did.
-pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &Value, event_ids: &[&str], now_millis: i64) -> Result<Dispatched, DispatchError> {
+/// and `clock` reads the time in milliseconds (once for the command, then once per request response
+/// and queued-run cancel of a settle, as the original reads it); both are the caller's so a check
+/// can replay what the original did.
+pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &Value, event_ids: &[&str], clock: &mut dyn FnMut() -> i64) -> Result<Dispatched, DispatchError> {
     let kind = command["type"].as_str().unwrap_or_default();
     if !FLAG_COMMANDS.contains(&kind) {
         return Err(DispatchError::Declined("command type"));
@@ -113,6 +115,7 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
     let Some(thread) = payload.and_then(|p| serde_json::from_str::<Value>(&p).ok()) else {
         return Err(DispatchError::Declined("thread not in the projection"));
     };
+    let now_millis = clock();
     let now = iso(now_millis).ok_or(DispatchError::Declined("clock"))?;
     let refuse = |cause: String| -> Result<Dispatched, DispatchError> {
         let cause = cause.trim().to_owned();
@@ -125,6 +128,10 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
     if let Some(reason) = declined_cascade(db, kind, thread_id, &thread)? {
         return Err(DispatchError::Declined(reason));
     }
+    let mut ids = event_ids.iter();
+    let mut next_id = || ids.next().copied().ok_or(DispatchError::Declined("event ids"));
+    // Settle's request responses and queued-run cancels come before the thread's own event.
+    let mut events = Vec::new();
     if kind == "thread.settle" {
         if let Some(expected) = command.get("expectedLatestRunId").and_then(Value::as_str) {
             let latest: Option<String> = db
@@ -135,8 +142,33 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
                 return refuse("The thread received another run before settlement.".into());
             }
         }
-        if exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status IN ('preparing', 'starting', 'running', 'waiting')", thread_id)? {
+        let requests = payloads(db, "SELECT payload_json FROM orchestration_v2_projection_runtime_requests WHERE thread_id = ?1 AND status = 'pending' ORDER BY created_at ASC, runtime_request_id ASC", thread_id)?;
+        let blocking = requests.iter().any(|r| r["kind"] != "user_input" || r["responseCapability"]["type"] != "message");
+        let running = exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status IN ('preparing', 'starting', 'running', 'waiting')", thread_id)?;
+        // Queued runs whose message the user did not type are cancelled; a typed one holds settlement.
+        let mut automatic = Vec::new();
+        let mut typed_queued = false;
+        for run in payloads(db, "SELECT payload_json FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status = 'queued' ORDER BY ordinal ASC", thread_id)? {
+            let message = one(db, "SELECT payload_json FROM orchestration_v2_projection_messages WHERE message_id = ?1 AND thread_id = ?2", [run["userMessageId"].as_str().unwrap_or_default(), thread_id])?;
+            let has = |key: &str| message.as_ref().is_some_and(|m| m.get(key).is_some());
+            let auto = message.as_ref().is_some_and(|m| m["role"] == "user" && (m["createdBy"] != "user" || has("scheduledTaskId") || has("notification") || has("delegatedCompletion")));
+            if !auto {
+                typed_queued = true;
+            } else if has("delegatedCompletion") || message.as_ref().is_some_and(|m| m["context"].get("guest").is_some()) {
+                // disposeDelegatedCompletionCohort, guestShareAfterCancelledSend: not ported.
+                automatic.push(None);
+            } else {
+                automatic.push(Some(run));
+            }
+        }
+        if blocking {
+            return refuse(format!("Thread {thread_id} is waiting on an approval or question. Answer it before settling."));
+        }
+        if running {
             return refuse(format!("Thread {thread_id} is still running. Stop it before settling."));
+        }
+        if typed_queued {
+            return refuse(format!("Thread {thread_id} has a queued message. Send it or remove it from the queue before settling."));
         }
         // shortcut: any session work that might hold settlement goes to the original instead of
         // porting derivePendingBackgroundWork's settle variant; port it when settle runs in Rust.
@@ -145,6 +177,10 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
         if work {
             return Err(DispatchError::Declined("background work"));
         }
+        let Some(automatic) = automatic.into_iter().collect::<Option<Vec<_>>>() else {
+            return Err(DispatchError::Declined("delegated-completion cohort or guest send"));
+        };
+        settle_cancellations(db, thread_id, clock, &requests, &automatic, &mut events, &mut next_id)?;
     }
     let mut ctx = Context::default();
     if kind == "thread.unsettle"
@@ -168,12 +204,10 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
         ctx.mark_unread_visited_at = Some(crate::thread_updates::minus_one_millisecond(completed).ok_or(DispatchError::Declined("clock"))?);
     }
     let (event_type, updated) = plan_thread_update(command, &thread, now_millis, &ctx).ok_or(DispatchError::Declined("reducer"))?;
-    let mut ids = event_ids.iter();
-    let mut next_id = || ids.next().copied().ok_or(DispatchError::Declined("event ids"));
-    let mut events = vec![json!({
+    events.push(json!({
         "id": next_id()?, "type": event_type, "threadId": thread_id, "providerInstanceId": updated["providerInstanceId"],
         "occurredAt": now, "payload": updated,
-    })];
+    }));
     if kind == "thread.archive" {
         archive_cancellations(db, thread_id, &now, &mut events, &mut next_id)?;
     }
@@ -238,8 +272,8 @@ fn exists(db: &Connection, sql: &str, thread_id: &str) -> Result<bool, DispatchE
     db.query_row(sql, [thread_id], |_| Ok(())).optional().map(|r| r.is_some()).map_err(sql_failure)
 }
 
-/// The archive, unarchive and settle cases whose extra events (side chat cascade, cohort disposal,
-/// request responses, settle's queued-run cancellation, guest attachment cleanup) are not ported.
+/// The archive and unarchive cases whose extra events (side chat cascade, cohort disposal, guest
+/// attachment cleanup) are not ported. Settle's are checked where it runs.
 fn declined_cascade(db: &Connection, kind: &str, thread_id: &str, thread: &Value) -> Result<Option<&'static str>, DispatchError> {
     if !["thread.archive", "thread.unarchive", "thread.settle"].contains(&kind) {
         return Ok(None);
@@ -252,10 +286,10 @@ fn declined_cascade(db: &Connection, kind: &str, thread_id: &str, thread: &Value
     if kind != "thread.settle" && exists(db, side_chats, thread_id)? {
         return Ok(Some("side chats"));
     }
-    if kind == "thread.unarchive" {
+    if kind != "thread.archive" {
         return Ok(None);
     }
-    if kind == "thread.archive" {
+    {
         if thread.get("guestShare").is_some_and(|v| !v.is_null()) {
             return Ok(Some("guest share"));
         }
@@ -265,12 +299,84 @@ fn declined_cascade(db: &Connection, kind: &str, thread_id: &str, thread: &Value
         {
             return Ok(Some("delegated-completion cohort"));
         }
-    } else if exists(db, "SELECT 1 FROM orchestration_v2_projection_runtime_requests WHERE thread_id = ?1 AND status = 'pending'", thread_id)?
-        || exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status = 'queued'", thread_id)?
-    {
-        return Ok(Some("pending request or queued run"));
     }
     Ok(None)
+}
+
+/// The stored payload a query selects, if any.
+fn one<P: rusqlite::Params>(db: &Connection, sql: &str, params: P) -> Result<Option<Value>, DispatchError> {
+    let row: Option<String> = db.query_row(sql, params, |r| r.get(0)).optional().map_err(sql_failure)?;
+    row.map(|p| serde_json::from_str(&p).map_err(|_| DispatchError::Declined("stored payload"))).transpose()
+}
+
+/// A copy of a stored payload with some fields replaced.
+fn with(payload: &Value, fields: &[(&str, Value)]) -> Value {
+    let mut copy = payload.clone();
+    for (key, value) in fields {
+        copy[*key] = value.clone();
+    }
+    copy
+}
+
+/// Settle's cascade: each pending question answered by message is cancelled as
+/// `dispatchRuntimeRequestRespond` cancels one (no session, so no effect), then each automatic
+/// queued run as `queuedRunCancellationEvents` cancels it.
+fn settle_cancellations<'a>(db: &Connection, thread_id: &str, clock: &mut dyn FnMut() -> i64, requests: &[Value], automatic: &[Value], events: &mut Vec<Value>, next_id: &mut impl FnMut() -> Result<&'a str, DispatchError>) -> Result<(), DispatchError> {
+    let set_if = |event: &mut Value, key: &str, value: &Value| {
+        if !value.is_null() {
+            event[key] = value.clone();
+        }
+    };
+    for request in requests {
+        let now = &iso(clock()).ok_or(DispatchError::Declined("clock"))?;
+        let node_id = request["nodeId"].as_str().unwrap_or_default();
+        let node = one(db, "SELECT payload_json FROM orchestration_v2_projection_nodes WHERE thread_id = ?1 AND node_id = ?2", [thread_id, node_id])?;
+        let item = one(
+            db,
+            "SELECT payload_json FROM orchestration_v2_projection_turn_items WHERE thread_id = ?1 AND node_id = ?2 AND type IN ('approval_request', 'user_input_request') AND json_extract(payload_json, '$.requestId') = ?3 ORDER BY ordinal ASC LIMIT 1",
+            [thread_id, node_id, request["id"].as_str().unwrap_or_default()],
+        )?;
+        let node_run = node.as_ref().map(|n| n["runId"].clone()).unwrap_or(Value::Null);
+        let mut event = json!({ "id": next_id()?, "type": "runtime-request.updated", "threadId": thread_id, "nodeId": node_id, "occurredAt": now,
+            "payload": with(request, &[("status", json!("resolved")), ("resolvedAt", json!(now)), ("decision", json!("cancel"))]) });
+        set_if(&mut event, "runId", &node_run);
+        events.push(event);
+        if let Some(node) = node {
+            let mut event = json!({ "id": next_id()?, "type": "node.updated", "threadId": thread_id, "nodeId": node["id"], "occurredAt": now,
+                "payload": with(&node, &[("status", json!("cancelled")), ("completedAt", json!(now))]) });
+            set_if(&mut event, "runId", &node_run);
+            events.push(event);
+        }
+        if let Some(item) = item {
+            let mut event = json!({ "id": next_id()?, "type": "turn-item.updated", "threadId": thread_id, "occurredAt": now,
+                "payload": with(&item, &[("status", json!("cancelled")), ("completedAt", json!(now)), ("updatedAt", json!(now))]) });
+            set_if(&mut event, "runId", &item["runId"]);
+            set_if(&mut event, "nodeId", &item["nodeId"]);
+            events.push(event);
+        }
+    }
+    for run in automatic {
+        let now = &iso(clock()).ok_or(DispatchError::Declined("clock"))?;
+        let root = match run["rootNodeId"].as_str() {
+            Some(id) => one(db, "SELECT payload_json FROM orchestration_v2_projection_nodes WHERE thread_id = ?1 AND node_id = ?2", [thread_id, id])?,
+            None => None,
+        };
+        let attempt = match run["activeAttemptId"].as_str() {
+            Some(id) => one(db, "SELECT payload_json FROM orchestration_v2_projection_run_attempts WHERE thread_id = ?1 AND attempt_id = ?2", [thread_id, id])?,
+            None => None,
+        };
+        let base = json!({ "threadId": run["threadId"], "runId": run["id"], "providerInstanceId": run["providerInstanceId"], "occurredAt": now });
+        let mut event = with(&base, &[("id", json!(next_id()?)), ("type", json!("run.updated")), ("payload", with(run, &[("status", json!("cancelled")), ("queuePosition", Value::Null), ("completedAt", json!(now))]))]);
+        set_if(&mut event, "nodeId", &run["rootNodeId"]);
+        events.push(event);
+        if let (Some(attempt), Some(root)) = (&attempt, &root) {
+            events.push(with(&base, &[("id", json!(next_id()?)), ("type", json!("run-attempt.updated")), ("nodeId", root["id"].clone()), ("payload", with(attempt, &[("status", json!("cancelled")), ("completedAt", json!(now))]))]));
+        }
+        if let Some(root) = &root {
+            events.push(with(&base, &[("id", json!(next_id()?)), ("type", json!("node.updated")), ("nodeId", root["id"].clone()), ("payload", with(root, &[("status", json!("cancelled")), ("completedAt", json!(now))]))]));
+        }
+    }
+    Ok(())
 }
 
 /// The stored payloads a query selects, in its order.
@@ -356,7 +462,7 @@ fn iso_of(text: &str) -> Option<String> {
 mod tests {
     use super::*;
 
-    /// Runs `T3_DISPATCH_STEPS` (`{command, eventId, now}`) on the database copy `T3_DISPATCH_DB`
+    /// Runs `T3_DISPATCH_STEPS` (`{command, eventIds, clock}`) on the database copy `T3_DISPATCH_DB`
     /// and writes one result per step to `T3_DISPATCH_OUT`.
     #[test]
     #[ignore = "driven by scripts/check-dispatch.mjs"]
@@ -367,12 +473,22 @@ mod tests {
         let mut store = EventStore::default();
         let results: Vec<Value> = steps
             .iter()
-            .map(|s| match dispatch_thread_flag(&db, &mut store, &s["command"], &s["eventIds"].as_array().unwrap().iter().filter_map(Value::as_str).collect::<Vec<_>>(), s["now"].as_i64().unwrap()) {
+            .map(|s| {
+                // The original's clock readings; a reading equal to the one before is listed once.
+                let readings: Vec<i64> = s["clock"].as_array().unwrap().iter().filter_map(Value::as_i64).collect();
+                let mut next = 0;
+                let mut clock = || {
+                    next += 1;
+                    readings[(next - 1).min(readings.len() - 1)]
+                };
+                let ids: Vec<&str> = s["eventIds"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
+                match dispatch_thread_flag(&db, &mut store, &s["command"], &ids, &mut clock) {
                 Ok(d) => json!({ "ok": { "sequence": d.sequence, "events": d.stored.len(), "replayed": d.replayed } }),
                 Err(DispatchError::Refused(cause)) => json!({ "err": "OrchestratorDispatchError", "detail": cause }),
                 Err(DispatchError::PreviouslyRejected(detail)) => json!({ "err": "OrchestratorCommandPreviouslyRejectedError", "detail": detail }),
                 Err(DispatchError::IdConflict { receipt_thread }) => json!({ "err": "OrchestratorCommandIdConflictError", "detail": receipt_thread }),
                 Err(e) => json!({ "declined": format!("{e:?}") }),
+            }
             })
             .collect();
         std::fs::write(out, Value::Array(results).to_string()).unwrap();

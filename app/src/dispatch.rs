@@ -50,9 +50,10 @@ pub struct Dispatched {
     pub replayed: bool,
 }
 
-pub const FLAG_COMMANDS: [&str; 14] = [
+pub const FLAG_COMMANDS: [&str; 15] = [
     "thread.archive", "thread.settle", "thread.unarchive", "thread.unsettle", "thread.auto-settle.set", "thread.pin", "thread.unpin", "thread.pin.reorder",
     "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread", "thread.runtime-mode.set", "thread.tool-overrides.set",
+    "thread.metadata.update",
 ];
 
 /// A caller's `DispatchModeLimit` (MCP tools). The administrator's ceiling is not ported (ADR-031).
@@ -177,6 +178,19 @@ fn refusal(db: &Connection, command: &Value, thread: &Value) -> Result<Option<St
     let set = |key: &str| thread.get(key).is_some_and(|v| !v.is_null());
     if set("deletedAt") {
         return Ok(Some(format!("Thread {id} is deleted.")));
+    }
+    if kind == "thread.metadata.update" {
+        for (key, field, what) in [("expectedWorktreePath", "worktreePath", "worktree"), ("expectedBranch", "branch", "branch")] {
+            if command.get(key).is_some_and(|expected| *expected != thread[field]) {
+                return Ok(Some(format!("Thread {id} {what} changed before the metadata update could be applied.")));
+            }
+        }
+        if command["expectedEmpty"] == true
+            && (exists(db, "SELECT 1 FROM orchestration_v2_projection_messages WHERE thread_id = ?1", id)?
+                || exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1", id)?)
+        {
+            return Ok(Some(format!("Thread {id} is no longer empty.")));
+        }
     }
     if kind == "thread.archive" && set("archivedAt") {
         return Ok(Some(format!("Thread {id} is already archived.")));
@@ -527,6 +541,17 @@ fn mutate<'a>(
     if let Some(reason) = declined_cascade(kind, &thread) {
         return Err(DispatchError::Declined(reason));
     }
+    if kind == "thread.metadata.update" {
+        // A continuation queues a message (dispatchMessage); recovery and legacy links read runs and links.
+        if let Some(field) = ["continuation", "limitRecovery", "linkedPullRequest"].into_iter().find(|f| command.get(*f).is_some()) {
+            return Err(DispatchError::Declined(field));
+        }
+        // shortcut: a new worktree detaches live sessions after a background-work probe of the provider
+        // runtime, which Rust does not run yet; port with the providers (cut-over phase 3).
+        if command.get("worktreePath").is_some_and(|path| *path != thread["worktreePath"]) && !live_sessions(db, thread_id)?.is_empty() {
+            return Err(DispatchError::Declined("session detach"));
+        }
+    }
     if kind == "thread.runtime-mode.set" || kind == "thread.tool-overrides.set" {
         let tools_changed = kind == "thread.tool-overrides.set" && !tool_overrides_equal(&command["toolOverrides"], &thread["toolOverrides"]);
         let detaches = |s: &Value| tools_changed || (kind == "thread.runtime-mode.set" && s["capabilities"]["sessions"]["supportsRuntimeModeSwitchInSession"] != true);
@@ -620,6 +645,17 @@ fn mutate<'a>(
         "id": next_id()?, "type": event_type, "threadId": thread_id, "providerInstanceId": updated["providerInstanceId"],
         "occurredAt": now, "payload": updated,
     }));
+    if kind == "thread.metadata.update" {
+        // Queued even while no session is live: it runs after any in-flight turn start publishes one.
+        if updated["title"] != thread["title"] {
+            let id = format!("effect:{command_id}:provider-session.apply-thread-title");
+            effects.push(json!({ "id": id, "commandId": command_id, "threadId": thread_id, "request": { "type": "provider-session.apply-thread-title", "title": updated["title"] } }));
+        }
+        if command["regenerateTitle"] == true {
+            let id = format!("effect:{command_id}:thread-title.generate");
+            effects.push(json!({ "id": id, "commandId": command_id, "threadId": thread_id, "request": { "type": "thread-title.generate", "kind": { "type": "regenerate" } } }));
+        }
+    }
     if kind == "thread.archive" {
         archive_cancellations(db, thread_id, &now, events, next_id)?;
         dispose_all_cohorts(db, thread_id, &now, events, next_id)?;

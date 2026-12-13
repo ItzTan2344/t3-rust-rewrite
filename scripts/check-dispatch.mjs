@@ -19,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool", "t-att", "t-cohort3", "t-acp", "t-req"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool", "t-att", "t-cohort3", "t-acp", "t-req", "t-msg"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -170,6 +170,8 @@ seed.push({ commandId: "seed-t-cohort3", threadId: "t-cohort3", commandType: "ru
   effects: [{ id: "fx-turn", commandId: "seed-t-cohort3", threadId: "t-cohort3", request: { type: "provider-turn.start", runId: "run-e1" } }, { id: "fx-term", commandId: "seed-t-cohort3", threadId: "t-cohort3", request: { type: "terminal.cleanup" } }] });
 // A message attachment: deletion's attachment cleanup stays with the original.
 bg("t-att", [runEvent("t-att", "run-at", 1, T), message("t-att", "msg-run-at", "run-at", { attachments: [{ type: "image", id: "att-1", name: "a.png", mimeType: "image/png", sizeBytes: 10 }] })]);
+// A message with no run of its own: the thread is no longer empty.
+bg("t-msg", [message("t-msg", "msg-only", "run-none", {})]);
 const rolledBack = runEvent("t-bg-rb", "run-br1", 1, T);
 rolledBack.payload.status = "rolled_back";
 bg("t-bg-rb", [rolledBack, subagentItem("t-bg-rb", "item-br", "run-br1", 1, "provider_native"), runEvent("t-bg-rb", "run-br2", 2, T)]);
@@ -213,6 +215,15 @@ checks.push(mode("t-plain", "approval-required"), mode("t-plain", "approval-requ
   tools("t-settled-2", { mcpServers: { github: false, linear: true }, skills: { review: true } }), tools("t-block", { skills: {} }),
   tools("t-settled-2", { skills: { review: true }, mcpServers: { linear: true, github: false } }), tools("t-settled-2", { mcpServers: { github: true, linear: true }, skills: { review: true } }),
   tools("t-deleted", {}), tools("t-archived", { skills: { x: true } }));
+// Metadata: renames (the title effect only when the title changes), title regeneration, branch and
+// worktree on threads with no live session, the expected-state checks, an empty-thread check.
+const meta = (t, extra) => cmd("thread.metadata.update", t, extra);
+checks.push(meta("t-settled-2", { title: "Renamed" }), meta("t-settled-2", { title: "Renamed" }), meta("t-settled-2", { regenerateTitle: true }), meta("t-settled-2", { regenerateTitle: false }),
+  meta("t-settled-2", { regenerateTitle: true, title: "Both" }), meta("t-settled-2", { branch: "feat/x", worktreePath: "/w2" }), meta("t-settled-2", { expectedWorktreePath: "/other", title: "No" }),
+  meta("t-settled-2", { expectedWorktreePath: "/w2", expectedBranch: "feat/x", worktreePath: null, branch: null }), meta("t-settled-2", { expectedBranch: "feat/x", title: "No" }),
+  meta("t-queued", { expectedWorktreePath: null, expectedBranch: null, title: "Q" }), meta("t-plain", { worktreePath: null }), meta("t-plain", { expectedEmpty: true, title: "No" }),
+  meta("t-req", { expectedEmpty: true, title: "No" }), meta("t-msg", { expectedEmpty: true, title: "No" }), meta("t-acp", { expectedEmpty: true, title: "Still empty" }), meta("t-acp", { expectedEmpty: false, branch: "b" }),
+  meta("t-deleted", { title: "Gone" }), meta("t-archived", { title: "Archived rename" }), meta("t-acp", {}));
 // A caller's mode limit (MCP tools) is rechecked against the thread's modes after the receipt check;
 // its refusal records no receipt, so the same command passes once the limit allows it.
 const limited = (t, runtimeMode, interactionMode, id) => ({ ...cmd("thread.tag.set", t, { tag: "limit", tagged: true }), ...(id ? { commandId: id } : {}), limit: { runtimeMode, interactionMode } });
@@ -293,7 +304,7 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 // Cases left to the original: Rust must decline them and write nothing.
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
-const probes = [mode("t-acp", "auto"), tools("t-acp", { skills: { review: false } }), cmd("thread.settle", "t-missing"), cmd("thread.delete", "t-att"), { ...create("t-new3"), initialMessage: { messageId: "m-1", text: "hi", attachments: [] } }];
+const probes = [meta("t-settled-2", { continuation: { messageId: "m-c", text: "go" } }), meta("t-settled-2", { limitRecovery: null }), meta("t-settled-2", { linkedPullRequest: null }), meta("t-acp", { worktreePath: "/moved" }), mode("t-acp", "auto"), tools("t-acp", { skills: { review: false } }), cmd("thread.settle", "t-missing"), cmd("thread.delete", "t-att"), { ...create("t-new3"), initialMessage: { messageId: "m-1", text: "hi", attachments: [] } }];
 const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], eventTimes: [], receiptTime: Date.parse(T) })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }

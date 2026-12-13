@@ -2,7 +2,8 @@
 //! row (archive, settle, pin, tags, modes and the like), the event type and the updated thread
 //! payload the original builds in its `updatedThread` and `eventType` switches (ADR-046).
 //! `scripts/check-thread-updates.mjs` runs those very source lines against this port.
-//! Left to the original: snooze (ADR-034), pull request links and watches, metadata update,
+//! Left to the original: snooze (ADR-034), pull request links and watches, metadata update with
+//! `limitRecovery` or `linkedPullRequest`,
 //! workspace move, title regeneration, and every command that needs projection reads first.
 #![allow(dead_code)] // no caller until the dispatch loop exists (ADR-046)
 
@@ -207,6 +208,25 @@ pub fn plan_thread_update(command: &Value, thread: &Value, now_millis: i64, ctx:
             set(&mut t, "interactionMode", command_str("interactionMode"));
             t.insert("updatedAt".into(), now);
             "thread.interaction-mode-updated"
+        }
+        // Without `limitRecovery` and `linkedPullRequest`, which dispatch leaves to the original.
+        "thread.metadata.update" if command.get("limitRecovery").is_none() && command.get("linkedPullRequest").is_none() => {
+            if let Some(title) = command_str("title") {
+                t.insert("title".into(), title);
+                t.insert("titleRenamed".into(), Value::Bool(true));
+            }
+            for key in ["branch", "worktreePath"] {
+                if let Some(value) = command_str(key) {
+                    t.insert(key.into(), value);
+                }
+            }
+            if command["regenerateTitle"] == true {
+                t.insert("titleRegeneration".into(), json!({ "requestId": command["commandId"], "startedAt": now }));
+            } else if command["regenerateTitle"] == false || command.get("title").is_some() {
+                t.insert("titleRegeneration".into(), Value::Null);
+            }
+            t.insert("updatedAt".into(), now);
+            "thread.metadata-updated"
         }
         kind @ ("thread.model-selection.set" | "provider.switch") => {
             let selection = command.get("modelSelection")?.clone();

@@ -39,7 +39,7 @@ const layer = (dbPath: string) =>
 const brand = (command: any) => ({
   ...command,
   commandId: CommandId.make(command.commandId),
-  threadId: ThreadId.make(command.threadId),
+  ...(command.threadId === undefined ? {} : { threadId: ThreadId.make(command.threadId) }),
   ...(command.projectId === undefined ? {} : { projectId: ProjectId.make(command.projectId) }),
   // Decoded commands carry DateTimeUtc here, not the wire string.
   ...(command.settledAt === undefined ? {} : { settledAt: DateTime.makeUnsafe(command.settledAt) }),

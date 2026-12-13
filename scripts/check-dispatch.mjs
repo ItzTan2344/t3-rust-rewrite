@@ -28,6 +28,11 @@ const setup = [
   cmd("thread.delete", "t-deleted"),
   cmd("thread.tag.set", "t-tagged", { tag: "bug", tagged: true }),
 ];
+// Side chats of t-parent: one live, one archived before the parent, one deleted, one with a running
+// delegated task.
+const fork = (source, target, sideChat) => ({ type: "thread.fork", commandId: `c${++n}`, sourceThreadId: source, targetThreadId: target, sourcePoint: { type: "latest_stable" }, ...(sideChat ? { sideChat: true } : {}), createdBy: "user", creationSource: "web" });
+setup.push(create("t-parent"), fork("t-parent", "sc-1", true), fork("t-parent", "sc-2", true), fork("t-parent", "sc-3", true), fork("t-parent", "sc-busy", true),
+  cmd("thread.archive", "sc-2"), cmd("thread.delete", "sc-3"));
 const setupResults = await run(dbA, setup);
 const failed = setupResults.filter((r) => r.err);
 if (failed.length) console.log("setup refusals:", JSON.stringify(failed));
@@ -50,7 +55,7 @@ const session = (threadId, id, status, updatedAt, type = "provider-session.attac
   id: `ev-${id}-${threadId}`, type, threadId, driver: "codex", providerInstanceId: modelSelection.instanceId, occurredAt: T,
   payload: { id, driver: "codex", providerInstanceId: modelSelection.instanceId, status, cwd: "/work", model: null, capabilities: CodexProviderCapabilitiesV2, createdAt: T, updatedAt, lastError: null },
 });
-const sessions = [["t-plain", "ps-1", "ready", "2026-02-01T00:02:00.000Z"], ["t-plain", "ps-2", "stopped", "2026-02-01T00:01:00.000Z"], ["t-plain", "ps-0", "running", "2026-02-01T00:02:30.000Z"], ["t-tagged", "ps-3", "error", T], ["t-tagged", "ps-4", "waiting", T], ["t-settled", "ps-5", "starting", T], ["t-pinned", "ps-5", "starting", T], ["t-busy", "ps-6", "ready", T]];
+const sessions = [["t-plain", "ps-1", "ready", "2026-02-01T00:02:00.000Z"], ["t-plain", "ps-2", "stopped", "2026-02-01T00:01:00.000Z"], ["t-plain", "ps-0", "running", "2026-02-01T00:02:30.000Z"], ["t-tagged", "ps-3", "error", T], ["t-tagged", "ps-4", "waiting", T], ["t-settled", "ps-5", "starting", T], ["t-pinned", "ps-5", "starting", T], ["t-busy", "ps-6", "ready", T], ["sc-1", "ps-7", "ready", T], ["t-parent", "ps-8", "ready", T]];
 for (const [t, id, status, at] of sessions) seed.push({ commandId: `seed-${id}-${t}`, threadId: t, commandType: "provider-session.attach", acceptedAt: T, events: [session(t, id, status, at)], effects: [], now: T });
 // App-owned delegated tasks: one still running (archive refuses), one finished (its cohort is not ported).
 const subagent = (threadId, id, runId, status) => ({
@@ -58,6 +63,7 @@ const subagent = (threadId, id, runId, status) => ({
   payload: { id, threadId, runId, parentNodeId: `node-${id}`, origin: "app_owned", createdBy: "agent", driver: "codex", providerInstanceId: modelSelection.instanceId, providerThreadId: null, childThreadId: `child-${id}`, nativeTaskRef: null, prompt: "p", title: null, model: null, status, result: null, startedAt: T, completedAt: null, updatedAt: T },
 });
 seed.push({ commandId: "seed-sa-1", threadId: "t-busy", commandType: "run.start", acceptedAt: T, events: [subagent("t-busy", "sa-1", "run-b1", "running")], effects: [], now: T });
+seed.push({ commandId: "seed-sa-3", threadId: "sc-busy", commandType: "run.start", acceptedAt: T, events: [subagent("sc-busy", "sa-3", null, "running")], effects: [], now: T });
 seed.push({ commandId: "seed-sa-2", threadId: "t-cohort", commandType: "run.start", acceptedAt: T, events: [subagent("t-cohort", "sa-2", "run-c1", "completed")], effects: [], now: T });
 // Archive's cancellations: a preparing run with an open attempt, open and settled nodes, its running
 // workspace preparation item and another command; link requests closed by archive and settle.
@@ -144,7 +150,9 @@ for (const t of live) {
 }
 checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }), cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k1" }), cmd("thread.settle", "t-plain", { expectedLatestRunId: "run-p1" }), cmd("thread.archive", "t-busy"), cmd("thread.settle", "t-busy"), cmd("thread.archive", "t-settled-2"),
   cmd("thread.settle", "t-link"), cmd("thread.archive", "t-link"), cmd("thread.archive", "t-prep"), cmd("thread.archive", "t-queue2"), cmd("thread.unarchive", "t-prep"), cmd("thread.archive", "t-prep"),
-  cmd("thread.settle", "t-block"), cmd("thread.settle", "t-tool"), cmd("thread.settle", "t-typed"), cmd("thread.settle", "t-queued"), cmd("thread.settle", "t-ask"), cmd("thread.settle", "t-ask"), cmd("thread.unsettle", "t-ask"), cmd("thread.settle", "t-ask"));
+  cmd("thread.settle", "t-block"), cmd("thread.settle", "t-tool"), cmd("thread.settle", "t-typed"), cmd("thread.settle", "t-queued"), cmd("thread.settle", "t-ask"), cmd("thread.settle", "t-ask"), cmd("thread.unsettle", "t-ask"), cmd("thread.settle", "t-ask"),
+  cmd("thread.archive", "t-parent"), cmd("thread.unarchive", "t-parent"), cmd("thread.archive", "t-parent"), cmd("thread.unarchive", "sc-1"), cmd("thread.unarchive", "t-parent"),
+  cmd("thread.archive", "sc-1"), cmd("thread.unarchive", "sc-1"));
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
 const first = cmd("thread.pin", "t-plain");
 checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
@@ -156,21 +164,14 @@ const original = await run(dbA, checks);
 const read = new DatabaseSync(dbA, { readOnly: true });
 const receipt = (id) => read.prepare("SELECT accepted_at FROM orchestration_command_receipts WHERE command_id = ?").get(id);
 const eventsOf = (id) => read.prepare("SELECT event_id FROM orchestration_events WHERE command_id = ? ORDER BY sequence").all(id).map((r) => r.event_id);
-// The command's clock reading, then the later readings of its cascade: the times of the events
-// before the thread's own event, each listed once.
-const clockOf = (id) => {
-  const readings = [Date.parse(receipt(id)?.accepted_at ?? "2026-01-01T00:00:00.000Z")];
-  for (const { event_type, occurred_at } of read.prepare("SELECT event_type, occurred_at FROM orchestration_events WHERE command_id = ? ORDER BY sequence").all(id)) {
-    if (event_type.startsWith("thread.")) break;
-    const at = Date.parse(occurred_at);
-    if (at !== readings.at(-1)) readings.push(at);
-  }
-  return readings;
-};
+// The original's clock, replayed by event: each event's time, and the receipt's for a command
+// that wrote none.
+const timesOf = (id) => read.prepare("SELECT occurred_at FROM orchestration_events WHERE command_id = ? ORDER BY sequence").all(id).map((r) => Date.parse(r.occurred_at));
 const steps = checks.map((command) => ({
   command,
   eventIds: [...eventsOf(command.commandId), "unused"],
-  clock: clockOf(command.commandId),
+  eventTimes: timesOf(command.commandId),
+  receiptTime: Date.parse(receipt(command.commandId)?.accepted_at ?? "2026-01-01T00:00:00.000Z"),
 }));
 read.close();
 const rustRun = (db, name, list) => {
@@ -217,7 +218,7 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
 const probes = [cmd("thread.settle", "t-wake"), cmd("thread.archive", "t-cohort")];
-const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], clock: [Date.parse(T)] })));
+const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], eventTimes: [], receiptTime: Date.parse(T) })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }
 else console.log(`probes: ${probes.length} declined (${probed.map((r) => r.declined).join("; ")}), database unchanged`);

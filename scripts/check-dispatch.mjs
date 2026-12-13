@@ -19,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool", "t-att", "t-cohort3"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -158,6 +158,12 @@ bg("t-bg-free", [runEvent("t-bg-free", "run-bf", 1, T), providerThread("t-bg-fre
   item("t-bg-free", "item-bf1", "run-bf", 1, { type: "command_execution", status: "running", input: "npm run dev" }),
   subagentItem("t-bg-free", "item-bf2", "run-bf", 2, "app_owned"),
   item("t-bg-free", "item-bf3", "run-bf", 3, { type: "dynamic_tool", status: "running", toolName: "watch", input: { persistent: true } })]);
+// Deleted while running: the cohort closes on the cancelled run; a pending turn start is cancelled
+// with the deletion, a terminal cleanup is not.
+seed.push({ commandId: "seed-t-cohort3", threadId: "t-cohort3", commandType: "run.start", acceptedAt: T, now: T, events: [cohortRun("t-cohort3", "run-e1", 1, "running", { disposition: "open", nextGeneration: 2, delivery: null })],
+  effects: [{ id: "fx-turn", commandId: "seed-t-cohort3", threadId: "t-cohort3", request: { type: "provider-turn.start", runId: "run-e1" } }, { id: "fx-term", commandId: "seed-t-cohort3", threadId: "t-cohort3", request: { type: "terminal.cleanup" } }] });
+// A message attachment: deletion's attachment cleanup stays with the original.
+bg("t-att", [runEvent("t-att", "run-at", 1, T), message("t-att", "msg-run-at", "run-at", { attachments: [{ type: "image", id: "att-1", name: "a.png", mimeType: "image/png", sizeBytes: 10 }] })]);
 const rolledBack = runEvent("t-bg-rb", "run-br1", 1, T);
 rolledBack.payload.status = "rolled_back";
 bg("t-bg-rb", [rolledBack, subagentItem("t-bg-rb", "item-br", "run-br1", 1, "provider_native"), runEvent("t-bg-rb", "run-br2", 2, T)]);
@@ -198,6 +204,15 @@ const limited = (t, runtimeMode, interactionMode, id) => ({ ...cmd("thread.tag.s
 checks.push(limited("t-plain", "auto", "default", "lim-1"), limited("t-plain", "full-access", "plan", "lim-1"), limited("t-plain", "full-access", "default", "lim-1"), limited("t-plain", "auto", "default", "lim-1"),
   limited("t-deleted", "approval-required", "plan"), limited("t-archived", "auto-accept-edits", "default"), { ...cmd("thread.interaction-mode.set", "t-tagged", { interactionMode: "plan" }), limit: { runtimeMode: "full-access", interactionMode: "plan" } },
   limited("t-tagged", "full-access", "plan"), { ...cmd("thread.archive", "t-parent"), limit: { runtimeMode: "auto", interactionMode: "plan" } });
+// thread.create: a new thread, one with a renamed title and tool overrides, ids taken by a live
+// thread and by a tombstone, a retry. thread.delete: a fresh thread used only if unused, threads in
+// use (receipt only), runs, attempts, nodes, requests, cohorts and sessions of the seeded threads, a
+// parent with its side chats, a deleted thread deleted again, a retry; then create over a tombstone.
+const created = cmd("thread.create", "t-new", { projectId: "project-1", title: "New", modelSelection, runtimeMode: "auto", interactionMode: "plan", branch: "main", worktreePath: "/w", createdBy: "agent", creationSource: "web" });
+checks.push(created, { ...created }, { ...create("t-new2"), titleRenamed: true, toolOverrides: { mcpServers: { github: false }, skills: { review: true } } }, create("t-plain"), create("t-deleted"),
+  { ...cmd("thread.delete", "t-new2"), onlyIfUnused: true }, { ...cmd("thread.delete", "t-plain"), onlyIfUnused: true }, { ...cmd("thread.delete", "t-ask"), onlyIfUnused: true });
+const deletion = cmd("thread.delete", "t-prep");
+checks.push(deletion, { ...deletion }, ...["t-block", "t-cohort2", "t-busy", "t-tagged", "t-wake", "t-parent", "t-deleted", "t-queued", "t-cohort3"].map((t) => cmd("thread.delete", t)), create("t-new2"), create("t-prep"));
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
 const first = cmd("thread.pin", "t-plain");
 checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
@@ -240,7 +255,7 @@ const dump = (path) => {
   for (const { name } of db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts%' AND name NOT LIKE '%migrations%' ORDER BY name").all()) {
     const q = db.prepare(`SELECT * FROM ${name}`);
     q.setReadBigInts(true);
-    const rows = q.all().map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !(name === "orchestration_v2_projection_metadata" && k === "updated_at") && !(name === "orchestration_v2_effect_outbox" && ["available_at", "created_at", "updated_at"].includes(k))).map(([k, v]) => [k, typeof v === "bigint" ? String(v) : norm(v)])));
+    const rows = q.all().map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !(name === "orchestration_v2_projection_metadata" && k === "updated_at") && !(name === "orchestration_v2_effect_outbox" && ["available_at", "created_at", "updated_at", "completed_at"].includes(k))).map(([k, v]) => [k, typeof v === "bigint" ? String(v) : norm(v)])));
     rows.sort((a, b) => (J(a) < J(b) ? -1 : 1));
     if (rows.length) result[name] = rows;
   }
@@ -263,7 +278,7 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 // Cases left to the original: Rust must decline them and write nothing.
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
-const probes = [cmd("thread.settle", "t-missing")];
+const probes = [cmd("thread.settle", "t-missing"), cmd("thread.delete", "t-att"), { ...create("t-new3"), initialMessage: { messageId: "m-1", text: "hi", attachments: [] } }];
 const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], eventTimes: [], receiptTime: Date.parse(T) })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }

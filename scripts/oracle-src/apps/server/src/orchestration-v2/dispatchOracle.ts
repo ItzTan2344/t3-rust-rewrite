@@ -60,7 +60,7 @@ export async function run(dbPath: string, commands: ReadonlyArray<any>) {
         continue;
       }
       const error: any = Cause.findErrorOption(exit.cause).pipe((o) => (o._tag === "Some" ? o.value : undefined));
-      const detail = error?.cause ?? error?.detail ?? error?.receiptThreadId ?? (error?.mode && `${error.mode} ${error.runtimeMode}/${error.interactionMode}`);
+      const detail = error?.cause ?? error?.detail ?? error?.receiptThreadId ?? (error?.mode && `${error.mode} ${error.runtimeMode}/${error.interactionMode}`) ?? error?.message;
       out.push({ err: error?._tag ?? "defect", detail: typeof detail === "string" ? detail.trim() : String(detail) });
     }
     return out;

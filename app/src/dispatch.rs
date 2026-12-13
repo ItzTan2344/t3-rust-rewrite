@@ -1,4 +1,6 @@
-//! `Orchestrator.dispatchCommandWithReceipt` for the thread flag commands: archive, unarchive, settle,
+//! `Orchestrator.dispatchCommandWithReceipt` for `thread.create` (without an initial message or a
+//! native import), `thread.delete` (its cascade, `onlyIfUnused`; a thread that may hold attachments is
+//! declined) and the thread flag commands: archive, unarchive, settle,
 //! unsettle, auto-settle, pin, unpin, both reorders, tags, interaction mode and mark-unread
 //! (`dispatchThreadMutation`'s checks, `thread_updates` for the change, the provider-session detach
 //! of archive and settle, archive's queued and preparing run cancellation, settle's cancels of
@@ -32,6 +34,8 @@ pub enum DispatchError {
     PreviouslyRejected(String),
     /// `OrchestratorCommandIdConflictError`: the receipt belongs to another thread.
     IdConflict { receipt_thread: String },
+    /// `OrchestratorThreadAlreadyExistsError`: create's id is taken, tombstones included (a rejected receipt stands).
+    ThreadExists(String),
     /// `OrchestratorThreadAboveModeLimitError`: no receipt, since the caller's modes can change.
     AboveModeLimit { mode: &'static str, runtime_mode: String, interaction_mode: String },
     /// The original handles this and the port does not: send it there.
@@ -91,6 +95,9 @@ impl Lane {
     }
 }
 
+/// Not a thread id: thread ids are non-empty trimmed strings.
+const DELETION_LOCK: &str = "";
+
 /// `threadDispatch.withLock` around `dispatchCommandWithReceipt`: commands on one thread run one at
 /// a time; archive and unarchive also hold their live side chats, parent first.
 #[derive(Default)]
@@ -143,13 +150,19 @@ impl Dispatcher {
         &self, db: &Connection, command: &Value, limit: Option<&ModeLimit>, event_ids: &[&str], clock: &mut dyn FnMut(usize) -> i64,
     ) -> Result<Dispatched, DispatchError> {
         let thread_id = command["threadId"].as_str().unwrap_or_default();
-        let mut guard = self.lock(thread_id);
-        if matches!(command["type"].as_str(), Some("thread.archive" | "thread.unarchive")) {
-            for side in live_side_chat_ids(db, thread_id)? {
-                guard.add(&side);
-            }
+        let delete = command["type"] == "thread.delete";
+        // `withDeletionLock`: one deletion at a time, taken before any thread lock.
+        let mut guard = self.lock(if delete { DELETION_LOCK } else { thread_id });
+        guard.add(thread_id);
+        let cascade = match command["type"].as_str() {
+            Some("thread.archive" | "thread.unarchive") => live_side_chat_ids(db, thread_id)?,
+            Some("thread.delete") => deletion_cascade_ids(db, thread_id)?,
+            _ => Vec::new(),
+        };
+        for id in cascade {
+            guard.add(&id);
         }
-        dispatch_thread_flag(db, &self.lane, command, limit, event_ids, clock)
+        dispatch_thread_command(db, &self.lane, command, limit, event_ids, clock)
     }
 }
 
@@ -200,15 +213,15 @@ fn replay(db: &Connection, command: &Value, receipt: &Value) -> Result<Dispatche
     Ok(Dispatched { sequence: receipt["resultSequence"].as_i64().unwrap_or_default(), stored, replayed: true })
 }
 
-/// Dispatches one flag command. `event_ids` are the ids the allocator hands the events, in order,
+/// Dispatches one flag, create or delete command. `event_ids` are the ids the allocator hands the events, in order,
 /// and `clock` reads the time in milliseconds where the original does (the command's, each settle
 /// request response and queued-run cancel, each side chat's), given the index of the event the
 /// reading will stamp next; both are the caller's so a check can replay what the original did.
-pub fn dispatch_thread_flag(
+pub fn dispatch_thread_command(
     db: &Connection, lane: &Lane, command: &Value, limit: Option<&ModeLimit>, event_ids: &[&str], clock: &mut dyn FnMut(usize) -> i64,
 ) -> Result<Dispatched, DispatchError> {
     let kind = command["type"].as_str().unwrap_or_default();
-    if !FLAG_COMMANDS.contains(&kind) {
+    if !FLAG_COMMANDS.contains(&kind) && kind != "thread.create" && kind != "thread.delete" {
         return Err(DispatchError::Declined("command type"));
     }
     let command_id = command["commandId"].as_str().unwrap_or_default();
@@ -230,15 +243,34 @@ pub fn dispatch_thread_flag(
     let mut ids = event_ids.iter();
     let mut next_id = || ids.next().copied().ok_or(DispatchError::Declined("event ids"));
     let (mut events, mut effects) = (Vec::new(), Vec::new());
+    let mut cancel_unsettled = None;
     // liveSideChatIds and the parent's archive time, both read before the parent changes.
     let cascade = kind == "thread.archive" || kind == "thread.unarchive";
     let side_chats = if cascade { live_side_chat_ids(db, thread_id)? } else { Vec::new() };
     let parent_archived_at = stored_thread(db, thread_id)?.and_then(|t| t["archivedAt"].as_str().and_then(millis_of));
-    if let Err(e) = mutate(db, command, &mut events, &mut effects, &mut next_id, clock) {
-        let DispatchError::Refused(cause) = e else { return Err(e) };
+    let planned = match kind {
+        "thread.create" => plan_create(db, command, &mut events, &mut next_id, clock),
+        "thread.delete" => {
+            // Checked under the thread lock: a message sent since the client looked keeps the thread.
+            if command["onlyIfUnused"] == true
+                && (exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1", thread_id)?
+                    || exists(db, "SELECT 1 FROM orchestration_v2_projection_messages WHERE thread_id = ?1", thread_id)?)
+            {
+                return receipt_only(db, command, clock);
+            }
+            cancel_unsettled = Some((DELETE_CANCELS.as_slice(), "Thread deleted."));
+            plan_deletions(db, command, &mut events, &mut effects, &mut next_id, clock)
+        }
+        _ => mutate(db, command, &mut events, &mut effects, &mut next_id, clock),
+    };
+    if let Err(e) = planned {
+        let cause = match &e {
+            DispatchError::Refused(cause) | DispatchError::ThreadExists(cause) => cause.clone(),
+            _ => return Err(e),
+        };
         let at = iso(clock(0)).ok_or(DispatchError::Declined("clock"))?;
         commit_rejected_command(db, command_id, thread_id, kind, &at, &cause).map_err(commit_failure)?;
-        return Err(DispatchError::Refused(cause));
+        return Err(e);
     }
     // Archive takes the live side chats; unarchive restores those this parent's archive took.
     for side in side_chats {
@@ -264,7 +296,7 @@ pub fn dispatch_thread_flag(
     let accepted_at = events.last().and_then(|e| e["occurredAt"].as_str()).map(str::to_owned).ok_or(DispatchError::Declined("no events"))?;
     let typed = events.iter().map(|e| schemas().decode("domainEvent", e)).collect::<Result<Vec<_>, _>>().map_err(|_| DispatchError::Declined("event schema"))?;
     let commit = CommandCommit {
-        command_id, thread_id, command_type: kind, accepted_at: &accepted_at, events: &typed, effects: &effects, cancel_unsettled: None, now: &accepted_at,
+        command_id, thread_id, command_type: kind, accepted_at: &accepted_at, events: &typed, effects: &effects, cancel_unsettled, now: &accepted_at,
     };
     let committed = {
         let mut store = lane.store.lock().unwrap_or_else(|e| e.into_inner());
@@ -284,6 +316,196 @@ pub fn dispatch_thread_flag(
         return Err(DispatchError::IdConflict { receipt_thread: committed.receipt["aggregateId"].as_str().unwrap_or_default().to_owned() });
     }
     Ok(Dispatched { sequence: committed.receipt["resultSequence"].as_i64().unwrap_or_default(), stored: committed.stored, replayed: !committed.committed })
+}
+
+/// Effects a deletion cancels: a continuation would hold off the purge, a late title would bring
+/// text back, and a start still opening its session would attach it after the detach.
+const DELETE_CANCELS: [&str; 4] = ["provider-runtime.continue", "thread-title.generate", "provider-turn.start", "provider-turn.restart"];
+
+/// A command that commits no events still records its receipt (`dispatchCommandWithReceipt`'s
+/// empty plan): a delete with `onlyIfUnused` of a thread in use.
+fn receipt_only(db: &Connection, command: &Value, clock: &mut dyn FnMut(usize) -> i64) -> Result<Dispatched, DispatchError> {
+    let thread_id = command["threadId"].as_str().unwrap_or_default();
+    let sequence = crate::event_store::latest_agent_sequence(db, Some(thread_id)).map_err(sql_failure)?;
+    let receipt = json!({
+        "commandId": command["commandId"], "aggregateKind": "thread", "aggregateId": thread_id, "commandType": command["type"],
+        "acceptedAt": iso(clock(0)).ok_or(DispatchError::Declined("clock"))?, "resultSequence": sequence, "status": "accepted", "error": null,
+    });
+    if !crate::event_store::receipt_insert_if_absent(db, &receipt).map_err(sql_failure)? {
+        // Another dispatch of this id got there first.
+        let stored = receipt_get(db, command["commandId"].as_str().unwrap_or_default()).map_err(sql_failure)?.ok_or(DispatchError::Declined("receipt"))?;
+        return replay(db, command, &stored);
+    }
+    Ok(Dispatched { sequence, stored: Vec::new(), replayed: false })
+}
+
+/// `dispatchThreadCreate` without an initial message, a native import or the dropped link,
+/// delegation and workflow fields (ADR-015), which go to the original.
+fn plan_create<'a>(
+    db: &Connection, command: &Value, events: &mut Vec<Value>, next_id: &mut impl FnMut() -> Result<&'a str, DispatchError>, clock: &mut dyn FnMut(usize) -> i64,
+) -> Result<(), DispatchError> {
+    if ["initialMessage", "importedNativeThread", "linkOrigin", "delegatedFrom", "workflowRun"].iter().any(|k| command.get(*k).is_some()) {
+        return Err(DispatchError::Declined("thread.create field"));
+    }
+    let thread_id = command["threadId"].as_str().unwrap_or_default();
+    // Tombstones reserve their ids too; recreating one would overwrite its history.
+    if stored_thread(db, thread_id)?.is_some() {
+        return Err(DispatchError::ThreadExists(format!("Thread {thread_id} already exists. Use a new thread id.")));
+    }
+    let now = iso(clock(events.len())).ok_or(DispatchError::Declined("clock"))?;
+    let instance = &command["modelSelection"]["instanceId"];
+    let mut thread = json!({
+        "createdBy": command["createdBy"], "creationSource": command["creationSource"], "id": thread_id, "projectId": command["projectId"], "title": command["title"],
+        "providerInstanceId": instance, "modelSelection": command["modelSelection"], "runtimeMode": command["runtimeMode"], "interactionMode": command["interactionMode"],
+        "branch": command["branch"], "worktreePath": command["worktreePath"], "activeProviderThreadId": null, "pullRequests": [],
+        "lineage": { "parentThreadId": null, "relationshipToParent": null, "rootThreadId": thread_id },
+        "forkedFrom": null, "createdAt": now, "updatedAt": now, "archivedAt": null, "settledOverride": null, "settledAt": null,
+        "snoozedUntil": null, "snoozedAt": null, "lastVisitedAt": null, "deletedAt": null,
+    });
+    if command["titleRenamed"] == true {
+        thread["titleRenamed"] = json!(true);
+    }
+    if let Some(overrides) = command.get("toolOverrides") {
+        thread["toolOverrides"] = overrides.clone();
+    }
+    events.push(json!({ "id": next_id()?, "type": "thread.created", "threadId": thread_id, "providerInstanceId": instance, "occurredAt": now, "payload": thread }));
+    Ok(())
+}
+
+/// `liveDeletionCascadeIds`: the live side chats, then breadth first the live subagent and side
+/// chat threads of the same root under the thread or under one already taken.
+fn deletion_cascade_ids(db: &Connection, thread_id: &str) -> Result<Vec<String>, DispatchError> {
+    let mut queue = vec![thread_id.to_owned()];
+    queue.extend(live_side_chat_ids(db, thread_id)?);
+    let mut q = db
+        .prepare(
+            "SELECT t.thread_id, json_extract(t.payload_json, '$.lineage.parentThreadId') FROM orchestration_v2_projection_threads t
+             WHERE CASE WHEN json_valid(t.payload_json) THEN json_extract(t.payload_json, '$.lineage.rootThreadId') END = (
+                 SELECT json_extract(member.payload_json, '$.lineage.rootThreadId') FROM orchestration_v2_projection_threads member WHERE member.thread_id = ?1)
+               AND t.deleted_at IS NULL AND json_extract(t.payload_json, '$.lineage.parentThreadId') IS NOT NULL
+               AND (json_extract(t.payload_json, '$.lineage.relationshipToParent') = 'subagent' OR json_extract(t.payload_json, '$.lineage.sideChat') = 1)
+             ORDER BY t.thread_id",
+        )
+        .map_err(sql_failure)?;
+    let nested: Vec<(String, String)> = q.query_map([thread_id], |r| Ok((r.get(0)?, r.get(1)?))).map_err(sql_failure)?.collect::<Result<_, _>>().map_err(sql_failure)?;
+    let mut index = 0;
+    while index < queue.len() {
+        for (child, parent) in &nested {
+            if *parent == queue[index] && !queue.contains(child) {
+                queue.push(child.clone());
+            }
+        }
+        index += 1;
+    }
+    Ok(queue.split_off(1))
+}
+
+/// The thread and its cascade (`<id>:cascade:<thread>`), each planned as `planThreadDeletion`
+/// plans it, at one clock reading.
+fn plan_deletions<'a>(
+    db: &Connection, command: &Value, events: &mut Vec<Value>, effects: &mut Vec<Value>, next_id: &mut impl FnMut() -> Result<&'a str, DispatchError>, clock: &mut dyn FnMut(usize) -> i64,
+) -> Result<(), DispatchError> {
+    let command_id = command["commandId"].as_str().unwrap_or_default();
+    let thread_id = command["threadId"].as_str().unwrap_or_default();
+    let now = iso(clock(events.len())).ok_or(DispatchError::Declined("clock"))?;
+    let cascade = deletion_cascade_ids(db, thread_id)?;
+    plan_deletion(db, command_id, thread_id, &now, events, effects, next_id)?;
+    for side in cascade {
+        plan_deletion(db, &format!("{command_id}:cascade:{side}"), &side, &now, events, effects, next_id)?;
+    }
+    Ok(())
+}
+
+/// `planThreadDeletion` for one thread.
+fn plan_deletion<'a>(
+    db: &Connection, command_id: &str, thread_id: &str, now: &str, events: &mut Vec<Value>, effects: &mut Vec<Value>, next_id: &mut impl FnMut() -> Result<&'a str, DispatchError>,
+) -> Result<(), DispatchError> {
+    let Some(thread) = stored_thread(db, thread_id)? else {
+        return Err(DispatchError::Declined("thread not in the projection"));
+    };
+    if may_hold_attachments(db, thread_id)? {
+        return Err(DispatchError::Declined("attachments"));
+    }
+    let deleted_at = if thread["deletedAt"].is_null() { json!(now) } else { thread["deletedAt"].clone() };
+    let payload = with(&thread, &[("deletedAt", deleted_at), ("titleRegeneration", Value::Null), ("updatedAt", json!(now))]);
+    events.push(json!({ "id": next_id()?, "type": "thread.deleted", "threadId": thread_id, "providerInstanceId": thread["providerInstanceId"], "occurredAt": now, "payload": payload }));
+    let mut runs = payloads(db, "SELECT payload_json FROM orchestration_v2_projection_runs WHERE thread_id = ?1 ORDER BY ordinal ASC", [thread_id])?;
+    let active: Vec<Value> = runs.iter().filter(|r| ["preparing", "queued", "starting", "running", "waiting"].iter().any(|s| r["status"] == *s)).cloned().collect();
+    let instance = |run_id: &Value| active.iter().find(|r| &r["id"] == run_id).map(|r| r["providerInstanceId"].clone());
+    for run in &active {
+        let payload = with(run, &[("status", json!("cancelled")), ("queuePosition", Value::Null), ("completedAt", json!(now))]);
+        if let Some(stored) = runs.iter_mut().find(|r| r["id"] == run["id"]) {
+            *stored = payload.clone();
+        }
+        events.push(json!({ "id": next_id()?, "type": "run.updated", "threadId": thread_id, "runId": run["id"], "providerInstanceId": run["providerInstanceId"], "occurredAt": now, "payload": payload }));
+    }
+    for attempt in payloads(db, "SELECT payload_json FROM orchestration_v2_projection_run_attempts WHERE thread_id = ?1 ORDER BY run_id ASC, attempt_ordinal ASC", [thread_id])? {
+        let Some(provider) = instance(&attempt["runId"]) else { continue };
+        if attempt["status"] != "pending" && attempt["status"] != "running" {
+            continue;
+        }
+        events.push(json!({ "id": next_id()?, "type": "run-attempt.updated", "threadId": thread_id, "runId": attempt["runId"], "nodeId": attempt["rootNodeId"], "providerInstanceId": provider, "occurredAt": now,
+            "payload": with(&attempt, &[("status", json!("cancelled")), ("completedAt", json!(now))]) }));
+    }
+    for node in payloads(db, "SELECT payload_json FROM orchestration_v2_projection_nodes WHERE thread_id = ?1 ORDER BY COALESCE(started_at, ''), node_id ASC", [thread_id])? {
+        let Some(provider) = instance(&node["runId"]) else { continue };
+        if !["pending", "running", "waiting"].iter().any(|s| node["status"] == *s) {
+            continue;
+        }
+        events.push(json!({ "id": next_id()?, "type": "node.updated", "threadId": thread_id, "runId": node["runId"], "nodeId": node["id"], "providerInstanceId": provider, "occurredAt": now,
+            "payload": with(&node, &[("status", json!("cancelled")), ("completedAt", json!(now))]) }));
+    }
+    for request in payloads(db, "SELECT payload_json FROM orchestration_v2_projection_runtime_requests WHERE thread_id = ?1 AND status = 'pending' ORDER BY created_at ASC, runtime_request_id ASC", [thread_id])? {
+        let resolved = [("status", json!("cancelled")), ("responseCapability", json!({ "type": "not_resumable", "reason": "The thread was deleted." })), ("resolvedAt", json!(now))];
+        events.push(json!({ "id": next_id()?, "type": "runtime-request.updated", "threadId": thread_id, "nodeId": request["nodeId"], "occurredAt": now, "payload": with(&request, &resolved) }));
+    }
+    // Cohorts read the runs as cancelled above, so disposing one cannot revive its run.
+    let tasks = payloads(db, "SELECT payload_json FROM orchestration_v2_projection_subagents WHERE thread_id = ?1 AND origin = 'app_owned' ORDER BY COALESCE(started_at, ''), subagent_id ASC", [thread_id])?;
+    let mut parent_ids: Vec<&Value> = Vec::new();
+    for id in runs.iter().filter(|r| r.get("delegatedCompletion").is_some()).map(|r| &r["id"]).chain(tasks.iter().map(|t| &t["runId"]).filter(|id| !id.is_null())) {
+        if !parent_ids.contains(&id) {
+            parent_ids.push(id);
+        }
+    }
+    for id in parent_ids {
+        let Some(parent) = runs.iter().find(|r| r["id"] == *id) else { continue };
+        let own: Vec<Value> = tasks.iter().filter(|t| t["runId"] == *id).cloned().collect();
+        dispose_cohort(parent, &own, now, events, next_id)?;
+    }
+    // An errored session can still own a reusable live runtime.
+    for session in bound_sessions(db, thread_id)?.into_iter().filter(|s| s["status"] != "stopped") {
+        let session_id = &session["id"];
+        events.push(json!({
+            "id": next_id()?, "type": "provider-session.detached", "threadId": thread_id, "driver": session["driver"], "providerInstanceId": session["providerInstanceId"], "occurredAt": now,
+            "payload": { "providerSessionId": session_id, "detachedAt": now, "reason": "Thread deleted." },
+        }));
+        effects.push(json!({ "id": format!("effect:{command_id}:provider-session.detach:{}", session_id.as_str().unwrap_or_default()), "commandId": command_id, "threadId": thread_id,
+            "request": { "type": "provider-session.detach", "providerSessionId": session_id, "detail": "Thread deleted.", "revokeMcpCredential": true } }));
+    }
+    // The original also queues the dropped scheduled-task and preview cleanups (ADR-015); kept so the outbox matches.
+    for kind in ["scheduled-tasks.cleanup", "terminal.cleanup", "preview.cleanup", "thread-content.purge"] {
+        effects.push(json!({ "id": format!("effect:{command_id}:{kind}"), "commandId": command_id, "threadId": thread_id, "request": { "type": kind } }));
+    }
+    Ok(())
+}
+
+/// Whether `getThreadAttachmentIds` could return anything: a message, question answer, render or
+/// app output of the thread, a deleted fork source it would release, or a guest's pending files.
+/// shortcut: such a delete goes to the original instead of porting the attachment walk; port it
+/// with the attachment cleanup worker.
+fn may_hold_attachments(db: &Connection, thread_id: &str) -> Result<bool, DispatchError> {
+    Ok(exists(db, "SELECT 1 FROM orchestration_v2_projection_messages WHERE thread_id = ?1 AND json_array_length(payload_json, '$.attachments') > 0", thread_id)?
+        || exists(db, "SELECT 1 FROM orchestration_v2_projection_turn_items WHERE thread_id = ?1 AND ((type = 'dynamic_tool' AND (payload_json LIKE '%htmlRender%' OR payload_json LIKE '%t3McpApp%' OR payload_json LIKE '%preview_recording_stop%'))
+             OR (type = 'user_input_request' AND json_type(payload_json, '$.questionAnswer.attachmentsByQuestionId') IS NOT NULL))", thread_id)?
+        || exists(db, "WITH RECURSIVE source(thread_id) AS (
+               SELECT json_extract(thread.payload_json, '$.forkedFrom.threadId') FROM orchestration_v2_projection_threads AS thread
+               WHERE thread.thread_id = ?1 AND json_extract(thread.payload_json, '$.forkedFrom.type') = 'run' AND json_extract(thread.payload_json, '$.lineage.sideChat') IS NOT 1
+               UNION
+               SELECT json_extract(thread.payload_json, '$.forkedFrom.threadId') FROM orchestration_v2_projection_threads AS thread JOIN source USING (thread_id)
+               WHERE thread.deleted_at IS NOT NULL AND json_extract(thread.payload_json, '$.forkedFrom.type') = 'run' AND json_extract(thread.payload_json, '$.lineage.sideChat') IS NOT 1)
+             SELECT 1 FROM source JOIN orchestration_v2_projection_threads AS thread USING (thread_id) WHERE thread.deleted_at IS NOT NULL", thread_id)?
+        || exists(db, "SELECT 1 FROM orchestration_v2_projection_threads AS thread, json_each(thread.payload_json, '$.guestShare.messages') AS message, json_each(message.value, '$.attachments')
+             WHERE thread.thread_id = ?1 AND json_extract(message.value, '$.status') = 'pending'", thread_id)?)
 }
 
 /// `dispatchThreadMutation` for one thread: its checks, then its events and effects appended to
@@ -701,6 +923,11 @@ fn archive_cancellations<'a>(db: &Connection, thread_id: &str, now: &str, events
 
 /// `getThreadProviderContext(...).providerSessions` that are neither stopped nor failed.
 fn live_sessions(db: &Connection, thread_id: &str) -> Result<Vec<Value>, DispatchError> {
+    Ok(bound_sessions(db, thread_id)?.into_iter().filter(|s| s["status"] != "stopped" && s["status"] != "error").collect())
+}
+
+/// The sessions bound to the thread, in `updated_at`, id order.
+fn bound_sessions(db: &Connection, thread_id: &str) -> Result<Vec<Value>, DispatchError> {
     let mut q = db
         .prepare(
             "SELECT session.payload_json FROM orchestration_v2_projection_provider_sessions AS session
@@ -711,10 +938,7 @@ fn live_sessions(db: &Connection, thread_id: &str) -> Result<Vec<Value>, Dispatc
     let rows = q.query_map([thread_id], |r| r.get::<_, String>(0)).map_err(sql_failure)?;
     let mut live = Vec::new();
     for row in rows {
-        let session: Value = serde_json::from_str(&row.map_err(sql_failure)?).map_err(|_| DispatchError::Declined("provider session"))?;
-        if session["status"] != "stopped" && session["status"] != "error" {
-            live.push(session);
-        }
+        live.push(serde_json::from_str(&row.map_err(sql_failure)?).map_err(|_| DispatchError::Declined("provider session"))?);
     }
     Ok(live)
 }
@@ -761,6 +985,7 @@ mod tests {
                     Err(DispatchError::Refused(cause)) => json!({ "err": "OrchestratorDispatchError", "detail": cause }),
                     Err(DispatchError::PreviouslyRejected(detail)) => json!({ "err": "OrchestratorCommandPreviouslyRejectedError", "detail": detail }),
                     Err(DispatchError::IdConflict { receipt_thread }) => json!({ "err": "OrchestratorCommandIdConflictError", "detail": receipt_thread }),
+                    Err(DispatchError::ThreadExists(message)) => json!({ "err": "OrchestratorThreadAlreadyExistsError", "detail": message }),
                     Err(DispatchError::AboveModeLimit { mode, runtime_mode, interaction_mode }) => {
                         json!({ "err": "OrchestratorThreadAboveModeLimitError", "detail": format!("{mode} {runtime_mode}/{interaction_mode}") })
                     }

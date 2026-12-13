@@ -9,6 +9,7 @@ import {
   ThreadId,
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
@@ -40,6 +41,8 @@ const brand = (command: any) => ({
   commandId: CommandId.make(command.commandId),
   threadId: ThreadId.make(command.threadId),
   ...(command.projectId === undefined ? {} : { projectId: ProjectId.make(command.projectId) }),
+  // Decoded commands carry DateTimeUtc here, not the wire string.
+  ...(command.settledAt === undefined ? {} : { settledAt: DateTime.makeUnsafe(command.settledAt) }),
 });
 
 /** Dispatches each command in order; returns what each answered. */

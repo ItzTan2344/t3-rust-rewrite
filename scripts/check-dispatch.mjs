@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run, modelSelection } from "../../apps/server/src/orchestration-v2/dispatchOracle.ts";
 import { run as commit } from "../../apps/server/src/orchestration-v2/commitCommandOracle.ts";
+import { CodexProviderCapabilitiesV2 } from "../../apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "t3-dispatch-"));
 const [dbA, dbB] = [join(dir, "orig.sqlite"), join(dir, "rust.sqlite")];
@@ -18,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -37,8 +38,28 @@ const runEvent = (threadId, id, ordinal, completedAt) => ({
   payload: { id, threadId, ordinal, providerInstanceId: modelSelection.instanceId, modelSelection, providerThreadId: null, userMessageId: `msg-${id}`, rootNodeId: null, activeAttemptId: null,
     status: completedAt ? "completed" : "running", requestedAt: "2026-02-01T00:00:00.000Z", startedAt: "2026-02-01T00:00:01.000Z", completedAt, checkpointId: null, contextHandoffId: null },
 });
-const runs = [["t-plain", "run-p1", 1, "2026-02-01T00:05:00.123Z"], ["t-settled", "run-s1", 1, "2026-02-01T00:06:00.000Z"], ["t-pinned", "run-k1", 1, "2026-02-01T00:07:00.000Z"], ["t-pinned", "run-k2", 2, null], ["t-tagged", "run-g1", 1, "2026-02-01T00:08:00.001Z"]];
-const committed = await commit(dbA, runs.map(([t, id, o, at]) => ({ commandId: `seed-${id}`, threadId: t, commandType: "run.start", acceptedAt: "2026-02-01T00:00:00.000Z", events: [runEvent(t, id, o, at)], effects: [], now: "2026-02-01T00:00:00.000Z" })));
+const runs = [["t-plain", "run-p1", 1, "2026-02-01T00:05:00.123Z"], ["t-settled", "run-s1", 1, "2026-02-01T00:06:00.000Z"], ["t-pinned", "run-k1", 1, "2026-02-01T00:07:00.000Z"], ["t-pinned", "run-k2", 2, null], ["t-tagged", "run-g1", 1, "2026-02-01T00:08:00.001Z"], ["t-queued", "run-q1", 1, "queued"], ["t-busy", "run-b1", 1, "2026-02-01T00:09:00.000Z"], ["t-cohort", "run-c1", 1, "2026-02-01T00:09:00.000Z"]];
+const T = "2026-02-01T00:00:00.000Z";
+const seed = runs.map(([t, id, o, at]) => {
+  const e = runEvent(t, id, o, at === "queued" ? null : at);
+  if (at === "queued") Object.assign(e.payload, { status: "queued", startedAt: null });
+  return { commandId: `seed-${id}`, threadId: t, commandType: "run.start", acceptedAt: T, events: [e], effects: [], now: T };
+});
+// Provider sessions for archive and settle to detach: live, stopped and failed ones, one shared by two threads.
+const session = (threadId, id, status, updatedAt, type = "provider-session.attached") => ({
+  id: `ev-${id}-${threadId}`, type, threadId, driver: "codex", providerInstanceId: modelSelection.instanceId, occurredAt: T,
+  payload: { id, driver: "codex", providerInstanceId: modelSelection.instanceId, status, cwd: "/work", model: null, capabilities: CodexProviderCapabilitiesV2, createdAt: T, updatedAt, lastError: null },
+});
+const sessions = [["t-plain", "ps-1", "ready", "2026-02-01T00:02:00.000Z"], ["t-plain", "ps-2", "stopped", "2026-02-01T00:01:00.000Z"], ["t-plain", "ps-0", "running", "2026-02-01T00:02:30.000Z"], ["t-tagged", "ps-3", "error", T], ["t-tagged", "ps-4", "waiting", T], ["t-settled", "ps-5", "starting", T], ["t-pinned", "ps-5", "starting", T], ["t-busy", "ps-6", "ready", T]];
+for (const [t, id, status, at] of sessions) seed.push({ commandId: `seed-${id}-${t}`, threadId: t, commandType: "provider-session.attach", acceptedAt: T, events: [session(t, id, status, at)], effects: [], now: T });
+// App-owned delegated tasks: one still running (archive refuses), one finished (its cohort is not ported).
+const subagent = (threadId, id, runId, status) => ({
+  id: `ev-${id}`, type: "subagent.updated", threadId, occurredAt: T,
+  payload: { id, threadId, runId, parentNodeId: `node-${id}`, origin: "app_owned", createdBy: "agent", driver: "codex", providerInstanceId: modelSelection.instanceId, providerThreadId: null, childThreadId: `child-${id}`, nativeTaskRef: null, prompt: "p", title: null, model: null, status, result: null, startedAt: T, completedAt: null, updatedAt: T },
+});
+seed.push({ commandId: "seed-sa-1", threadId: "t-busy", commandType: "run.start", acceptedAt: T, events: [subagent("t-busy", "sa-1", "run-b1", "running")], effects: [], now: T });
+seed.push({ commandId: "seed-sa-2", threadId: "t-cohort", commandType: "run.start", acceptedAt: T, events: [subagent("t-cohort", "sa-2", "run-c1", "completed")], effects: [], now: T });
+const committed = await commit(dbA, seed);
 if (committed.some((r) => r.error)) console.log("run seeding failed:", JSON.stringify(committed.filter((r) => r.error)));
 copyFileSync(dbA, dbB);
 
@@ -57,8 +78,12 @@ for (const t of live) {
     cmd("thread.unsettle", t), cmd("thread.unsettle", t, { restoreUnsettledAt: "2026-01-02T03:04:05.000Z" }), cmd("thread.unsettle", t, { restoreUnsettledAt: null }), cmd("thread.unsettle", t, { restoreUnsettledAt: "not a time" }),
     cmd("thread.unarchive", t), cmd("thread.unarchive", t),
     cmd("thread.mark-unread", t), cmd("thread.mark-unread", t),
+    cmd("thread.settle", t, { expectedLatestRunId: "run-other" }), cmd("thread.settle", t), cmd("thread.settle", t), cmd("thread.settle", t, { settledAt: "2026-01-05T00:00:00.000Z" }),
+    cmd("thread.archive", t), cmd("thread.archive", t), cmd("thread.settle", t), cmd("thread.unarchive", t),
+    cmd("thread.unsettle", t), cmd("thread.settle", t, { settledAt: "2026-01-06T00:00:00.000Z" }),
   );
 }
+checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }), cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k1" }), cmd("thread.settle", "t-plain", { expectedLatestRunId: "run-p1" }), cmd("thread.archive", "t-busy"), cmd("thread.settle", "t-busy"), cmd("thread.archive", "t-settled-2"));
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
 const first = cmd("thread.pin", "t-plain");
 checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
@@ -69,20 +94,23 @@ const original = await run(dbA, checks);
 // What the original did: its clock and event ids per command.
 const read = new DatabaseSync(dbA, { readOnly: true });
 const receipt = (id) => read.prepare("SELECT accepted_at FROM orchestration_command_receipts WHERE command_id = ?").get(id);
-const eventOf = (id) => read.prepare("SELECT event_id FROM orchestration_events WHERE command_id = ? ORDER BY sequence LIMIT 1").get(id);
+const eventsOf = (id) => read.prepare("SELECT event_id FROM orchestration_events WHERE command_id = ? ORDER BY sequence").all(id).map((r) => r.event_id);
 const steps = checks.map((command) => ({
   command,
-  eventId: eventOf(command.commandId)?.event_id ?? "unused",
+  eventIds: [...eventsOf(command.commandId), "unused"],
   now: Date.parse(receipt(command.commandId)?.accepted_at ?? "2026-01-01T00:00:00.000Z"),
 }));
 read.close();
-writeFileSync(join(dir, "steps.json"), JSON.stringify(steps));
-const out = join(dir, "rust.json");
-execFileSync("cargo", ["test", "--release", "--quiet", "--manifest-path", join(import.meta.dirname, "../app/Cargo.toml"), "dispatch_steps", "--", "--ignored", "--nocapture"], {
-  stdio: "inherit",
-  env: { ...process.env, T3_DISPATCH_DB: dbB, T3_DISPATCH_STEPS: join(dir, "steps.json"), T3_DISPATCH_OUT: out },
-});
-const rust = JSON.parse(readFileSync(out, "utf8"));
+const rustRun = (db, name, list) => {
+  writeFileSync(join(dir, `${name}.steps.json`), JSON.stringify(list));
+  const out = join(dir, `${name}.json`);
+  execFileSync("cargo", ["test", "--release", "--quiet", "--manifest-path", join(import.meta.dirname, "../app/Cargo.toml"), "dispatch_steps", "--", "--ignored", "--nocapture"], {
+    stdio: "inherit",
+    env: { ...process.env, T3_DISPATCH_DB: db, T3_DISPATCH_STEPS: join(dir, `${name}.steps.json`), T3_DISPATCH_OUT: out },
+  });
+  return JSON.parse(readFileSync(out, "utf8"));
+};
+const rust = rustRun(dbB, "rust", steps);
 
 const J = JSON.stringify;
 const sortKeys = (v) => (Array.isArray(v) ? v.map(sortKeys) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v);
@@ -93,7 +121,7 @@ const dump = (path) => {
   for (const { name } of db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '%_fts%' AND name NOT LIKE '%migrations%' ORDER BY name").all()) {
     const q = db.prepare(`SELECT * FROM ${name}`);
     q.setReadBigInts(true);
-    const rows = q.all().map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !(name === "orchestration_v2_projection_metadata" && k === "updated_at")).map(([k, v]) => [k, typeof v === "bigint" ? String(v) : norm(v)])));
+    const rows = q.all().map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !(name === "orchestration_v2_projection_metadata" && k === "updated_at") && !(name === "orchestration_v2_effect_outbox" && ["available_at", "created_at", "updated_at"].includes(k))).map(([k, v]) => [k, typeof v === "bigint" ? String(v) : norm(v)])));
     rows.sort((a, b) => (J(a) < J(b) ? -1 : 1));
     if (rows.length) result[name] = rows;
   }
@@ -112,5 +140,14 @@ for (const t of new Set([...Object.keys(a), ...Object.keys(b)])) {
   const k = Math.max(0, x.findIndex((r, i) => J(r) !== J(y[i])));
   console.log(`${t}: DIFFER (original ${x.length} rows, rust ${y.length}) at ${k}\n  original ${J(x[k] ?? null).slice(0, 600)}\n  rust     ${J(y[k] ?? null).slice(0, 600)}`);
 }
+if (declined.length) { bad++; console.log(`Rust declined ${declined.length} checked commands; first ${J(checks[declined[0]])}: ${rust[declined[0]].declined}`); }
+// Cases left to the original: Rust must decline them and write nothing.
+const dbC = join(dir, "probe.sqlite");
+copyFileSync(dbB, dbC);
+const probes = [cmd("thread.settle", "t-queued"), cmd("thread.archive", "t-queued"), cmd("thread.archive", "t-cohort")];
+const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], now: Date.parse(T) })));
+const notDeclined = probed.filter((r) => !r.declined);
+if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }
+else console.log(`probes: ${probes.length} declined (${probed.map((r) => r.declined).join("; ")}), database unchanged`);
 console.log(`${checks.length} commands, ${declined.length} declined by Rust, tables with rows ${Object.keys(a).length}, events ${a.orchestration_events?.length}`);
 process.exit(bad ? 1 : 0);

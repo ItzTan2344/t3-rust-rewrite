@@ -19,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool", "t-att", "t-cohort3"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2", "t-ask", "t-block", "t-typed", "t-wake", "t-tool", "t-cohort2", "t-bg", "t-bg-sub", "t-bg-aw", "t-bg-free", "t-bg-rb", "t-bg-tool", "t-att", "t-cohort3", "t-acp", "t-req"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -56,6 +56,10 @@ const session = (threadId, id, status, updatedAt, type = "provider-session.attac
   payload: { id, driver: "codex", providerInstanceId: modelSelection.instanceId, status, cwd: "/work", model: null, capabilities: CodexProviderCapabilitiesV2, createdAt: T, updatedAt, lastError: null },
 });
 const sessions = [["t-plain", "ps-1", "ready", "2026-02-01T00:02:00.000Z"], ["t-plain", "ps-2", "stopped", "2026-02-01T00:01:00.000Z"], ["t-plain", "ps-0", "running", "2026-02-01T00:02:30.000Z"], ["t-tagged", "ps-3", "error", T], ["t-tagged", "ps-4", "waiting", T], ["t-settled", "ps-5", "starting", T], ["t-pinned", "ps-5", "starting", T], ["t-busy", "ps-6", "ready", T], ["sc-1", "ps-7", "ready", T], ["t-parent", "ps-8", "ready", T]];
+// A session that cannot switch runtime mode in place: runtime mode and tool changes detach it (left to the original).
+const acp = session("t-acp", "ps-acp", "ready", T);
+acp.payload.capabilities = { ...CodexProviderCapabilitiesV2, sessions: { ...CodexProviderCapabilitiesV2.sessions, supportsRuntimeModeSwitchInSession: false } };
+seed.push({ commandId: "seed-ps-acp", threadId: "t-acp", commandType: "provider-session.attach", acceptedAt: T, events: [acp], effects: [], now: T });
 for (const [t, id, status, at] of sessions) seed.push({ commandId: `seed-${id}-${t}`, threadId: t, commandType: "provider-session.attach", acceptedAt: T, events: [session(t, id, status, at)], effects: [], now: T });
 // App-owned delegated tasks: one still running (archive refuses), one finished (its cohort is not ported).
 const subagent = (threadId, id, runId, status) => ({
@@ -110,6 +114,8 @@ seed.push({ commandId: "seed-ask", threadId: "t-ask", commandType: "run.start", 
   message("t-ask", "msg-run-a2", "run-a2", { createdBy: "agent" }),
   queuedRun("t-ask", "run-a3", 3), message("t-ask", "msg-run-a3", "run-a3", { scheduledTaskId: "task-1" }),
 ] });
+// A pending request on a finished run: changed tools wait for it.
+seed.push({ commandId: "seed-req", threadId: "t-req", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [runEvent("t-req", "run-tr", 1, T), ask("t-req", "rq-tr", "node-tr", { type: "message" }, T)] });
 seed.push({ commandId: "seed-block", threadId: "t-block", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
   plainNode("t-block", "node-b1", null, "user_input_request", "waiting"), ask("t-block", "rq-b1", "node-b1", { type: "live", providerSessionId: "ps-6" }, T),
   queuedRun("t-block", "run-b9", 1), message("t-block", "msg-run-b9", "run-b9", {}),
@@ -198,6 +204,15 @@ checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }),
   cmd("thread.archive", "sc-1"), cmd("thread.unarchive", "sc-1"),
   cmd("thread.archive", "t-cohort"), cmd("thread.archive", "t-cohort2"), cmd("thread.settle", "t-wake"),
   ...["t-bg", "t-bg-sub", "t-bg-tool", "t-bg-aw", "t-bg-free", "t-bg-rb"].map((t) => cmd("thread.settle", t)));
+// Runtime mode and tools: no detach here (Codex switches modes in place; no live session or unchanged
+// tools), unfinished runs and pending requests refuse changed tools, equal tools in any key order pass.
+const mode = (t, runtimeMode) => cmd("thread.runtime-mode.set", t, { runtimeMode });
+const tools = (t, toolOverrides) => cmd("thread.tool-overrides.set", t, { toolOverrides });
+checks.push(mode("t-plain", "approval-required"), mode("t-plain", "approval-required"), mode("t-deleted", "auto"), mode("t-archived", "auto"), mode("t-plain", "full-access"),
+  tools("t-plain", { mcpServers: {}, skills: {} }), tools("t-acp", {}), tools("t-queued", {}), tools("t-queued", { skills: { review: false } }), tools("t-block", { skills: { review: false } }), tools("t-req", { skills: { review: false } }),
+  tools("t-settled-2", { mcpServers: { github: false, linear: true }, skills: { review: true } }), tools("t-block", { skills: {} }),
+  tools("t-settled-2", { skills: { review: true }, mcpServers: { linear: true, github: false } }), tools("t-settled-2", { mcpServers: { github: true, linear: true }, skills: { review: true } }),
+  tools("t-deleted", {}), tools("t-archived", { skills: { x: true } }));
 // A caller's mode limit (MCP tools) is rechecked against the thread's modes after the receipt check;
 // its refusal records no receipt, so the same command passes once the limit allows it.
 const limited = (t, runtimeMode, interactionMode, id) => ({ ...cmd("thread.tag.set", t, { tag: "limit", tagged: true }), ...(id ? { commandId: id } : {}), limit: { runtimeMode, interactionMode } });
@@ -278,7 +293,7 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 // Cases left to the original: Rust must decline them and write nothing.
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
-const probes = [cmd("thread.settle", "t-missing"), cmd("thread.delete", "t-att"), { ...create("t-new3"), initialMessage: { messageId: "m-1", text: "hi", attachments: [] } }];
+const probes = [mode("t-acp", "auto"), tools("t-acp", { skills: { review: false } }), cmd("thread.settle", "t-missing"), cmd("thread.delete", "t-att"), { ...create("t-new3"), initialMessage: { messageId: "m-1", text: "hi", attachments: [] } }];
 const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], eventTimes: [], receiptTime: Date.parse(T) })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }

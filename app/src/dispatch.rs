@@ -50,9 +50,9 @@ pub struct Dispatched {
     pub replayed: bool,
 }
 
-pub const FLAG_COMMANDS: [&str; 12] = [
+pub const FLAG_COMMANDS: [&str; 14] = [
     "thread.archive", "thread.settle", "thread.unarchive", "thread.unsettle", "thread.auto-settle.set", "thread.pin", "thread.unpin", "thread.pin.reorder",
-    "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread",
+    "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread", "thread.runtime-mode.set", "thread.tool-overrides.set",
 ];
 
 /// A caller's `DispatchModeLimit` (MCP tools). The administrator's ceiling is not ported (ADR-031).
@@ -527,6 +527,22 @@ fn mutate<'a>(
     if let Some(reason) = declined_cascade(kind, &thread) {
         return Err(DispatchError::Declined(reason));
     }
+    if kind == "thread.runtime-mode.set" || kind == "thread.tool-overrides.set" {
+        let tools_changed = kind == "thread.tool-overrides.set" && !tool_overrides_equal(&command["toolOverrides"], &thread["toolOverrides"]);
+        let detaches = |s: &Value| tools_changed || (kind == "thread.runtime-mode.set" && s["capabilities"]["sessions"]["supportsRuntimeModeSwitchInSession"] != true);
+        // shortcut: a detach first asks the live provider runtime (sessionHasBackgroundWork), which Rust
+        // does not run yet; port the detach with the providers (cut-over phase 3).
+        if live_sessions(db, thread_id)?.iter().any(detaches) {
+            return Err(DispatchError::Declined("session detach"));
+        }
+        // threadHasUnfinishedWork: a session's tools are fixed when it opens.
+        if tools_changed
+            && (exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status NOT IN ('completed', 'failed', 'cancelled', 'interrupted', 'rolled_back')", thread_id)?
+                || exists(db, "SELECT 1 FROM orchestration_v2_projection_runtime_requests WHERE thread_id = ?1 AND status = 'pending'", thread_id)?)
+        {
+            return refuse("Tools can change once the thread's current work finishes.".into());
+        }
+    }
     // Settle's request responses and queued-run cancels come before the thread's own event.
     if kind == "thread.settle" {
         if let Some(expected) = command.get("expectedLatestRunId").and_then(Value::as_str) {
@@ -678,6 +694,12 @@ ORDER BY i.ordinal ASC, i.turn_item_id ASC", [thread_id])?
     let tasks = pending_tasks(false, latest.as_deref(), providers.iter().map(|(id, t)| (*id, t.as_slice())), &items, Vec::new());
     // Commands and monitors hold only when awaited: they are as often a dev server as a wait.
     Ok(tasks.as_array().is_some_and(|ts| ts.iter().any(|t| t["awaited"] == true || t["kind"] == "subagent" || t["kind"] == "background_task")))
+}
+
+/// `threadToolOverridesEqual`: equal whatever the key order; absent and empty read alike.
+fn tool_overrides_equal(left: &Value, right: &Value) -> bool {
+    let switches = |v: &Value, key: &str| v.get(key).and_then(Value::as_object).cloned().unwrap_or_default();
+    ["mcpServers", "skills"].iter().all(|key| switches(left, key) == switches(right, key))
 }
 
 /// The thread's stored payload, deleted or not.

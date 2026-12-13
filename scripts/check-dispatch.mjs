@@ -192,6 +192,12 @@ checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }),
   cmd("thread.archive", "sc-1"), cmd("thread.unarchive", "sc-1"),
   cmd("thread.archive", "t-cohort"), cmd("thread.archive", "t-cohort2"), cmd("thread.settle", "t-wake"),
   ...["t-bg", "t-bg-sub", "t-bg-tool", "t-bg-aw", "t-bg-free", "t-bg-rb"].map((t) => cmd("thread.settle", t)));
+// A caller's mode limit (MCP tools) is rechecked against the thread's modes after the receipt check;
+// its refusal records no receipt, so the same command passes once the limit allows it.
+const limited = (t, runtimeMode, interactionMode, id) => ({ ...cmd("thread.tag.set", t, { tag: "limit", tagged: true }), ...(id ? { commandId: id } : {}), limit: { runtimeMode, interactionMode } });
+checks.push(limited("t-plain", "auto", "default", "lim-1"), limited("t-plain", "full-access", "plan", "lim-1"), limited("t-plain", "full-access", "default", "lim-1"), limited("t-plain", "auto", "default", "lim-1"),
+  limited("t-deleted", "approval-required", "plan"), limited("t-archived", "auto-accept-edits", "default"), { ...cmd("thread.interaction-mode.set", "t-tagged", { interactionMode: "plan" }), limit: { runtimeMode: "full-access", interactionMode: "plan" } },
+  limited("t-tagged", "full-access", "plan"), { ...cmd("thread.archive", "t-parent"), limit: { runtimeMode: "auto", interactionMode: "plan" } });
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
 const first = cmd("thread.pin", "t-plain");
 checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
@@ -206,8 +212,9 @@ const eventsOf = (id) => read.prepare("SELECT event_id FROM orchestration_events
 // The original's clock, replayed by event: each event's time, and the receipt's for a command
 // that wrote none.
 const timesOf = (id) => read.prepare("SELECT occurred_at FROM orchestration_events WHERE command_id = ? ORDER BY sequence").all(id).map((r) => Date.parse(r.occurred_at));
-const steps = checks.map((command) => ({
+const steps = checks.map(({ limit, ...command }) => ({
   command,
+  ...(limit ? { limit } : {}),
   eventIds: [...eventsOf(command.commandId), "unused"],
   eventTimes: timesOf(command.commandId),
   receiptTime: Date.parse(receipt(command.commandId)?.accepted_at ?? "2026-01-01T00:00:00.000Z"),

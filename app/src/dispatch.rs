@@ -7,9 +7,13 @@
 //! archive and of a settled wake, `commit_command` for the commit). Anything else, an unknown
 //! thread, a configured mode limit, and the archive and settle cases still left to the original
 //! (a guest share or guest send, a side chat the original would refuse) are
-//! declined (ADR-040, ADR-046). Locks, the publish after commit and the queue follow-ups of other
-//! command types wait for the live dispatch loop. Proof: `scripts/check-dispatch.mjs`.
+//! declined (ADR-040, ADR-046). `Dispatcher` adds the caller's mode limit recheck, the per-thread
+//! locks and the publish after commit; the queue follow-ups of other command types wait for the live
+//! dispatch loop. Proof: `scripts/check-dispatch.mjs`.
 #![allow(dead_code)] // no caller until the dispatch loop exists (ADR-046)
+
+use std::collections::HashSet;
+use std::sync::{Condvar, Mutex};
 
 use rusqlite::{Connection, OptionalExtension};
 use serde_json::{Value, json};
@@ -28,6 +32,8 @@ pub enum DispatchError {
     PreviouslyRejected(String),
     /// `OrchestratorCommandIdConflictError`: the receipt belongs to another thread.
     IdConflict { receipt_thread: String },
+    /// `OrchestratorThreadAboveModeLimitError`: no receipt, since the caller's modes can change.
+    AboveModeLimit { mode: &'static str, runtime_mode: String, interaction_mode: String },
     /// The original handles this and the port does not: send it there.
     Declined(&'static str),
     Commit(String),
@@ -44,6 +50,108 @@ pub const FLAG_COMMANDS: [&str; 12] = [
     "thread.archive", "thread.settle", "thread.unarchive", "thread.unsettle", "thread.auto-settle.set", "thread.pin", "thread.unpin", "thread.pin.reorder",
     "thread.active.reorder", "thread.tag.set", "thread.interaction-mode.set", "thread.mark-unread",
 ];
+
+/// A caller's `DispatchModeLimit` (MCP tools). The administrator's ceiling is not ported (ADR-031).
+pub struct ModeLimit<'a> {
+    pub runtime_mode: &'a str,
+    pub interaction_mode: &'a str,
+}
+
+/// `exceededDispatchModeLimit`. An unknown mode ranks above every known one.
+fn exceeded(limit: &ModeLimit, runtime_mode: &str, interaction_mode: &str) -> Option<&'static str> {
+    let runtime = |m: &str| ["approval-required", "auto-accept-edits", "auto", "full-access"].iter().position(|k| *k == m).unwrap_or(usize::MAX);
+    let interaction = |m: &str| ["plan", "default"].iter().position(|k| *k == m).unwrap_or(usize::MAX);
+    if runtime(runtime_mode) > runtime(limit.runtime_mode) {
+        Some("runtime")
+    } else if interaction(interaction_mode) > interaction(limit.interaction_mode) {
+        Some("interaction")
+    } else {
+        None
+    }
+}
+
+/// EventSink's publish lane: the commit and the publish of its stored events happen in one critical
+/// section, so subscribers see events in sequence order. It owns the event store's append hints.
+pub struct Lane {
+    store: Mutex<EventStore>,
+    events: tokio::sync::broadcast::Sender<(i64, Value)>,
+}
+
+impl Default for Lane {
+    fn default() -> Self {
+        // shortcut: a bounded channel where the original's PubSub is unbounded; a lagging subscriber
+        // gets `Lagged` and must reread from the event log, as the polling streams already do.
+        Self { store: Mutex::default(), events: tokio::sync::broadcast::channel(1024).0 }
+    }
+}
+
+impl Lane {
+    pub fn subscribe(&self) -> tokio::sync::broadcast::Receiver<(i64, Value)> {
+        self.events.subscribe()
+    }
+}
+
+/// `threadDispatch.withLock` around `dispatchCommandWithReceipt`: commands on one thread run one at
+/// a time; archive and unarchive also hold their live side chats, parent first.
+#[derive(Default)]
+pub struct Dispatcher {
+    held: Mutex<HashSet<String>>,
+    released: Condvar,
+    pub lane: Lane,
+}
+
+pub struct ThreadGuard<'a> {
+    dispatcher: &'a Dispatcher,
+    ids: Vec<String>,
+}
+
+impl ThreadGuard<'_> {
+    /// Waits for the thread, keeping the locks already held (the original nests `withLock`).
+    fn add(&mut self, id: &str) {
+        if self.ids.iter().any(|held| held == id) {
+            return;
+        }
+        let mut held = self.dispatcher.held.lock().unwrap_or_else(|e| e.into_inner());
+        while held.contains(id) {
+            held = self.dispatcher.released.wait(held).unwrap_or_else(|e| e.into_inner());
+        }
+        held.insert(id.to_owned());
+        self.ids.push(id.to_owned());
+    }
+}
+
+impl Drop for ThreadGuard<'_> {
+    fn drop(&mut self) {
+        let mut held = self.dispatcher.held.lock().unwrap_or_else(|e| e.into_inner());
+        for id in &self.ids {
+            held.remove(id);
+        }
+        self.dispatcher.released.notify_all();
+    }
+}
+
+impl Dispatcher {
+    pub fn lock(&self, thread_id: &str) -> ThreadGuard<'_> {
+        let mut guard = ThreadGuard { dispatcher: self, ids: Vec::new() };
+        guard.add(thread_id);
+        guard
+    }
+
+    /// `dispatchWithReceipt` for the flag commands. Blocks while another command holds a thread it
+    /// needs, so callers on the async runtime run it with `spawn_blocking`.
+    pub fn dispatch(
+        &self, db: &Connection, command: &Value, limit: Option<&ModeLimit>, event_ids: &[&str], clock: &mut dyn FnMut(usize) -> i64,
+    ) -> Result<Dispatched, DispatchError> {
+        let thread_id = command["threadId"].as_str().unwrap_or_default();
+        let mut guard = self.lock(thread_id);
+        if matches!(command["type"].as_str(), Some("thread.archive" | "thread.unarchive")) {
+            for side in live_side_chat_ids(db, thread_id)? {
+                guard.add(&side);
+            }
+        }
+        dispatch_thread_flag(db, &self.lane, command, limit, event_ids, clock)
+    }
+}
 
 fn commit_failure(e: CommitError) -> DispatchError {
     DispatchError::Commit(format!("{e:?}"))
@@ -96,7 +204,9 @@ fn replay(db: &Connection, command: &Value, receipt: &Value) -> Result<Dispatche
 /// and `clock` reads the time in milliseconds where the original does (the command's, each settle
 /// request response and queued-run cancel, each side chat's), given the index of the event the
 /// reading will stamp next; both are the caller's so a check can replay what the original did.
-pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &Value, event_ids: &[&str], clock: &mut dyn FnMut(usize) -> i64) -> Result<Dispatched, DispatchError> {
+pub fn dispatch_thread_flag(
+    db: &Connection, lane: &Lane, command: &Value, limit: Option<&ModeLimit>, event_ids: &[&str], clock: &mut dyn FnMut(usize) -> i64,
+) -> Result<Dispatched, DispatchError> {
     let kind = command["type"].as_str().unwrap_or_default();
     if !FLAG_COMMANDS.contains(&kind) {
         return Err(DispatchError::Declined("command type"));
@@ -107,6 +217,15 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
         Some(receipt) if receipt["aggregateKind"] == "thread" => return replay(db, command, &receipt),
         Some(_) => return Err(DispatchError::Declined("receipt of a project command")),
         None => {}
+    }
+    // Rechecked under the lock: the user may have raised the thread's modes since the caller's preflight.
+    if let Some(limit) = limit
+        && let Some(shell) = crate::shell::thread_shells(db, &[thread_id.to_owned()]).ok_or(DispatchError::Declined("thread shell"))?.first()
+    {
+        let (runtime_mode, interaction_mode) = (shell["runtimeMode"].as_str().unwrap_or_default(), shell["interactionMode"].as_str().unwrap_or_default());
+        if let Some(mode) = exceeded(limit, runtime_mode, interaction_mode) {
+            return Err(DispatchError::AboveModeLimit { mode, runtime_mode: runtime_mode.to_owned(), interaction_mode: interaction_mode.to_owned() });
+        }
     }
     let mut ids = event_ids.iter();
     let mut next_id = || ids.next().copied().ok_or(DispatchError::Declined("event ids"));
@@ -147,7 +266,17 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
     let commit = CommandCommit {
         command_id, thread_id, command_type: kind, accepted_at: &accepted_at, events: &typed, effects: &effects, cancel_unsettled: None, now: &accepted_at,
     };
-    let committed = commit_command(db, store, &commit).map_err(commit_failure)?;
+    let committed = {
+        let mut store = lane.store.lock().unwrap_or_else(|e| e.into_inner());
+        let committed = commit_command(db, &mut store, &commit).map_err(commit_failure)?;
+        if committed.committed {
+            for event in &committed.stored {
+                // No subscriber is not an error.
+                let _ = lane.events.send(event.clone());
+            }
+        }
+        committed
+    };
     if committed.receipt["status"] == "rejected" {
         return Err(DispatchError::PreviouslyRejected(committed.receipt["error"].as_str().unwrap_or("Previously rejected.").to_owned()));
     }
@@ -600,15 +729,17 @@ fn iso_of(text: &str) -> Option<String> {
 mod tests {
     use super::*;
 
-    /// Runs `T3_DISPATCH_STEPS` (`{command, eventIds, eventTimes, receiptTime}`) on the database copy `T3_DISPATCH_DB`
-    /// and writes one result per step to `T3_DISPATCH_OUT`.
+    /// Runs `T3_DISPATCH_STEPS` (`{command, limit?, eventIds, eventTimes, receiptTime}`) through a
+    /// `Dispatcher` on the database copy `T3_DISPATCH_DB` and writes one result per step to
+    /// `T3_DISPATCH_OUT`. Each commit must publish exactly its stored events.
     #[test]
     #[ignore = "driven by scripts/check-dispatch.mjs"]
     fn dispatch_steps() {
         let (Ok(db), Ok(steps), Ok(out)) = (std::env::var("T3_DISPATCH_DB"), std::env::var("T3_DISPATCH_STEPS"), std::env::var("T3_DISPATCH_OUT")) else { return };
         let db = Connection::open(db).unwrap();
         let steps: Vec<Value> = serde_json::from_str(&std::fs::read_to_string(steps).unwrap()).unwrap();
-        let mut store = EventStore::default();
+        let dispatcher = Dispatcher::default();
+        let mut published = dispatcher.lane.subscribe();
         let results: Vec<Value> = steps
             .iter()
             .map(|s| {
@@ -617,15 +748,51 @@ mod tests {
                 let fallback = s["receiptTime"].as_i64().unwrap();
                 let mut clock = |index: usize| times.get(index).copied().unwrap_or(fallback);
                 let ids: Vec<&str> = s["eventIds"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
-                match dispatch_thread_flag(&db, &mut store, &s["command"], &ids, &mut clock) {
-                Ok(d) => json!({ "ok": { "sequence": d.sequence, "events": d.stored.len(), "replayed": d.replayed } }),
-                Err(DispatchError::Refused(cause)) => json!({ "err": "OrchestratorDispatchError", "detail": cause }),
-                Err(DispatchError::PreviouslyRejected(detail)) => json!({ "err": "OrchestratorCommandPreviouslyRejectedError", "detail": detail }),
-                Err(DispatchError::IdConflict { receipt_thread }) => json!({ "err": "OrchestratorCommandIdConflictError", "detail": receipt_thread }),
-                Err(e) => json!({ "declined": format!("{e:?}") }),
-            }
+                let limit = s["limit"].as_object().map(|l| ModeLimit { runtime_mode: l["runtimeMode"].as_str().unwrap(), interaction_mode: l["interactionMode"].as_str().unwrap() });
+                let result = dispatcher.dispatch(&db, &s["command"], limit.as_ref(), &ids, &mut clock);
+                let sent: Vec<_> = std::iter::from_fn(|| published.try_recv().ok()).collect();
+                let expected = match &result {
+                    Ok(d) if !d.replayed => d.stored.clone(),
+                    _ => Vec::new(),
+                };
+                assert_eq!(sent, expected, "published events of {}", s["command"]);
+                match result {
+                    Ok(d) => json!({ "ok": { "sequence": d.sequence, "events": d.stored.len(), "replayed": d.replayed } }),
+                    Err(DispatchError::Refused(cause)) => json!({ "err": "OrchestratorDispatchError", "detail": cause }),
+                    Err(DispatchError::PreviouslyRejected(detail)) => json!({ "err": "OrchestratorCommandPreviouslyRejectedError", "detail": detail }),
+                    Err(DispatchError::IdConflict { receipt_thread }) => json!({ "err": "OrchestratorCommandIdConflictError", "detail": receipt_thread }),
+                    Err(DispatchError::AboveModeLimit { mode, runtime_mode, interaction_mode }) => {
+                        json!({ "err": "OrchestratorThreadAboveModeLimitError", "detail": format!("{mode} {runtime_mode}/{interaction_mode}") })
+                    }
+                    Err(e) => json!({ "declined": format!("{e:?}") }),
+                }
             })
             .collect();
         std::fs::write(out, Value::Array(results).to_string()).unwrap();
+    }
+
+    /// One thread's commands wait for each other; other threads do not wait, and a guard that holds
+    /// a parent and its side chat releases both.
+    #[test]
+    fn thread_locks() {
+        use std::sync::mpsc;
+        use std::time::Duration;
+        let dispatcher = std::sync::Arc::new(Dispatcher::default());
+        let mut parent = dispatcher.lock("t-parent");
+        parent.add("sc-1");
+        let _other = dispatcher.lock("t-other");
+        let (tx, rx) = mpsc::channel();
+        let waiter = {
+            let (dispatcher, tx) = (dispatcher.clone(), tx.clone());
+            std::thread::spawn(move || {
+                let _side = dispatcher.lock("sc-1");
+                tx.send("sc-1").unwrap();
+            })
+        };
+        assert!(rx.recv_timeout(Duration::from_millis(100)).is_err(), "the side chat is held by the parent's archive");
+        drop(parent);
+        assert_eq!(rx.recv_timeout(Duration::from_secs(5)), Ok("sc-1"));
+        waiter.join().unwrap();
+        let _again = dispatcher.lock("t-parent");
     }
 }

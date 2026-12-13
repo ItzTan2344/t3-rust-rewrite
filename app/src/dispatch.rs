@@ -1,10 +1,11 @@
 //! `Orchestrator.dispatchCommandWithReceipt` for the thread flag commands: archive, unarchive, settle,
 //! unsettle, auto-settle, pin, unpin, both reorders, tags, interaction mode and mark-unread
 //! (`dispatchThreadMutation`'s checks, `thread_updates` for the change, the provider-session detach
-//! of archive and settle, `commit_command` for the commit). Anything else, an unknown thread, a
-//! configured mode limit, and the archive and settle cases that cancel or cascade (side chats,
-//! queued or preparing runs, delegated-completion cohorts, pending requests, background work,
-//! pending link requests, a guest share) are declined (ADR-040, ADR-046). Locks, the publish after commit and the queue follow-ups of other
+//! of archive and settle, archive's queued and preparing run cancellation, the pending link request
+//! closing, `commit_command` for the commit). Anything else, an unknown thread, a configured mode
+//! limit, and the archive and settle cases that still cascade (side chats, delegated-completion
+//! cohorts, pending requests, settle's queued runs, background work, a guest share) are declined
+//! (ADR-040, ADR-046). Locks, the publish after commit and the queue follow-ups of other
 //! command types wait for the live dispatch loop. Proof: `scripts/check-dispatch.mjs`.
 #![allow(dead_code)] // no caller until the dispatch loop exists (ADR-046)
 
@@ -173,6 +174,26 @@ pub fn dispatch_thread_flag(db: &Connection, store: &mut EventStore, command: &V
         "id": next_id()?, "type": event_type, "threadId": thread_id, "providerInstanceId": updated["providerInstanceId"],
         "occurredAt": now, "payload": updated,
     })];
+    if kind == "thread.archive" {
+        archive_cancellations(db, thread_id, &now, &mut events, &mut next_id)?;
+    }
+    if kind == "thread.archive" || kind == "thread.settle" {
+        // closePendingLinkRequests
+        let items = payloads(db, "SELECT payload_json FROM orchestration_v2_projection_turn_items WHERE thread_id = ?1 AND type = 'link_request' AND status = 'waiting' ORDER BY ordinal ASC, turn_item_id ASC", thread_id)?;
+        for mut item in items.into_iter().filter(|i| i["linkStatus"] == "pending") {
+            let mut event = json!({ "id": next_id()?, "type": "turn-item.updated", "threadId": thread_id, "occurredAt": now });
+            for key in ["runId", "nodeId"] {
+                if !item[key].is_null() {
+                    event[key] = item[key].clone();
+                }
+            }
+            for (key, value) in [("status", json!("cancelled")), ("linkStatus", json!("cancelled")), ("completedAt", json!(now)), ("updatedAt", json!(now))] {
+                item[key] = value;
+            }
+            event["payload"] = item;
+            events.push(event);
+        }
+    }
     let mut effects = Vec::new();
     if kind == "thread.archive" || kind == "thread.settle" {
         let reason = if kind == "thread.archive" { "Thread archived." } else { "Thread settled." };
@@ -217,8 +238,8 @@ fn exists(db: &Connection, sql: &str, thread_id: &str) -> Result<bool, DispatchE
     db.query_row(sql, [thread_id], |_| Ok(())).optional().map(|r| r.is_some()).map_err(sql_failure)
 }
 
-/// The archive, unarchive and settle cases whose extra events (side chat cascade, run and cohort
-/// cancellation, request responses, link request closing, guest attachment cleanup) are not ported.
+/// The archive, unarchive and settle cases whose extra events (side chat cascade, cohort disposal,
+/// request responses, settle's queued-run cancellation, guest attachment cleanup) are not ported.
 fn declined_cascade(db: &Connection, kind: &str, thread_id: &str, thread: &Value) -> Result<Option<&'static str>, DispatchError> {
     if !["thread.archive", "thread.unarchive", "thread.settle"].contains(&kind) {
         return Ok(None);
@@ -238,21 +259,71 @@ fn declined_cascade(db: &Connection, kind: &str, thread_id: &str, thread: &Value
         if thread.get("guestShare").is_some_and(|v| !v.is_null()) {
             return Ok(Some("guest share"));
         }
-        if exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND (status IN ('queued', 'preparing') OR json_type(payload_json, '$.delegatedCompletion') IS NOT NULL)", thread_id)?
+        // disposeAllDelegatedCompletionCohorts
+        if exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND json_type(payload_json, '$.delegatedCompletion') IS NOT NULL", thread_id)?
             || exists(db, "SELECT 1 FROM orchestration_v2_projection_subagents WHERE thread_id = ?1 AND origin = 'app_owned' AND run_id IS NOT NULL", thread_id)?
         {
-            return Ok(Some("run or cohort cancellation"));
+            return Ok(Some("delegated-completion cohort"));
         }
     } else if exists(db, "SELECT 1 FROM orchestration_v2_projection_runtime_requests WHERE thread_id = ?1 AND status = 'pending'", thread_id)?
         || exists(db, "SELECT 1 FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status = 'queued'", thread_id)?
     {
         return Ok(Some("pending request or queued run"));
     }
-    // closePendingLinkRequests
-    if exists(db, "SELECT 1 FROM orchestration_v2_projection_turn_items WHERE thread_id = ?1 AND type = 'link_request' AND status = 'waiting' AND json_extract(payload_json, '$.linkStatus') = 'pending'", thread_id)? {
-        return Ok(Some("pending link request"));
-    }
     Ok(None)
+}
+
+/// The stored payloads a query selects, in its order.
+fn payloads(db: &Connection, sql: &str, thread_id: &str) -> Result<Vec<Value>, DispatchError> {
+    let mut q = db.prepare(sql).map_err(sql_failure)?;
+    let rows = q.query_map([thread_id], |r| r.get::<_, String>(0)).map_err(sql_failure)?;
+    rows.map(|row| serde_json::from_str(&row.map_err(sql_failure)?).map_err(|_| DispatchError::Declined("stored payload"))).collect()
+}
+
+/// Archive's cancellation of queued and preparing runs: the runs, the running workspace
+/// preparation item of a preparing run, then the open attempts and nodes of those runs.
+fn archive_cancellations<'a>(db: &Connection, thread_id: &str, now: &str, events: &mut Vec<Value>, next_id: &mut impl FnMut() -> Result<&'a str, DispatchError>) -> Result<(), DispatchError> {
+    let runs = payloads(db, "SELECT payload_json FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status IN ('queued', 'preparing') ORDER BY ordinal ASC", thread_id)?;
+    if runs.is_empty() {
+        return Ok(());
+    }
+    let instance = |run_id: &Value| runs.iter().find(|r| &r["id"] == run_id).map(|r| r["providerInstanceId"].clone()).unwrap_or(Value::Null);
+    for run in &runs {
+        let mut payload = run.clone();
+        for (key, value) in [("status", json!("cancelled")), ("queuePosition", Value::Null), ("completedAt", json!(now))] {
+            payload[key] = value;
+        }
+        events.push(json!({ "id": next_id()?, "type": "run.updated", "threadId": thread_id, "runId": run["id"], "providerInstanceId": run["providerInstanceId"], "occurredAt": now, "payload": payload }));
+    }
+    let items = payloads(db, "SELECT payload_json FROM orchestration_v2_projection_turn_items WHERE thread_id = ?1 AND type = 'command_execution' AND run_id IN (SELECT run_id FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status = 'preparing') ORDER BY ordinal ASC, turn_item_id ASC", thread_id)?;
+    for run in runs.iter().filter(|r| r["status"] == "preparing") {
+        let Some(item) = items.iter().find(|i| i["runId"] == run["id"] && i["input"] == "Preparing workspace" && i["status"] == "running") else { continue };
+        let mut payload = item.clone();
+        for (key, value) in [("status", json!("cancelled")), ("title", json!("Workspace preparation cancelled")), ("completedAt", json!(now)), ("updatedAt", json!(now))] {
+            payload[key] = value;
+        }
+        let mut event = json!({ "id": next_id()?, "type": "turn-item.updated", "threadId": thread_id, "runId": run["id"], "providerInstanceId": run["providerInstanceId"], "occurredAt": now, "payload": payload });
+        if !item["nodeId"].is_null() {
+            event["nodeId"] = item["nodeId"].clone();
+        }
+        events.push(event);
+    }
+    let active = "(SELECT run_id FROM orchestration_v2_projection_runs WHERE thread_id = ?1 AND status IN ('queued', 'preparing'))";
+    let attempts = payloads(db, &format!("SELECT payload_json FROM orchestration_v2_projection_run_attempts WHERE thread_id = ?1 AND run_id IN {active} AND status IN ('pending', 'running') ORDER BY run_id ASC, attempt_ordinal ASC"), thread_id)?;
+    for attempt in attempts {
+        let mut payload = attempt.clone();
+        payload["status"] = json!("cancelled");
+        payload["completedAt"] = json!(now);
+        events.push(json!({ "id": next_id()?, "type": "run-attempt.updated", "threadId": thread_id, "runId": attempt["runId"], "nodeId": attempt["rootNodeId"], "providerInstanceId": instance(&attempt["runId"]), "occurredAt": now, "payload": payload }));
+    }
+    let nodes = payloads(db, &format!("SELECT payload_json FROM orchestration_v2_projection_nodes WHERE thread_id = ?1 AND run_id IN {active} AND status IN ('pending', 'running', 'waiting') ORDER BY COALESCE(started_at, ''), node_id ASC"), thread_id)?;
+    for node in nodes {
+        let mut payload = node.clone();
+        payload["status"] = json!("cancelled");
+        payload["completedAt"] = json!(now);
+        events.push(json!({ "id": next_id()?, "type": "node.updated", "threadId": thread_id, "runId": node["runId"], "nodeId": node["id"], "providerInstanceId": instance(&node["runId"]), "occurredAt": now, "payload": payload }));
+    }
+    Ok(())
 }
 
 /// `getThreadProviderContext(...).providerSessions` that are neither stopped nor failed.

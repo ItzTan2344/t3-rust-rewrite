@@ -19,7 +19,7 @@ const cmd = (type, threadId, extra = {}) => ({ type, commandId: `c${++n}`, threa
 const create = (threadId) => cmd("thread.create", threadId, { projectId: "project-1", title: threadId, modelSelection, runtimeMode: "full-access", interactionMode: "default", branch: null, worktreePath: null, createdBy: "user", creationSource: "web" });
 
 // Setup, original only: threads in the states the checks need.
-const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort"];
+const threads = ["t-plain", "t-pinned", "t-settled", "t-archived", "t-deleted", "t-tagged", "t-settled-2", "t-busy", "t-queued", "t-cohort", "t-prep", "t-link", "t-queue2"];
 const setup = [
   ...threads.map(create),
   cmd("thread.pin", "t-pinned", { orderKey: "a0" }),
@@ -38,7 +38,7 @@ const runEvent = (threadId, id, ordinal, completedAt) => ({
   payload: { id, threadId, ordinal, providerInstanceId: modelSelection.instanceId, modelSelection, providerThreadId: null, userMessageId: `msg-${id}`, rootNodeId: null, activeAttemptId: null,
     status: completedAt ? "completed" : "running", requestedAt: "2026-02-01T00:00:00.000Z", startedAt: "2026-02-01T00:00:01.000Z", completedAt, checkpointId: null, contextHandoffId: null },
 });
-const runs = [["t-plain", "run-p1", 1, "2026-02-01T00:05:00.123Z"], ["t-settled", "run-s1", 1, "2026-02-01T00:06:00.000Z"], ["t-pinned", "run-k1", 1, "2026-02-01T00:07:00.000Z"], ["t-pinned", "run-k2", 2, null], ["t-tagged", "run-g1", 1, "2026-02-01T00:08:00.001Z"], ["t-queued", "run-q1", 1, "queued"], ["t-busy", "run-b1", 1, "2026-02-01T00:09:00.000Z"], ["t-cohort", "run-c1", 1, "2026-02-01T00:09:00.000Z"]];
+const runs = [["t-plain", "run-p1", 1, "2026-02-01T00:05:00.123Z"], ["t-settled", "run-s1", 1, "2026-02-01T00:06:00.000Z"], ["t-pinned", "run-k1", 1, "2026-02-01T00:07:00.000Z"], ["t-pinned", "run-k2", 2, null], ["t-tagged", "run-g1", 1, "2026-02-01T00:08:00.001Z"], ["t-queued", "run-q1", 1, "queued"], ["t-queue2", "run-q2", 1, "queued"], ["t-busy", "run-b1", 1, "2026-02-01T00:09:00.000Z"], ["t-cohort", "run-c1", 1, "2026-02-01T00:09:00.000Z"]];
 const T = "2026-02-01T00:00:00.000Z";
 const seed = runs.map(([t, id, o, at]) => {
   const e = runEvent(t, id, o, at === "queued" ? null : at);
@@ -59,6 +59,28 @@ const subagent = (threadId, id, runId, status) => ({
 });
 seed.push({ commandId: "seed-sa-1", threadId: "t-busy", commandType: "run.start", acceptedAt: T, events: [subagent("t-busy", "sa-1", "run-b1", "running")], effects: [], now: T });
 seed.push({ commandId: "seed-sa-2", threadId: "t-cohort", commandType: "run.start", acceptedAt: T, events: [subagent("t-cohort", "sa-2", "run-c1", "completed")], effects: [], now: T });
+// Archive's cancellations: a preparing run with an open attempt, open and settled nodes, its running
+// workspace preparation item and another command; link requests closed by archive and settle.
+const node = (id, kind, status, startedAt) => ({ id: `ev-${id}`, type: "node.updated", threadId: "t-prep", runId: "run-r1", occurredAt: T,
+  payload: { id, threadId: "t-prep", runId: "run-r1", parentNodeId: kind === "root_turn" ? null : "node-r1", rootNodeId: "node-r1", kind, status, countsForRun: true, providerThreadId: null, providerTurnId: null, nativeItemRef: null, runtimeRequestId: null, checkpointScopeId: null, startedAt, completedAt: null } });
+const item = (threadId, id, runId, ordinal, extra) => ({ id: `ev-${id}`, type: "turn-item.updated", threadId, ...(runId ? { runId } : {}), occurredAt: T,
+  payload: { id, threadId, runId, nodeId: null, providerThreadId: null, providerTurnId: null, nativeItemRef: null, parentItemId: null, ordinal, title: null, startedAt: T, completedAt: null, updatedAt: T, ...extra } });
+const link = (status, linkStatus) => ({ type: "link_request", status, linkStatus, reason: "Run it there." });
+const prepRun = runEvent("t-prep", "run-r1", 1, null);
+Object.assign(prepRun.payload, { status: "preparing", startedAt: null, rootNodeId: "node-r1", activeAttemptId: "att-r1" });
+seed.push({ commandId: "seed-prep", threadId: "t-prep", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
+  prepRun,
+  { id: "ev-att-r1", type: "run-attempt.created", threadId: "t-prep", runId: "run-r1", occurredAt: T, payload: { id: "att-r1", runId: "run-r1", attemptOrdinal: 1, rootNodeId: "node-r1", providerInstanceId: modelSelection.instanceId, providerThreadId: "pt-r1", providerTurnId: null, reason: "initial", status: "pending", startedAt: null, completedAt: null } },
+  { id: "ev-att-r2", type: "run-attempt.created", threadId: "t-prep", runId: "run-r1", occurredAt: T, payload: { id: "att-r2", runId: "run-r1", attemptOrdinal: 2, rootNodeId: "node-r1", providerInstanceId: modelSelection.instanceId, providerThreadId: "pt-r1", providerTurnId: null, reason: "retry", status: "completed", startedAt: T, completedAt: T } },
+  node("node-r2", "tool_call", "pending", null), node("node-r1", "root_turn", "running", T), node("node-r3", "reasoning", "completed", T), node("node-r0", "plan", "waiting", "2026-01-01T00:00:00.000Z"),
+  item("t-prep", "item-r2", "run-r1", 2, { type: "command_execution", status: "running", input: "npm test" }),
+  { ...item("t-prep", "item-r1", "run-r1", 1, { type: "command_execution", status: "running", input: "Preparing workspace" }), payload: { ...item("t-prep", "item-r1", "run-r1", 1, {}).payload, nodeId: "node-r1", type: "command_execution", status: "running", input: "Preparing workspace" } },
+  item("t-prep", "item-r3", "run-r1", 3, link("waiting", "pending")),
+] });
+seed.push({ commandId: "seed-link", threadId: "t-link", commandType: "run.start", acceptedAt: T, now: T, effects: [], events: [
+  item("t-link", "item-l2", null, 2, link("waiting", "pending")), item("t-link", "item-l1", null, 1, link("waiting", "pending")),
+  item("t-link", "item-l3", null, 3, link("waiting", "linked")), item("t-link", "item-l4", null, 4, link("completed", "pending")),
+] });
 const committed = await commit(dbA, seed);
 if (committed.some((r) => r.error)) console.log("run seeding failed:", JSON.stringify(committed.filter((r) => r.error)));
 copyFileSync(dbA, dbB);
@@ -83,7 +105,8 @@ for (const t of live) {
     cmd("thread.unsettle", t), cmd("thread.settle", t, { settledAt: "2026-01-06T00:00:00.000Z" }),
   );
 }
-checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }), cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k1" }), cmd("thread.settle", "t-plain", { expectedLatestRunId: "run-p1" }), cmd("thread.archive", "t-busy"), cmd("thread.settle", "t-busy"), cmd("thread.archive", "t-settled-2"));
+checks.push(cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k2" }), cmd("thread.settle", "t-pinned", { expectedLatestRunId: "run-k1" }), cmd("thread.settle", "t-plain", { expectedLatestRunId: "run-p1" }), cmd("thread.archive", "t-busy"), cmd("thread.settle", "t-busy"), cmd("thread.archive", "t-settled-2"),
+  cmd("thread.settle", "t-link"), cmd("thread.archive", "t-link"), cmd("thread.archive", "t-prep"), cmd("thread.archive", "t-queue2"), cmd("thread.unarchive", "t-prep"), cmd("thread.archive", "t-prep"));
 // A retry replays the first answer; an id reused on another thread conflicts; a rejection is remembered.
 const first = cmd("thread.pin", "t-plain");
 checks.push(first, { ...first }, { ...first, threadId: "t-tagged" });
@@ -144,7 +167,7 @@ if (declined.length) { bad++; console.log(`Rust declined ${declined.length} chec
 // Cases left to the original: Rust must decline them and write nothing.
 const dbC = join(dir, "probe.sqlite");
 copyFileSync(dbB, dbC);
-const probes = [cmd("thread.settle", "t-queued"), cmd("thread.archive", "t-queued"), cmd("thread.archive", "t-cohort")];
+const probes = [cmd("thread.settle", "t-queued"), cmd("thread.archive", "t-cohort")];
 const probed = rustRun(dbC, "probe", probes.map((command) => ({ command, eventIds: ["unused"], now: Date.parse(T) })));
 const notDeclined = probed.filter((r) => !r.declined);
 if (notDeclined.length || J(dump(dbC)) !== J(b)) { bad++; console.log(`probes: ${notDeclined.length} of ${probes.length} not declined, database ${J(dump(dbC)) === J(b) ? "unchanged" : "CHANGED"}: ${J(probed)}`); }
